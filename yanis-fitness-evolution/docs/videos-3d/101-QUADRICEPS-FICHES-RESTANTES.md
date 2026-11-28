@@ -35,11 +35,11 @@ Toutes les images ci-dessous ont été régénérées **à partir de `vague1-bic
 
 | Fiche | Image retenue | Télécharger |
 | --- | --- | --- |
-| Front squat | `qua-11-front-squat-v5.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/3993ddf/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v5.jpg |
-| Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/3993ddf/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
-| Back squat sur sécurités | `qua-16-back-squat-securites-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/3993ddf/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v3.jpg |
-| Fentes barre | `qua-fentes-barre-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/3993ddf/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v2.jpg |
-| Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/3993ddf/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
+| Front squat | `qua-11-front-squat-v5.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v5.jpg |
+| Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
+| Back squat sur sécurités | `qua-16-back-squat-securites-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v3.jpg |
+| Fentes barre | `qua-fentes-barre-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v2.jpg |
+| Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
 
 Fiche **presse à cuisses pieds hauts** : `qua-05-presse-pieds-hauts-v6.jpg` est le meilleur essai (bon athlète, bonne salle), mais **la presse reste fausse** : la plaque porte des disques montés sur des bras et les pieds passent derrière la plaque. **Image à refaire** ; la limite de génération d'images a été atteinte sur ce tour. Ne pas l'utiliser pour une vidéo en l'état.
 
