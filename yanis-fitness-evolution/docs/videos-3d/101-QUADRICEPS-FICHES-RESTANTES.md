@@ -60,6 +60,8 @@ Télécharger : https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yan
 
 Tous les prompts vidéo doivent **joindre l'image retenue de la fiche** comme référence, jamais repartir d'un texte seul.
 
+Les deux fiches dont l'image vient d'être refaite ont leur prompt réécrit ci-dessous pour **partir de la position de l'image** (front squat en position basse, back squat barre posée sur les sécurités) : le clip doit montrer le mouvement depuis cette position, pas une position debout.
+
 ### 1. Presse à cuisses pieds hauts
 
 Image de référence disponible (`qua-05-presse-pieds-hauts-v8.jpg`). Prompt vidéo :
@@ -80,16 +82,20 @@ Coloration : quadriceps seulement, en rouge-orangé. Aucun disque dans le vide, 
 
 ### 2. Front squat
 
+Image de référence : **`qua-11-front-squat-v12.jpg`** (position basse et prise en pronation déjà conformes). Prompt vidéo :
+
 ```
-Même athlète, même salle et même lumière que l'image de référence.
+Même athlète, même salle et même lumière que l'image de référence. Pars de la position basse de l'image et garde exactement la même prise.
 
-Front squat, barre droite posée sur le haut des pectoraux sous le menton, cou dégagé, les deux mains refermées sur la barre, coudes hauts pointés vers l'avant.
+Front squat, barre droite posée devant le haut de la poitrine juste sous le menton, cou dégagé.
 
-Descendre en trois secondes jusqu'à cuisses proches de l'horizontale, talons au sol, buste vertical ; pause de deux secondes en bas ; remonter en deux secondes sans élan.
+Les deux mains restent AU-DESSUS de la barre pendant tout le mouvement : quatre doigts repliés par-dessus la barre en crochet, pouce dessous, poignets cassés vers l'arrière, coudes hauts pointés vers l'avant, avant-bras verticaux. Les mains ne passent jamais sous la barre et ne s'ouvrent pas.
+
+Depuis la position basse de l'image : remonter en deux secondes sans élan jusqu'à jambes presque tendues, puis redescendre en trois secondes jusqu'à cuisses à l'horizontale, fesses sous les genoux, talons collés au sol, buste vertical. Une seule répétition aller-retour, tempo lent et régulier.
 
 Vue de trois quarts avant, athlète entier, deux chaussures distinctes, deux mains et toute la barre avec ses deux disques visibles.
 
-Coloration : quadriceps seulement, en rouge-orangé. Aucun texte, aucune deuxième personne, aucune barre qui traverse le cou.
+Coloration : quadriceps seulement, en rouge-orangé. Aucun texte, aucune deuxième personne, aucune barre qui traverse le cou, aucun doigt en plus.
 ```
 
 ### 3. Fente bulgare haltères, pied avant surélevé
@@ -108,16 +114,18 @@ Coloration : quadriceps seulement, en rouge-orangé. Aucun haltère caché, aucu
 
 ### 4. Back squat avec pause sur les barres de sécurité
 
+Image de référence : **`qua-16-back-squat-securites-v10.jpg`** (les barres de sécurité sont au niveau de la barre, disques en appui dessus). Prompt vidéo :
+
 ```
-Même athlète, même salle, même rack et même lumière que l'image de référence.
+Même athlète, même salle, même rack et même lumière que l'image de référence. Les deux barres de sécurité restent exactement à la hauteur où elles sont sur l'image : au niveau de la barre, à hauteur des épaules, jamais plus bas.
 
 La barre reste posée sur les trapèzes, sous la base du cou, les deux mains la tiennent, les coudes sous la barre : elle ne passe jamais devant la poitrine.
 
-Descendre en quatre secondes jusqu'à poser la barre sur les deux barres de sécurité, pause complète d'une seconde, puis remonter sous contrôle, genoux dans l'axe.
+Depuis la position basse de l'image, où la barre est en appui sur les deux barres de sécurité : pause complète d'une seconde, sans rebond, puis remonter sous contrôle en deux secondes genoux dans l'axe jusqu'à jambes presque tendues ; redescendre en quatre secondes jusqu'à reposer la barre sur les deux barres de sécurité. Le contact entre la barre et les deux barres de sécurité est net et visible à chaque descente.
 
-Vue de trois quarts arrière, athlète et rack entiers dans le cadre, deux chaussures distinctes.
+Vue de profil trois quarts, athlète et rack entiers dans le cadre, les deux barres de sécurité visibles de bout en bout, deux chaussures distinctes.
 
-Coloration : quadriceps seulement, en rouge-orangé. Aucun texte, aucune deuxième personne.
+Coloration : quadriceps seulement, en rouge-orangé. Aucun texte, aucune deuxième personne, aucune barre qui flotte.
 ```
 
 ### 5. Fentes barre
