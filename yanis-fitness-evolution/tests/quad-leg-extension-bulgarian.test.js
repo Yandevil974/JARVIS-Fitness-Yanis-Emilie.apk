@@ -23,5 +23,5 @@ test('leg extension et fente avec haltères : sources intactes, GIF, prescriptio
   for(const base of ['public','release']){assert.equal(hash(`${base}${v.src}`),expected);assert.equal(hash(`${base}${v.poster}`),hash(`public${v.poster}`));assert.equal(hash(`${base}${gif}`),hash(`public${gif}`));}
  }
  assert.notEqual(videoFor('bulgarian-split-squat-halteres').src,videoFor('bulgarian-split-squat').src);
- assert.equal(videoFor('fentes-bulgares-halteres-pied-avant-sureleve'),null);
+ assert.equal(videoFor('fentes-bulgares-halteres-pied-avant-sureleve').status,'coached');
 });

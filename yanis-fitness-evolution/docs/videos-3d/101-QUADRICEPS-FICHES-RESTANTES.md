@@ -16,7 +16,7 @@ Vérification avant de montrer une image : même athlète que la référence, m�
 
 ## État vérifié
 
-Contrôle fait dans le code (`videoFor`), pas de mémoire : sur les 31 fiches `qua` de la bibliothèque, **6 n'ont aucune vidéo** alors que les 25 autres sont couvertes.
+Contrôle fait dans le code (`videoFor`), pas de mémoire : sur les **28** fiches `qua` de la bibliothèque, **6 n'avaient aucune vidéo** au départ du lot, les 22 autres étaient couvertes.
 
 | Fiche | Nom affiché | Matériel | Prescription | GIF conservé |
 | --- | --- | --- | --- | --- |
@@ -156,6 +156,41 @@ Coloration : quadriceps seulement, en rouge-orangé. Aucun saut, aucune deuxièm
 - **Back squat sécurités** : distinct de `back-squat`, la pause sur les barres de sécurité est un autre geste. Les sécurités doivent être visibles et en contact.
 - **Fentes contrôlées** : distincte de `drop-lunges-fentes-sautees-controlees` (le geste sauté est déjà couvert). Pas de saut ici, et l'alternance des côtés doit être montrée.
 
+
+## Réception du 29/11/2026 — 5 clips sur 6 fiches
+
+Yanis a déposé **cinq clips** sur la branche (commit `748e0cf`). Vérifiés image par image, puis raccordés en `coached` avec leurs réserves.
+
+| Fiche | Source reçue | Format | SHA-256 du fichier rangé |
+| --- | --- | --- | --- |
+| Presse à cuisses pieds hauts | `1795967368239.mp4` | 640×496, 121 images, 5,04 s | `23b2a0a6737763e480ec964f21a79f60bf89960d733d91436bfd640fe087a75a` |
+| Fente bulgare haltères, pied avant surélevé | `1795967386375.mp4` | 640×496, 121 images, 5,04 s | `b381df5a388fbd396ecb9ec7df5be847da1f10015f4c64df502448a62f69aad4` |
+| Back squat pause complète | `1795967505722.mp4` | 640×496, 121 images, 5,04 s | `0e767754e6d0e3affb6a6d57a9ea17d5b5d45dca7d35177da8d6b7b5fb02d5cf` |
+| Fentes barre | `1795967671162.mp4` | 640×496, **27 images, 1,10 s** | `b272909365b1d5bcae9e4c4fbe08817799a0b70666e3aa664cf263ca2dd8de7f` |
+| Drop lunges, fentes contrôlées | `1795967872017.mp4` | 640×496, 121 images, 5,04 s | `b2adab9e965aab1cbf9deba391c505e8de6f1fe81d71832343dc10411cb20a67` |
+
+Ce qui est en place : les cinq MP4 dans `public/videos/` **et** `release/videos/`, un poster par clip dans les deux dossiers, les dix fichiers ajoutés à `media-index.json`, les cinq fiches passées en `coached` avec consignes et voix propres, **GIF d'origine conservés**. Un test dédié contrôle les empreintes, la présence dans les deux dossiers, la conservation des GIF et les réutilisations interdites : `tests/quadriceps-six-fiches.test.js`. `npm test` : **329 pass / 0 fail**.
+
+### Réserves écrites dans chaque fiche et dites en voix
+
+- **Presse pieds hauts** : les pieds sont **plus bas et plus rapprochés** que la fiche. Consigne : remonter les pieds sur le plateau, écartés. Le tempo exact n'est pas démontré.
+- **Fente bulgare haltères** : le clip accélère et **l'athlète sort du cadre vers le haut** à la remontée ; l'haltère du côté extérieur est parfois masqué par la cuisse. Consigne : buste droit, tempo de la fiche.
+- **Back squat pause complète** : un seul passage, **sans pause marquée ni sécurités visibles**, vue de dos qui masque le contact central de la barre. Consigne : marquer la pause, ne pas chercher l'inertie.
+- **Fentes barre** : clip **très court (1,1 s)**, un seul aller-retour, **alternance des côtés non montrée**. Consigne : travailler les deux jambes.
+- **Fentes contrôlées** : clip rapide, **buste penché en bas**, alternance peu lisible. Consigne : buste haut, deux jambes.
+
+Ces cinq clips portent le filigrane PixVerse, comme les précédents.
+
+## Reste : le front squat
+
+Le sixième clip **n'est pas dans le lot** : `front-squat` reste sans vidéo et n'est pas déclaré `coached`. La fiche a son GIF, sa prescription et ses consignes ; il ne manque que le clip.
+
+Après intégration : quadriceps **27/28**, total **191 fiches sur 209**.
+
 ## Suite
 
-Après ces 6 fiches, les quadriceps passeraient à **31/31** et le total à **192 sur 209**. Un seul lot à la fois : je n'ouvre pas les triceps avant d'avoir clos les quadriceps. Priorité immédiate : **refaire l'image de la presse pieds hauts** avec la méthode de continuité ci-dessus.
+Il reste **un seul clip** pour clore les quadriceps : le front squat. Avec lui, ils passeraient à **28/28** et le total à **192 fiches sur 209**. Un seul lot à la fois : je n'ouvre pas les triceps avant ça.
+
+### Prise à corriger sur l'image de front squat
+
+Yanis a refusé la prise : elle se lit comme une **supination**, la paume sous la barre. Sur un front squat la main est **au-dessus de la barre**, doigts repliés par-dessus, coudes très hauts : c'est cette position qu'il faut imposer au générateur, en repartant de l'image `qua-11-front-squat-v5.jpg` corrigée.

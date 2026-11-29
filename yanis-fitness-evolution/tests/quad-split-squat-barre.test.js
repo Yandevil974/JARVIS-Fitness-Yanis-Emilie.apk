@@ -24,6 +24,6 @@ test("la vidéo reçue couvre seulement le split squat barre pied avant surélev
   assert.equal(hash("release" + v.src), expected);
   assert.equal(hash("public" + v.poster), hash("release" + v.poster));
   assert.equal(hash("public" + ex.gif), hash("release" + ex.gif));
-  assert.equal(videoFor("fentes-barre"), null);
-  assert.equal(videoFor("fentes-bulgares-halteres-pied-avant-sureleve"), null);
+  assert.equal(videoFor("fentes-barre").status, "coached");
+  assert.equal(videoFor("fentes-bulgares-halteres-pied-avant-sureleve").status, "coached");
 });

@@ -13,5 +13,5 @@ test("presse unilatérale : clip intact, consignes propres et GIF conservé",()=
  const expected="aea25d9b59dd7696bbc6f408b2306e58f58db0ddf6dc73fe8a7ca50666c627a3";
  assert.equal(sha("../1794475837084.mp4"),expected);assert.equal(sha("public"+v.src),expected);assert.equal(sha("release"+v.src),expected);
  assert.equal(sha("public"+v.poster),sha("release"+v.poster));assert.equal(sha("public"+ex.gif),sha("release"+ex.gif));
- assert.notEqual(videoFor("leg-press").src,v.src);assert.equal(videoFor("presse-a-cuisses-pieds-hauts"),null);
+ assert.notEqual(videoFor("leg-press").src,v.src);assert.equal(videoFor("presse-a-cuisses-pieds-hauts").status,"coached");assert.notEqual(videoFor("presse-a-cuisses-pieds-hauts").src,videoFor("leg-press").src);
 });

@@ -590,6 +590,78 @@ export const EXERCISE_VIDEOS = {
       spoken: "Split squat à la poulie basse. Face à la poulie, tenez une poignée dans une main, bras allongé près du corps. Pied avant à plat, pied arrière sur les orteils, gardez les pieds fixes. Descendez en quatre secondes, genou avant dans l'axe du pied et genou arrière vers le sol sans le heurter, puis remontez en une seconde. Travaillez les deux côtés. Les chaussures sont coupées pendant une partie de la vidéo et le câble est peu lisible : suivez la consigne. Quatre séries de six à huit répétitions, quatre-vingt-dix secondes de repos. Arrêtez en cas de douleur.",
     },
   },
+  // Lot quadriceps 6 fiches (29/11/2026) : cinq clips reçus, un seul par fiche.
+  // Chaque fiche garde sa prescription, ses consignes et son GIF d'origine.
+  "presse-a-cuisses-pieds-hauts": {
+    src: "/videos/presse-a-cuisses-pieds-hauts.mp4",
+    poster: "/videos/posters/presse-a-cuisses-pieds-hauts.jpg",
+    label: "Vidéo IA · Presse à cuisses, pieds hauts",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Pieds hauts et écartés, dos plaqué au dossier.",
+      handCue: "Dos et bassin contre le dossier incliné, les deux mains sur les poignées latérales.",
+      movementCue: "Les deux pieds à plat, hauts et écartés sur le plateau, genoux dans l'axe des orteils : fléchissez en trois secondes sans décoller le bassin, puis poussez sans verrouiller les genoux.",
+      notice: "Sur la vidéo, les pieds sont placés plus bas et plus rapprochés que sur cette fiche, et le tempo exact n'est pas démontré. Remontez-les sur le plateau et suivez votre prescription.",
+      spoken: "Presse à cuisses, pieds hauts. Installez le dos et le bassin contre le dossier et tenez les deux poignées. Placez les deux pieds à plat, hauts et écartés sur le plateau, genoux dans l'axe des orteils. Descendez en trois secondes dans une amplitude confortable sans décoller le bassin, puis poussez en une seconde sans verrouiller les genoux. Sur la vidéo, les pieds sont plus bas et plus rapprochés que sur votre fiche : remontez-les. Trois séries de douze, soixante-quinze secondes de repos. Arrêtez en cas de douleur.",
+    },
+  },
+  "fentes-bulgares-halteres-pied-avant-sureleve": {
+    src: "/videos/fentes-bulgares-halteres-pied-avant.mp4",
+    poster: "/videos/posters/fentes-bulgares-halteres-pied-avant.jpg",
+    label: "Vidéo IA · Fente bulgare haltères, pied avant surélevé",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Pied avant sur la marche, un haltère par main.",
+      handCue: "Un haltère dans chaque main, bras le long du corps et légèrement écartés pour que les deux charges restent visibles.",
+      movementCue: "Pied avant à plat sur la marche, dessus du pied arrière sur le banc : descendez en trois secondes, genou arrière vers le sol sans le toucher, puis remontez en poussant dans le pied avant.",
+      notice: "La vidéo se déroule vite, l'athlète sort du cadre vers le haut à la remontée et l'haltère du côté extérieur est parfois masqué par la cuisse. Gardez le buste droit et suivez le tempo de la fiche.",
+      spoken: "Fente bulgare avec haltères, pied avant surélevé. Pied avant à plat sur la marche, dessus du pied arrière posé sur le banc, un haltère dans chaque main. Descendez en trois secondes, genou arrière vers le sol sans le heurter, buste droit, puis remontez en poussant dans le pied avant. La vidéo est rapide et l'athlète sort du cadre en haut du mouvement : gardez le buste droit et suivez le tempo de votre fiche. Quatre séries de huit à dix répétitions par jambe, quatre-vingt-dix secondes de repos. Arrêtez en cas de douleur.",
+    },
+  },
+  "back-squat-inertie-pause-complete": {
+    src: "/videos/back-squat-inertie-pause-complete.mp4",
+    poster: "/videos/posters/back-squat-inertie-pause-complete.jpg",
+    label: "Vidéo IA · Back squat, pause complète",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Descente contrôlée et pause en bas.",
+      handCue: "Barre sur les trapèzes, sous la base du cou, les deux mains refermées dessus et les sécurités réglées juste sous la position basse.",
+      movementCue: "Descendez sous contrôle jusqu'à la position basse, marquez une pause complète sans rebond, puis remontez en poussant dans les pieds.",
+      notice: "La vidéo ne montre qu'un seul passage, sans pause marquée et sans sécurités visibles, et la vue de dos masque le contact central de la barre. Ne cherchez pas l'inertie : marquez la pause et suivez la fiche.",
+      spoken: "Back squat avec pause complète. Placez la barre sur les trapèzes, sous la base du cou, et réglez les sécurités juste sous votre position basse. Descendez sous contrôle, marquez une pause complète en bas sans rebondir, puis remontez en poussant dans les pieds, genoux dans l'axe. La vidéo ne montre qu'un seul passage et la vue de dos masque le contact de la barre : suivez votre fiche. Cinq séries de six à huit répétitions, deux minutes trente de repos. Arrêtez en cas de douleur.",
+    },
+  },
+  "fentes-barre": {
+    src: "/videos/fentes-barre.mp4",
+    poster: "/videos/posters/fentes-barre.jpg",
+    label: "Vidéo IA · Fentes barre",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Barre sur le haut du dos, fente arrière.",
+      handCue: "Barre posée sur les trapèzes, sous la base du cou, les deux mains refermées dessus ; le cou reste dégagé.",
+      movementCue: "Pied avant à plat, reculez une jambe sur les orteils : descendez en deux secondes, genou arrière vers le sol sans le heurter, puis remontez en poussant dans le pied avant. Alternez les côtés.",
+      notice: "Le clip est très court, il ne montre qu'un aller-retour et l'alternance des côtés n'y est pas démontrée. La vue de dos limite la lecture du contact de la barre. Travaillez les deux jambes et suivez la fiche.",
+      spoken: "Fentes avec barre. Posez la barre sur le haut du dos, sous la base du cou, et gardez les deux mains dessus. Pied avant à plat, reculez l'autre jambe sur les orteils : descendez en deux secondes, genou arrière vers le sol sans le heurter, buste haut, puis remontez en poussant dans le pied avant. Alternez les côtés : le clip ne montre qu'un passage. Trois séries de huit à dix répétitions par côté, soixante-quinze secondes de repos. Arrêtez en cas de douleur.",
+    },
+  },
+  "drop-lunges-fentes-controlees": {
+    src: "/videos/drop-lunges-fentes-controlees.mp4",
+    poster: "/videos/posters/drop-lunges-fentes-controlees.jpg",
+    label: "Vidéo IA · Fentes contrôlées, au poids du corps",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Fente au poids du corps, sans saut.",
+      handCue: "Mains sur les hanches, aucun haltère, aucun banc.",
+      movementCue: "Depuis la position basse, remontez en poussant dans le pied avant, ramenez le pied arrière, puis reculez l'autre jambe et descendez en deux secondes, genou arrière au-dessus du sol.",
+      notice: "Le clip se déroule vite, le buste est penché vers l'avant en bas du mouvement et l'alternance des côtés n'est pas nettement montrée. Gardez le buste haut et travaillez les deux jambes.",
+      spoken: "Fentes contrôlées au poids du corps. Mains sur les hanches, aucun saut. Depuis la position basse, remontez en poussant dans le pied avant et ramenez le pied arrière, puis reculez l'autre jambe et descendez en deux secondes, genou arrière juste au-dessus du sol sans le toucher. Le clip est rapide et le buste s'incline vers l'avant : gardez le buste haut. Six séries de huit à dix répétitions, trois minutes de repos. Arrêtez en cas de douleur.",
+    },
+  },
   // Quadriceps #20 : fentes sautées contrôlées, vidéo déposée.
   "drop-lunges-fentes-sautees-controlees": {
     src: "/videos/drop-lunges-fentes-sautees.mp4",

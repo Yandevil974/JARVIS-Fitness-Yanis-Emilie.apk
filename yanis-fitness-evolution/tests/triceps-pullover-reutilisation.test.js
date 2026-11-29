@@ -18,5 +18,7 @@ test('extensions EZ + pullover : même geste et vidéo existante, prescription p
  assert.equal(hash('public'+actual.src),hash('release'+actual.src));
  assert.equal(hash('public'+actual.poster),hash('release'+actual.poster));
  assert.equal(hash('public'+a.gif),hash('release'+a.gif));
- for(const id of ['extensions-triceps-poulie','extensions-triceps-halteres-plat','extensions-triceps-halteres-incline','drop-lunges-fentes-controlees']) assert.equal(videoFor(id),null,id);
+ for(const id of ['extensions-triceps-poulie','extensions-triceps-halteres-plat','extensions-triceps-halteres-incline']) assert.equal(videoFor(id),null,id);
+ // Les fentes contrôlées ont reçu leur clip le 29/11/2026 ; le geste sauté garde le sien.
+ assert.equal(videoFor('drop-lunges-fentes-controlees').status,'coached');
 });

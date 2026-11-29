@@ -24,5 +24,7 @@ test('back squats partagés : prescriptions, GIF, voix, vignette et sécurité',
  assert.equal(hash('../1794471034884.mp4'),expected);
  assert.equal(hash(`public${original.poster}`),hash(`release${original.poster}`));
  assert.match(videoFor('back-squat-test-1rm').coaching.notice,/ni sécurités correctement réglées ni pareur/);
- assert.equal(videoFor('back-squat-inertie-pause-complete'),null);
+ // La pause complète a reçu son propre clip le 29/11/2026 : geste distinct du back squat partagé.
+ assert.equal(videoFor('back-squat-inertie-pause-complete').status,'coached');
+ assert.notEqual(videoFor('back-squat-inertie-pause-complete').src,original.src);
 });

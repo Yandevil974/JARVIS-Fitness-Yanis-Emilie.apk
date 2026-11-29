@@ -30,5 +30,5 @@ test('fessiers 02/14 et 13 : vidéos originales, réutilisation, consignes, GIF 
  assert.notEqual(videoFor(cases[0][0]).coaching.spoken,videoFor(cases[1][0]).coaching.spoken);
  assert.notEqual(videoFor(cases[2][0]).coaching.spoken,videoFor(cases[3][0]).coaching.spoken);
  assert.equal(videoFor('hip-thrust-unilateral-leste').status,'coached');
- assert.equal(videoFor('fentes-bulgares-halteres-pied-avant-sureleve'),null);
+ assert.equal(videoFor('fentes-bulgares-halteres-pied-avant-sureleve').status,'coached');
 });
