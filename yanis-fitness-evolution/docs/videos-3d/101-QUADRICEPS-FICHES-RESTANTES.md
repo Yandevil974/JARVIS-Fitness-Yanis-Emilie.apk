@@ -36,10 +36,10 @@ Toutes les images ci-dessous ont été régénérées **à partir de `vague1-bic
 | Fiche | Image retenue | Télécharger |
 | --- | --- | --- |
 | Presse pieds hauts | `qua-05-presse-pieds-hauts-v8.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-05-presse-pieds-hauts-v8.jpg |
-| Front squat | `qua-11-front-squat-v10.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/0a8b873/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v10.jpg |
+| Front squat | `qua-11-front-squat-v12.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v12.jpg |
 | Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
-| Back squat sur sécurités | `qua-16-back-squat-securites-v5.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/0a8b873/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v5.jpg |
-| Fentes barre | `qua-fentes-barre-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/0a8b873/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v3.jpg |
+| Back squat sur sécurités | `qua-16-back-squat-securites-v10.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v10.jpg |
+| Fentes barre | `qua-fentes-barre-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v3.jpg |
 | Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
 
 Fiche **presse à cuisses pieds hauts** : `qua-05-presse-pieds-hauts-v8.jpg`. Athlète et salle conformes, presse inclinée à 45° avec sa plaque et ses rails cohérents, les deux baskets posées à plat sur la plaque et visibles, les deux mains refermées sur les poignées. Les disques sont fixés sur la machine, pas dans le vide. **Réserve** : les deux pieds sont un peu bas sur la plaque (la fiche demande hauts et écartés) et paraissent légèrement rapprochés ; c'est une consigne à rappeler dans le prompt vidéo, pas un motif de refus.
@@ -50,10 +50,9 @@ Télécharger : https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yan
 
 1. **Tous les essais du premier jet** (fond blanc, athlète plus sombre, machines inventées) : cause ci-dessus, formule « salle claire, sol gris ». Ils ont été supprimés du dossier.
 2. **Presse pieds hauts** : trois machines fausses avant la bonne. v3 : hybride presse/hack squat avec des disques sur des bras latéraux. v5 et v6 : les pieds passaient **derrière** la plaque. v7 : bonne machine et bons pieds, mais la main droite était couverte de plis comme un bandage. **v8 retenue** : les deux mains refermées sur les poignées, les deux baskets à plat sur la plaque, disques fixés sur la machine.
-3. **Front squat — prise corrigée (v10, 29/11/2026)** : la v5 avait la barre sur les pectoraux mais une prise qui se lisait comme une **supination** (paume sous la barre) ; Yanis l'a refusée. La **v10** est régénérée depuis la référence : les deux mains sont **au-dessus de la barre**, doigts repliés par-dessus, pouces dessous, coudes hauts et pointés vers l'avant, barre sous le menton. **Prise validée.** Réserves : coudes encore un peu bas, et l'athlète est **debout** — ce n'est pas la position basse de la fiche, c'est une consigne à tenir au moment de la génération du clip (descendre jusqu'à cuisses proches de l'horizontale, talons au sol, buste vertical).
-   Une tentative de descente par retouche de v10 (`v11`) n'a **rien changé** : mesuré, écart moyen 11,6/255 et cadre du rouge identique (y 474–617 contre 475–621) ⇒ le générateur conserve la pose debout sur une consigne « descends ». La position basse doit donc être demandée **dans un prompt neuf**, pas en retouche. Le fichier v11 a été supprimé.
+3. **Front squat** : corrigé en deux temps. La v5 avait une prise qui se lisait comme une **supination** (paume sous la barre), refusée par Yanis. La **v12** règle les deux points d'un coup : **position basse** (cuisses horizontales, fesses sous les genoux, talons à plat, buste vertical) et **prise en pronation** (les deux mains au-dessus de la barre, doigts en crochet par-dessus, pouces dessous, coudes hauts, avant-bras verticaux). Une retouche « descends en position basse » appliquée à une image debout n'avait rien changé (écart moyen 11,6/255) : la position basse devait être demandée dans un prompt neuf.
 4. **Fente bulgare haltères** : v3 est bonne (les deux haltères hexagonaux visibles de part et d'autre, pied avant sur la marche, pied arrière sur le banc, athlète et salle conformes). Le pied avant est posé un peu à l'avant de la marche : à surveiller dans la vidéo.
-5. **Back squat sécurités — v5 retenue avec réserve** : la v5 a réparé le rack (le montant gauche descend bien jusqu'au sol) et montre l'athlète entier, barre sur les trapèzes, les deux barres de sécurité horizontales en place. **Réserve : les deux barres de sécurité restent à mi-cuisse**, pas au niveau de la barre. Deux retouches successives (v4, v5) n'ont pas fait remonter les barres d'un pixel : mesuré, la barre de sécurité est au même y que sur v3. Le modèle ignore « remonte les sécurités ». Pour la vidéo, la consigne est à écrire dans un prompt neuf avec « contact avec la barre, à hauteur des épaules ». La coloration des quadriceps est peu visible de dos.
+5. **Back squat sécurités** : corrigé par la **v10**. Les deux barres de sécurité sont enfin **au niveau de la barre** : les disques posent dessus, à hauteur des épaules, avec les crochets fixés dans les trous des montants à cette hauteur. Athlète entier, rack complet jusqu'au sol, coloration des quadriceps lisible. Trois retouches avaient échoué avant (barres restées à mi-cuisse, au même y à chaque essai) ; c'est un prompt neuf décrivant le **contact** qui a débloqué.
 6. **Fentes barre — coloration corrigée (v3)** : v3 colore les **deux quadriceps** en rouge-orangé et **plus aucun fessier** (v2 colorait la fesse gauche). Athlète et salle conformes, barre sur le haut du dos, vue de trois quarts arrière. Le reste est inchangé : vue de dos, la fente arrière se lit bien.
 7. **Fentes contrôlées** : v2 est bonne (mains aux hanches, pied avant à plat, orteils arrière au sol, genou arrière au-dessus du sol).
 
@@ -192,21 +191,25 @@ Après intégration : quadriceps **27/28**, total **191 fiches sur 209**.
 
 Il reste **un seul clip** pour clore les quadriceps : le front squat. Avec lui, ils passeraient à **28/28** et le total à **192 fiches sur 209**. Un seul lot à la fois : je n'ouvre pas les triceps avant ça.
 
-### Images de référence du lot — état au 29/11/2026
+### Images de référence du lot — état au 22/10/2026
 
-Trois corrections demandées ont été traitées. Fichiers conservés dans `docs/videos-3d/`, avec leur empreinte :
+Les trois corrections demandées sont faites et **tenues**. Un seul fichier par fiche, dans `docs/videos-3d/` :
 
 | Fiche | Fichier | SHA-256 | État |
 | --- | --- | --- | --- |
-| Front squat | `qua-11-front-squat-v10.jpg` | `0e2dab5ff7eaddd0efac6a7f0bb56eed542ad5572aff710e822d3e364575d7ad` | prise **validée** (mains au-dessus de la barre, doigts par-dessus, pouces dessous, coudes hauts) · réserve : debout, coudes un peu bas |
-| Back squat sécurités | `qua-16-back-squat-securites-v5.jpg` | `dd6bac04b056559b05b7da71c5141aef829be44ae177481c3f4fb83d23a246fe` | rack réparé, athlète entier · **réserve : sécurités à mi-cuisse, pas au niveau de la barre** |
+| Front squat | `qua-11-front-squat-v12.jpg` | `fc4f8b7f6a9ce580a8ee367ffb215cbc895ee7f340b249b9b4179a61563e67d3` | **corrigé** : position basse (cuisses horizontales, fesses sous les genoux, talons à plat, buste vertical) **et** prise en pronation (mains au-dessus de la barre, doigts en crochet par-dessus, pouces dessous, coudes hauts) |
+| Back squat sécurités | `qua-16-back-squat-securites-v10.jpg` | `1db680dcc4fd7edef32fbecf6149ab11d547c9803dca3b818aab139c11d22210` | **corrigé** : les deux barres de sécurité sont **au niveau de la barre**, les disques reposent dessus, athlète entier, rack complet jusqu'au sol |
 | Fentes barre | `qua-fentes-barre-v3.jpg` | `8e7a8a26630baec7dde9779a10830c9d6603f030b1580e709f98ebf19bf2e5e3` | **corrigé** : deux quadriceps colorés, aucun fessier coloré |
 
-Les versions rejetées ont été supprimées du dossier (`qua-11-front-squat-v5/v11`, `qua-16-back-squat-securites-v3/v4`, `qua-fentes-barre-v2` et ses recadrages).
+Toutes les versions rejetées ont été supprimées du dossier (`qua-11-front-squat-v5/v10/v11/v13` à `v17`, `qua-16-back-squat-securites-v3/v4/v5/v7/v8/v9`, `qua-fentes-barre-v2` et ses recadrages). Un seul fichier subsiste par fiche.
 
-### Ce qu'il reste à faire sur ces images
+#### Comment la position basse a fini par sortir
 
-1. **Front squat, position basse** : régénérer une image neuve depuis `vague1-biceps-01-curl-ez.jpg` avec la pose basse décrite d'emblée (cuisses proches de l'horizontale, fesses sous les genoux, talons au sol, buste vertical), en gardant la prise de v10. La retouche d'une image debout ne fonctionne pas.
-2. **Back squat, sécurités à hauteur de barre** : régénérer une image neuve depuis `vague1-biceps-01-curl-ez.jpg` en imposant « les deux barres de sécurité exactement à la hauteur de la barre, à hauteur des épaules, à quelques centimètres sous elle ». La retouche ne fonctionne pas non plus.
+Les retouches « descends en position basse » et « remonte les barres de sécurité » étaient **ignorées** par le générateur : mesuré, la pose et la hauteur des barres ne bougeaient pas (écart moyen 11,6/255 sur la tentative front squat, barres de sécurité au même y sur trois essais). Ce qui débloque :
+
+1. **Repartir d'une image neuve** depuis `vague1-biceps-01-curl-ez.jpg`, jamais d'une image déjà debout.
+2. Décrire la **géométrie finale mesurable** : « les cuisses sont horizontales, les fesses sous les genoux », « une seule ligne horizontale imaginaire traverse la barre et les deux barres de sécurité ».
+3. Pour le back squat, décrire le **contact** et non la hauteur seule : « la barre est posée en appui sur les deux barres de sécurité, les disques reposent dessus ».
+4. Pour le front squat, **insister sur les mains dans le prompt** : deux mains humaines, cinq doigts fins et séparés, dos des mains vers l'avant, doigts en crochet par-dessus la barre. Sans cette phrase, le modèle fond la main dans la barre.
 
 Tant que le clip `front-squat` n'existe pas, la fiche reste **sans vidéo** et n'est pas passée en `coached` : une image de référence correcte ne remplace pas un clip.
