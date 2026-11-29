@@ -36,10 +36,10 @@ Toutes les images ci-dessous ont été régénérées **à partir de `vague1-bic
 | Fiche | Image retenue | Télécharger |
 | --- | --- | --- |
 | Presse pieds hauts | `qua-05-presse-pieds-hauts-v8.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-05-presse-pieds-hauts-v8.jpg |
-| Front squat | `qua-11-front-squat-v12.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v12.jpg |
+| Front squat | `qua-11-front-squat-v12.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/b68d32b/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v12.jpg |
 | Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
-| Back squat sur sécurités | `qua-16-back-squat-securites-v10.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v10.jpg |
-| Fentes barre | `qua-fentes-barre-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/c2b82bb/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v3.jpg |
+| Back squat sur sécurités | `qua-16-back-squat-securites-v10.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/b68d32b/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v10.jpg |
+| Fentes barre | `qua-fentes-barre-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/b68d32b/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v3.jpg |
 | Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
 
 Fiche **presse à cuisses pieds hauts** : `qua-05-presse-pieds-hauts-v8.jpg`. Athlète et salle conformes, presse inclinée à 45° avec sa plaque et ses rails cohérents, les deux baskets posées à plat sur la plaque et visibles, les deux mains refermées sur les poignées. Les disques sont fixés sur la machine, pas dans le vide. **Réserve** : les deux pieds sont un peu bas sur la plaque (la fiche demande hauts et écartés) et paraissent légèrement rapprochés ; c'est une consigne à rappeler dans le prompt vidéo, pas un motif de refus.
