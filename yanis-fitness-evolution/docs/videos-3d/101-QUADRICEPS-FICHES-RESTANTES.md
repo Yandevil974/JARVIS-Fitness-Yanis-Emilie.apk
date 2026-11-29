@@ -35,18 +35,21 @@ Toutes les images ci-dessous ont été régénérées **à partir de `vague1-bic
 
 | Fiche | Image retenue | Télécharger |
 | --- | --- | --- |
-| Front squat | `qua-11-front-squat-v5.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v5.jpg |
-| Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
-| Back squat sur sécurités | `qua-16-back-squat-securites-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v3.jpg |
-| Fentes barre | `qua-fentes-barre-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v2.jpg |
-| Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/9c071dc/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
+| Presse pieds hauts | `qua-05-presse-pieds-hauts-v8.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-05-presse-pieds-hauts-v8.jpg |
+| Front squat | `qua-11-front-squat-v5.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-11-front-squat-v5.jpg |
+| Fente bulgare haltères | `qua-12-fente-bulgare-halteres-pied-avant-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-12-fente-bulgare-halteres-pied-avant-v3.jpg |
+| Back squat sur sécurités | `qua-16-back-squat-securites-v3.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-16-back-squat-securites-v3.jpg |
+| Fentes barre | `qua-fentes-barre-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-fentes-barre-v2.jpg |
+| Fentes contrôlées | `qua-25-drop-lunges-controlees-v2.jpg` | https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-25-drop-lunges-controlees-v2.jpg |
 
-Fiche **presse à cuisses pieds hauts** : `qua-05-presse-pieds-hauts-v6.jpg` est le meilleur essai (bon athlète, bonne salle), mais **la presse reste fausse** : la plaque porte des disques montés sur des bras et les pieds passent derrière la plaque. **Image à refaire** ; la limite de génération d'images a été atteinte sur ce tour. Ne pas l'utiliser pour une vidéo en l'état.
+Fiche **presse à cuisses pieds hauts** : `qua-05-presse-pieds-hauts-v8.jpg`. Athlète et salle conformes, presse inclinée à 45° avec sa plaque et ses rails cohérents, les deux baskets posées à plat sur la plaque et visibles, les deux mains refermées sur les poignées. Les disques sont fixés sur la machine, pas dans le vide. **Réserve** : les deux pieds sont un peu bas sur la plaque (la fiche demande hauts et écartés) et paraissent légèrement rapprochés ; c'est une consigne à rappeler dans le prompt vidéo, pas un motif de refus.
+
+Télécharger : https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/38bf34f/yanis-fitness-evolution/docs/videos-3d/qua-05-presse-pieds-hauts-v8.jpg
 
 ## Défauts constatés sur mes propres essais
 
 1. **Tous les essais du premier jet** (fond blanc, athlète plus sombre, machines inventées) : cause ci-dessus, formule « salle claire, sol gris ». Ils ont été supprimés du dossier.
-2. **Presse pieds hauts** : sur les essais conservés, la machine est un hybride presse/hack squat, des disques sont montés sur des bras latéraux et **les pieds disparaissent derrière la plaque** en v3 ; en v6 les semelles sont visibles mais l'appui reste derrière la plaque. À refaire.
+2. **Presse pieds hauts** : trois machines fausses avant la bonne. v3 : hybride presse/hack squat avec des disques sur des bras latéraux. v5 et v6 : les pieds passaient **derrière** la plaque. v7 : bonne machine et bons pieds, mais la main droite était couverte de plis comme un bandage. **v8 retenue** : les deux mains refermées sur les poignées, les deux baskets à plat sur la plaque, disques fixés sur la machine.
 3. **Front squat** : la version v5 est propre (barre sur les pectoraux, cou dégagé, les deux mains fermées sur la barre, coudes hauts), mais elle est **vue de face et presque debout** : c'est une position intermédiaire, pas la position basse. Utilisable comme point de départ, à préciser en bas à la génération vidéo.
 4. **Fente bulgare haltères** : v3 est bonne (les deux haltères hexagonaux visibles de part et d'autre, pied avant sur la marche, pied arrière sur le banc, athlète et salle conformes). Le pied avant est posé un peu à l'avant de la marche : à surveiller dans la vidéo.
 5. **Back squat sécurités** : v3 est bonne (barre sur les trapèzes, les deux barres de sécurité horizontales juste sous la barre, athlète et salle conformes). La coloration des quadriceps est peu visible de dos : à renforcer si Yanis veut le rouge plus lisible.
@@ -59,19 +62,20 @@ Tous les prompts vidéo doivent **joindre l'image retenue de la fiche** comme r�
 
 ### 1. Presse à cuisses pieds hauts
 
-Attendre l'image corrigée. Le prompt image à utiliser :
+Image de référence disponible (`qua-05-presse-pieds-hauts-v8.jpg`). Prompt vidéo :
 
 ```
-Image 1 = athlète et salle de référence à conserver. Image 2 = la machine et l'angle de vue à conserver.
+Même athlète, même salle, même lumière et même presse que l'image de référence.
 
-Reprends exactement l'athlète de l'image 1 : mannequin chromé argenté très musclé, casquette noire, short noir, baskets blanches, même visage.
-Reprends exactement la salle de l'image 1 : mur gris clair, sol gris, machines en arrière-plan, même lumière. Pas de fond blanc.
+Athlète assis, dos et bassin contre le dossier incliné, les deux mains sur les poignées latérales, visibles.
 
-Reprends la presse à cuisses inclinée à 45 degrés et l'angle de l'image 2 : l'athlète allongé sur le dossier incliné, jambes tendues, les deux baskets posées à plat sur la grande plaque noire face à lui, plateforme mobile reliée aux deux rails visibles, la machine entière dans le cadre.
+Les deux pieds sont posés hauts et écartés de la largeur des épaules sur la plaque, entièrement à plat, sans dépasser le bord et sans se toucher : remonter les pieds plus haut que sur l'image.
 
-Les deux pieds restent entièrement sur la plaque, hauts et écartés, semelles contre la plaque, bien visibles. Les deux mains tiennent les poignées. Aucun disque dans le vide, aucun élément qui flotte, aucune machine en double.
+Départ jambes presque tendues : plier en trois secondes jusqu'à une profondeur confortable sans décoller le bassin, puis pousser en une seconde sans verrouiller les genoux.
 
-Coloration : quadriceps seulement, en rouge-orangé. Rien d'autre.
+Vue de trois quarts avant, athlète et machine entiers dans le cadre, deux chaussures distinctes.
+
+Coloration : quadriceps seulement, en rouge-orangé. Aucun disque dans le vide, aucune deuxième personne, aucun texte.
 ```
 
 ### 2. Front squat
