@@ -21,7 +21,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v3.jpg` | `58da7faddd3092217b78eb9bb2267823e35704eb8ebcc5a9f8d12b81cee44ceb` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v5.jpg` | `5be7bf8a0ce546d3dc39f3b39fd6bdea42b59749471fd66e87eced2d45a0ba9a` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v3.jpg` | `a5158dd028673a0e803cced7bfd3a09d67bc283a72ba259afd37f20a72293df8` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v3.jpg` | `8aa7f8fe11e0544c8af20b88f50a883af76739f6e3f0c46496f43ec86c1cc4b8` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v3.jpg` | `1807962de697c41e2a7127905a2347204ff3bca80f4fc73fae9412b7e1677961` |
@@ -31,7 +31,9 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 1. **Extensions haltères incliné** :
    - v1 : haltères à vis avec longue tige filetée qui traverse les mains, disques flottants au-dessus des poignées.
    - v2 : même défaut de tige, et un haltère passe devant le visage.
-   - **v3 retenue** : haltères courts à deux disques ronds, visibles en entier de chaque côté de la tête, cinq doigts lisibles sur chaque main, coloration des deux triceps uniquement.
+   - v3 : haltères corrects et cinq doigts lisibles, mais vue de face et tiges encore visibles. Yanis a demandé de la refaire.
+   - v4 : passage en **profil** — les deux haltères se superposent en un seul bloc et la main se fond dedans. Rejetée.
+   - **v5 retenue** : trois-quarts face, **deux haltères nettement séparés** de part et d'autre de la tête, un disque rond à chaque extrémité, cinq doigts lisibles sur la main du premier plan, coloration des deux triceps. Réserve : la main du bras du fond est en partie masquée par le triceps, et le dossier paraît plus redressé que les 30 degrés de la fiche.
 2. **Développé décliné prise serrée** :
    - v1 : **la barre était sous le banc**, dans le vide, et les mains semblaient pousser le banc par en dessous. Rejetée.
    - v2 : barre correcte au-dessus de la poitrine, mais **aucune cage** autour du banc. Yanis a demandé la cage à musculation. Rejetée.
@@ -59,7 +61,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v3.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v5.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
