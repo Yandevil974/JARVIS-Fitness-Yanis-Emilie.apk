@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v19.jpg` | `10421a87d34dd202ed205952344aafe9d1640ada6d5bd2e371f337f8e60840b9` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
@@ -38,17 +38,15 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 2. **Développé couché décliné prise serrée** :
    - v1 à v9 : barre sous le banc, pas de cage, disques confondus, coloration au pectoral ou à l'aisselle, fesses décollées, un seul bras levé.
    - v10 : **inversion de sens** (capture d'un banc incliné prise pour un décliné) → développé incliné.
-   - v11 : construite sur le GIF, salle beige et parquet, style dérivé.
-   - v12 : banc presque plat, sans rouleaux. v13 : **tête plus haute que les hanches**.
-   - v14 : **barre en pente de 4°**, disque hors cadre, un seul bras lisible.
-   - v15 : **doigts qui traversaient la barre**, tube coupé au niveau des mains.
-   - v16 : poing correct, mais **décrochement de la barre** entre les mains.
-   - v17 : barre continue, poings fermés — mais **le bassin flottait au-dessus de la planche** et les cuisses étaient **repliées en l'air**, pose irréalisable. Yanis : « retourne le personnage pour que la position soit cohérente ».
-   - v18 : la retouche demandée sur la v17 a été **ignorée**, image quasi identique.
-   - **v19 retenue** : changement d'angle. Vue de **trois-quarts depuis les pieds**, et tout le poids du corps est décrit comme reposant sur le banc — tête, omoplates, bas du dos, fesses et arrière des cuisses **en contact**, pas de pont, jambes **allongées** dans le prolongement du corps, chevilles sous les rouleaux. Barre **continue, horizontale**, deux disques entiers, **poings fermés** (quatre doigts par-dessus le tube, pouce dessous), deux avant-bras verticaux. Tête plus basse que les hanches.
-   - **Contrôles sur l'image, pas sur le prompt** : (1) tête plus près du sol que les hanches ; (2) **aucun espace entre le corps et la planche** ; (3) barre horizontale et continue d'un disque à l'autre ; (4) deux disques entiers ; (5) poings fermés, pas de doigts qui traversent ; (6) deux bras symétriques.
-   - **Leçon** : demander une simple « retouche de pose » ne fonctionne pas. Pour changer une pose, il faut **changer d'angle de caméra** et décrire le poids et les points de contact.
-   - **Réserve** : la coloration remonte un peu sur le haut du biceps côté droit.
+   - v11 : construite sur le GIF, salle beige et parquet. v12 : banc presque plat. v13 : **tête plus haute que les hanches**.
+   - v14 : **barre en pente de 4°**, disque hors cadre. v15 : **doigts qui traversaient la barre**. v16 : **décrochement de la barre**.
+   - v17 : barre et poings justes, mais **bassin décollé** et cuisses repliées en l'air. v18 : la retouche de pose a été **ignorée**.
+   - v19 : pose juste (trois-quarts, poids du corps sur le banc) mais **déclinaison trop faible**, lue comme un banc presque plat.
+   - v20 et v22 : la demande « décline un peu plus », même formulée en pente et en centimètres, a été **ignorée** — images quasi identiques à la v19.
+   - v21 : pente enfin franche, mais **coloration sur le flanc** au lieu des triceps, et épaule cachée derrière un disque.
+   - **v23 retenue** : retour au **profil strict** (seule vue où la pente se lit sans ambiguïté), avec des repères chiffrés — bout côté tête à trente centimètres du sol, bout côté pieds haut sur support avec rouleaux à hauteur de hanche, rampe d'environ trente degrés, tête nettement plus basse que les hanches, bassin point culminant. Barre continue, horizontale, deux disques entiers, **poings fermés**, deux avant-bras verticaux, cage à montants et bras de sécurité vers la caméra, chevilles bloquées sous les rouleaux. Coloration des deux triceps seule.
+   - **Leçon** : une **retouche de pente ne fonctionne pas** en vue de trois-quarts. Pour changer l'angle du banc, repasser en **profil** et chiffrer les hauteurs.
+   - **Réserve** : la coloration déborde un peu du triceps vers le haut du pectoral, et les baskets sont un peu grandes.
 
 
 ## Règle de continuité visuelle
@@ -82,7 +80,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v19.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v23.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
