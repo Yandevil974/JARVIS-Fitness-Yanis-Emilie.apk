@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v13.jpg` | `4f27e4509ac9460ed4aac83580b22196af9a60f26616a15363c9616314078e46` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v14.jpg` | `ef52b2897fa04a9d3453288973a54410fd21021bd74aedd9432a03d3c2dab9e5` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
@@ -36,19 +36,14 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
 
 2. **Développé couché décliné prise serrée** :
-   - v1 : barre **sous le banc**. v2 : pas de cage. v3 : disques confondus, main sur le disque, coloration pectoral. v4 : coloration aisselle. v5 : retouche couleur ignorée.
-   - v6 : **fesses décollées**, dos en bosse. Yanis : « c'est au niveau du dos que la planche se décline, pas les fesses ».
-   - v7 à v9 : bassin à plat mais décliné peu lisible, ou un seul bras levé.
+   - v1 à v9 : barre sous le banc, pas de cage, disques confondus, coloration au pectoral ou à l'aisselle, fesses décollées, ou un seul bras levé.
    - v10 : **inversion de sens** — construite sur une capture de Yanis montrant un banc INCLINÉ, elle a produit un développé incliné.
-   - v11 : construite sur le **GIF de la fiche** : décliné juste mais **salle beige et parquet**, style dérivé. Yanis : « tes images ne ressemblent plus à ce que nous avons validé ».
-   - v12 : salle redevenue juste, mais le banc restait un banc plat incliné dans l'autre sens, **sans rouleaux de chevilles** : décliné trop faible, athlète presque à plat.
-   - **v13 retenue (critères pris sur les sites, pas sur une image)** :
-     - **critère 1** — tête **plus basse que les hanches**, bassin plus haut que les épaules ;
-     - **critère 2** — déclinaison **douce, 15 à 30°** ;
-     - **critère 3** — **pieds bloqués sous les rouleaux** : genoux pliés, tibias sous le rouleau du haut, chevilles sous le rouleau du bas, baskets bloquées.
-     - plus : omoplates et fesses plaquées, barre au-dessus du bas de la poitrine, deux mains à largeur d'épaules, poignets au-dessus des coudes, cage à montants + bras de sécurité pointant vers la caméra, coloration des deux triceps.
-   - **Réserve** : la coloration du triceps du fond déborde un peu vers l'aisselle, à reprendre si Yanis le demande.
-   - **Méthode imposée par Yanis** : les critères de position viennent des **sites spécialisés** ; aucun GIF et aucune capture ne sert de base d'image.
+   - v11 : construite sur le GIF de la fiche : sens juste mais **salle beige et parquet**, style dérivé. Yanis : « tes images ne ressemblent plus à ce que nous avons validé ».
+   - v12 : salle juste, mais banc presque plat, sans rouleaux.
+   - v13 : rouleaux présents, mais **tête plus HAUTE que les hanches** : encore un incliné. Yanis l'a vu et me l'a fait constater.
+   - **v14 retenue** : la pente est décrite **en géométrie de l'image** et non en mots abstraits — le banc **monte de la gauche vers la droite**, l'extrémité côté tête à gauche est **basse**, l'extrémité côté pieds à droite est **haute**, le bassin est le point culminant du corps, la tête le point le plus bas. Rouleaux de chevilles en haut à droite, tibias dessous, chevilles coincées, baskets bloquées. Barre à deux mains, disques séparés, cage à montants et bras de sécurité vers la caméra, coloration des deux triceps.
+   - **Leçon vérifiable** : après génération, contrôler **sur l'image** que la tête est plus près du sol que les hanches. Les rouleaux de chevilles ne prouvent rien, ils existent aussi sur un banc incliné à rouleaux.
+   - **Réserve** : la coloration du triceps du fond remonte vers l'épaule.
 
 
 ## Règle de continuité visuelle
@@ -82,7 +77,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v13.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v14.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
