@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v15.jpg` | `f57e94440563a78aecb40ac1bb5b25032f7a979ab0ffb2172657bf07f001f4b7` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v17.jpg` | `bae9f26507cd4e79bab60ec4739b9b20937d8186da30680c1e05dbed7f653422` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
@@ -36,14 +36,17 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
 
 2. **Développé couché décliné prise serrée** :
-   - v1 à v9 : barre sous le banc, pas de cage, disques confondus, coloration au pectoral ou à l'aisselle, fesses décollées, ou un seul bras levé.
+   - v1 à v9 : barre sous le banc, pas de cage, disques confondus, coloration au pectoral ou à l'aisselle, fesses décollées, un seul bras levé.
    - v10 : **inversion de sens** — construite sur une capture de Yanis montrant un banc INCLINÉ, elle a produit un développé incliné.
-   - v11 : construite sur le GIF de la fiche : sens juste mais **salle beige et parquet**, style dérivé.
+   - v11 : construite sur le GIF : sens juste, mais **salle beige et parquet**, style dérivé.
    - v12 : salle juste, banc presque plat, sans rouleaux.
-   - v13 : rouleaux présents, mais **tête plus haute que les hanches** : encore un incliné.
-   - v14 : pente enfin juste, mais **la barre plongeait vers la droite (4° mesurés au Hough)** et **le disque de droite sortait du cadre** ; un bras seulement était lisible, l'autre replié sous le corps. Yanis : « regarde notamment la barre et son orientation ».
-   - **v15 retenue** : la pente est décrite en géométrie de l'image — banc qui **monte de gauche à droite**, extrémité tête basse à gauche, extrémité pieds haute à droite, **bassin point culminant**, tête point le plus bas. La barre est décrite comme un objet rigide à part, avec ses propres contraintes : **rigoureusement horizontale, parallèle au sol, entièrement dans le cadre, deux disques entiers visibles, deux mains à largeur d'épaules, deux avant-bras verticaux, deux triceps visibles**. Rouleaux de chevilles en haut à droite. Cage à montants et bras de sécurité vers la caméra.
-   - **Contrôles à faire sur l'image, pas sur le prompt** : (1) tête plus près du sol que les hanches ; (2) barre horizontale, vérifiée à l'angle près ; (3) deux disques entiers dans le cadre ; (4) deux mains, cinq doigts chacune, sur la barre et non sur un disque ; (5) deux bras qui montent vers la barre.
+   - v13 : rouleaux présents, mais **tête plus haute que les hanches**.
+   - v14 : pente juste, mais **barre en pente de 4°** et **disque de droite hors cadre**, un seul bras lisible.
+   - v15 : barre horizontale, mais **les doigts traversaient la barre**, en éventail, et **la barre se coupait au niveau des mains**.
+   - v16 : poing correct, mais **décrochement de la barre entre les deux mains**.
+   - **v17 retenue** : la barre est décrite comme **une pièce unique continue dont l'axe est une seule ligne droite horizontale**, avec interdiction explicite de décrochement, de marche et de changement d'épaisseur au niveau des mains ; la prise est décrite comme un **vrai poing** — quatre doigts repliés par-dessus le tube et redescendant derrière, paume collée, pouce sous la barre. Banc décliné : tête en bas à gauche, bassin point culminant, extrémité pieds surélevée à droite, chevilles sous les rouleaux.
+   - **Contrôles sur l'image, pas sur le prompt** : (1) tête plus près du sol que les hanches ; (2) barre horizontale et **continue** d'un disque à l'autre ; (3) deux disques entiers dans le cadre ; (4) **poings fermés** autour du tube, pas de doigts qui traversent ; (5) deux bras symétriques qui montent.
+   - **Réserve** : la coloration chevauche un peu le haut du pectoral sous l'aisselle.
 
 
 ## Règle de continuité visuelle
@@ -77,7 +80,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v15.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v17.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
