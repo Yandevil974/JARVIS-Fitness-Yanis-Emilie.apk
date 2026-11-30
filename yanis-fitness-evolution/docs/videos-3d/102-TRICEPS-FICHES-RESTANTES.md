@@ -21,7 +21,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v23.jpg` | `39c1f46eb7ae11442bac6183a79bb86715d11f8e9fecbc1aef58ed0f26686de4` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v24.jpg` | `3c1d27cc3dffed1ee5b74faaf24b94de29ce287a427ef1d949fe5a08e06d41d5` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
@@ -39,7 +39,9 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v18 : barre d'arrière-plan supprimée, potence affinée (tube fin, rouleau étroit), mais **le rouleau était DERRIÈRE les bras**.
    - v19 : rouleau passé DEVANT, mais **trop haut, à hauteur du visage**. v20 puis v21 : descendu, mais **vide entre le rouleau et les coudes**.
    - v22 : tête renversée et posée sur le dossier (demande de Yanis), rouleau toujours trop bas.
-   - **v23 retenue** : rouleau remonté jusqu'au **contact sous le bas des deux bras**, en appui franc, sans espace ; **tête renversée, crâne posé sur le dossier, visage vers le plafond**, menton dégagé ; rouleau maintenu sous le menton. Reste la **casquette un peu déformée** et un motif parasite sur la joue.
+   - v23 : rouleau remonté jusqu'au **contact sous le bas des deux bras**, en appui franc, sans espace ; **tête renversée, crâne posé sur le dossier, visage vers le plafond**, menton dégagé ; rouleau maintenu sous le menton. Reste la **casquette un peu déformée** et un motif parasite sur la joue.
+   - **v24 retenue** : étalonnage des couleurs sur la référence verrouillée, sans regénérer. Mesures : mur `171,7/169,8/175,9` en v23 contre `190,9/186,8/183,3` sur `vague1-biceps-01-curl-ez.jpg` (donc plus sombre ET plus magenta) ; sol `93/97/104` contre `121/117/115`. Correction par **courbe gamma par canal** calée sur deux points de contrôle (mur clair et sol sombre), masque de protection de la coloration rouge. Après : mur `190,3/186,3/182,8`, sol `121,2/116,4/114,3`, moyenne `140,7` contre `145,4` sur la référence.
+   - **Leçon** : les images générées dérivent d'environ **8 % de luminosité et 3 % de dominante magenta**. Un étalonnage par canal sur le mur et le sol de la référence les réaligne sans toucher au dessin.
    - **Demande de Yanis** : garder les haltères, ajouter le **support rembourré devant les coudes** (le rouleau du banc), pas une barre.
    - **Leçons** :
      - une potence décrite « solidaire du banc » sort d'abord plantée au sol devant l'athlète : écrire « le métal est visible du châssis jusqu'au rouleau, sans coupure » ;
@@ -78,7 +80,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v23.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v24.jpg`.
 
 ```
 Même athlète, même salle, même banc et même lumière que l'image de référence. Pars exactement de la position de l'image, ne redessine ni le banc, ni la potence, ni le rouleau.
