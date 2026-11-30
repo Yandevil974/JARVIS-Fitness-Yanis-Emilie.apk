@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v9.jpg` | `21eb8bf5557b1b7018e80f4b927d1136c48366fb4e15ac4fd692ee4723bad0a6` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v10.jpg` | `198dcf5a627d0d127d823e839f42c9fe8853dec7def8b054fd44126dd0402bd8` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v11.jpg` | `1300120d9d4115241e629da14df4839c9d7558eec847b5ab4d2a6f206ad50cd6` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
@@ -40,8 +40,10 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v1 : barre **sous le banc**. v2 : pas de cage. v3 : disques confondus, main sur le disque, coloration pectoral. v4 : coloration aisselle. v5 : retouche couleur ignorée.
    - v6 : **fesses décollées**, dos en bosse. Yanis : « c'est au niveau du dos que la planche se décline, pas les fesses ».
    - v7 à v9 : bassin à plat mais **décliné peu lisible**, ou **un seul bras levé**.
-   - **v10 retenue** : l'image est construite **à partir du modèle envoyé par Yanis** (`ref-yanis-decline-halteres.jpg`) — même banc incliné vers le bas, tête plus basse que les hanches, même salle, même lumière — avec les **haltères remplacés par une barre** tenue à deux mains, cinq doigts, disques séparés, cage en fond, coloration des deux triceps.
-   - **Méthode qui marche** : partir du clip de Yanis comme **image modèle** jointe, et ne décrire que le remplacement à faire (haltères → barre).
+   - v10 : construite sur une capture de Yanis, mais **inversion de sens** : sa capture est un banc INCLINÉ (tête en haut), et l'image a produit un **développé incliné**. Yanis : « tu fais toujours un développé incliné alors que c'est décliné qui est demandé ».
+   - **v11 retenue** : construite **à partir du GIF de la fiche dans l'app** (`public/media/0684d5408ba6e6d2.gif`, copié en `ref-app-decline-barre.jpg`) — même banc décliné, **tête plus basse que les hanches**, rouleau sous les chevilles, même salle, même cadrage de profil — avec l'athlète chromé, la barre tenue à deux mains, les montants de cage ajoutés, coloration des deux triceps.
+   - **Règles définitives** : décliné = **tête plus basse que les hanches** ; incliné = tête plus haute. Vérifier le sens du banc **avant** de générer, et partir du GIF de la fiche (`0684d5408ba6e6d2`) qui est la référence juste.
+   - **Réserve** : la coloration du bras du fond est large, elle se prolonge un peu sous le bras.
 
 ## Règle de continuité visuelle
 
@@ -74,7 +76,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v10.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v11.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
