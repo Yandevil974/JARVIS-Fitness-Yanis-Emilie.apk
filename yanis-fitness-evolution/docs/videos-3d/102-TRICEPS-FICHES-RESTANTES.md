@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v5.jpg` | `5be7bf8a0ce546d3dc39f3b39fd6bdea42b59749471fd66e87eced2d45a0ba9a` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v3.jpg` | `a5158dd028673a0e803cced7bfd3a09d67bc283a72ba259afd37f20a72293df8` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v6.jpg` | `6085171cd25a0754647d74d0ad9ea97420b7a42b301a0e73fe8410516e7a1151` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v3.jpg` | `8aa7f8fe11e0544c8af20b88f50a883af76739f6e3f0c46496f43ec86c1cc4b8` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v3.jpg` | `1807962de697c41e2a7127905a2347204ff3bca80f4fc73fae9412b7e1677961` |
 
@@ -35,9 +35,12 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v4 : passage en **profil** — les deux haltères se superposent en un seul bloc et la main se fond dedans. Rejetée.
    - **v5 retenue** : trois-quarts face, **deux haltères nettement séparés** de part et d'autre de la tête, un disque rond à chaque extrémité, cinq doigts lisibles sur la main du premier plan, coloration des deux triceps. Réserve : la main du bras du fond est en partie masquée par le triceps, et le dossier paraît plus redressé que les 30 degrés de la fiche.
 2. **Développé décliné prise serrée** :
-   - v1 : **la barre était sous le banc**, dans le vide, et les mains semblaient pousser le banc par en dessous. Rejetée.
-   - v2 : barre correcte au-dessus de la poitrine, mais **aucune cage** autour du banc. Yanis a demandé la cage à musculation. Rejetée.
-   - **v3 retenue** : le banc décliné est installé **à l'intérieur d'une cage à squat complète** (deux montants à trous de réglage, barre haute entre les montants, embases au sol), barre au-dessus de la poitrine, deux disques, profil net.
+   - v1 : **la barre était sous le banc**, dans le vide. Rejetée.
+   - v2 : barre correcte, mais **aucune cage** autour du banc. Rejetée après la demande de Yanis.
+   - v3 : cage ajoutée et barre longue correcte, mais **les deux disques se chevauchaient en un bloc**, une main tenait le disque au lieu de la barre, et la coloration était posée sur le pectoral. Rejetée par Yanis.
+   - v4 : barre longue, deux disques bien séparés, deux mains sur la barre, cage complète. **Seul défaut : coloration sur l'aisselle et le grand dorsal.**
+   - v5 : tentative de recoloration par retouche de v4. **La coloration n'a pas bougé** : le modèle ignore une consigne de couleur seule. Rejetée.
+   - **v6 retenue** : angle changé (trois-quarts côté tête) pour que **l'arrière des bras soit visible**, coloration posée sur les triceps, barre longue, deux disques séparés, deux mains à cinq doigts sur la barre, cage complète avec ses trous de réglage.
 3. **Extensions haltères plat** :
    - v1 : un seul bras tient l'haltère, l'autre main est vide. Rejetée.
    - v2 : un haltère à deux mains, mais **vue de face**. Yanis a demandé **le profil**. Rejetée.
@@ -77,22 +80,22 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v3.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v6.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
 
-Développé couché décliné prise serrée, le banc décliné est installé à l'intérieur d'une cage à squat en acier : deux montants verticaux avec leurs trous de réglage de chaque côté, barre haute entre les montants, embases au sol. Garde la cage entière et cohérente dans le cadre.
+Développé couché décliné prise serrée, le banc décliné est installé à l'intérieur d'une cage à squat en acier : deux montants verticaux avec leurs trous de réglage de chaque côté, embases au sol. Garde la cage entière et cohérente dans le cadre.
 
-Allongé sur le banc décliné, tête plus basse que les hanches, deux pieds calés sous le rouleau, dos plaqué au banc.
+Allongé sur le banc décliné, tête vers la gauche, tête plus basse que les hanches, deux pieds calés sous le rouleau, dos plaqué au banc.
 
-La barre reste au-dessus de la poitrine, à l'aplomb des épaules, parallèle au sol, avec les deux disques visibles ; elle ne passe jamais sous le banc ni derrière la tête. Mains rapprochées à largeur d'épaules, coudes serrés près du corps.
+La barre reste au-dessus de la poitrine, à l'aplomb des épaules, parallèle au sol, avec un disque à chaque extrémité, les deux disques bien séparés ; elle ne passe jamais sous le banc ni derrière la tête. Mains rapprochées à largeur d'épaules, coudes serrés près du corps, de sorte que l'arrière des bras reste visible.
 
 Descendre la barre en trois secondes jusqu'à environ vingt centimètres des pectoraux, sans la poser, puis pousser en une seconde sans verrouiller les coudes.
 
-Vue de profil, banc décliné, barre, ses deux disques, tête et pieds entièrement dans le cadre.
+Vue de trois-quarts côté tête, cage entière, banc décliné, barre, ses deux disques séparés, tête et pieds entièrement dans le cadre.
 
-Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. Aucun texte, aucune deuxième personne, aucun doigt en plus.
+Coloration : triceps seulement, le muscle de l'arrière du bras entre le coude et l'épaule, en rouge-orangé ; rien sur l'aisselle, rien sur le pectoral, rien sur le torse. Aucun texte, aucune deuxième personne, aucun doigt en plus.
 ```
 
 ### 3. Extensions triceps haltères plat
