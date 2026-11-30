@@ -23,7 +23,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v6.jpg` | `32ef5c6a6b738b8b4d22ae3b8630e83852101e912d016aecd96e0b09035c7ec2` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v7.jpg` | `9854a52ef4d2798d882f5710b154191abada546f0fb6af45c1ade21da6cc2613` |
-| Extensions haltères plat | `tri-15-extensions-halteres-plat-v4.jpg` | `22c302597eaf9662fedf1050a090d2fe9fe684ea92c6beaf0e2cbde92bdd7599` |
+| Extensions haltères plat | `tri-15-extensions-halteres-plat-v6.jpg` | `4443bb17b01cfa4e8d60fa630440cacd64be579b4a4cb8e9e72e84d52c1b7b4b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v4.jpg` | `26be3869f5e61d60bcca029f7e3d3b5ef144653cf1f4c3dce68ba28b4550c154` |
 
 ## Défauts constatés sur mes propres essais
@@ -45,8 +45,11 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 3. **Extensions haltères plat** :
    - v1 : un seul bras tient l'haltère.
    - v2 : vue de face au lieu du profil.
-   - v3 : profil obtenu, mais haltère unique et **pas de cage**. Rejetée par Yanis.
-   - **v4 retenue** : **profil identique au clip de référence** (tête à gauche, une jambe fléchie, l'autre tendue), **un haltère par main**, **montant de cage visible derrière la tête** avec ses trous de réglage, coloration des deux triceps.
+   - v3 : profil obtenu, mais haltère unique et **pas de cage**.
+   - v4 : profil, un haltère par main, montant visible — mais **le montant était derrière la tête**, pas derrière les coudes comme sur le clip.
+   - v5 : montant et barre passés derrière les coudes, mais **les deux haltères fusionnaient** en un bloc et une jambe fléchie était devenue tendue.
+   - **v6 retenue** : **profil légèrement décalé (caméra vingt degrés devant l'épaule)** pour que les **deux haltères restent nettement distincts** tout en gardant la lecture du profil ; **barre de cage derrière les coudes** à hauteur de coude, montant sur embase, **jambe du premier plan fléchie et l'autre presque tendue** comme sur le clip, deux baskets distinctes, coloration des deux triceps.
+   - Réserve : l'haltère du bras du fond a son disque extérieur un peu épais ; acceptable, les deux haltères sont séparés.
 4. **Extensions triceps poulie** :
    - v1 : bras tendu, câble incohérent.
    - v2 : **câble partant du vide**, athlète semblant tirer une ficelle.
@@ -104,18 +107,20 @@ Coloration : triceps seulement, à l'arrière des deux bras entre le coude et l'
 
 ### 3. Extensions triceps haltères plat
 
-Image de référence : `tri-15-extensions-halteres-plat-v4.jpg`.
+Image de référence : `tri-15-extensions-halteres-plat-v6.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
 
-Extensions de triceps allongé sur un banc plat, vu de profil, la tête vers la gauche, une jambe fléchie et l'autre tendue, les deux pieds au sol. Le montant vertical de la cage reste visible derrière la tête.
+Extensions de triceps allongé sur un banc plat, vu de profil légèrement décalé, la tête vers la gauche, une jambe fléchie et l'autre presque tendue, les deux pieds au sol. La barre horizontale de la cage reste fixée derrière les coudes, à hauteur de coude ; les coudes restent devant elle et ne passent jamais derrière.
 
-Chaque main tient son propre haltère, coudes pliés à angle droit au-dessus du visage : plier les coudes en trois secondes pour descendre les deux haltères vers la tête, puis marquer un quart de répétition en bas, puis tendre en une seconde sans verrouiller les coudes. Les deux haltères restent séparés et ne se touchent jamais.
+Chaque main tient son propre haltère court. Les deux haltères restent nettement séparés et ne se touchent jamais.
 
-Vue de profil, banc entier, les deux haltères, la tête et les deux pieds dans le cadre.
+Pliage des coudes en trois secondes pour descendre les deux haltères vers la tête, quart de répétition en bas, puis extension en une seconde sans verrouiller les coudes. Les bras restent verticaux, les coudes ne s'écartent pas.
 
-Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé ; rien sur les pectoraux, rien sur le torse. Aucun texte, aucune deuxième personne, aucun doigt en plus.
+Vue de profil légèrement décalée, banc entier, les deux haltères distincts, la tête et les deux pieds dans le cadre.
+
+Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orange ; rien sur les pectoraux, rien sur le torse. Aucun texte, aucune deuxième personne, aucun doigt en plus.
 ```
 
 ### 4. Extensions triceps poulie
