@@ -21,7 +21,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v17.jpg` | `b43f15df0049505ae908c5706e27bb5d18cce21b69e3b00f1b063f45dad95714` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v18.jpg` | `04ffd45f79ff08dd5321990a61820efbdb0d003d7abfe6e10b5a560ffedeeb26` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
@@ -35,10 +35,11 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v11 : **la barre de butée traversait la nuque et l'épaule**, coloration débordant sur le trapèze. v12 et v13 : le banc est devenu **presque droit, façon assis** — refusé.
    - v14 : reconstruction complète, dossier à 45° correct, mais **le rouleau flottait sans potence** et les haltères pointaient vers le plafond.
    - v15 : potence accrochée au châssis du banc, mais **haltères cachés derrière le rouleau**. v16 : haltères toujours écrasés derrière la tête.
-   - **v17 retenue** : composition de la v14 (haltères bien lisibles, visage dégagé) + potence de la v15. Banc incliné à 45°, corps allongé en arrière, **potence en acier visible du châssis jusqu'au rouleau**, rouleau rembourré juste devant l'arrière des coudes, deux haltères séparés visibles au-dessus et en arrière de la tête, coloration nette sur les deux triceps seulement.
+   - v17 : composition de la v14 (haltères bien lisibles, visage dégagé) + potence de la v15. Banc incliné à 45°, corps allongé en arrière, **potence en acier visible du châssis jusqu'au rouleau**, rouleau rembourré juste devant l'arrière des coudes, deux haltères séparés visibles au-dessus et en arrière de la tête, coloration nette sur les deux triceps seulement.
+   - **v18 retenue** : v17 avec la **barre d'arrière-plan supprimée** et la **potence affinée** — tube d'acier de la grosseur d'un doigt, un seul montant vertical, bras horizontal court, rouleau étroit de petit diamètre. Yardinière de la cage retirée pour que rien ne flotte.
    - **Demande de Yanis** : garder les haltères, ajouter le **support rembourré devant les coudes** (le rouleau du banc), pas une barre.
    - **Leçon** : une potence décrite « solidaire du banc » sort d'abord plantée au sol devant l'athlète. Il faut écrire « le métal est visible du châssis jusqu'au rouleau, sans coupure ».
-   - **Réserve** : le rouleau est un peu haut, il arrive à hauteur du haut du bras plutôt qu'exactement contre l'arrière du coude.
+   - **Réserve** : le rouleau arrive à hauteur du haut du bras plutôt qu'exactement contre l'arrière du coude.
    - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
 
 2. **Développé couché décliné prise serrée** :
@@ -70,7 +71,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v17.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v18.jpg`.
 
 ```
 Même athlète, même salle, même banc et même lumière que l'image de référence. Pars exactement de la position de l'image, ne redessine ni le banc, ni la potence, ni le rouleau.
