@@ -22,7 +22,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v17.jpg` | `bae9f26507cd4e79bab60ec4739b9b20937d8186da30680c1e05dbed7f653422` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v19.jpg` | `10421a87d34dd202ed205952344aafe9d1640ada6d5bd2e371f337f8e60840b9` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
@@ -37,16 +37,18 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 2. **Développé couché décliné prise serrée** :
    - v1 à v9 : barre sous le banc, pas de cage, disques confondus, coloration au pectoral ou à l'aisselle, fesses décollées, un seul bras levé.
-   - v10 : **inversion de sens** — construite sur une capture de Yanis montrant un banc INCLINÉ, elle a produit un développé incliné.
-   - v11 : construite sur le GIF : sens juste, mais **salle beige et parquet**, style dérivé.
-   - v12 : salle juste, banc presque plat, sans rouleaux.
-   - v13 : rouleaux présents, mais **tête plus haute que les hanches**.
-   - v14 : pente juste, mais **barre en pente de 4°** et **disque de droite hors cadre**, un seul bras lisible.
-   - v15 : barre horizontale, mais **les doigts traversaient la barre**, en éventail, et **la barre se coupait au niveau des mains**.
-   - v16 : poing correct, mais **décrochement de la barre entre les deux mains**.
-   - **v17 retenue** : la barre est décrite comme **une pièce unique continue dont l'axe est une seule ligne droite horizontale**, avec interdiction explicite de décrochement, de marche et de changement d'épaisseur au niveau des mains ; la prise est décrite comme un **vrai poing** — quatre doigts repliés par-dessus le tube et redescendant derrière, paume collée, pouce sous la barre. Banc décliné : tête en bas à gauche, bassin point culminant, extrémité pieds surélevée à droite, chevilles sous les rouleaux.
-   - **Contrôles sur l'image, pas sur le prompt** : (1) tête plus près du sol que les hanches ; (2) barre horizontale et **continue** d'un disque à l'autre ; (3) deux disques entiers dans le cadre ; (4) **poings fermés** autour du tube, pas de doigts qui traversent ; (5) deux bras symétriques qui montent.
-   - **Réserve** : la coloration chevauche un peu le haut du pectoral sous l'aisselle.
+   - v10 : **inversion de sens** (capture d'un banc incliné prise pour un décliné) → développé incliné.
+   - v11 : construite sur le GIF, salle beige et parquet, style dérivé.
+   - v12 : banc presque plat, sans rouleaux. v13 : **tête plus haute que les hanches**.
+   - v14 : **barre en pente de 4°**, disque hors cadre, un seul bras lisible.
+   - v15 : **doigts qui traversaient la barre**, tube coupé au niveau des mains.
+   - v16 : poing correct, mais **décrochement de la barre** entre les mains.
+   - v17 : barre continue, poings fermés — mais **le bassin flottait au-dessus de la planche** et les cuisses étaient **repliées en l'air**, pose irréalisable. Yanis : « retourne le personnage pour que la position soit cohérente ».
+   - v18 : la retouche demandée sur la v17 a été **ignorée**, image quasi identique.
+   - **v19 retenue** : changement d'angle. Vue de **trois-quarts depuis les pieds**, et tout le poids du corps est décrit comme reposant sur le banc — tête, omoplates, bas du dos, fesses et arrière des cuisses **en contact**, pas de pont, jambes **allongées** dans le prolongement du corps, chevilles sous les rouleaux. Barre **continue, horizontale**, deux disques entiers, **poings fermés** (quatre doigts par-dessus le tube, pouce dessous), deux avant-bras verticaux. Tête plus basse que les hanches.
+   - **Contrôles sur l'image, pas sur le prompt** : (1) tête plus près du sol que les hanches ; (2) **aucun espace entre le corps et la planche** ; (3) barre horizontale et continue d'un disque à l'autre ; (4) deux disques entiers ; (5) poings fermés, pas de doigts qui traversent ; (6) deux bras symétriques.
+   - **Leçon** : demander une simple « retouche de pose » ne fonctionne pas. Pour changer une pose, il faut **changer d'angle de caméra** et décrire le poids et les points de contact.
+   - **Réserve** : la coloration remonte un peu sur le haut du biceps côté droit.
 
 
 ## Règle de continuité visuelle
@@ -80,7 +82,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v17.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v19.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
