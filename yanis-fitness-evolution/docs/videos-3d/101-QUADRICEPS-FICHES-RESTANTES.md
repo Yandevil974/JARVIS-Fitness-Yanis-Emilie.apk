@@ -189,35 +189,37 @@ Ce qui est en place : les cinq MP4 dans `public/videos/` **et** `release/videos/
 
 Ces cinq clips portent le filigrane PixVerse, comme les précédents.
 
-## Reste : le front squat
+## Réception du 22/10/2026 — 3 clips, les 6 fiches sont couvertes
 
-Le sixième clip **n'est pas dans le lot** : `front-squat` reste sans vidéo et n'est pas déclaré `coached`. La fiche a son GIF, sa prescription et ses consignes ; il ne manque que le clip.
+Yanis a déposé trois clips (`206393d`) : le front squat qui manquait, et les **remakes** des deux fiches dont l'image de référence venait d'être corrigée. Vérifiés image par image avant raccordement.
 
-Après intégration : quadriceps **27/28**, total **191 fiches sur 209**.
+| Fiche | Source reçue | Format | Ce qui est corrigé | SHA-256 du fichier rangé |
+| --- | --- | --- | --- | --- |
+| `front-squat` | `1796037649754.mp4` | 640×360, 121 images, 5,04 s | **fiche qui était sans vidéo** ; position basse, prise en pronation | `38b3ad469db4ab17ff5f93ee334f9d58c31c8512692e74fab026c8b9f72561ce` |
+| `back-squat-inertie-pause-complete` | `1796037664277.mp4` | 640×360, 121 images, 5,04 s | **sécurités à hauteur de la barre** (remplace `0e767754…`) | `ea0637ad4434958ed72903fdc14254ff82046c6ab4d2bc2baf4c8d598ca7cdec` |
+| `fentes-barre` | `1796037802777.mp4` | 640×496, 121 images, 5,04 s | **5,04 s au lieu de 1,10 s**, fentes alternées, deux quadriceps colorés (remplace `b2729093…`) | `a0870d40d8d0f8cf823bf4574b98f4414a3f5523992676eaaf063ad97e4eb823` |
 
-## Suite
+Ce qui est en place : les trois MP4 dans `public/videos/` **et** `release/videos/`, trois posters, deux chemins ajoutés à `media-index.json` (1229 → 1231), `front-squat` passé en `coached` avec consignes et voix propres, `back-squat-inertie-pause-complete` et `fentes-barre` **remplacés** (même identifiant, nouveau fichier), **GIF d'origine conservés**. Le test `tests/quadriceps-six-fiches.test.js` contrôle les six empreintes et l'absence de recyclage. `npm test` : **329 pass / 0 fail**.
 
-Il reste **un seul clip** pour clore les quadriceps : le front squat. Avec lui, ils passeraient à **28/28** et le total à **192 fiches sur 209**. Un seul lot à la fois : je n'ouvre pas les triceps avant ça.
+### Réserves à dire en voix
 
-### Images de référence du lot — état au 22/10/2026
+- **Front squat** : le mouvement est rapide, la descente s'arrête un peu **au-dessus de l'horizontale**, et sur une main les doigts se fondent dans la barre en zoom. Consigne : descendre plus bas, buste vertical, coudes hauts.
+- **Back squat pause** : les sécurités sont bien **au niveau de la barre**, mais la **pause en bas est très courte** et le rack passe devant le buste à la descente. Consigne : marquer une seconde sans rebond.
+- **Fentes barre** : plusieurs fentes alternées, les deux jambes travaillent, coloration correcte ; le **temps d'arrêt en bas reste court**. Consigne : deux secondes en bas, buste haut.
 
-Les trois corrections demandées sont faites et **tenues**. Un seul fichier par fiche, dans `docs/videos-3d/` :
+### Décompte
 
-| Fiche | Fichier | SHA-256 | État |
-| --- | --- | --- | --- |
-| Front squat | `qua-11-front-squat-v12.jpg` | `fc4f8b7f6a9ce580a8ee367ffb215cbc895ee7f340b249b9b4179a61563e67d3` | **corrigé** : position basse (cuisses horizontales, fesses sous les genoux, talons à plat, buste vertical) **et** prise en pronation (mains au-dessus de la barre, doigts en crochet par-dessus, pouces dessous, coudes hauts) |
-| Back squat sécurités | `qua-16-back-squat-securites-v10.jpg` | `1db680dcc4fd7edef32fbecf6149ab11d547c9803dca3b818aab139c11d22210` | **corrigé** : les deux barres de sécurité sont **au niveau de la barre**, les disques reposent dessus, athlète entier, rack complet jusqu'au sol |
-| Fentes barre | `qua-fentes-barre-v3.jpg` | `8e7a8a26630baec7dde9779a10830c9d6603f030b1580e709f98ebf19bf2e5e3` | **corrigé** : deux quadriceps colorés, aucun fessier coloré |
+**Quadriceps : 28 fiches sur 28.** Total de la bibliothèque : **192 fiches sur 209**.
 
-Toutes les versions rejetées ont été supprimées du dossier (`qua-11-front-squat-v5/v10/v11/v13` à `v17`, `qua-16-back-squat-securites-v3/v4/v5/v7/v8/v9`, `qua-fentes-barre-v2` et ses recadrages). Un seul fichier subsiste par fiche.
+Il ne reste donc plus rien à faire sur les quadriceps. Restent, hors lot : triceps 13/17, épaules antérieures 9/11, trapèzes 8/9, lombaires 0/1, transverse 0/9, respiration 0/1.
 
-#### Comment la position basse a fini par sortir
+### Images de référence — état final
 
-Les retouches « descends en position basse » et « remonte les barres de sécurité » étaient **ignorées** par le générateur : mesuré, la pose et la hauteur des barres ne bougeaient pas (écart moyen 11,6/255 sur la tentative front squat, barres de sécurité au même y sur trois essais). Ce qui débloque :
+| Fiche | Fichier | SHA-256 |
+| --- | --- | --- |
+| Front squat | `qua-11-front-squat-v12.jpg` | `fc4f8b7f6a9ce580a8ee367ffb215cbc895ee7f340b249b9b4179a61563e67d3` |
+| Back squat sécurités | `qua-16-back-squat-securites-v10.jpg` | `1db680dcc4fd7edef32fbecf6149ab11d547c9803dca3b818aab139c11d22210` |
+| Fentes barre | `qua-fentes-barre-v3.jpg` | `8e7a8a26630baec7dde9779a10830c9d6603f030b1580e709f98ebf19bf2e5e3` |
 
-1. **Repartir d'une image neuve** depuis `vague1-biceps-01-curl-ez.jpg`, jamais d'une image déjà debout.
-2. Décrire la **géométrie finale mesurable** : « les cuisses sont horizontales, les fesses sous les genoux », « une seule ligne horizontale imaginaire traverse la barre et les deux barres de sécurité ».
-3. Pour le back squat, décrire le **contact** et non la hauteur seule : « la barre est posée en appui sur les deux barres de sécurité, les disques reposent dessus ».
-4. Pour le front squat, **insister sur les mains dans le prompt** : deux mains humaines, cinq doigts fins et séparés, dos des mains vers l'avant, doigts en crochet par-dessus la barre. Sans cette phrase, le modèle fond la main dans la barre.
+Un seul fichier par fiche : toutes les versions d'essai rejetées ont été supprimées. La méthode qui a débloqué (prompt neuf depuis `vague1-biceps-01-curl-ez.jpg` + géométrie mesurable + contact décrit) est consignée plus haut.
 
-Tant que le clip `front-squat` n'existe pas, la fiche reste **sans vidéo** et n'est pas passée en `coached` : une image de référence correcte ne remplace pas un clip.

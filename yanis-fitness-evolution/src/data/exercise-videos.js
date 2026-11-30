@@ -621,6 +621,7 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "back-squat-inertie-pause-complete": {
+    // Source remplacée le 22/10/2026 : sécurités à hauteur de la barre.
     src: "/videos/back-squat-inertie-pause-complete.mp4",
     poster: "/videos/posters/back-squat-inertie-pause-complete.jpg",
     label: "Vidéo IA · Back squat, pause complète",
@@ -630,11 +631,12 @@ export const EXERCISE_VIDEOS = {
       title: "Descente contrôlée et pause en bas.",
       handCue: "Barre sur les trapèzes, sous la base du cou, les deux mains refermées dessus et les sécurités réglées juste sous la position basse.",
       movementCue: "Descendez sous contrôle jusqu'à la position basse, marquez une pause complète sans rebond, puis remontez en poussant dans les pieds.",
-      notice: "La vidéo ne montre qu'un seul passage, sans pause marquée et sans sécurités visibles, et la vue de dos masque le contact central de la barre. Ne cherchez pas l'inertie : marquez la pause et suivez la fiche.",
-      spoken: "Back squat avec pause complète. Placez la barre sur les trapèzes, sous la base du cou, et réglez les sécurités juste sous votre position basse. Descendez sous contrôle, marquez une pause complète en bas sans rebondir, puis remontez en poussant dans les pieds, genoux dans l'axe. La vidéo ne montre qu'un seul passage et la vue de dos masque le contact de la barre : suivez votre fiche. Cinq séries de six à huit répétitions, deux minutes trente de repos. Arrêtez en cas de douleur.",
+      notice: "Depuis le 22/10/2026, le clip montre les deux barres de sécurité à hauteur de la barre, comme demandé. Il reste deux réserves : la pause en bas est très courte et le rack passe devant le buste pendant la descente. Marquez une vraie pause d'une seconde, sans rebond.",
+      spoken: "Back squat avec pause complète. Posez la barre sur les trapèzes, sous la base du cou, et réglez les deux barres de sécurité à hauteur de la barre. Descendez en quatre secondes jusqu'à poser la barre sur les sécurités, sans rebond, marquez une pause complète d'une seconde, puis remontez sous contrôle, genoux dans l'axe. Le clip ne marque pas vraiment la pause : faites-la. Cinq séries de six à huit répétitions, deux minutes trente de repos. Arrêtez en cas de douleur.",
     },
   },
   "fentes-barre": {
+    // Source remplacée le 22/10/2026 : cinq secondes, fentes alternées.
     src: "/videos/fentes-barre.mp4",
     poster: "/videos/posters/fentes-barre.jpg",
     label: "Vidéo IA · Fentes barre",
@@ -644,8 +646,8 @@ export const EXERCISE_VIDEOS = {
       title: "Barre sur le haut du dos, fente arrière.",
       handCue: "Barre posée sur les trapèzes, sous la base du cou, les deux mains refermées dessus ; le cou reste dégagé.",
       movementCue: "Pied avant à plat, reculez une jambe sur les orteils : descendez en deux secondes, genou arrière vers le sol sans le heurter, puis remontez en poussant dans le pied avant. Alternez les côtés.",
-      notice: "Le clip est très court, il ne montre qu'un aller-retour et l'alternance des côtés n'y est pas démontrée. La vue de dos limite la lecture du contact de la barre. Travaillez les deux jambes et suivez la fiche.",
-      spoken: "Fentes avec barre. Posez la barre sur le haut du dos, sous la base du cou, et gardez les deux mains dessus. Pied avant à plat, reculez l'autre jambe sur les orteils : descendez en deux secondes, genou arrière vers le sol sans le heurter, buste haut, puis remontez en poussant dans le pied avant. Alternez les côtés : le clip ne montre qu'un passage. Trois séries de huit à dix répétitions par côté, soixante-quinze secondes de repos. Arrêtez en cas de douleur.",
+      notice: "Depuis le 22/10/2026, le clip dure cinq secondes et montre plusieurs fentes alternées, avec les deux quadriceps colorés et aucun fessier. Réserve : le temps d'arrêt en bas est très court et la vue de dos limite la lecture du contact de la barre. Marquez deux secondes en bas et gardez le buste haut.",
+      spoken: "Fentes avec barre. Posez la barre sur le haut du dos, sous la base du cou, et gardez les deux mains dessus. Pied avant à plat, reculez l'autre jambe sur les orteils : descendez en deux secondes, genou arrière vers le sol sans le heurter, buste haut, puis remontez en poussant dans le pied avant. Alternez les deux jambes : le clip en montre plusieurs. Le temps d'arrêt en bas est court : marquez deux secondes. Trois séries de huit à dix répétitions par côté, soixante-quinze secondes de repos. Arrêtez en cas de douleur.",
     },
   },
   "drop-lunges-fentes-controlees": {
@@ -660,6 +662,21 @@ export const EXERCISE_VIDEOS = {
       movementCue: "Depuis la position basse, remontez en poussant dans le pied avant, ramenez le pied arrière, puis reculez l'autre jambe et descendez en deux secondes, genou arrière au-dessus du sol.",
       notice: "Le clip se déroule vite, le buste est penché vers l'avant en bas du mouvement et l'alternance des côtés n'est pas nettement montrée. Gardez le buste haut et travaillez les deux jambes.",
       spoken: "Fentes contrôlées au poids du corps. Mains sur les hanches, aucun saut. Depuis la position basse, remontez en poussant dans le pied avant et ramenez le pied arrière, puis reculez l'autre jambe et descendez en deux secondes, genou arrière juste au-dessus du sol sans le toucher. Le clip est rapide et le buste s'incline vers l'avant : gardez le buste haut. Six séries de huit à dix répétitions, trois minutes de repos. Arrêtez en cas de douleur.",
+    },
+  },
+  // Lot 102 (22/10/2026) : clip reçu, comble la fiche restée sans vidéo.
+  "front-squat": {
+    src: "/videos/front-squat.mp4",
+    poster: "/videos/posters/front-squat.jpg",
+    label: "Vidéo IA · Front squat",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Barre devant, sous le menton, coudes hauts.",
+      handCue: "Les deux mains au-dessus de la barre, quatre doigts repliés par-dessus en crochet, pouce dessous ; les coudes restent hauts, pointés devant.",
+      movementCue: "Barre posée devant le haut de la poitrine, talons au sol : descendez en trois secondes jusqu'à cuisses proches de l'horizontale, buste vertical, puis remontez en deux secondes sans élan.",
+      notice: "Sur la vidéo, le mouvement est rapide et la descente s'arrête un peu au-dessus de l'horizontale ; la prise se lit de trois quarts avant et les doigts sont fondus dans la barre sur une main. Descendez plus bas, gardez le buste vertical et les coudes hauts, comme sur votre fiche.",
+      spoken: "Front squat. Les deux mains au-dessus de la barre, quatre doigts repliés par-dessus en crochet et pouce dessous, coudes hauts pointés devant. La barre repose devant le haut de la poitrine, sous le menton, cou dégagé. Talons au sol, buste vertical : descendez en trois secondes jusqu'à cuisses proches de l'horizontale, puis remontez en deux secondes sans élan. La vidéo est rapide et s'arrête un peu haut : descendez plus bas. Cinq séries de cinq à sept répétitions, tempo deux zéro un zéro, deux minutes de repos. Arrêtez en cas de douleur.",
     },
   },
   // Quadriceps #20 : fentes sautées contrôlées, vidéo déposée.
