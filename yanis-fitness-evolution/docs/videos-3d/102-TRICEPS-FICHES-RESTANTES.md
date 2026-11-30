@@ -21,7 +21,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v18.jpg` | `04ffd45f79ff08dd5321990a61820efbdb0d003d7abfe6e10b5a560ffedeeb26` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v23.jpg` | `39c1f46eb7ae11442bac6183a79bb86715d11f8e9fecbc1aef58ed0f26686de4` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
@@ -36,10 +36,17 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v14 : reconstruction complète, dossier à 45° correct, mais **le rouleau flottait sans potence** et les haltères pointaient vers le plafond.
    - v15 : potence accrochée au châssis du banc, mais **haltères cachés derrière le rouleau**. v16 : haltères toujours écrasés derrière la tête.
    - v17 : composition de la v14 (haltères bien lisibles, visage dégagé) + potence de la v15. Banc incliné à 45°, corps allongé en arrière, **potence en acier visible du châssis jusqu'au rouleau**, rouleau rembourré juste devant l'arrière des coudes, deux haltères séparés visibles au-dessus et en arrière de la tête, coloration nette sur les deux triceps seulement.
-   - **v18 retenue** : v17 avec la **barre d'arrière-plan supprimée** et la **potence affinée** — tube d'acier de la grosseur d'un doigt, un seul montant vertical, bras horizontal court, rouleau étroit de petit diamètre. Yardinière de la cage retirée pour que rien ne flotte.
+   - v18 : barre d'arrière-plan supprimée, potence affinée (tube fin, rouleau étroit), mais **le rouleau était DERRIÈRE les bras**.
+   - v19 : rouleau passé DEVANT, mais **trop haut, à hauteur du visage**. v20 puis v21 : descendu, mais **vide entre le rouleau et les coudes**.
+   - v22 : tête renversée et posée sur le dossier (demande de Yanis), rouleau toujours trop bas.
+   - **v23 retenue** : rouleau remonté jusqu'au **contact sous le bas des deux bras**, en appui franc, sans espace ; **tête renversée, crâne posé sur le dossier, visage vers le plafond**, menton dégagé ; rouleau maintenu sous le menton. Reste la **casquette un peu déformée** et un motif parasite sur la joue.
    - **Demande de Yanis** : garder les haltères, ajouter le **support rembourré devant les coudes** (le rouleau du banc), pas une barre.
-   - **Leçon** : une potence décrite « solidaire du banc » sort d'abord plantée au sol devant l'athlète. Il faut écrire « le métal est visible du châssis jusqu'au rouleau, sans coupure ».
-   - **Réserve** : le rouleau arrive à hauteur du haut du bras plutôt qu'exactement contre l'arrière du coude.
+   - **Leçons** :
+     - une potence décrite « solidaire du banc » sort d'abord plantée au sol devant l'athlète : écrire « le métal est visible du châssis jusqu'au rouleau, sans coupure » ;
+     - « devant les coudes » se comprend d'abord comme « côté dossier ». Il faut écrire « entre les bras et la caméra, le rouleau se superpose aux bras » ;
+     - une consigne de hauteur en centimètres ne suffit pas : ajouter un **contrôle vérifiable** (« aucun espace entre le bas des bras et le dessus du rouleau, sinon remonte encore ») ;
+     - demander une « tête posée sur le dossier » fait **rentrer le menton** ; il faut écrire « tête renversée, crâne sur le rembourrage, visage vers le plafond ».
+   - **Réserve** : la casquette se lit en deux morceaux et un petit motif circulaire apparaît sur la joue ; le rouleau appuie sous le bras plutôt qu'exactement sur l'arrière du coude. Deux tentatives de correction de la tête (v24, v25) ont échoué, dont une qui a effacé le visage : ne pas insister en retouche locale, repartir d'une génération complète si Yanis le demande.
    - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
 
 2. **Développé couché décliné prise serrée** :
@@ -71,7 +78,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v18.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v23.jpg`.
 
 ```
 Même athlète, même salle, même banc et même lumière que l'image de référence. Pars exactement de la position de l'image, ne redessine ni le banc, ni la potence, ni le rouleau.
