@@ -21,40 +21,47 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v6.jpg` | `32ef5c6a6b738b8b4d22ae3b8630e83852101e912d016aecd96e0b09035c7ec2` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v7.jpg` | `9854a52ef4d2798d882f5710b154191abada546f0fb6af45c1ade21da6cc2613` |
-| Extensions haltères plat | `tri-15-extensions-halteres-plat-v6.jpg` | `4443bb17b01cfa4e8d60fa630440cacd64be579b4a4cb8e9e72e84d52c1b7b4b` |
-| Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v4.jpg` | `26be3869f5e61d60bcca029f7e3d3b5ef144653cf1f4c3dce68ba28b4550c154` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v8.jpg` | `e5694c0b0a5e22b2d607eab68dd433ac132c6e45024b7d6f74cfa67ebb51354f` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v9.jpg` | `03c5a8e62d25c05fbc4d352ad1dfb12ee8011b7bc480e53ba962be235190691a` |
+| Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
+| Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
 ## Défauts constatés sur mes propres essais
 
 1. **Extensions haltères incliné** :
-   - v1 à v2 : haltères à longue tige filetée traversant les mains, disques flottants.
-   - v3 : vue de face, tiges encore visibles.
-   - v4 : passage en profil, **les deux haltères se superposent en un bloc**. Rejetée.
-   - v5 : trois-quarts, haltères séparés, mais **l'athlète est assis**, dossier trop redressé et pas de cage. Rejetée par Yanis.
-   - **v6 retenue** : dossier à **30 degrés** (presque droit), athlète assis dans une **cage à squat**, et **barre horizontale fixée entre les montants juste derrière les coudes** pour les empêcher de partir en arrière, comme sur le clip de référence. Deux haltères courts séparés, cinq doigts lisibles, coloration des deux triceps.
-2. **Développé décliné prise serrée** :
-   - v1 : barre **sous le banc**, dans le vide. Rejetée.
-   - v2 : pas de cage.
-   - v3 : cage et barre correctes, mais **disques confondus en un bloc**, une main sur le disque, coloration sur le pectoral. Rejetée par Yanis.
-   - v4 : barre longue, disques séparés, mains sur la barre, cage complète — mais coloration sur l'aisselle.
-   - v5 : tentative de recoloration par retouche, **ignorée** par le modèle. Rejetée.
-   - v6 : angle changé, coloration sur les triceps, mais **les fesses formaient une bosse** : le bassin était décollé du banc. Rejetée par Yanis (« c'est le dos qui se décline, pas les fesses »).
-   - **v7 retenue** : bassin et cuisses **à plat sur l'assise**, seul **le dos descend** vers la tête, pente continue du bassin aux épaules ; barre longue à disques séparés, deux mains à cinq doigts sur la barre, cage complète, coloration des deux triceps.
+   - v1 à v2 : haltères à longue tige filetée, disques flottants.
+   - v3 : vue de face.
+   - v4 : profil, **les deux haltères se superposent en un bloc**.
+   - v5 : trois-quarts, haltères séparés, mais **l'athlète est assis**, dossier trop redressé, pas de cage.
+   - v6 : cage ajoutée, barre derrière les coudes, mais **dossier à 75 degrés = assis**. Yanis : « combien de degrés ? car là il est assis ».
+   - v7 : angle annoncé à 30 degrés, rendu encore à 55-60 degrés, **haltères posés sur la barre**.
+   - **v8 retenue** : **30 degrés au-dessus de l'horizontale**, donc torse **presque allongé vers l'arrière**, pas assis ; dans la cage avec **barre fixée derrière les coudes** ; deux haltères courts **en l'air**, cinq doigts, coloration des deux triceps.
+   - **Cause de l'erreur, à ne jamais refaire** : j'avais lu « 30 degrés » comme 30 degrés **par rapport à la verticale**, d'où un athlète assis. La convention des salles et des sites est **par rapport à l'horizontale**.
+2. **Développé couché décliné prise serrée** :
+   - v1 : barre **sous le banc**. v2 : pas de cage.
+   - v3 : disques confondus, main sur le disque, coloration pectoral.
+   - v4 : coloration aisselle. v5 : recoloration par retouche **ignorée** par le modèle.
+   - v6 : **fesses décollées** formant une bosse. Yanis : « c'est au niveau du dos que la planche se décline, pas les fesses ».
+   - v7 : bassin à plat, mais **tête pas assez basse**, décliné peu lisible.
+   - v8 : **un seul bras levé**, une main manquante.
+   - **v9 retenue** : bassin **à plat sur le rembourrage**, pente continue du bassin vers la tête, **deux bras et deux mains sur la barre**, cinq doigts, disques séparés, cage complète, coloration des deux triceps.
+   - **Réserve assumée** : l'inclinaison se lit par la pente du banc et le rouleau sous les pieds, mais la tête n'est pas très basse. Les sites demandent 15 à 30 degrés de décliné. Une v10 plus marquée n'a pas pu être générée (limite de 10 images dans le tour).
 3. **Extensions haltères plat** :
-   - v1 : un seul bras tient l'haltère.
-   - v2 : vue de face au lieu du profil.
-   - v3 : profil obtenu, mais haltère unique et **pas de cage**.
-   - v4 : profil, un haltère par main, montant visible — mais **le montant était derrière la tête**, pas derrière les coudes comme sur le clip.
-   - v5 : montant et barre passés derrière les coudes, mais **les deux haltères fusionnaient** en un bloc et une jambe fléchie était devenue tendue.
-   - **v6 retenue** : **profil légèrement décalé (caméra vingt degrés devant l'épaule)** pour que les **deux haltères restent nettement distincts** tout en gardant la lecture du profil ; **barre de cage derrière les coudes** à hauteur de coude, montant sur embase, **jambe du premier plan fléchie et l'autre presque tendue** comme sur le clip, deux baskets distinctes, coloration des deux triceps.
-   - Réserve : l'haltère du bras du fond a son disque extérieur un peu épais ; acceptable, les deux haltères sont séparés.
+   - v1 : un seul bras. v2 : vue de face.
+   - v3 : haltère unique, pas de cage.
+   - v4 : montant **derrière la tête** au lieu des coudes.
+   - v6 puis v7 : montant et barre passés derrière les coudes, mais **barre devant les avant-bras**.
+   - v8 : barre encore devant les coudes, **photo de face** au lieu du profil.
+   - v9 : barre correctement derrière les coudes mais **un seul haltère visible**.
+   - v10 : **deux haltères bien séparés**, jambes correctes, bras corrects, mais **coloration qui remonte sur le pectoral et l'épaule**.
+   - **v5 reste le fichier de la fiche** tant que la retouche n'est pas faite : c'est la seule qui soit **propre anatomiquement** (profil du clip, un haltère par main, cinq doigts, deux triceps colorés). Ses défauts : la barre passe devant l'avant-bras et le montant est un peu loin des coudes.
 4. **Extensions triceps poulie** :
-   - v1 : bras tendu, câble incohérent.
-   - v2 : **câble partant du vide**, athlète semblant tirer une ficelle.
-   - v3 : machine complète, mais **l'athlète était plus petit que la machine**. Rejetée par Yanis.
-   - **v4 retenue** : **l'athlète dépasse la machine**, le sommet du bâti arrive sous ses épaules ; bâti compact avec colonne de charges et poulie, câble tendu jusqu'à la poignée de corde, coloration d'un seul triceps.
+   - v1 : bras tendu, câble incohérent. v2 : **câble partant du vide**.
+   - v3 : machine complète mais **athlète plus petit que la machine** — Yanis avait demandé l'inverse à ce moment-là.
+   - v4 : athlète plus grand que la machine.
+   - v5 : athlète plus grand, mais **coloration débordant sur l'épaule** et petits doigts en surnombre.
+   - **v6 retenue** : **machine plus grande que l'athlète** (consigne finale de Yanis), **poulie au-dessus de sa tête**, câble tendu jusqu'à la poignée, coude collé au flanc, coloration **uniquement sur le ventre du triceps**.
+   - **Consigne inversée à retenir** : la demande finale est **machine plus grande que l'athlète**, pas l'inverse.
 
 ## Règle de continuité visuelle
 
@@ -71,7 +78,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v6.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v8.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
@@ -87,7 +94,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v7.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v9.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
@@ -107,7 +114,7 @@ Coloration : triceps seulement, à l'arrière des deux bras entre le coude et l'
 
 ### 3. Extensions triceps haltères plat
 
-Image de référence : `tri-15-extensions-halteres-plat-v6.jpg`.
+Image de référence : `tri-15-extensions-halteres-plat-v5.jpg` (fichier de la fiche, en attente de la retouche décrite plus haut).
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
@@ -125,7 +132,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orange ; r
 
 ### 4. Extensions triceps poulie
 
-Image de référence : `tri-17-extensions-triceps-poulie-v4.jpg`.
+Image de référence : `tri-17-extensions-triceps-poulie-v6.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
