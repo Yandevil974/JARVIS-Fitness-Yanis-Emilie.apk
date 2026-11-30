@@ -21,30 +21,34 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v9.jpg` | `21eb8bf5557b1b7018e80f4b927d1136c48366fb4e15ac4fd692ee4723bad0a6` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v12.jpg` | `7a8aed6dc0fd8f9e33b4d185b8921a89c181cfac68526316ba4b4b1fe053463f` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v13.jpg` | `4f27e4509ac9460ed4aac83580b22196af9a60f26616a15363c9616314078e46` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
 ## Défauts constatés sur mes propres essais
 
 1. **Extensions haltères incliné** :
-   - v1 à v4 : tiges filetées visibles, puis **les deux haltères se superposent** en profil.
-   - v5 : trois-quarts, mais **athlète assis**, dossier trop droit, pas de cage.
-   - v6 : cage et barre derrière les coudes, mais **assis à 75 degrés**. Yanis : « combien de degrés ? car là il est assis ».
-   - v7 : angle annoncé 30 degrés, rendu encore à 55-60 degrés, **haltères posés sur la barre**.
-   - v8 : torse **presque allongé** à 30 degrés au-dessus de l'horizontale, dans la cage. Presque bon, mais Yanis : **« on dirait un développé couché »** — les bras poussaient vers le plafond, la barre passait devant les avant-bras.
-   - **v9 retenue** : même banc et même cadre que la v8, mais l'athlète est **au milieu du mouvement d'extension** — coudes pliés à angle droit, **avant-bras partant vers l'arrière**, haltères **derrière la tête**, coudes serrés et pointés vers l'avant. La barre de la cage reste **derrière les coudes**. Coloration des deux triceps.
-   - **Leçon** : pour cet exercice il faut décrire **la position des avant-bras**, pas seulement le banc. Sinon le modèle produit un développé.
+   - v1 à v8 : angles faux (athlète **assis dossier droit**, ou torse presque à plat), puis **« on dirait un développé couché »**.
+   - v9 : bon geste (avant-bras vers l'arrière, haltères derrière la tête) mais dossier un peu raide.
+   - **v10, sur les sites** : dossier à **45° au-dessus de l'horizontale**, tête plus haute que les hanches, dos plaqué, pieds à plat au sol, athlète **jamais assis** — **haut du bras fixe et verticaux, seuls les avant-bras descendent derrière la tête**, aucun mouvement de poussée vers le plafond, pour ne jamais lire un développé. Deux haltères courts et distincts, **pas de longue tige filetée qui dépasse**. Le banc est dans la cage, la **barre de butée est fixée entre les montants derrière les coudes**.
+   - **Réserve** : la barre de butée est lue un peu bas, et les tiges d'haltères dépassent au-dessus des disques. À reprendre si Yanis le demande.
+   - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
+
 2. **Développé couché décliné prise serrée** :
    - v1 : barre **sous le banc**. v2 : pas de cage. v3 : disques confondus, main sur le disque, coloration pectoral. v4 : coloration aisselle. v5 : retouche couleur ignorée.
    - v6 : **fesses décollées**, dos en bosse. Yanis : « c'est au niveau du dos que la planche se décline, pas les fesses ».
    - v7 à v9 : bassin à plat mais décliné peu lisible, ou un seul bras levé.
-   - v10 : **inversion de sens** — construite sur une capture de Yanis qui montre un banc INCLINÉ, elle a produit un développé incliné.
-   - v11 : construite sur le **GIF de la fiche**, sens du banc enfin juste, mais **salle beige et parquet** : le style a dérivé. Yanis : « tes images ne ressemblent plus à ce que nous avons validé ».
-   - **v12 retenue** : retour à la méthode validée — **référence verrouillée** `vague1-biceps-01-curl-ez.jpg` jointe, salle grise et rack acier, **tête plus basse que les hanches**, rouleau sous les chevilles, cage autour du banc, barre à deux mains, coloration des deux triceps.
-   - **Réserve** : la coloration descend un peu sous le bras vers le bas du pectoral.
-   - **Règle de méthode rappelée par Yanis** : les images se construisent à partir de **sites spécialisés** et de la **référence verrouillée**, jamais à partir des GIF de l'app. Les GIF servent seulement de contrôle du geste.
+   - v10 : **inversion de sens** — construite sur une capture de Yanis montrant un banc INCLINÉ, elle a produit un développé incliné.
+   - v11 : construite sur le **GIF de la fiche** : décliné juste mais **salle beige et parquet**, style dérivé. Yanis : « tes images ne ressemblent plus à ce que nous avons validé ».
+   - v12 : salle redevenue juste, mais le banc restait un banc plat incliné dans l'autre sens, **sans rouleaux de chevilles** : décliné trop faible, athlète presque à plat.
+   - **v13 retenue (critères pris sur les sites, pas sur une image)** :
+     - **critère 1** — tête **plus basse que les hanches**, bassin plus haut que les épaules ;
+     - **critère 2** — déclinaison **douce, 15 à 30°** ;
+     - **critère 3** — **pieds bloqués sous les rouleaux** : genoux pliés, tibias sous le rouleau du haut, chevilles sous le rouleau du bas, baskets bloquées.
+     - plus : omoplates et fesses plaquées, barre au-dessus du bas de la poitrine, deux mains à largeur d'épaules, poignets au-dessus des coudes, cage à montants + bras de sécurité pointant vers la caméra, coloration des deux triceps.
+   - **Réserve** : la coloration du triceps du fond déborde un peu vers l'aisselle, à reprendre si Yanis le demande.
+   - **Méthode imposée par Yanis** : les critères de position viennent des **sites spécialisés** ; aucun GIF et aucune capture ne sert de base d'image.
 
 
 ## Règle de continuité visuelle
@@ -62,7 +66,7 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v9.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v10.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
@@ -78,7 +82,7 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v12.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v13.jpg`.
 
 ```
 Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
