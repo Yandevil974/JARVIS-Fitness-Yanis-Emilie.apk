@@ -22,9 +22,9 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v3.jpg` | `58da7faddd3092217b78eb9bb2267823e35704eb8ebcc5a9f8d12b81cee44ceb` |
-| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v2.jpg` | `8f189fef5e35fd48a20e4abff1bd6f122d033620f4b1d6ea579d39fa63249f47` |
-| Extensions haltères plat | `tri-15-extensions-halteres-plat-v2.jpg` | `012cffcb0dfa4ae68cb379a202f1b0ce6fec2f5eec7543747e9ec648b5441400` |
-| Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v2.jpg` | `9bdec64f1c2fdb152c4b731d4d96523d1143e7c1ec8f3f400bc11b4f586c287b` |
+| Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v3.jpg` | `a5158dd028673a0e803cced7bfd3a09d67bc283a72ba259afd37f20a72293df8` |
+| Extensions haltères plat | `tri-15-extensions-halteres-plat-v3.jpg` | `8aa7f8fe11e0544c8af20b88f50a883af76739f6e3f0c46496f43ec86c1cc4b8` |
+| Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v3.jpg` | `1807962de697c41e2a7127905a2347204ff3bca80f4fc73fae9412b7e1677961` |
 
 ## Défauts constatés sur mes propres essais
 
@@ -34,14 +34,16 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - **v3 retenue** : haltères courts à deux disques ronds, visibles en entier de chaque côté de la tête, cinq doigts lisibles sur chaque main, coloration des deux triceps uniquement.
 2. **Développé décliné prise serrée** :
    - v1 : **la barre était sous le banc**, dans le vide, et les mains semblaient pousser le banc par en dessous. Rejetée.
-   - **v2 retenue** : barre au-dessus de la poitrine, à l'aplomb des épaules, deux disques visibles, dos plaqué, pieds sous le rouleau, coloration des triceps.
+   - v2 : barre correcte au-dessus de la poitrine, mais **aucune cage** autour du banc. Yanis a demandé la cage à musculation. Rejetée.
+   - **v3 retenue** : le banc décliné est installé **à l'intérieur d'une cage à squat complète** (deux montants à trous de réglage, barre haute entre les montants, embases au sol), barre au-dessus de la poitrine, deux disques, profil net.
 3. **Extensions haltères plat** :
-   - v1 : un seul bras tient l'haltère, l'autre main est vide et l'haltère est décentré. Rejetée.
-   - **v2 retenue** : un haltère court tenu à deux mains au-dessus du front, les deux coudes à angle droit, coloration des deux triceps.
+   - v1 : un seul bras tient l'haltère, l'autre main est vide. Rejetée.
+   - v2 : un haltère à deux mains, mais **vue de face**. Yanis a demandé **le profil**. Rejetée.
+   - **v3 retenue** : **vue de profil complète**, tête à gauche, une seule épaule et un seul bras au premier plan, haltère compact tenu à deux mains au-dessus du front, l'autre bras visible derrière.
 4. **Extensions triceps poulie** :
-   - v1 : la poignée est tenue mais le câble remonte vers la gauche du cadre sans logique et le bras est tendu, pas fléchi. Rejetée.
-   - **v2 retenue** : coude collé au corps et plié à angle droit, avant-bras vers l'arrière, câble tendu et visible depuis la poulie, mains à cinq doigts, coloration d'un seul triceps.
-
+   - v1 : bras tendu, câble qui remonte sans logique. Rejetée.
+   - v2 : coude fléchi et câble visible, mais **le câble venait du vide**, sans machine : l'athlète semblait tirer une ficelle suspendue. Yanis l'a refusée.
+   - **v3 retenue** : **la machine est complète et construite** — bâti à montants verticaux, colonne de charges empilées avec goupilles, poulie ronde en haut du bâti, câble tendu qui suit le bâti jusqu'à la poignée. Le pied du bâti touche le sol.
 ## Règle de continuité visuelle
 
 Identique aux lots précédents. Ne jamais écrire « salle claire » ni « sol gris » seul : cette formule fait dériver le générateur vers un studio blanc et un autre athlète. Toujours joindre `vague1-biceps-01-curl-ez.jpg` en image 1, écrire « garde exactement le même athlète / la même salle et la même lumière que la référence » puis décrire le geste seulement.
@@ -73,12 +75,14 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 2. Développé couché décliné prise serrée
 
-Image de référence : `tri-14-developpe-decline-prise-serree-v2.jpg`.
+Image de référence : `tri-14-developpe-decline-prise-serree-v3.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
 
-Développé couché décliné prise serrée : allongé sur le banc décliné, tête plus basse que les hanches, deux pieds calés sous le rouleau, dos plaqué au banc.
+Développé couché décliné prise serrée, le banc décliné est installé à l'intérieur d'une cage à squat en acier : deux montants verticaux avec leurs trous de réglage de chaque côté, barre haute entre les montants, embases au sol. Garde la cage entière et cohérente dans le cadre.
+
+Allongé sur le banc décliné, tête plus basse que les hanches, deux pieds calés sous le rouleau, dos plaqué au banc.
 
 La barre reste au-dessus de la poitrine, à l'aplomb des épaules, parallèle au sol, avec les deux disques visibles ; elle ne passe jamais sous le banc ni derrière la tête. Mains rapprochées à largeur d'épaules, coudes serrés près du corps.
 
@@ -91,28 +95,30 @@ Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. A
 
 ### 3. Extensions triceps haltères plat
 
-Image de référence : `tri-15-extensions-halteres-plat-v2.jpg`.
+Image de référence : `tri-15-extensions-halteres-plat-v3.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
 
-Extensions de triceps allongé sur un banc plat, dos plaqué, deux pieds à plat au sol de chaque côté du banc.
+Extensions de triceps allongé sur un banc plat, vu de PROFIL : la tête vers la gauche de l'image, les pieds vers la droite, une seule épaule et un seul bras au premier plan. Dos plaqué, deux pieds à plat au sol.
 
 Les deux mains tiennent un seul haltère court au-dessus du front, coudes pliés à angle droit : plier les coudes en trois secondes pour descendre l'haltère vers la tête, puis marquer un quart de répétition en bas, puis tendre en une seconde sans verrouiller les coudes. L'haltère reste tenu à deux mains tout le long du mouvement.
 
-Vue de trois-quarts face, athlète entier, banc, tête, haltère et les deux chaussures dans le cadre.
+Vue de profil, athlète entier, banc entier, profil de la tête, haltère et les deux chaussures dans le cadre.
 
 Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. Aucun texte, aucune deuxième personne, aucun doigt en plus.
 ```
 
 ### 4. Extensions triceps poulie
 
-Image de référence : `tri-17-extensions-triceps-poulie-v2.jpg`.
+Image de référence : `tri-17-extensions-triceps-poulie-v3.jpg`.
 
 ```
 Même athlète, même salle et même lumière que l'image de référence. Pars de la position de l'image.
 
-Extension de triceps à la poulie haute, debout de profil, la poulie derrière l'athlète.
+Extension de triceps à la poulie haute, debout de profil, la machine derrière l'athlète à sa gauche dans l'image.
+
+La machine est une vraie poulie haute, entière et construite : bâti en acier à montants verticaux posés au sol sur une embase large, colonne de charges empilées avec ses goupilles, poulie ronde fixée en haut du bâti. Le câble part de cette poulie, reste tendu le long du bâti et va jusqu'à la poignée tenue par la main. Le câble ne part jamais du vide.
 
 Le coude reste collé au corps et immobile, plié à angle droit au départ, l'avant-bras vers l'arrière : tendre le bras en deux secondes vers le bas jusqu'à l'extension complète, sans verrouiller, puis remonter en trois secondes. Le câble reste tendu et visible de la poulie jusqu'à la main. L'autre bras reste le long du corps.
 
