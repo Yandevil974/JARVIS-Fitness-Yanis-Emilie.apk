@@ -21,7 +21,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 
 | Fiche | Fichier | SHA-256 |
 | --- | --- | --- |
-| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v10.jpg` | `62d3dab8b2f0ad2f051082c73b117cb46ef6d7ebcfe28e77859d63844daf7b1f` |
+| Extensions haltères incliné | `tri-11-extensions-halteres-incline-v17.jpg` | `b43f15df0049505ae908c5706e27bb5d18cce21b69e3b00f1b063f45dad95714` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
 | Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
@@ -32,7 +32,13 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - v1 à v8 : angles faux (athlète **assis dossier droit**, ou torse presque à plat), puis **« on dirait un développé couché »**.
    - v9 : bon geste (avant-bras vers l'arrière, haltères derrière la tête) mais dossier un peu raide.
    - **v10, sur les sites** : dossier à **45° au-dessus de l'horizontale**, tête plus haute que les hanches, dos plaqué, pieds à plat au sol, athlète **jamais assis** — **haut du bras fixe et verticaux, seuls les avant-bras descendent derrière la tête**, aucun mouvement de poussée vers le plafond, pour ne jamais lire un développé. Deux haltères courts et distincts, **pas de longue tige filetée qui dépasse**. Le banc est dans la cage, la **barre de butée est fixée entre les montants derrière les coudes**.
-   - **Réserve** : la barre de butée est lue un peu bas, et les tiges d'haltères dépassent au-dessus des disques. À reprendre si Yanis le demande.
+   - v11 : **la barre de butée traversait la nuque et l'épaule**, coloration débordant sur le trapèze. v12 et v13 : le banc est devenu **presque droit, façon assis** — refusé.
+   - v14 : reconstruction complète, dossier à 45° correct, mais **le rouleau flottait sans potence** et les haltères pointaient vers le plafond.
+   - v15 : potence accrochée au châssis du banc, mais **haltères cachés derrière le rouleau**. v16 : haltères toujours écrasés derrière la tête.
+   - **v17 retenue** : composition de la v14 (haltères bien lisibles, visage dégagé) + potence de la v15. Banc incliné à 45°, corps allongé en arrière, **potence en acier visible du châssis jusqu'au rouleau**, rouleau rembourré juste devant l'arrière des coudes, deux haltères séparés visibles au-dessus et en arrière de la tête, coloration nette sur les deux triceps seulement.
+   - **Demande de Yanis** : garder les haltères, ajouter le **support rembourré devant les coudes** (le rouleau du banc), pas une barre.
+   - **Leçon** : une potence décrite « solidaire du banc » sort d'abord plantée au sol devant l'athlète. Il faut écrire « le métal est visible du châssis jusqu'au rouleau, sans coupure ».
+   - **Réserve** : le rouleau est un peu haut, il arrive à hauteur du haut du bras plutôt qu'exactement contre l'arrière du coude.
    - **Critères de position pris sur les sites** : [smartworkout 30-45°](https://smartworkout.app/en/exercise-library/triceps/incline-dumbbell-triceps-extension), [fitdistance](https://fitdistance.io/exercice-musculation/extensions-triceps-haltere-position-inclinee).
 
 2. **Développé couché décliné prise serrée** :
@@ -64,18 +70,22 @@ Chaque prompt doit **joindre l'image retenue de la fiche** comme référence, ja
 
 ### 1. Extensions triceps haltères incliné
 
-Image de référence : `tri-11-extensions-halteres-incline-v10.jpg`.
+Image de référence : `tri-11-extensions-halteres-incline-v17.jpg`.
 
 ```
-Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
+Même athlète, même salle, même banc et même lumière que l'image de référence. Pars exactement de la position de l'image, ne redessine ni le banc, ni la potence, ni le rouleau.
 
-Extensions de triceps assis sur banc incliné à 30 degrés, dossier presque droit, dos plaqué, deux pieds à plat au sol et écartés. Le banc reste dans la cage à squat, et la barre horizontale reste fixée entre les montants juste derrière les coudes : les coudes ne passent jamais derrière cette barre, ils restent devant elle pendant tout le mouvement.
+Extensions de triceps allongé sur banc incliné à 45 degrés, tête en haut, dos plaqué, genoux fléchis, deux pieds à plat au sol.
 
-Les deux mains tiennent chacune un haltère court, coudes pointés vers le plafond : plier les coudes en trois secondes pour descendre les deux haltères derrière la tête, sans bouger les bras, puis tendre en une seconde sans verrouiller les coudes. Les deux haltères restent séparés de part et d'autre de la tête, jamais devant le visage.
+Le matériel ne bouge pas d'un millimètre : la potence en acier reste accrochée au châssis du banc, et son rouleau rembourré reste juste devant l'arrière des deux coudes. C'est le point de pivot : les coudes restent collés au rouleau du début à la fin, ils ne reculent jamais, ils ne s'écartent jamais l'un de l'autre, ils ne montent ni ne descendent.
 
-Vue de trois-quarts face, cage et barre visibles, athlète entier, banc, les deux haltères et les deux chaussures dans le cadre.
+Les bras supérieurs restent fixes et verticaux, seuls les avant-bras travaillent. Plier les coudes en trois secondes pour descendre les deux haltères derrière la tête, jusqu'à ce que les poignées arrivent au niveau du haut du dossier, puis tendre en une seconde sans verrouiller les coudes. Les deux haltères restent séparés de part et d'autre de la tête, jamais devant le visage, jamais joints.
 
-Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé. Aucun texte, aucune deuxième personne, aucun doigt en plus.
+Aucun mouvement de développé : la poitrine ne pousse pas, les épaules ne se soulèvent pas, les coudes ne s'éloignent pas du rouleau, le dos ne décolle pas du dossier.
+
+Vue de trois-quarts comme sur l'image, athlète entier, banc, potence, rouleau, les deux haltères et les deux chaussures dans le cadre.
+
+Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orangé, arrêt net au coude et à l'aisselle. Aucun texte, aucune deuxième personne, aucun doigt en plus.
 ```
 
 ### 2. Développé couché décliné prise serrée
