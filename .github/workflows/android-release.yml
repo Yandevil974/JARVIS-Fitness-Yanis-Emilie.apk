@@ -827,7 +827,12 @@ jobs:
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='207' versionName='1.24.0'"
           check() {
             echo "::notice::Debut du controle $1"
-            node "scripts/$1" "$APK" || { echo "::error::$1 a echoue sur l'APK 1.24"; exit 1; }
+            if ! node "scripts/$1" "$APK" > /tmp/yfe-check.txt 2>&1; then
+              echo "::error::$1 a echoue sur l'APK 1.24"
+              tail -n 12 /tmp/yfe-check.txt | sed 's/^/::error::detail /'
+              exit 1
+            fi
+            tail -n 1 /tmp/yfe-check.txt
           }
           check verify-dos-apk.mjs
           check verify-current-apk.mjs
