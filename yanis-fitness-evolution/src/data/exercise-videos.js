@@ -1549,6 +1549,37 @@ export const EXERCISE_VIDEOS = {
     },
   },
   // Même geste, même matériel et même GIF que T09 ; chaque fiche garde ses séries.
+  // Lot triceps 102 — quatre clips Pixverse déposés par Yanis (5 s, 640 px,
+  // filigrane PixVerse.ai comme les clips déjà acceptés). Statut `coached` :
+  // défauts connus listés dans `notice`, consigne audio obligatoire.
+  "extensions-triceps-halteres-incline": {
+    src: "/videos/extensions-triceps-halteres-incline.mp4",
+    poster: "/videos/posters/extensions-triceps-halteres-incline.jpg",
+    label: "Vidéo IA · Extensions triceps haltères, banc incliné",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Coudes posés sur le rouleau, seuls les avant-bras descendent.",
+      handCue: "Un haltère dans chaque main, prise neutre, poignets droits, les deux haltères séparés de part et d'autre de la tête.",
+      movementCue: "Gardez les bras supérieurs immobiles et appuyés sur le rouleau du banc : pliez seulement les coudes en trois secondes pour descendre les haltères derrière la tête, puis tendez en une seconde.",
+      notice: "La vidéo montre plusieurs répétitions enchaînées et le buste se soulève légèrement ; un coude peut quitter le rouleau. Une animation d'interface apparaît en haut à droite. Suivez l'audio et le tempo 3010 de cette fiche.",
+      spoken: "Extensions de triceps avec deux haltères, allongé sur un banc incliné à quarante-cinq degrés. Le dossier est relevé, la tête repose sur le rembourrage, le dos plaqué, les genoux fléchis et les deux pieds au sol. Placez les bras supérieurs sur le rouleau rembourré du banc, juste au-dessus des coudes : ce rouleau ne bouge pas et les bras restent appuyés dessus pendant tout le mouvement. Un haltère dans chaque main, prise neutre, poignets droits. Pliez seulement les coudes en trois secondes pour descendre les deux haltères derrière la tête, sans ouvrir les bras ni décoller le dos, puis tendez en une seconde sans verrouiller les coudes. Ne transformez pas ce mouvement en développé : les épaules ne poussent pas, les bras supérieurs ne montent pas. La vidéo montre le buste se soulever légèrement : gardez-le plaqué. Trois séries de huit à dix répétitions, soixante secondes de repos, tempo trois zéro un zéro. Arrêtez en cas de douleur.",
+    },
+  },
+  "developpe-couche-decline-prise-serree": {
+    src: "/videos/developpe-couche-decline-prise-serree.mp4",
+    poster: "/videos/posters/developpe-couche-decline-prise-serree.jpg",
+    label: "Vidéo IA · Développé couché décliné, prise serrée",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Tête plus basse que les hanches, pieds bloqués sous les rouleaux.",
+      handCue: "Barre tenue à largeur d'épaules, poings fermés autour du tube, poignets dans l'axe des avant-bras.",
+      movementCue: "Descendez la barre en trois secondes à une vingtaine de centimètres des pectoraux sans la poser, puis poussez en une seconde sans verrouiller les coudes.",
+      notice: "La vidéo se lit en vue de trois-quarts et la pente du banc paraît plus douce qu'elle ne l'est ; les fesses restent collées, la barre reste horizontale. Suivez la consigne audio et le tempo 3010.",
+      spoken: "Développé couché décliné, prise serrée, dans la cage à squat. Le banc est décliné : la tête est nettement plus basse que les hanches, le bassin est le point le plus haut du corps, le dos et les fesses restent plaqués au rembourrage, les deux pieds sont bloqués sous les rouleaux de chevilles. Saisissez la barre à largeur d'épaules, poings fermés, poignets dans l'axe. Descendez la barre en trois secondes jusqu'à environ vingt centimètres des pectoraux sans la poser, les coudes serrés près du corps, puis poussez en une seconde sans verrouiller les coudes. La barre reste horizontale, au-dessus de la poitrine, à l'aplomb des épaules : elle ne descend jamais vers le ventre ni derrière la tête. Cinq séries de huit à dix répétitions, quatre-vingt-dix secondes de repos, tempo trois zéro un zéro. Un pareur reste obligatoire. Arrêtez en cas de douleur.",
+    },
+  },
   "extensions-triceps-barre-ez-pullover": {
     src: "/videos/extensions-triceps-ez-commune-05-06-09.mp4",
     poster: "/videos/posters/extensions-triceps-ez-commune-05-06-09.jpg",

@@ -341,7 +341,7 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
   );
 });
 
-test("triceps #10, #12 et #13 sont accompagnés et #11 reste sans MP4", () => {
+test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
   const cases = [
     {
       id: "developpe-couche-prise-serree",
@@ -399,11 +399,17 @@ test("triceps #10, #12 et #13 sont accompagnés et #11 reste sans MP4", () => {
     assert.match(video.coaching.spoken, item.spoken, item.id);
     assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
   }
-  assert.equal(
-    videoFor("extensions-triceps-halteres-incline"),
-    null,
-    "#11 attend sa nouvelle vidéo avec l'orientation #03",
-  );
+  // #11 a reçu son clip Pixverse le 22/10/2026 (banc incliné, deux haltères,
+  // appui sous les bras) : accompagné, jamais validé.
+  const incline = EXERCISE_VIDEOS["extensions-triceps-halteres-incline"];
+  assert.equal(incline.status, "coached");
+  assert.equal(videoFor("extensions-triceps-halteres-incline"), incline);
+  assert.ok(publicAssetExists(incline.src));
+  assert.ok(releaseAssetExists(incline.src));
+  assert.ok(publicAssetExists(incline.poster));
+  assert.ok(releaseAssetExists(incline.poster));
+  assert.match(incline.coaching.spoken, /quarante-cinq degrés/i);
+  assert.match(incline.coaching.notice, /buste se soulève/i);
   assert.ok(publicAssetExists("/media/2ec2c2c1b7eb18a5.gif"));
   assert.ok(releaseAssetExists("/media/2ec2c2c1b7eb18a5.gif"));
 });

@@ -13,7 +13,20 @@ Contrôle fait dans le code (`videoFor`), pas de mémoire : sur les **17** fiche
 | `extensions-triceps-halteres-plat` | Extensions triceps haltères plat | haltères, banc | 4 × 8–10 · 3210 · 90 s | `4245ee48dd3c17a5.gif` |
 | `extensions-triceps-poulie` | Extensions triceps poulie | poulie | 3 × 10–12 · 3010 · 75 s | `6832f958bb4f7106.gif` |
 
-Aucune n'est déclarée `coached` : une vidéo n'existe pas, je ne change pas les statuts avant d'avoir le fichier.
+## Clips reçus le 22/10/2026 (commit `b90668d`, « Add files via upload »)
+
+Quatre clips Pixverse de 5 s, 640 px, filigrane `PixVerse.ai` comme les clips déjà acceptés.
+
+| Fichier reçu | Fiche raccordée | Statut | Défaut constaté (dans `notice`) |
+| --- | --- | --- | --- |
+| `1796105238841.mp4` | `extensions-triceps-halteres-incline` | `coached` | plusieurs reps enchaînées, buste qui se soulève, un coude peut quitter le rouleau, animation d'interface en haut à droite |
+| `1796048688148.mp4` | `developpe-couche-decline-prise-serree` | `coached` | vue de trois-quarts qui adoucit la pente du banc |
+| `1796045851253.mp4` | `extensions-triceps-poulie` | **non raccordé** | mauvaise fiche : la vidéo montre un tirage vertical prise serrée un bras (coulissant + poignée, coude le long du corps), pas une extension à la poulie haute |
+| `1796045890749.mp4` | — (doublon) | écarté | même scène que `1796045851253`, cadrage légèrement différent |
+
+Fichiers livrés : `public/videos/extensions-triceps-halteres-incline.mp4` (+ poster), `public/videos/developpe-couche-decline-prise-serree.mp4` (+ poster), copies identiques dans `release/`, entrées ajoutées à `public/media-index.json` et `release/media-index.json`.
+
+Couverture après raccordement : **194/209** fiches, triceps **15/17**. Restent `extensions-triceps-halteres-plat` (image prête, clip `1796042096774.mp4` non déposé dans le dépôt) et `extensions-triceps-poulie` (image prête, clip à refaire).
 
 ## Images de référence — état au 22/10/2026
 
