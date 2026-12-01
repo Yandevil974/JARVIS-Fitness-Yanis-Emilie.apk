@@ -825,7 +825,10 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-124.txt
           grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-124.txt
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='207' versionName='1.24.0'"
-          check() { echo "::notice::Controle $1 sur l'APK 1.24"; node "scripts/$1" "$APK"; }
+          check() {
+            echo "::notice::Debut du controle $1"
+            node "scripts/$1" "$APK" || { echo "::error::$1 a echoue sur l'APK 1.24"; exit 1; }
+          }
           check verify-dos-apk.mjs
           check verify-current-apk.mjs
           check verify-layout-apk.mjs
