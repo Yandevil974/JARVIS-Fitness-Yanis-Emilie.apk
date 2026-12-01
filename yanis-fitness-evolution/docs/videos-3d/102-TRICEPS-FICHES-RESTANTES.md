@@ -224,7 +224,13 @@ La bibliothèque montrait deux fois le même exercice : le GIF sur la carte, la 
 - `tests/media-unique.test.js` verrouille la règle : le clip **ou** le GIF, jamais les deux, et jamais aucune démonstration.
 
 APK : `https://github.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/releases/download/v1.25.0-videos-uniques-20261201/yanis-fitness-evolution-1.25.0.apk`
-Version **1.25.0 / 208**, 216 Mo, SHA-256 `05207705fd599027e08b43c0a289580ba068a54200966956440c88aa9693dbd6`.
+Version **1.25.0 / 208**, 216 Mo, SHA-256 `9adfe3494f5eb3dc5e44a3ed5b626129cc432f3493fb80e95143580c829ebfa6` (build `aeeb597`).
+
+**Correctif après la première installation** : sur téléphone, plusieurs cartes jouaient leur clip en même temps ; le WebView abandonnait les vidéos au-delà d'une ou deux et la carte retombait sur l'anatomie, alors que le clip existait et se lisait au clic. Désormais :
+
+- une seule carte joue son clip, celle qui est entièrement à l'écran ; les autres affichent le poster du même clip ;
+- un échec de lecture garde ce poster et l'étiquette « Démonstration · avec consigne » : plus d'anatomie ni de GIF à la place d'un clip ;
+- un test navigateur parcourt dix-huit cartes en largeur téléphone et vérifie que chaque fiche filmée montre l'image de son clip, décodée.
 
 Deux pièges rencontrés, à ne pas refaire :
 
