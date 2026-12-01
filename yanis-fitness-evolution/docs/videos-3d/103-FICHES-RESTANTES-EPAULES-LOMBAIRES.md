@@ -12,6 +12,21 @@
 
 Le moyen fessier n'attend plus que les clips : ses 9 fiches sont couvertes par 5 images, documentées dans `98-MOYEN-FESSIER.md`. Rien à regénérer.
 
+## Décision : réutilisation des clips déjà livrés (1.26.0)
+
+Yanis l'a dit et le code le confirme : les deux clips sont déjà dans la bibliothèque de l'APK, sous les fiches voisines. Aucune génération, aucune réutilisation inventée.
+
+| Fiche | Clip réutilisé | Ce que le clip ne montre pas (réserve lue et écrite) |
+| --- | --- | --- |
+| `developpe-halteres-assis-prise-neutre` | `developpe-halteres-assis-neutre-pronation.mp4` | les mains peu lisibles, la prise neutre tenue du début à la fin, le quart d'amplitude en bas, le tempo 3210 |
+| `developpe-militaire-inertie-depuis-les-pins` | `developpe-militaire-debout.mp4` | la barre posée sur les deux sécurités, le contact contrôlé en bas, la pause de deux secondes, le tempo 3210 |
+
+Vérifié image par image avant de raccorder : le clip du développé assis est bien un développé haltères assis, deux haltères courts, paumes qui pivotent en fin de poussée ; le clip du militaire est bien un développé militaire debout, barre en pronation. Dans les deux cas le **contact barre-sécurités** et la **prise neutre tenue** ne sont pas démontrables, d'où la réserve.
+
+Les GIF d'origine (`5d87213f7a64c97e`, `2e64bf2629810e52`) restent sur le disque : ils ne servent plus de démonstration, mais `gif-overrides.js` et les contrôles les exigent encore comme référence du programme.
+
+Couverture après raccordement : **198/209**. Il reste le moyen fessier (9 fiches, 5 images prêtes), la back extension 45 (image prête) et la respiration diaphragmatique.
+
 ## Ce qui bloque deux fiches, et pourquoi je ne force pas
 
 **#22 — Développé militaire, inertie depuis les pins.** C'était déjà le point d'arrêt en 1.16.0 : les essais plaçaient les sécurités trop bas ou ne montraient pas le contact barre-pins. Deux essais de plus ce jour donnent le même résultat : le générateur place la barre **dans les mains de l'athlète, à hauteur du menton**, avec les sécurités libres en dessous. L'image ne démontre donc pas l'exercice, et une vidéo construite dessus répéterait le défaut. Les deux fichiers sont supprimés.

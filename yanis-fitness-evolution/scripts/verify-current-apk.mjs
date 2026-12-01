@@ -48,10 +48,20 @@ for (const [id, src] of required) {
     throw new Error(`Donnée absente du bundle principal : ${id}`);
   for (const url of [v.src, v.poster, exerciseGif(ex) || v.poster].filter(Boolean)) verify(url);
 }
-for (const [id, gif] of [['developpe-halteres-assis-prise-neutre','/media/5d87213f7a64c97e.gif'], ['developpe-militaire-inertie-depuis-les-pins','/media/2e64bf2629810e52.gif']]) {
+// Depuis la 1.26, ces deux fiches d'épaules réutilisent un clip déjà livré.
+// Le GIF d'origine reste sur le disque mais n'est plus la démonstration : la
+// fiche doit donc porter le clip réutilisé, sa consigne lue et sa réserve.
+for (const [id, src, gif] of [
+  ['developpe-halteres-assis-prise-neutre', '/videos/developpe-halteres-assis-neutre-pronation.mp4', '/media/5d87213f7a64c97e.gif'],
+  ['developpe-militaire-inertie-depuis-les-pins', '/videos/developpe-militaire-debout.mp4', '/media/2e64bf2629810e52.gif'],
+]) {
   const ex = EXERCISES.find(exercise => exercise.id === id);
-  if (!ex || ex.gif !== gif || videoFor(ex)) throw new Error(`État non attendu : ${id}`);
-  if (!bundle.includes(gif)) throw new Error(`GIF non référencé dans le bundle : ${id}`);
-  verify(gif);
+  if (!ex || ex.gif !== gif) throw new Error(`GIF d'origine modifié : ${id}`);
+  const v = videoFor(ex);
+  if (!v || v.src !== src || v.status !== 'coached') throw new Error(`Réutilisation absente : ${id}`);
+  if (!v.coaching?.spoken || !v.coaching?.notice) throw new Error(`Consigne ou réserve absente : ${id}`);
+  for (const url of [v.src, v.poster]) verify(url);
+  for (const marker of [id, src]) if (!bundle.includes(marker))
+    throw new Error(`Donnée absente du bundle principal : ${id}`);
 }
 console.log(`${videos.length} MP4/posters et ${gifs.length} GIF vérifiés individuellement par SHA-256 ; épaules 18, 21, 23 et GIF 20, 22 contrôlés dans le bundle actif.`);

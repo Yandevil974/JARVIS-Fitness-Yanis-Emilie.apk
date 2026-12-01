@@ -876,6 +876,68 @@ jobs:
           Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
           EOF
 
+      - name: Verify 1.26 reused clips, media and signature
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          EXPECTED_CERT=168df81abcbcae290a23cced74bbdc10e226f5093fc6a1c419e950125b74af26
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-126.txt
+          grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-126.txt
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='209' versionName='1.26.0'"
+          check() {
+            echo "::notice::Debut du controle $1"
+            if ! node "scripts/$1" "$APK" > /tmp/yfe-check.txt 2>&1; then
+              echo "::error::$1 a echoue sur l'APK 1.26"
+              tail -n 12 /tmp/yfe-check.txt | sed 's/^/::error::detail /'
+              exit 1
+            fi
+            tail -n 1 /tmp/yfe-check.txt
+          }
+          check verify-dos-apk.mjs
+          check verify-current-apk.mjs
+          check verify-layout-apk.mjs
+          check verify-fusion-apk.mjs
+          check verify-storage-apk.mjs
+          check verify-jarvis-conversation-apk.mjs
+          check verify-quadriceps-119-apk.mjs
+          check verify-daily-features-apk.mjs
+          check verify-123-apk.mjs
+          check verify-124-apk.mjs
+          check verify-125-apk.mjs
+          unzip -Z1 "$APK" > /tmp/yfe-apk-files-126.txt
+          for f in assets/public/videos/extensions-triceps-halteres-incline.mp4 \
+                   assets/public/videos/extensions-triceps-halteres-plat.mp4 \
+                   assets/public/videos/developpe-couche-decline-prise-serree.mp4 \
+                   assets/public/videos/extensions-triceps-poulie.mp4 \
+                   assets/public/videos/posters/extensions-triceps-halteres-plat.jpg; do
+            grep -Fxq "$f" /tmp/yfe-apk-files-126.txt || { echo "::error::Media absent de l'APK: $f"; exit 1; }
+          done
+          if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-126.txt; then
+            echo 'Une sauvegarde personnelle ne doit pas être intégrée à cette publication.'; exit 1
+          fi
+          APK_SHA=$(sha256sum "$APK" | cut -d ' ' -f1)
+          cat > /tmp/yfe-delivery-126.md <<EOF
+          ## JARVIS Fitness Evolution 1.26.0 — deux fiches d'épaules filmées
+
+          APK signé du commit $GITHUB_SHA, version **1.26.0 / 209**, identifiant **app.yanis.fitness.evolution**.
+
+          Les deux dernières fiches d'épaules sans vidéo sont couvertes, avec les clips déjà présents dans l'application :
+
+          - **Développé haltères assis, prise neutre** : le clip du développé haltères assis. Réserve : les mains restent peu lisibles, la prise neutre tenue et le quart d'amplitude en bas ne sont pas démontrés.
+          - **Développé militaire, inertie depuis les pins** : le clip du développé militaire debout. Réserve : la barre sur les sécurités, le contact et la pause de deux secondes ne sont jamais montrés. Réglez le rack à hauteur du front et faites-vous assister.
+
+          Aucune nouvelle génération, aucun GIF ressuscité : chaque fiche garde une seule démonstration, son clip, avec consigne écrite, consigne lue et réserve affichée.
+
+          Couverture : **199 fiches sur 209**. Il reste le moyen fessier (9 fiches, images prêtes, clips à tourner) et la respiration diaphragmatique.
+
+          Tests applicatifs et navigateur, contrôle du bundle actif, des médias, de la version et de la signature. SHA-256 APK : $APK_SHA ; certificat : $EXPECTED_CERT. Aucun test ni installation sur téléphone réel.
+
+          Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
+          EOF
+
       - name: Publish 1.25 unique demonstration delivery
         if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.25.0-videos-uniques-') }}
         uses: softprops/action-gh-release@v2
@@ -891,8 +953,23 @@ jobs:
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
           fail_on_unmatched_files: true
 
+      - name: Publish 1.26 reused clips delivery
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: JARVIS Fitness Evolution 1.26.0 — deux fiches d'épaules filmées
+          prerelease: true
+          make_latest: false
+          body_path: /tmp/yfe-delivery-126.md
+          files: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
+          fail_on_unmatched_files: true
+
       - name: Publish GitHub Release with APK
-        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-')))) }}
+        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-')))) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
