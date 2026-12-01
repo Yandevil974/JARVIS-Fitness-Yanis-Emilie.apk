@@ -47,7 +47,7 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
 | --- | --- | --- |
 | Extensions haltères incliné | `tri-11-extensions-halteres-incline-v24.jpg` | `3c1d27cc3dffed1ee5b74faaf24b94de29ce287a427ef1d949fe5a08e06d41d5` |
 | Développé décliné prise serrée | `tri-14-developpe-decline-prise-serree-v23.jpg` | `1c0a590608c3eb0939cb57dce5a955e641bec055cea65a2b7b29b7367cc88844` |
-| Extensions haltères plat | `tri-15-extensions-halteres-plat-v5.jpg` | `f74a288bd16774f59e4797aaea1d62c103d09c20ea7ca26401541d6c0558dc7b` |
+| Extensions haltères plat | `tri-15-extensions-halteres-plat-v8.jpg` | `f4bbb56bd7f2f65e64294679fb9c6777d532f4e8ad54d47780035d167200dc89` |
 | Extensions triceps poulie | `tri-17-extensions-triceps-poulie-v6.jpg` | `3f0d6b9ba9a434531d7afaa294334dd529ea214d7ca30272ce1a706c8dfed2e0` |
 
 ## Défauts constatés sur mes propres essais
@@ -89,14 +89,25 @@ Toutes générées depuis `vague1-biceps-01-curl-ez.jpg` (athlète chromé, casq
    - **Réserve** : la coloration déborde un peu du triceps vers le haut du pectoral, et les baskets sont un peu grandes.
 
 
-## Règle de continuité visuelle
-
-Identique aux lots précédents. Ne jamais écrire « salle claire » ni « sol gris » seul : cette formule fait dériver le générateur vers un studio blanc et un autre athlète. Toujours joindre `vague1-biceps-01-curl-ez.jpg` en image 1, écrire « garde exactement le même athlète / la même salle et la même lumière que la référence » puis décrire le geste seulement.
+3. **Extensions haltères plat** :
+   - v1 à v4 : deux haltères confondus en une seule masse, ou geste de développé.
+   - v5 : banc plat correct, mais les **deux haltères se touchaient presque**, des **tiges filetées dépassaient** des masses, et les **deux jambes étaient fléchies** alors que le clip de référence en montre une fléchie et une tendue.
+   - v6 : profil avec une jambe fléchie et une tendue, mais la **barre matelassée traversait le visage** et les haltères se perdaient dans les montants de la cage.
+   - v7 : barre matelassée courte derrière le crâne, visage dégagé, jambes conformes au clip — mais **un seul haltère visible**, l'autre bras caché derrière le corps.
+   - **v8 retenue** : caméra décalée d'environ vingt degrés, les **deux bras et les deux haltères** sont distincts, poings fermés, masses séparées, barre matelassée courte derrière la tête, une jambe fléchie et une tendue, coloration sur les deux triceps.
+   - **Leçon** : en profil strict, les deux haltères se superposent toujours. Il faut écrire « décale la caméra d'environ vingt degrés » et « le second haltère est décalé en arrière et plus haut, il ne se superpose pas complètement ».
+   - **Réserve** : l'haltère du bras du fond se lit un peu plus petit, et la casquette est très sombre.
 
 Deux ajouts tirés de ce lot :
 
 - **Décrire les mains dans le prompt.** Sans « cinq doigts fins et séparés, aucun doigt ne fusionne avec la charge », le générateur fond la main dans la barre ou l'haltère.
 - **Décrire le matériel.** « Haltère court avec un disque à chaque extrémité, sans longue tige filetée » évite les vis qui traversent les mains.
+
+
+## Règle de continuité visuelle
+
+Identique aux lots précédents. Ne jamais écrire « salle claire » ni « sol gris » seul : cette formule fait dériver le générateur vers un studio blanc et un autre athlète. Toujours joindre `vague1-biceps-01-curl-ez.jpg` en image 1, écrire « garde exactement le même athlète / la même salle et la même lumière que la référence » puis décrire le geste seulement.
+
 
 ## Prompts vidéo à coller
 
@@ -144,20 +155,22 @@ Coloration : triceps seulement, à l'arrière des deux bras entre le coude et l'
 
 ### 3. Extensions triceps haltères plat
 
-Image de référence : `tri-15-extensions-halteres-plat-v5.jpg` (fichier de la fiche, en attente de la retouche décrite plus haut).
+Image de référence : `tri-15-extensions-halteres-plat-v8.jpg`.
 
 ```
-Même athlète, même salle, même cage et même lumière que l'image de référence. Pars de la position de l'image.
+Même athlète, même salle, même banc et même lumière que l'image de référence. Pars exactement de cette position, ne redessine ni le banc, ni la barre matelassée, ni la cage.
 
-Extensions de triceps allongé sur un banc plat, vu de profil légèrement décalé, la tête vers la gauche, une jambe fléchie et l'autre presque tendue, les deux pieds au sol. La barre horizontale de la cage reste fixée derrière les coudes, à hauteur de coude ; les coudes restent devant elle et ne passent jamais derrière.
+Extensions de triceps allongé sur un banc plat, vu de profil légèrement décalé, la tête à gauche, une jambe fléchie et l'autre tendue, les deux pieds au sol.
 
-Chaque main tient son propre haltère court. Les deux haltères restent nettement séparés et ne se touchent jamais.
+La barre matelassée du banc reste courte, fixée derrière et sous les coudes : elle ne bouge pas, elle ne se tient pas, ce n'est pas une charge. Les coudes restent appuyés contre elle et ne passent jamais derrière.
 
-Pliage des coudes en trois secondes pour descendre les deux haltères vers la tête, quart de répétition en bas, puis extension en une seconde sans verrouiller les coudes. Les bras restent verticaux, les coudes ne s'écartent pas.
+Chaque main tient son propre haltère court, les deux haltères restent nettement séparés et ne se touchent jamais.
 
-Vue de profil légèrement décalée, banc entier, les deux haltères distincts, la tête et les deux pieds dans le cadre.
+Plier les coudes en trois secondes pour descendre les deux haltères vers la tête, sans bouger les bras supérieurs, puis tendre en une seconde sans verrouiller les coudes. Les coudes ne s'écartent pas, les épaules ne poussent pas, le dos reste plaqué : ce n'est pas un développé.
 
-Coloration : triceps seulement, à l'arrière des deux bras, en rouge-orange ; rien sur les pectoraux, rien sur le torse. Aucun texte, aucune deuxième personne, aucun doigt en plus.
+Vue de profil légèrement décalé, banc entier, les deux haltères distincts, la tête, les deux jambes et les deux pieds dans le cadre.
+
+Coloration : triceps seulement, à l'arrière des deux bras entre le coude et l'épaule, en rouge-orangé ; rien sur les pectoraux, rien sur le torse, rien sur les fesses. Aucun texte, aucune deuxième personne, aucun doigt en plus.
 ```
 
 ### 4. Extensions triceps poulie
