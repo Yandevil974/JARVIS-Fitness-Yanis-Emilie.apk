@@ -199,6 +199,20 @@ Coloration : triceps du bras qui travaille seulement, en rouge-orangé. Aucun te
 
 Avant ce lot : triceps **13/17**, total **192/209**. Avec les 4 clips : triceps **17/17**, total **196/209**.
 
+## Livraison APK 1.24.0 (commit `a776c5b`)
+
+Le lot est dans un APK signé, publié le 1er décembre 2026 :
+
+- APK : `https://github.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/releases/download/v1.24.0-triceps-20261201/yanis-fitness-evolution-1.24.0.apk` (245 Mo)
+- Version **1.24.0 / 207**, identifiant `app.yanis.fitness.evolution`, certificat `168df81a…af26`.
+- SHA-256 : `9ad5d1ad08c54cd263bac0b6d4aa55c6b9c8bb09c2ffba500a5e0a3dad6f4b60`.
+
+Trois contrôles d'APK antérieurs bloquaient la publication, sans rapport avec le lot, et ont été corrigés dans la même préparation :
+
+- `verify-123-apk.mjs` figeait la version 1.23.0 dans le bundle et comparait une réserve en respectant la casse de la première lettre ;
+- `verify-quadriceps-119-apk.mjs` exigeait encore que les fentes à la barre restent sans vidéo, alors que ce clip est livré depuis ; il vérifie maintenant qu'aucune fiche raccordée ne pointe vers un fichier absent ;
+- le test navigateur `library-video-preview` cherchait une fiche sans vidéo sur le front squat, qui en a une depuis le lot quadriceps ; il utilise le clamshell à l'élastique, toujours sans clip.
+
 ## Réserves à inscrire dans les fiches lors de la réception
 
 - **Extensions haltères incliné** : le banc de l'image est à environ 45 degrés, la fiche demande 30. Consigne à rappeler dans la voix.
