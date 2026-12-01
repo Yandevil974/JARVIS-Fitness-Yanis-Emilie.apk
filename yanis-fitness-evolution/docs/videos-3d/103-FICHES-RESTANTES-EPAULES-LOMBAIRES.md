@@ -27,6 +27,13 @@ Les GIF d'origine (`5d87213f7a64c97e`, `2e64bf2629810e52`) restent sur le disque
 
 Couverture après raccordement : **198/209**. Il reste le moyen fessier (9 fiches, 5 images prêtes), la back extension 45 (image prête) et la respiration diaphragmatique.
 
+## Livraison 1.26.0 (commit `f1c485b`)
+
+APK : `https://github.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/releases/download/v1.26.0-epaules-reutilisees-20261201/yanis-fitness-evolution-1.26.0.apk`
+Version **1.26.0 / 209**, 216 Mo, SHA-256 `0b45ca541b0dd2f62f9fd12d4e153e4d29de8a8ae010e43a3a5264894c3cfc1a`.
+
+Nouveau contrôle `scripts/verify-126-apk.mjs` : les deux fiches doivent porter le clip réutilisé, un statut `coached`, une consigne lue de plus de 200 caractères et une réserve qui nomme ce qui n'est pas démontré (`sécurité` pour le militaire, `prise neutre` pour l'assis). Le compte est verrouillé à 198 fiches filmées et 11 au GIF. `verify-current-apk.mjs` a été retourné : il exigeait que ces deux fiches restent **sans** clip, il exige désormais la réutilisation avec le GIF d'origine conservé sur le disque.
+
 ## Ce qui bloque deux fiches, et pourquoi je ne force pas
 
 **#22 — Développé militaire, inertie depuis les pins.** C'était déjà le point d'arrêt en 1.16.0 : les essais plaçaient les sécurités trop bas ou ne montraient pas le contact barre-pins. Deux essais de plus ce jour donnent le même résultat : le générateur place la barre **dans les mains de l'athlète, à hauteur du menton**, avec les sécurités libres en dessous. L'image ne démontre donc pas l'exercice, et une vidéo construite dessus répéterait le défaut. Les deux fichiers sont supprimés.
