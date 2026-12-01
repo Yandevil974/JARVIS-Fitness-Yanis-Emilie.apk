@@ -65,7 +65,7 @@ jobs:
         run: npm test
 
       - name: Browser tests for training layout and video controls
-        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-'))) }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-'))) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -816,21 +816,21 @@ jobs:
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
           fail_on_unmatched_files: true
 
-      - name: Verify 1.24 triceps videos, charge and signature
-        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.24.0-triceps-') }}
+      - name: Verify 1.25 unique demonstration, clips and signature
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.25.0-videos-uniques-') }}
         shell: bash
         run: |
           set -euo pipefail
           APK=android/app/build/outputs/apk/release/app-release.apk
           BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
           EXPECTED_CERT=168df81abcbcae290a23cced74bbdc10e226f5093fc6a1c419e950125b74af26
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-124.txt
-          grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-124.txt
-          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='207' versionName='1.24.0'"
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-125.txt
+          grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-125.txt
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='208' versionName='1.25.0'"
           check() {
             echo "::notice::Debut du controle $1"
             if ! node "scripts/$1" "$APK" > /tmp/yfe-check.txt 2>&1; then
-              echo "::error::$1 a echoue sur l'APK 1.24"
+              echo "::error::$1 a echoue sur l'APK 1.25"
               tail -n 12 /tmp/yfe-check.txt | sed 's/^/::error::detail /'
               exit 1
             fi
@@ -846,28 +846,28 @@ jobs:
           check verify-daily-features-apk.mjs
           check verify-123-apk.mjs
           check verify-124-apk.mjs
-          unzip -Z1 "$APK" > /tmp/yfe-apk-files-124.txt
+          unzip -Z1 "$APK" > /tmp/yfe-apk-files-125.txt
           for f in assets/public/videos/extensions-triceps-halteres-incline.mp4 \
                    assets/public/videos/extensions-triceps-halteres-plat.mp4 \
                    assets/public/videos/developpe-couche-decline-prise-serree.mp4 \
                    assets/public/videos/extensions-triceps-poulie.mp4 \
                    assets/public/videos/posters/extensions-triceps-halteres-plat.jpg; do
-            grep -Fxq "$f" /tmp/yfe-apk-files-124.txt || { echo "::error::Media absent de l'APK: $f"; exit 1; }
+            grep -Fxq "$f" /tmp/yfe-apk-files-125.txt || { echo "::error::Media absent de l'APK: $f"; exit 1; }
           done
-          if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-124.txt; then
+          if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-125.txt; then
             echo 'Une sauvegarde personnelle ne doit pas être intégrée à cette publication.'; exit 1
           fi
           APK_SHA=$(sha256sum "$APK" | cut -d ' ' -f1)
-          cat > /tmp/yfe-delivery-124.md <<EOF
-          ## JARVIS Fitness Evolution 1.24.0 — vidéos de triceps
+          cat > /tmp/yfe-delivery-125.md <<EOF
+          ## JARVIS Fitness Evolution 1.25.0 — une seule démonstration par fiche
 
-          APK signé du commit $GITHUB_SHA, version **1.24.0 / 207**, identifiant **app.yanis.fitness.evolution**.
+          APK signé du commit $GITHUB_SHA, version **1.25.0 / 208**, identifiant **app.yanis.fitness.evolution**.
 
-          Depuis 1.23 : les quatre fiches triceps qui n'avaient aucune vidéo sont raccordées en accompagné. Le développé couché décliné prise serrée, les extensions haltères sur banc incliné avec appui sous les bras, les extensions haltères sur banc plat et l'extension à la poulie ont désormais leur clip, leur poster, leur consigne écrite et leur consigne lue. Le triceps est complet : **17 fiches sur 17**.
+          Depuis 1.24 : la bibliothèque ne montre plus deux fois le même exercice. La carte affichait le GIF, le clic ouvrait la vidéo ; désormais c'est la vidéo qui sert partout, avec sa consigne écrite et sa consigne lue. 122 GIF devenus doublons ont été retirés, soit 30 Mo de moins dans l'application.
 
-          Chaque clip garde sa réserve écrite et lue : le buste se soulève sur le décliné et sur l'incliné, la descente est rapide sur le banc plat, l'extension poulie travaille un bras à la fois. Le texte et la voix priment sur l'image. Les GIF d'origine et les prescriptions de séries sont conservés.
+          Les GIF sont conservés là où ils restent la seule image : les 13 fiches qui n'ont pas encore de clip, les étirements, la piscine, les échauffements et les protocoles HIIT. Aucune fiche ne perd sa démonstration.
 
-          Correction de données : les développés couchés à la barre étaient déclarés en poids du corps, parce que la règle de matériel cherchait le mot « barre » dans le nom de la fiche. La charge redevient obligatoire, l'unité redevient le kilogramme, et la progression comme le 1RM estimé se réactivent sur le décliné prise serrée, la prise serrée, le développé depuis les pins et le test 1RM.
+          Présentation unifiée : les cartes portent une étiquette unique « Démonstration · avec consigne », et la réserve de chaque clip n'est plus répétée sous la carte. Elle reste dans la fiche ouverte, avec la vidéo et la voix.
 
           Tests applicatifs et navigateur, contrôle du bundle actif, des médias, de la version et de la signature. SHA-256 APK : $APK_SHA ; certificat : $EXPECTED_CERT. Aucun test ni installation sur téléphone réel.
 
@@ -876,23 +876,23 @@ jobs:
           Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
           EOF
 
-      - name: Publish 1.24 triceps delivery
-        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.24.0-triceps-') }}
+      - name: Publish 1.25 unique demonstration delivery
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.25.0-videos-uniques-') }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: JARVIS Fitness Evolution 1.24.0 — vidéos de triceps
+          name: JARVIS Fitness Evolution 1.25.0 — une seule démonstration par fiche
           prerelease: true
           make_latest: false
-          body_path: /tmp/yfe-delivery-124.md
+          body_path: /tmp/yfe-delivery-125.md
           files: |
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
           fail_on_unmatched_files: true
 
       - name: Publish GitHub Release with APK
-        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-')))) }}
+        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-')))) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}

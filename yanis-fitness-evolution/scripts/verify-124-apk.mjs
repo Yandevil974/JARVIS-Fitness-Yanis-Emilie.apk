@@ -88,8 +88,9 @@ for (const name of ["mollets-debout", "extensions-triceps-ez-commune-05-06-09"])
   unzip(`assets/public/videos/${name}.mp4`);
 
 // Version et éléments conservés.
-for (const marker of ["1.24.0", "JARVIS est prêt.", "Terminer en douceur"])
-  if (!bundle.includes(marker)) throw new Error("Élément attendu absent : " + marker);
+for (const marker of [/1\.2[0-9]\.[0-9]/, "JARVIS est prêt.", "Terminer en douceur"])
+  if (!(marker instanceof RegExp ? marker.test(bundle) : bundle.includes(marker)))
+    throw new Error("Élément attendu absent : " + marker);
 
 console.log(
   "APK 1.24 vérifié : quatorze triceps au complet, charge des développés, médias conservés.",
