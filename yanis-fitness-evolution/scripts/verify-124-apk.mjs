@@ -70,8 +70,20 @@ for (const id of [
   if (!ex.equipment.includes("barbell")) throw new Error("Barre absente : " + id);
 }
 
-// Médias conservés des livraisons précédentes.
+// Médias conservés des livraisons précédentes. Le GIF des mollets est partagé
+// avec les fiches sans clip, il reste embarqué ; les GIF propres aux fiches
+// filmées ont été retirés avec leurs doublons.
 for (const gif of ["f1a40f2c8c8502db.gif"]) unzip("assets/public/media/" + gif);
+// Une fiche filmée n'embarque plus son GIF : c'est la règle de la 1.24.
+for (const gone of ["2ec2c2c1b7eb18a5.gif", "4245ee48dd3c17a5.gif"]) {
+  let present = true;
+  try {
+    unzip("assets/public/media/" + gone);
+  } catch {
+    present = false;
+  }
+  if (present) throw new Error("GIF doublon encore embarqué : " + gone);
+}
 for (const name of ["mollets-debout", "extensions-triceps-ez-commune-05-06-09"])
   unzip(`assets/public/videos/${name}.mp4`);
 

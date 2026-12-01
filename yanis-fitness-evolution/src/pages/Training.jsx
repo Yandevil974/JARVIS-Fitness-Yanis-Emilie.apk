@@ -883,10 +883,11 @@ function Library() {
                 onOpen={openExercise}
                 reducedMotion={reducedMotion}
               />
+              {/* La réserve est lue dans la fiche ouverte, avec la vidéo : la
+                  répéter sur la carte doublonnait le texte et alourdissait la
+                  grille. La carte garde un repère court, sans consigne tronquée. */}
               {videoFor(ex)?.avoidSilentPreview && (
-                <p className="library-video-warning">
-                  {videoFor(ex).coaching?.notice || "Consultez les consignes avant de reproduire le mouvement."}
-                </p>
+                <p className="library-video-warning">Consigne à lire dans la fiche</p>
               )}
               <button
                 className={`favorite-button ${p.preferences.favorites.includes(ex.id) ? "active" : ""}`}

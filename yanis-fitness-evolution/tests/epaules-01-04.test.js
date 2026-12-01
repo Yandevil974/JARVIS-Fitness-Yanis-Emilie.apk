@@ -32,7 +32,7 @@ test("épaules #01 à #04 : dépôts intacts, GIF, notices et consignes vocales"
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${video.src}`), hash);
       assert.ok(existsSync(path(`${base}${video.poster}`)));
-      assert.ok(existsSync(path(`${base}${exercise.gif}`)));
+      if (!videoFor(exercise.id)) assert.ok(existsSync(path(`${base}${exercise.gif}`)));
     }
     assert.equal(sha(`public${video.poster}`), sha(`release${video.poster}`));
   }

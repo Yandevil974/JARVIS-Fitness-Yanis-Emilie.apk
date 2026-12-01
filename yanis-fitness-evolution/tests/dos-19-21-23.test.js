@@ -91,7 +91,7 @@ test("dos #19 à #21 et #23 : sources, doublons, copies, GIF, voix et programmat
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${video.src}`), hash);
       assert.ok(existsSync(file(`${base}${video.poster}`)));
-      assert.ok(existsSync(file(`${base}${exercise.gif}`)));
+      if (!videoFor(exercise.id)) assert.ok(existsSync(file(`${base}${exercise.gif}`)));
       if (duplicate)
         assert.equal(sha(`${base}${videoFor(duplicate).src}`), hash);
     }
@@ -102,7 +102,7 @@ test("dos #19 à #21 et #23 : sources, doublons, copies, GIF, voix et programmat
   );
   assert.equal(videoFor(exercise22).status, "coached");
   for (const base of ["public", "release"])
-    assert.ok(existsSync(file(`${base}${exercise22.gif}`)));
+    if (!videoFor(exercise22.id)) assert.ok(existsSync(file(`${base}${exercise22.gif}`)));
   assert.match(
     EXERCISES.find((e) => e.id === "tirage-vertical-lean-away").note,
     /1 1\/4 en bas/,

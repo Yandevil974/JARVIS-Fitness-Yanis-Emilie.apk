@@ -43,7 +43,7 @@ test("abdos : roue et reverse crunch intacts, accompagnés, GIF et prescriptions
     assert.ok(v.coaching.spoken, c.id);
     assert.deepEqual([ex.defaultSets, ex.repScheme, ex.rest], c.prescription, c.id);
     assert.equal(ex.gif, c.gif, c.id);
-    assert.equal(sha("public" + ex.gif), sha("release" + ex.gif), c.id);
+    if (!videoFor(ex.id)) assert.equal(sha("public" + ex.gif), sha("release" + ex.gif), c.id);
   }
   // Ces fiches ont désormais leur propre clip, distinct de la roue et du reverse.
   for (const id of ["gainage-planche", "releves-de-jambes-allonge", "circuit-abdominaux-crunch-releves-gainage"]) {

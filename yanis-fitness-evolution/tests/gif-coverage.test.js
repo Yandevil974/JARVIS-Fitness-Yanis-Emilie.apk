@@ -17,6 +17,7 @@ import {
 } from "../src/data/library.js";
 import { demonstrationFor } from "../src/engine/demo-match.js";
 import { GIF_OVERRIDES } from "../src/data/gif-overrides.js";
+import { videoFor } from "../src/data/exercise-videos.js";
 import { stepGuide } from "../src/data/visuals.js";
 import {
   stepGif,
@@ -47,9 +48,18 @@ function resolutionChrono(step, profil, meta = {}) {
   });
 }
 
-test("musculation : chaque exercice a une démonstration humaine (GIF existant)", () => {
+test("musculation : chaque exercice a une démonstration, vidéo d'abord puis GIF", () => {
   assert.equal(EXERCISES.length, 209);
   for (const ex of EXERCISES) {
+    const video = videoFor(ex);
+    if (video) {
+      // Fiche filmée : le clip est la seule démonstration, son fichier et son
+      // poster doivent exister, et aucun GIF ne doit plus être annoncé.
+      assert.ok(fileOk(video.src), `clip manquant pour « ${ex.name} » : ${video.src}`);
+      if (video.poster) assert.ok(fileOk(video.poster), `poster manquant : ${ex.name}`);
+      continue;
+    }
+    // Fiche sans clip : le GIF humain reste la seule image disponible.
     const d = demonstrationFor(ex);
     assert.ok(d, `aucune démo pour « ${ex.name} »`);
     assert.ok(fileOk(d.path), `fichier manquant pour « ${ex.name} » : ${d.path}`);
@@ -61,6 +71,8 @@ test("03/10 : la bibliothèque n'affiche plus aucune illustration anatomique", (
   // (GIF_OVERRIDES) ; les 74 visuels legacy dessinés ont été remplacés.
   const humains = new Set(Object.values(GIF_OVERRIDES));
   for (const ex of EXERCISES) {
+    // Une fiche filmée n'affiche plus de GIF : sa démonstration est la vidéo.
+    if (videoFor(ex)) continue;
     assert.ok(ex.gif, `exercice sans GIF : ${ex.name}`);
     assert.ok(
       humains.has(ex.gif),

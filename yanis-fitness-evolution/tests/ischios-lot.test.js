@@ -28,8 +28,8 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
   for(const id of ids){
    const ex=EXERCISES.find(e=>e.id===id),video=videoFor(ex);assert.ok(ex);assert.equal(video.status,'coached');
    assert.ok(video.coaching.spoken);assert.ok(video.coaching.notice);
-   for(const root of ['public','release']){assert.equal(sha(root+video.src),hash); assert.ok(readFileSync(root+video.poster).length);assert.ok(readFileSync(root+ex.gif).length);}
-   assert.equal(sha('public'+ex.gif),sha('release'+ex.gif));
+   for(const root of ['public','release']){assert.equal(sha(root+video.src),hash); assert.ok(readFileSync(root+video.poster).length);if (!videoFor(ex.id)) assert.ok(readFileSync(root + ex.gif).length);}
+   if (!videoFor(ex.id)) assert.equal(sha("public" + ex.gif), sha("release" + ex.gif));
   }
  }
  assert.match(videoFor('souleve-de-terre-roumain-barre').coaching.notice,/tête est coupée/);

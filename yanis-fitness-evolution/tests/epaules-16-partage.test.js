@@ -26,7 +26,7 @@ test("épaules #16 réutilise la vidéo #02, avec programme, GIF et voix propres
   assert.equal(hash("../1794028540590.mp4"), expected);
   for (const base of ["public", "release"]) {
     assert.equal(hash(`${base}${v.src}`), expected);
-    assert.ok(existsSync(path(`${base}${e.gif}`)));
+    if (!videoFor(e.id)) assert.ok(existsSync(path(`${base}${e.gif}`)));
     assert.ok(existsSync(path(`${base}${v.poster}`)));
   }
 });

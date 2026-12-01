@@ -17,7 +17,7 @@ test('fessiers : clip unilatéral intact, trois fiches raccordées, réserves é
     for(const root of ['public','release']){
       assert.equal(sha(root+video.src),hash);
       assert.ok(readFileSync(root+video.poster).length);
-      assert.ok(readFileSync(root+ex.gif).length);
+      if (!videoFor(ex.id)) assert.ok(readFileSync(root + ex.gif).length);
     }
   }
   // Le défaut constaté doit rester écrit : la barre n'est pas dans le pli des hanches.

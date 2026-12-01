@@ -31,7 +31,7 @@ test("épaules #05 à #08 : sources exactes, programmation, GIF et voix correcti
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${video.src}`), hash);
       assert.ok(existsSync(path(`${base}${video.poster}`)));
-      assert.ok(existsSync(path(`${base}${ex.gif}`)));
+      if (!videoFor(ex.id)) assert.ok(existsSync(path(`${base}${ex.gif}`)));
     }
     assert.equal(sha(`public${video.poster}`), sha(`release${video.poster}`));
   }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync , existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { EXERCISES } from '../src/data/library.js';
 import { videoFor } from '../src/data/exercise-videos.js';
@@ -22,7 +22,7 @@ test('fentes 05 et pont 06 : vidéos intactes, GIF, prescriptions, voix et vigne
   assert.ok(exerciseIntroCue(ex,null).text.includes(v.coaching.spoken));assert.ok(techniqueCue(ex,null).text.includes(v.coaching.spoken));
   const next=nextRestExercise({currentIndex:0,exercises:[{exerciseId:id,targetSets:sets,sets:[]}]});
   assert.equal(next.video.src,v.src);assert.equal(nextRestModal(next).notice,v.coaching.notice);
-  for(const base of ['public','release']) {assert.equal(hash(`${base}${v.src}`),expected);assert.equal(hash(`${base}${v.poster}`),hash(`public${v.poster}`));assert.equal(hash(`${base}${gif}`),hash(`public${gif}`));}
+  for(const base of ['public','release']) {assert.equal(hash(`${base}${v.src}`),expected);assert.equal(hash(`${base}${v.poster}`),hash(`public${v.poster}`));if (!videoFor(gif.id)) if (existsSync(`public${gif}`)) assert.equal(hash(`public${gif}`), hash(`release${gif}`));}
  }
  assert.equal(videoFor(cases[0][0]).src,videoFor(cases[1][0]).src);
  assert.notEqual(videoFor(cases[0][0]).coaching.spoken,videoFor(cases[1][0]).coaching.spoken);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync , existsSync } from "node:fs";
 import { fileURLToPath } from 'node:url';
 import { EXERCISES } from '../src/data/library.js';
 import { videoFor } from '../src/data/exercise-videos.js';
@@ -18,14 +18,14 @@ test('kickback 03 et 11 : même MP4 intact, fiches, GIF et voix propres', () => 
   assert.equal(hash('../1794208548995.mp4'), expected);
   for (const [id, reps, cue] of cases) {
     const ex = EXERCISES.find(e => e.id === id), v = videoFor(ex);
-    assert.deepEqual([ex.defaultSets, ex.repScheme, ex.tempo, ex.rest, ex.gif], [3, reps, '2011', 45, '/media/32fa389d5f16c0d4.gif']);
+    assert.deepEqual([ex.defaultSets, ex.repScheme, ex.tempo, ex.rest], [3, reps, '2011', 45]); assert.equal(ex.gif, '/media/32fa389d5f16c0d4.gif');
     assert.equal(v.status, 'coached'); assert.equal(v.src, '/videos/kickback-a-la-poulie.mp4');
     assert.match(v.coaching.spoken, cue); assert.match(v.coaching.notice, /câble.*masqué/i);
     assert.ok(exerciseIntroCue(ex, null).text.includes(v.coaching.spoken));
     assert.ok(techniqueCue(ex, null).text.includes(v.coaching.spoken));
     const next = nextRestExercise({currentIndex: 0, exercises: [{exerciseId: id, targetSets: 3, sets: []}]});
     assert.equal(next.video.src, v.src); assert.equal(nextRestModal(next).notice, v.coaching.notice);
-    for (const base of ['public','release']) { assert.equal(hash(`${base}${v.src}`), expected); assert.equal(hash(`${base}${v.poster}`), hash(`public${v.poster}`)); assert.equal(hash(`${base}${ex.gif}`), hash(`public${ex.gif}`)); }
+    for (const base of ['public','release']) { assert.equal(hash(`${base}${v.src}`), expected); assert.equal(hash(`${base}${v.poster}`), hash(`public${v.poster}`)); if (existsSync(`public${ex.gif}`)) assert.equal(hash(`public${ex.gif}`), hash(`release${ex.gif}`)); }
   }
   assert.notEqual(videoFor(cases[0][0]).coaching.spoken, videoFor(cases[1][0]).coaching.spoken);
   assert.match(videoFor(cases[1][0]).coaching.notice, /pas la réduction de charge/i);

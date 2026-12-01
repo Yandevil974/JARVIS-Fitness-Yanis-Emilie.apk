@@ -17,5 +17,5 @@ test("split squat poulie : clip provisoire, cadrage signalé et GIF conservé", 
  assert.equal(sha("../1794470188300.mp4"),expected);
  assert.equal(sha("public"+v.src),expected); assert.equal(sha("release"+v.src),expected);
  assert.equal(sha("public"+v.poster),sha("release"+v.poster));
- assert.equal(sha("public"+ex.gif),sha("release"+ex.gif));
+ if (!videoFor(ex.id)) assert.equal(sha("public" + ex.gif), sha("release" + ex.gif));
 });

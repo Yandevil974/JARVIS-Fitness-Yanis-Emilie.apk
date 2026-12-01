@@ -108,7 +108,7 @@ test("dos #05 et #09 à #13 : sources, consignes, programmation et GIF", () => {
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${v.src}`), hash);
       assert.ok(existsSync(file(`${base}${v.poster}`)));
-      assert.ok(existsSync(file(`${base}${e.gif}`)));
+      if (!videoFor(e.id)) assert.ok(existsSync(file(`${base}${e.gif}`)));
     }
     assert.equal(sha(`public${v.poster}`), sha(`release${v.poster}`));
   }

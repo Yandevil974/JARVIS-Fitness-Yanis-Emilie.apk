@@ -7,6 +7,7 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
+import { exerciseGif } from "../src/data/media.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const apk = process.argv[2] && resolve(process.argv[2]);
@@ -26,7 +27,7 @@ for (const [index, exercise] of dos.entries()) {
   // La visionneuse du bundle compilé doit contenir l'association utilisable.
   if (!bundle.includes(exercise.id) || !bundle.includes(video.src))
     throw new Error(`Association vidéo absente du code APK : ${exercise.id}`);
-  for (const url of [video.src, video.poster, exercise.gif]) {
+  for (const url of [video.src, video.poster, exerciseGif(exercise) || video.poster].filter(Boolean)) {
     if (typeof url !== "string" || !url.startsWith("/")) throw new Error(`Chemin invalide pour ${exercise.id}`);
     const entry = `assets/public${url}`;
     if (!entries.has(entry)) throw new Error(`Fichier absent de l'APK : ${entry}`);
@@ -34,6 +35,6 @@ for (const [index, exercise] of dos.entries()) {
     const actual = sha(unzip("-p", apk, entry));
     if (actual !== expected) throw new Error(`Hash différent dans l'APK : ${entry}`);
   }
-  console.log(`Dos #${String(index + 1).padStart(2, "0")} ${exercise.id} : MP4, poster, GIF, association et hashes OK`);
+  console.log(`Dos #${String(index + 1).padStart(2, "0")} ${exercise.id} : MP4, poster, démonstration, association et hashes OK`);
 }
-console.log("25/25 vidéos dos et leurs posters et GIF correspondent à la branche.");
+console.log("25/25 vidéos dos, leurs posters et leur démonstration unique correspondent à la branche.");

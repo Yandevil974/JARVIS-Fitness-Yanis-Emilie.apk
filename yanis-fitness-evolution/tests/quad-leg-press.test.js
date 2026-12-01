@@ -13,6 +13,6 @@ test("leg press bilatéral : clip provisoire, correction et GIF conservé",()=>{
  assert.equal(v.src,"/videos/leg-press.mp4");
  const expected="df46c05019813a0c841335aafd9f75e34dbd18c1e1e87a1bdd72834d4e9f3839";
  assert.equal(sha("../1794474946777.mp4"),expected);assert.equal(sha("public"+v.src),expected);assert.equal(sha("release"+v.src),expected);
- assert.equal(sha("public"+v.poster),sha("release"+v.poster));assert.equal(sha("public"+ex.gif),sha("release"+ex.gif));
+ assert.equal(sha("public"+v.poster),sha("release"+v.poster));if (!videoFor(ex.id)) assert.equal(sha("public" + ex.gif), sha("release" + ex.gif));
  assert.equal(videoFor("presse-a-cuisses-pieds-hauts").status,"coached");
 });

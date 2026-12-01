@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync , existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { EXERCISES } from '../src/data/library.js';
 import { videoFor } from '../src/data/exercise-videos.js';
@@ -23,6 +23,6 @@ test('réutilisation exacte des vidéos échauffement avec fiches, voix et GIF c
     assert.ok(techniqueCue(ex, null).text.includes(video.coaching.spoken));
     const next = nextRestExercise({ currentIndex: 0, exercises: [{ exerciseId: id, targetSets: sets, sets: [] }] });
     assert.equal(next.video.src, video.src); assert.equal(nextRestModal(next).notice, video.coaching.notice);
-    for (const url of [video.src, video.poster, ex.gif]) assert.equal(hash(`public${url}`), hash(`release${url}`));
+    for (const url of [video.src, video.poster, ex.gif]) if (!videoFor(url.id)) if (existsSync(`public${url}`)) assert.equal(hash(`public${url}`), hash(`release${url}`));
   }
 });

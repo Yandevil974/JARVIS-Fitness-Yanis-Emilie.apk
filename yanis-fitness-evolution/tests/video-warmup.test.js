@@ -219,7 +219,7 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -228,7 +228,7 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
@@ -312,7 +312,7 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -321,7 +321,7 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
@@ -383,7 +383,7 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -392,7 +392,7 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
@@ -410,8 +410,10 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
   assert.ok(releaseAssetExists(incline.poster));
   assert.match(incline.coaching.spoken, /quarante-cinq degrés/i);
   assert.match(incline.coaching.notice, /buste se soulève/i);
-  assert.ok(publicAssetExists("/media/2ec2c2c1b7eb18a5.gif"));
-  assert.ok(releaseAssetExists("/media/2ec2c2c1b7eb18a5.gif"));
+  // Le GIF de cette fiche a été retiré : la démonstration est désormais le clip,
+  // avec sa consigne écrite et lue.
+  assert.equal(publicAssetExists("/media/2ec2c2c1b7eb18a5.gif"), false);
+  assert.equal(videoFor("extensions-triceps-halteres-incline").status, "coached");
 });
 
 test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () => {
@@ -506,7 +508,7 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -515,7 +517,7 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
@@ -586,7 +588,7 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -595,7 +597,7 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
@@ -666,7 +668,7 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
     assert.equal(videoFor(item.id), video, item.id);
     assert.ok(publicAssetExists(video.src), `vidéo absente : ${item.id}`);
     assert.ok(publicAssetExists(video.poster), `poster absent : ${item.id}`);
-    assert.ok(publicAssetExists(item.gif), `GIF public absent : ${item.id}`);
+    assert.equal(publicAssetExists(item.gif), !videoFor(item.id), `GIF public : ${item.id}`);
     assert.ok(
       releaseAssetExists(video.src),
       `vidéo release absente : ${item.id}`,
@@ -675,7 +677,7 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       releaseAssetExists(video.poster),
       `poster release absent : ${item.id}`,
     );
-    assert.ok(releaseAssetExists(item.gif), `GIF release absent : ${item.id}`);
+    assert.equal(releaseAssetExists(item.gif), !videoFor(item.id), `GIF release : ${item.id}`);
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);

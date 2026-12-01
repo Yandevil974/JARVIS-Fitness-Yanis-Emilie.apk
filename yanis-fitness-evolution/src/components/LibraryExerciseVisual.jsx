@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { assetSrc } from "../engine/utils.js";
 import { videoFor } from "../data/exercise-videos.js";
+import { exerciseGif, gifThumb } from "../data/media.js";
 import { Icon } from "./ui.jsx";
 
 // Une seule fiche conserve sa vidéo en mémoire tant qu'elle est à l'écran.
-// Les autres conservent le poster ; le GIF et sa miniature ne sont jamais supprimés.
+// Les autres conservent le poster. Le GIF ne sert plus que de repli pour les
+// fiches sans clip : la carte et la fiche ouverte montrent la même source.
 export default function LibraryExerciseVisual({ exercise, onOpen, reducedMotion }) {
   const video = videoFor(exercise);
   const ref = useRef(null);
@@ -50,9 +52,15 @@ export default function LibraryExerciseVisual({ exercise, onOpen, reducedMotion 
     };
   }, [hasVideo, visible, reducedMotion, video?.src]);
 
-  const fallback = exercise.gif
-    ? assetSrc(exercise.gif.replace("/media/", "/thumbs/").replace(/\.gif$/, ".webp"))
-    : assetSrc(`/human/${["dos", "fes", "isc", "moy", "tri", "lom", "epP"].includes(exercise.muscle) ? "back" : "front"}-card.webp`);
+  // Un GIF animé ne doit pas tourner dans une carte : avec un mouvement réduit
+  // ou en repli, on affiche sa première image. Une fiche sans clip garde son GIF.
+  const gif = exerciseGif(exercise);
+  const animatedGif = gif && !reducedMotion ? gif : null;
+  const fallback = assetSrc(
+    gif
+      ? gifThumb(gif)
+      : `/human/${["dos", "fes", "isc", "moy", "tri", "lom", "epP"].includes(exercise.muscle) ? "back" : "front"}-card.webp`,
+  );
 
   return (
     <button
@@ -78,15 +86,15 @@ export default function LibraryExerciseVisual({ exercise, onOpen, reducedMotion 
         />
       ) : (
         <img
-          className={exercise.gif ? undefined : "library-anatomy-preview"}
+          className={gif ? undefined : "library-anatomy-preview"}
           loading="lazy"
           src={fallback}
           alt=""
           onError={(event) => {
             const image = event.currentTarget;
-            if (!image.dataset.fallback && exercise.gif && !reducedMotion) {
+            if (!image.dataset.fallback && animatedGif) {
               image.dataset.fallback = "gif";
-              image.src = assetSrc(exercise.gif);
+              image.src = assetSrc(animatedGif);
             } else if (image.dataset.fallback !== "anatomy") {
               image.dataset.fallback = "anatomy";
               image.src = assetSrc(`/human/${["dos", "fes", "isc", "moy", "tri", "lom", "epP"].includes(exercise.muscle) ? "back" : "front"}-card.webp`);
@@ -96,7 +104,7 @@ export default function LibraryExerciseVisual({ exercise, onOpen, reducedMotion 
       )}
       <span className="play-circle"><Icon name="Play" size={16} /></span>
       <span className="visual-label">
-        {hasVideo ? (video.status === "coached" ? "VIDÉO IA · CONSIGNES" : "VIDÉO 3D") : exercise.gif ? "GUIDE HUMAIN" : "ANATOMIE RÉALISTE"}
+        {hasVideo ? "DÉMONSTRATION · AVEC CONSIGNE" : gif ? "GUIDE HUMAIN · SANS CLIP" : "ANATOMIE RÉALISTE"}
       </span>
     </button>
   );

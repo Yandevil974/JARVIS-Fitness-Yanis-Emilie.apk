@@ -7,7 +7,9 @@ import { videoFor } from '../src/data/exercise-videos.js';
 test('chaque fiche de la bibliothèque dispose du média de repli et des vidéos raccordées', () => {
  for (const ex of EXERCISES) {
   if (ex.gif) {
-   assert.ok(existsSync(`public${ex.gif}`), `${ex.id}: GIF manquant`);
+   // Le GIF n'est présent que s'il n'y a pas de clip : sauf s'il est partagé
+   // avec un protocole (HIIT, échauffement) qui continue de l'afficher.
+   if (!videoFor(ex.id)) assert.ok(existsSync(`public${ex.gif}`), `${ex.id}: GIF`);
    const thumb=ex.gif.replace('/media/','/thumbs/').replace(/\.gif$/,'.webp');
    assert.ok(existsSync(`public${thumb}`), `${ex.id}: miniature de repli manquante`);
   }

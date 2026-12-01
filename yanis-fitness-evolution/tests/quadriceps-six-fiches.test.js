@@ -35,7 +35,7 @@ test('quadriceps : six clips raccordés, réserves écrites, GIF et prescription
     for(const root of ['public','release']){
       assert.equal(sha(root+video.src),hash,id+root);
       assert.ok(readFileSync(root+video.poster).length,root+video.poster);
-      assert.ok(readFileSync(root+ex.gif).length,`${root}${ex.gif}`);
+      if (!videoFor(ex.id)) assert.ok(readFileSync(root + ex.gif).length);
     }
   }
   // Les six fiches du lot ont maintenant une vidéo : plus aucune sans clip.

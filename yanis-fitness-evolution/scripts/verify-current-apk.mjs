@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXERCISES } from '../src/data/library.js';
 import { videoFor } from '../src/data/exercise-videos.js';
+import { exerciseGif } from '../src/data/media.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 if (!process.argv[2]) throw new Error('Chemin APK requis');
@@ -45,7 +46,7 @@ for (const [id, src] of required) {
     throw new Error(`Association ou voix incorrecte : ${id}`);
   for (const marker of [id, src]) if (!bundle.includes(marker))
     throw new Error(`Donnée absente du bundle principal : ${id}`);
-  for (const url of [v.src, v.poster, ex.gif]) verify(url);
+  for (const url of [v.src, v.poster, exerciseGif(ex) || v.poster].filter(Boolean)) verify(url);
 }
 for (const [id, gif] of [['developpe-halteres-assis-prise-neutre','/media/5d87213f7a64c97e.gif'], ['developpe-militaire-inertie-depuis-les-pins','/media/2e64bf2629810e52.gif']]) {
   const ex = EXERCISES.find(exercise => exercise.id === id);

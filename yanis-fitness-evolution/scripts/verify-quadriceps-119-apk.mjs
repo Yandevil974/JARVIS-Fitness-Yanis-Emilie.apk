@@ -27,9 +27,9 @@ const cases=[
 for(const [id,name,expected] of cases){
  const ex=EXERCISES.find(e=>e.id===id), video=videoFor(ex);
  if(!ex || video?.src!==`/videos/${name}.mp4` || video.status!=='coached' || !video.coaching?.spoken || !video.coaching?.notice) throw new Error(`Association, statut ou coaching incorrects : ${id}`);
- for(const marker of [id,video.src,ex.gif]) if(!bundle.includes(marker)) throw new Error(`Donnée absente du bundle actif : ${marker}`);
+ for(const marker of [id,video.src].concat(ex.gif?[ex.gif]:[])) if(!bundle.includes(marker)) throw new Error(`Donnée absente du bundle actif : ${marker}`);
  if(hash(unzip(`assets/public${video.src}`))!==expected || hash(readFileSync(`public${video.src}`))!==expected) throw new Error(`Vidéo différente de la source : ${id}`);
- for(const path of [video.poster,ex.gif]) if(hash(unzip(`assets/public${path}`))!==hash(readFileSync(`public${path}`))) throw new Error(`Poster ou GIF différent : ${id}`);
+ for(const path of [video.poster]) if(hash(unzip(`assets/public${path}`))!==hash(readFileSync(`public${path}`))) throw new Error(`Poster ou GIF différent : ${id}`);
 }
 // Règle durable, à la place de l'ancienne interdiction propre aux fentes barre
 // (ce clip a été livré depuis) : aucune fiche ne pointe vers un fichier absent.

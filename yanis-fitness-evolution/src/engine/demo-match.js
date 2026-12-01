@@ -8,6 +8,7 @@
 // wood-chop→crunch poulie, ab wheel→jackknife) sont désormais animées par le
 // moteur de mouvement humain (human-motion.js) avec le bon geste.
 import { EXERCISES } from "../data/library.js";
+import { EXERCISE_VIDEOS } from "../data/exercise-videos.js";
 import { norm } from "./utils.js";
 export const EXPLICIT_MATCHES = {
   "pont-fessier-au-sol-activation": "Glute bridge pieds sur banc",
@@ -151,8 +152,12 @@ function familyMatch(exercise) {
 }
 const byName = new Map(EXERCISES.map((e) => [e.name, e]));
 const demoCache = new Map();
+// Le GIF d'une fiche n'est gardé que s'il n'y a pas de clip : la vidéo est la
+// seule démonstration, et les fichiers GIF des fiches filmées ont été retirés.
+const FILMED = new Set(Object.keys(EXERCISE_VIDEOS || {}));
 for (const exercise of EXERCISES) {
-  if (exercise.gif) {
+  const filmed = FILMED.has(exercise.id);
+  if (exercise.gif && !filmed) {
     demoCache.set(exercise.id, {
       path: exercise.gif,
       name: exercise.name,
@@ -162,7 +167,9 @@ for (const exercise of EXERCISES) {
   }
   const targetName = EXPLICIT_MATCHES[exercise.id];
   const target = targetName ? byName.get(targetName) : null;
-  if (target?.gif) {
+  // La cible d'une association explicite peut avoir reçu un clip depuis : son
+  // GIF a alors été retiré, et il ne doit pas resservir de repli.
+  if (target?.gif && !FILMED.has(target.id)) {
     demoCache.set(exercise.id, {
       path: target.gif,
       name: target.name,
@@ -171,7 +178,8 @@ for (const exercise of EXERCISES) {
     continue;
   }
   const family = familyMatch(exercise);
-  if (family?.gif)
+  // Une fiche filmée n'a plus de GIF : son repli est sa vidéo, jamais une autre animation.
+  if (family?.gif && !FILMED.has(family.id))
     demoCache.set(exercise.id, {
       path: family.gif,
       name: family.name,

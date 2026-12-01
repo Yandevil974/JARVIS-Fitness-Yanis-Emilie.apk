@@ -52,7 +52,7 @@ test("dos #01 à #04 : sources, copies, GIF et consignes accompagnées", () => {
     for (const base of ["public", "release"]) {
       assert.equal(sha256(`${base}${v.src}`), expected);
       assert.ok(existsSync(file(`${base}${v.poster}`)));
-      assert.ok(existsSync(file(`${base}${exercise.gif}`)));
+      if (!videoFor(exercise.id)) assert.ok(existsSync(file(`${base}${exercise.gif}`)));
     }
     assert.equal(sha256(`public${v.poster}`), sha256(`release${v.poster}`));
   }

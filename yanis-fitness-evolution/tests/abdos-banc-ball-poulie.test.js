@@ -29,7 +29,7 @@ test("abdos : banc incliné, swiss ball, jackknife et wood chop intacts, accompa
     assert.equal(ex.repScheme, c.prescription[1], c.id);
     if (c.prescription[2] !== null) assert.equal(ex.rest, c.prescription[2], c.id);
     assert.equal(ex.gif, c.gif, c.id);
-    assert.equal(sha("public" + ex.gif), sha("release" + ex.gif), c.id);
+    if (!videoFor(ex.id)) assert.equal(sha("public" + ex.gif), sha("release" + ex.gif), c.id);
   }
   // Le wood chop de la vidéo n'est pas une poulie haute classique : ne pas partager
   // son clip avec d'autres tirages. Les autres abdos ont leur propre clip.

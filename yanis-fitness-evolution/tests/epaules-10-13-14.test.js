@@ -29,7 +29,7 @@ test("épaules #10, #13 et #14 : sources déposées, copies, GIF, programme et c
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${v.src}`), hash);
       assert.ok(existsSync(path(`${base}${v.poster}`)));
-      assert.ok(existsSync(path(`${base}${e.gif}`)));
+      if (!videoFor(e.id)) assert.ok(existsSync(path(`${base}${e.gif}`)));
     }
     assert.equal(sha(`public${v.poster}`), sha(`release${v.poster}`));
   }

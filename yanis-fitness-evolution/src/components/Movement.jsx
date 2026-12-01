@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { assetSrc, norm } from "../engine/utils.js";
 import { demonstrationFor, DEMO_LABELS } from "../engine/demo-match.js";
 import { coachingFor, videoFor, VIDEO_LABEL } from "../data/exercise-videos.js";
+import { exerciseGif } from "../data/media.js";
 import { motionFor } from "../engine/human-motion.js";
 import { POOL_GUIDES } from "../data/library.js";
 import { useApp } from "../store/AppContext.jsx";
@@ -58,14 +59,18 @@ export default function Movement({
   live = null,
   belowVisual = null,
 }) {
-  const media = demonstration(exercise, movementName),
+  const candidate = demonstration(exercise, movementName),
     image = useRef();
   // Vidéo prioritaire si elle est validée ou accompagnée de sa consigne.
-  const candidateVideo = exercise ? videoFor(exercise) : null,
-    // Dans les miniatures sans texte, montrer le GIF si la trajectoire de la
-    // vidéo est erronée ; la fiche complète conserve la vidéo et sa notice.
-    video = small && candidateVideo?.avoidSilentPreview && media ? null : candidateVideo,
-    coaching = exercise ? coachingFor(exercise) : null;
+  // La vidéo est la seule source : plus de second média qui doublonne la
+  // démonstration (le GIF ne revient que pour les fiches sans clip, par le
+  // repli `media` ci-dessous).
+  const video = exercise ? videoFor(exercise) : null,
+    coaching = exercise ? coachingFor(exercise) : null,
+    // GIF conservé uniquement si la fiche n'a aucun clip, et seulement pour les
+    // étapes sans fiche d'exercice (échauffement, récupération, protocole).
+    gif = exercise ? exerciseGif(exercise) : null,
+    media = video || (exercise && !gif) ? null : candidate;
   const videoRef = useRef(null);
   const { p, setModal } = useApp();
   const reduced =
@@ -266,7 +271,7 @@ export default function Movement({
           <span>
             {video
               ? video.status === "coached"
-                ? "Vidéo IA · consigne de prise prioritaire"
+                ? "Démonstration · consigne prioritaire"
                 : VIDEO_LABEL
               : media
                 ? DEMO_LABELS[media.level] || DEMO_LABELS.variante

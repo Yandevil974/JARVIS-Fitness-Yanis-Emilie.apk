@@ -154,8 +154,10 @@ jobs:
             echo "ECHEC : des medias de l'application sont absents de l'APK."
             exit 1
           fi
-          # Contrôle nominatif des animations déjà témoins du lot 1 musculation.
-          unzip -l "$APK" | grep -E "acbab53a64c18aab|d36d738b07fe1305|6baa655d39de069e" || exit 1
+          # Contrôle nominatif des animations encore livrées : celles des fiches
+          # sans clip et celles partagées avec les protocoles. Les GIF propres aux
+          # fiches filmées ont été retirés avec la 1.24, remplacés par leur clip.
+          unzip -l "$APK" | grep -E "4d80713eb3e1fc0b|491a14439fa13d26|666443484c7f0861" || exit 1
           # Les GIFs Étirement et les deux GIFs d'échauffement approuvés doivent être dans l'APK.
           for witness in 55d7d6060a20be1b 22f0bfbf80a63b77 1eae9eb2d9e5bfea d53f6f22d159b4ee 279bb96defb9a0c8; do
             unzip -l "$APK" | grep -q "$witness.gif" || { echo "GIF témoin absent de l'APK: $witness.gif"; exit 1; }

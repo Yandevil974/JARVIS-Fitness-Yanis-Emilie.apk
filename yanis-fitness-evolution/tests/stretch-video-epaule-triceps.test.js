@@ -1,4 +1,5 @@
 import test from "node:test";
+import { videoFor } from "../src/data/exercise-videos.js";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -16,7 +17,7 @@ test("les deux étirements sont raccordés, accompagnés et les sources et GIF c
   assert.match(v.coaching.notice, /deux côtés/); assert.match(v.coaching.spoken, /deux côtés/);
   for (const profile of ["elite", "emilie"]) assert.equal(stretchImage(ex, profile), c.gif);
   for (const file of [c.source, "public" + c.src, "release" + c.src]) assert.equal(sha(file), c.hash);
-  assert.equal(sha("public" + v.poster), sha("release" + v.poster)); assert.equal(sha("public" + c.gif), sha("release" + c.gif));
+  assert.equal(sha("public" + v.poster), sha("release" + v.poster)); if (!videoFor(c.id)) assert.equal(sha("public" + c.gif), sha("release" + c.gif));
  }
  assert.notEqual(stepVideoFor(cases[0].name).src, stepVideoFor(cases[1].name).src);
  assert.equal(stepVideoFor("Bras tendu devant, main tirée"), null);
