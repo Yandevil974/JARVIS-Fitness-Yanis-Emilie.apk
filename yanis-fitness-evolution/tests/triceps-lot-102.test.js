@@ -43,7 +43,7 @@ test("un vrai exercice au poids du corps reste sans charge", () => {
   }
 });
 
-test("les trois clips du lot triceps 102 sont raccordés et accompagnés", () => {
+test("les quatre clips du lot triceps 102 sont raccordés et accompagnés", () => {
   for (const id of [
     "extensions-triceps-halteres-incline",
     "developpe-couche-decline-prise-serree",
@@ -55,6 +55,9 @@ test("les trois clips du lot triceps 102 sont raccordés et accompagnés", () =>
     assert.ok(v.coaching?.spoken?.length > 200, `${id} doit avoir une consigne lue`);
     assert.ok(v.coaching?.notice, `${id} doit garder sa réserve`);
   }
-  // Le clip du banc plat n'est pas encore déposé : la fiche garde son GIF.
-  assert.equal(videoFor("extensions-triceps-halteres-plat"), null);
+  // Le clip du banc plat est arrivé le 22/10/2026 (1796042096774.mp4).
+  const plat = videoFor("extensions-triceps-halteres-plat");
+  assert.ok(plat, "le banc plat doit avoir sa vidéo");
+  assert.equal(plat.status, "coached");
+  assert.ok(plat.coaching?.spoken?.length > 200);
 });

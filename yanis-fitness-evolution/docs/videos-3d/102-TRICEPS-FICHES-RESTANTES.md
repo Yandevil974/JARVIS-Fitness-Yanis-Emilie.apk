@@ -23,6 +23,7 @@ Quatre clips Pixverse de 5 s, 640 px, filigrane `PixVerse.ai` comme les clips d�
 | `1796048688148.mp4` | `developpe-couche-decline-prise-serree` | `coached` | vue de trois-quarts qui adoucit la pente du banc |
 | `1796045851253.mp4` | `extensions-triceps-poulie` | `coached` | un bras à la fois, buste qui pivote légèrement, coude qui s'écarte du corps, animation d'interface en haut à droite |
 | `1796045890749.mp4` | — (doublon) | écarté | même scène que `1796045851253`, cadrage légèrement différent |
+| `1796042096774.mp4` | `extensions-triceps-halteres-plat` | `coached` | descente rapide et pause marquée en bas, barre matelassée lue un peu haute derrière le crâne, filigrane PixVerse |
 
 **Correction d'analyse** : j'avais d'abord lu le clip poulie comme un tirage vertical. En regardant image par image, le coude reste près du corps et l'avant-bras tend vers l'avant : c'est bien une extension triceps à la poulie haute, à un bras. Le clip est donc raccordé.
 
@@ -34,10 +35,13 @@ Quatre clips Pixverse de 5 s, 640 px, filigrane `PixVerse.ai` comme les clips d�
 | `B-poulie-doublon.jpg` | clip poulie `1796045890749` |
 | `C-developpe-decline-prise-serree.jpg` | clip décliné `1796048688148` |
 | `D-extensions-incline.jpg` | clip incliné `1796105238841` |
+| `E-extensions-halteres-plat.jpg` | clip banc plat `1796042096774` |
 
 Fichiers livrés : `public/videos/extensions-triceps-halteres-incline.mp4`, `public/videos/developpe-couche-decline-prise-serree.mp4`, `public/videos/extensions-triceps-poulie.mp4` (+ posters), copies identiques dans `release/`, entrées ajoutées à `public/media-index.json` et `release/media-index.json`.
 
-Couverture après raccordement : **195/209** fiches, triceps **16/17**. Reste `extensions-triceps-halteres-plat` : image prête, clip `1796042096774.mp4` non présent dans le dépôt.
+Couverture après raccordement : **196/209** fiches, **triceps 17/17**. Le lot triceps est complet côté vidéos : les quatre fiches sans vidéo sont désormais `coached`.
+
+Le clip `1796042096774.mp4` (banc plat) est arrivé après coup, dans le commit `b90668d` : il a été transcodé en `public/videos/extensions-triceps-halteres-plat.mp4` avec son poster, copié dans `release/`, et raccordé avec consigne lue et réserve.
 
 ## Images de référence — état au 22/10/2026
 

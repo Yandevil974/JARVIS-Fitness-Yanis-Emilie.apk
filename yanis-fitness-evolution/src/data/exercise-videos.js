@@ -1552,6 +1552,20 @@ export const EXERCISE_VIDEOS = {
   // Lot triceps 102 — quatre clips Pixverse déposés par Yanis (5 s, 640 px,
   // filigrane PixVerse.ai comme les clips déjà acceptés). Statut `coached` :
   // défauts connus listés dans `notice`, consigne audio obligatoire.
+  "extensions-triceps-halteres-plat": {
+    src: "/videos/extensions-triceps-halteres-plat.mp4",
+    poster: "/videos/posters/extensions-triceps-halteres-plat.jpg",
+    label: "Vidéo IA · Extensions triceps haltères, banc plat",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Barre matelassée derrière les coudes, seuls les avant-bras bougent.",
+      handCue: "Un haltère court dans chaque main, prise neutre, les deux haltères séparés de part et d'autre de la tête.",
+      movementCue: "Les coudes restent appuyés contre la barre matelassée du banc et ne passent jamais derrière : pliez en trois secondes pour descendre les haltères vers la tête, quart de répétition en bas, puis tendez en une seconde.",
+      notice: "La vidéo descend vite et marque une pause en bas ; la barre matelassée reste en arrière du crâne. Suivez l'audio et le tempo 3210 de cette fiche.",
+      spoken: "Extensions de triceps avec deux haltères, allongé sur un banc plat. Le dos, la tête et les fesses restent plaqués sur le rembourrage. Une jambe est fléchie, l'autre tendue, les deux pieds au sol. Placez les deux coudes légèrement en appui contre la barre matelassée du banc, juste derrière eux : ce n'est pas une charge, vous ne la tenez pas, et les coudes ne passent jamais derrière elle. Un haltère court dans chaque main, prise neutre, les deux haltères séparés de part et d'autre de la tête. Pliez seulement les coudes en trois secondes pour descendre les haltères vers la tête, sans écarter les bras ni décoller le dos, marquez un quart de répétition en bas, puis tendez en une seconde sans verrouiller les coudes. Ne transformez pas ce mouvement en développé : les épaules ne poussent pas, les bras supérieurs ne montent pas. La vidéo descend vite et marque une pause en bas : gardez le tempo lent. Quatre séries de huit à dix répétitions, quatre-vingt-dix secondes de repos, tempo trois deux un zéro. Arrêtez en cas de douleur.",
+    },
+  },
   "extensions-triceps-poulie": {
     src: "/videos/extensions-triceps-poulie.mp4",
     poster: "/videos/posters/extensions-triceps-poulie.jpg",
