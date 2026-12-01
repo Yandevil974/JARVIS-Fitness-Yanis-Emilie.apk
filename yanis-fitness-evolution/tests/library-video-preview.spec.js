@@ -72,8 +72,10 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
   await expect(corrected.locator("..").locator(".library-video-warning")).toContainText(/buste penché/i);
   const failed = await findCard(page, "Squat au poids du corps");
   await expect(failed.locator("video")).toHaveCount(0);
-  await expect(failed.locator("img")).toHaveAttribute("src", "/thumbs/3a18659a669ab642.webp");
-  await expect(failed.locator(".visual-label")).toHaveText("GUIDE HUMAIN · SANS CLIP");
+  // La fiche a un clip : si la vidéo échoue, on ne ressuscite pas un GIF retiré,
+  // on montre l'anatomie de la carte et on garde la consigne dans la fiche.
+  await expect(failed.locator("img")).toHaveAttribute("src", "/human/front-card.webp");
+  await expect(failed.locator(".visual-label")).toHaveText("ANATOMIE RÉALISTE");
 });
 
 
