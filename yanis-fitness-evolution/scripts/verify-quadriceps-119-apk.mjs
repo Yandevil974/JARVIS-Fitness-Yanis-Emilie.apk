@@ -1,10 +1,10 @@
 // Vérifie le bundle réellement actif, les correspondances et les vidéos du dernier lot.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {EXERCISES} from '../src/data/library.js';
-import {videoFor} from '../src/data/exercise-videos.js';
+import {videoFor,EXERCISE_VIDEOS} from '../src/data/exercise-videos.js';
 if (!process.argv[2]) throw new Error('Chemin APK requis');
 const apk=resolve(process.argv[2]);
 const unzip=entry=>execFileSync('unzip',['-p',apk,entry],{maxBuffer:32*1024*1024});
@@ -31,5 +31,11 @@ for(const [id,name,expected] of cases){
  if(hash(unzip(`assets/public${video.src}`))!==expected || hash(readFileSync(`public${video.src}`))!==expected) throw new Error(`Vidéo différente de la source : ${id}`);
  for(const path of [video.poster,ex.gif]) if(hash(unzip(`assets/public${path}`))!==hash(readFileSync(`public${path}`))) throw new Error(`Poster ou GIF différent : ${id}`);
 }
-if(videoFor('fentes-barre')) throw new Error('Photo non générée comme vidéo ne doit pas être raccordée.');
+// Règle durable, à la place de l'ancienne interdiction propre aux fentes barre
+// (ce clip a été livré depuis) : aucune fiche ne pointe vers un fichier absent.
+for(const [id,video] of Object.entries(EXERCISE_VIDEOS)){
+ if(!video?.src || !['coached','validated'].includes(video.status)) continue;
+ if(!existsSync(`public${video.src}`)) throw new Error(`Vidéo annoncée mais fichier absent : ${id} -> ${video.src}`);
+ if(video.poster && !existsSync(`public${video.poster}`)) throw new Error(`Poster annoncé mais fichier absent : ${id} -> ${video.poster}`);
+}
 console.log(`${cases.length} fiches récentes, vidéos identiques, posters, GIF et coaching vérifiés dans l’APK.`);
