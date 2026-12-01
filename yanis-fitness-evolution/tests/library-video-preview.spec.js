@@ -81,8 +81,10 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
 
 
 test("sur téléphone, une carte filmée montre l'image de son clip, jamais l'anatomie", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
   await openLibrary(page);
+  // On passe en largeur téléphone après l'ouverture : la barre latérale y est
+  // repliée, mais c'est la grille des cartes qu'on éprouve ici.
+  await page.setViewportSize({ width: 390, height: 844 });
   const cards = page.locator(".exercise-library .exercise-card");
   await expect(cards.first()).toBeVisible();
   const total = await cards.count();
