@@ -1552,6 +1552,20 @@ export const EXERCISE_VIDEOS = {
   // Lot triceps 102 — quatre clips Pixverse déposés par Yanis (5 s, 640 px,
   // filigrane PixVerse.ai comme les clips déjà acceptés). Statut `coached` :
   // défauts connus listés dans `notice`, consigne audio obligatoire.
+  "extensions-triceps-poulie": {
+    src: "/videos/extensions-triceps-poulie.mp4",
+    poster: "/videos/posters/extensions-triceps-poulie.jpg",
+    label: "Vidéo IA · Extension triceps à la poulie, un bras",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Coude collé au corps, seul l'avant-bras tend vers l'avant.",
+      handCue: "Poignée tenue d'une main, prise neutre, poignet dans l'axe de l'avant-bras ; l'autre main reste libre le long du corps.",
+      movementCue: "Le coude reste fixe contre le flanc : tendez l'avant-bras vers l'avant en une seconde, puis revenez en trois secondes jusqu'à environ quatre-vingt-dix degrés, sans laisser le coude reculer.",
+      notice: "La vidéo travaille un bras à la fois et le buste pivote légèrement ; le coude s'écarte un peu du corps. Une animation d'interface apparaît en haut à droite. Suivez l'audio et le tempo 3010 de cette fiche.",
+      spoken: "Extension de triceps à la poulie haute, un bras à la fois. Placez-vous de profil, pieds stables, buste droit et gainé. Saisissez la poignée d'une main en prise neutre, poignet dans l'axe de l'avant-bras. Collez le coude contre le flanc et gardez-le fixe : il ne recule pas, il ne monte pas, il ne s'écarte pas. Tendez l'avant-bras vers l'avant en une seconde jusqu'à l'extension complète sans verrouiller brutalement le coude, puis revenez en trois secondes jusqu'à environ quatre-vingt-dix degrés. Gardez le buste immobile et les épaules basses. La vidéo montre le buste qui pivote légèrement et un coude qui s'écarte : corrigez ces deux points. Trois séries de dix à douze répétitions par bras, soixante-quinze secondes de repos, tempo trois zéro un zéro. Arrêtez en cas de douleur.",
+    },
+  },
   "extensions-triceps-halteres-incline": {
     src: "/videos/extensions-triceps-halteres-incline.mp4",
     poster: "/videos/posters/extensions-triceps-halteres-incline.jpg",

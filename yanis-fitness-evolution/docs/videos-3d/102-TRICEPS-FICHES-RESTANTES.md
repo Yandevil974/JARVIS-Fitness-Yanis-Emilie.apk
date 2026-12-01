@@ -21,12 +21,23 @@ Quatre clips Pixverse de 5 s, 640 px, filigrane `PixVerse.ai` comme les clips d�
 | --- | --- | --- | --- |
 | `1796105238841.mp4` | `extensions-triceps-halteres-incline` | `coached` | plusieurs reps enchaînées, buste qui se soulève, un coude peut quitter le rouleau, animation d'interface en haut à droite |
 | `1796048688148.mp4` | `developpe-couche-decline-prise-serree` | `coached` | vue de trois-quarts qui adoucit la pente du banc |
-| `1796045851253.mp4` | `extensions-triceps-poulie` | **non raccordé** | mauvaise fiche : la vidéo montre un tirage vertical prise serrée un bras (coulissant + poignée, coude le long du corps), pas une extension à la poulie haute |
+| `1796045851253.mp4` | `extensions-triceps-poulie` | `coached` | un bras à la fois, buste qui pivote légèrement, coude qui s'écarte du corps, animation d'interface en haut à droite |
 | `1796045890749.mp4` | — (doublon) | écarté | même scène que `1796045851253`, cadrage légèrement différent |
 
-Fichiers livrés : `public/videos/extensions-triceps-halteres-incline.mp4` (+ poster), `public/videos/developpe-couche-decline-prise-serree.mp4` (+ poster), copies identiques dans `release/`, entrées ajoutées à `public/media-index.json` et `release/media-index.json`.
+**Correction d'analyse** : j'avais d'abord lu le clip poulie comme un tirage vertical. En regardant image par image, le coude reste près du corps et l'avant-bras tend vers l'avant : c'est bien une extension triceps à la poulie haute, à un bras. Le clip est donc raccordé.
 
-Couverture après raccordement : **194/209** fiches, triceps **15/17**. Restent `extensions-triceps-halteres-plat` (image prête, clip `1796042096774.mp4` non déposé dans le dépôt) et `extensions-triceps-poulie` (image prête, clip à refaire).
+**Aperçus visuels** (planches de 4 images extraites du clip, avec le numéro du fichier en bandeau) : `docs/videos-3d/clips-22-10/`.
+
+| Planche | Contenu |
+| --- | --- |
+| `A-poulie-bras-un-seul.jpg` | clip poulie `1796045851253` |
+| `B-poulie-doublon.jpg` | clip poulie `1796045890749` |
+| `C-developpe-decline-prise-serree.jpg` | clip décliné `1796048688148` |
+| `D-extensions-incline.jpg` | clip incliné `1796105238841` |
+
+Fichiers livrés : `public/videos/extensions-triceps-halteres-incline.mp4`, `public/videos/developpe-couche-decline-prise-serree.mp4`, `public/videos/extensions-triceps-poulie.mp4` (+ posters), copies identiques dans `release/`, entrées ajoutées à `public/media-index.json` et `release/media-index.json`.
+
+Couverture après raccordement : **195/209** fiches, triceps **16/17**. Reste `extensions-triceps-halteres-plat` : image prête, clip `1796042096774.mp4` non présent dans le dépôt.
 
 ## Images de référence — état au 22/10/2026
 

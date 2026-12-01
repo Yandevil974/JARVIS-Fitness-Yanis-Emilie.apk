@@ -18,9 +18,9 @@ test('extensions EZ + pullover : même geste et vidéo existante, prescription p
  assert.equal(hash('public'+actual.src),hash('release'+actual.src));
  assert.equal(hash('public'+actual.poster),hash('release'+actual.poster));
  assert.equal(hash('public'+a.gif),hash('release'+a.gif));
- for(const id of ['extensions-triceps-poulie','extensions-triceps-halteres-plat']) assert.equal(videoFor(id),null,id);
- // #11 et le décliné prise serrée ont reçu leurs clips le 22/10/2026 : accompagnés.
- for(const id of ['extensions-triceps-halteres-incline','developpe-couche-decline-prise-serree']) assert.equal(videoFor(id).status,'coached',id);
+ assert.equal(videoFor('extensions-triceps-halteres-plat'),null,'#15 attend son clip');
+ // #11, le décliné prise serrée et la poulie ont reçu leurs clips le 22/10/2026.
+ for(const id of ['extensions-triceps-halteres-incline','developpe-couche-decline-prise-serree','extensions-triceps-poulie']) assert.equal(videoFor(id).status,'coached',id);
  // Les fentes contrôlées ont reçu leur clip le 29/11/2026 ; le geste sauté garde le sien.
  assert.equal(videoFor('drop-lunges-fentes-controlees').status,'coached');
 });
