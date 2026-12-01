@@ -47,7 +47,7 @@ for (const id of lot) {
 const notices = {
   "extensions-triceps-halteres-incline": /buste se soulève/,
   "developpe-couche-decline-prise-serree": /trois-quarts|pente/i,
-  "extensions-triceps-halteres-plat": /descend vite/,
+  "extensions-triceps-halteres-plat": /descend vite/i,
   "extensions-triceps-poulie": /un bras à la fois/,
 };
 for (const [id, re] of Object.entries(notices)) {

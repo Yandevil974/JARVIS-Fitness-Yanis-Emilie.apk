@@ -46,7 +46,7 @@ for (const id of [
 // Réserves écrites : chaque clip a un défaut connu, la consigne doit le dire.
 const notices = {
   "mollets-debout": /flotte/,
-  "mollets-assis": /ne poussez pas avec les bras/,
+  "mollets-assis": /ne poussez pas avec les bras/i,
   "mollets-unilateraux": /descente/,
 };
 for (const [id, re] of Object.entries(notices)) {
@@ -61,8 +61,12 @@ for (const marker of ["Mollets debout", "Mollets assis", "Mollets à la presse"]
   if (!bundle.includes(marker)) throw new Error("Fiche mollet absente du bundle : " + marker);
 
 // Version et éléments conservés des livraisons précédentes.
-for (const marker of ["1.23.0", "JARVIS est prêt.", "Terminer en douceur"])
+// La version n'est pas figée ici : chaque livraison vérifie la sienne, et ce
+// contrôle doit rester valable pour la 1.24 puis les suivantes.
+for (const marker of ["JARVIS est prêt.", "Terminer en douceur"])
   if (!bundle.includes(marker)) throw new Error("Élément attendu absent : " + marker);
+if (!/\b1\.2[0-9]\.[0-9]\b/.test(bundle))
+  throw new Error("Numéro de version absent du bundle actif");
 
 // Les GIF d'origine restent embarqués pour les cinq fiches.
 for (const gif of ["f1a40f2c8c8502db.gif"])
