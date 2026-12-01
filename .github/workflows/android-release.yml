@@ -907,6 +907,7 @@ jobs:
           check verify-123-apk.mjs
           check verify-124-apk.mjs
           check verify-125-apk.mjs
+          check verify-126-apk.mjs
           unzip -Z1 "$APK" > /tmp/yfe-apk-files-126.txt
           for f in assets/public/videos/extensions-triceps-halteres-incline.mp4 \
                    assets/public/videos/extensions-triceps-halteres-plat.mp4 \
