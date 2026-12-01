@@ -2844,6 +2844,38 @@ export const EXERCISE_VIDEOS = {
       spoken: "Développé militaire debout, test de force. Échauffez-vous progressivement, sécurisez la barre avec du matériel adapté et faites-vous assister si nécessaire. Pieds stables et buste gainé, tenez la barre en pronation, poignets alignés. Poussez sans élan ni cambrure, puis descendez de façon contrôlée en quatre secondes. La vidéo est celle de l'exercice dix : elle ne montre ni le test maximal ni le tempo de cette fiche, et les mains sont peu lisibles. Ne forcez pas en cas de douleur. Cinq séries de une à cinq répétitions, trois minutes de repos.",
     },
   },
+  // Épaule #20 : le clip du développé haltères assis est déjà dans l'app.
+  // Il ne prouve pas la prise neutre tenue ni le quart d'amplitude en bas.
+  "developpe-halteres-assis-prise-neutre": {
+    src: "/videos/developpe-halteres-assis-neutre-pronation.mp4",
+    poster: "/videos/posters/developpe-halteres-assis-neutre-pronation.jpg",
+    label: "Vidéo IA · Développé haltères assis",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Paumes face à face, dos au dossier.",
+      handCue: "Un haltère court dans chaque main, paumes face à face à hauteur d'épaules, coudes sous les poings.",
+      movementCue: "Descendez d'un quart d'amplitude sous le départ, remontez au départ, puis poussez jusqu'aux bras tendus sans verrouiller les coudes.",
+      notice: "Le clip du développé haltères assis est réutilisé : les mains et la prise restent peu lisibles, et il ne montre ni la prise neutre tenue du début à la fin, ni le quart d'amplitude en bas, ni le tempo 3210. Suivez la fiche et gardez les paumes face à face, pas le rythme de l'image.",
+      spoken: "Développé haltères assis, prise neutre. Assis, dos plaqué au dossier vertical, deux pieds à plat. Un haltère court dans chaque main, paumes face à face à hauteur d'épaules, coudes sous les poings. Descendez d'un quart d'amplitude sous la position de départ, remontez à la position, puis poussez jusqu'aux bras tendus sans verrouiller les coudes, en trois secondes de descente. La vidéo est celle de l'exercice déjà présent dans l'application : les mains sont peu lisibles et elle ne montre ni la prise neutre tenue, ni le quart d'amplitude, ni le tempo de cette fiche. Quatre séries de huit à dix répétitions, quatre-vingt-dix secondes de repos. Arrêtez en cas de douleur à l'épaule.",
+    },
+  },
+  // Épaule #22 : même développé debout que #10. Le contact barre-sécurités
+  // n'est pas montré par le clip : réserve explicite obligatoire.
+  "developpe-militaire-inertie-depuis-les-pins": {
+    src: "/videos/developpe-militaire-debout.mp4",
+    poster: "/videos/posters/developpe-militaire-debout.jpg",
+    label: "Vidéo IA · Développé militaire debout",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Barre immobile sur les deux sécurités à chaque répétition.",
+      handCue: "Deux mains en pronation à largeur d'épaules sur la barre, poignets alignés.",
+      movementCue: "Poussez vers le haut sans élan, puis descendez en trois secondes jusqu'au contact contrôlé sur les deux sécurités et immobilisez deux secondes.",
+      notice: "Le clip du développé militaire debout est réutilisé : il ne montre jamais la barre posée sur les sécurités, ni le contact, ni la pause de deux secondes en bas, ni le tempo 3210. Réglez votre rack à hauteur du front et faites-vous assister pour la première série.",
+      spoken: "Développé militaire, inertie depuis les pins. Réglez les deux sécurités du rack à hauteur du front. La barre repose complètement dessus à chaque répétition, immobile, avant de pousser. Deux mains en pronation à largeur d'épaules. Poussez vers le haut sans élan ni cambrure, puis descendez en trois secondes jusqu'au contact contrôlé et immobilisez deux secondes avant la répétition suivante. La vidéo est celle de l'exercice dix, le développé debout : elle ne montre ni les sécurités, ni le contact de la barre, ni la pause en bas. Suivez la fiche, ne déduisez pas la charge de l'image. Cinq séries de six à huit répétitions, deux minutes de repos. Arrêtez en cas de douleur à l'épaule.",
+    },
+  },
   // Épaule #16 : même mouvement debout que #02. Yanis demande de réutiliser sa vidéo.
   "elevations-laterales": {
     src: "/videos/elevations-laterales-halteres.mp4",
