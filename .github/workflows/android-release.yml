@@ -825,17 +825,25 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-124.txt
           grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-124.txt
           "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='207' versionName='1.24.0'"
-          node scripts/verify-dos-apk.mjs "$APK"
-          node scripts/verify-current-apk.mjs "$APK"
-          node scripts/verify-layout-apk.mjs "$APK"
-          node scripts/verify-fusion-apk.mjs "$APK"
-          node scripts/verify-storage-apk.mjs "$APK"
-          node scripts/verify-jarvis-conversation-apk.mjs "$APK"
-          node scripts/verify-quadriceps-119-apk.mjs "$APK"
-          node scripts/verify-daily-features-apk.mjs "$APK"
-          node scripts/verify-123-apk.mjs "$APK"
-          node scripts/verify-124-apk.mjs "$APK"
+          check() { echo "::notice::Controle $1 sur l'APK 1.24"; node "scripts/$1" "$APK"; }
+          check verify-dos-apk.mjs
+          check verify-current-apk.mjs
+          check verify-layout-apk.mjs
+          check verify-fusion-apk.mjs
+          check verify-storage-apk.mjs
+          check verify-jarvis-conversation-apk.mjs
+          check verify-quadriceps-119-apk.mjs
+          check verify-daily-features-apk.mjs
+          check verify-123-apk.mjs
+          check verify-124-apk.mjs
           unzip -Z1 "$APK" > /tmp/yfe-apk-files-124.txt
+          for f in assets/public/videos/extensions-triceps-halteres-incline.mp4 \
+                   assets/public/videos/extensions-triceps-halteres-plat.mp4 \
+                   assets/public/videos/developpe-couche-decline-prise-serree.mp4 \
+                   assets/public/videos/extensions-triceps-poulie.mp4 \
+                   assets/public/videos/posters/extensions-triceps-halteres-plat.jpg; do
+            grep -Fxq "$f" /tmp/yfe-apk-files-124.txt || { echo "::error::Media absent de l'APK: $f"; exit 1; }
+          done
           if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-124.txt; then
             echo 'Une sauvegarde personnelle ne doit pas être intégrée à cette publication.'; exit 1
           fi
