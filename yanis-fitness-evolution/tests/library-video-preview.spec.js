@@ -23,7 +23,7 @@ test("les cartes montrent les vidéos disponibles sans recadrer, et ouvrent la f
   await expect(video).toHaveAttribute("src", "/videos/squat-au-poids-du-corps.mp4");
   await expect(video).toHaveAttribute("poster", "/videos/posters/squat-au-poids-du-corps.jpg");
   await expect(button.locator("img")).toHaveCount(0);
-  await expect(button.locator(".visual-label")).toHaveText("VIDÉO IA · CONSIGNES");
+  await expect(button.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
   expect(await video.evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
   await expect.poll(() => video.evaluate(v => v.currentTime), { timeout: 15000 }).toBeGreaterThan(0);
   for (const width of [1440, 390, 320]) {
@@ -73,7 +73,7 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
   const failed = await findCard(page, "Squat au poids du corps");
   await expect(failed.locator("video")).toHaveCount(0);
   await expect(failed.locator("img")).toHaveAttribute("src", "/thumbs/3a18659a669ab642.webp");
-  await expect(failed.locator(".visual-label")).toHaveText("GUIDE HUMAIN");
+  await expect(failed.locator(".visual-label")).toHaveText("GUIDE HUMAIN · SANS CLIP");
 });
 
 
