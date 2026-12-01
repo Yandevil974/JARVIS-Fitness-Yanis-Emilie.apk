@@ -114,6 +114,12 @@ function equipmentFor(name) {
     return /banc|incline|couche|assis/.test(n)
       ? ["dumbbell", "bench"]
       : ["dumbbell"];
+  // « Développé couché … prise serrée » est un développé à la BARRE, mais le
+  // mot « barre » n'apparaît pas dans le nom : la fiche héritait du poids du
+  // corps, donc charge facultative, unité « kg ajouté » et zéro progression.
+  // Même piège pour le test 1RM et le développé depuis les pins.
+  if (/^developpe couche\b/.test(n) && !/haltere/.test(n))
+    return /dips/.test(n) ? ["bodyweight"] : ["barbell", "bench"];
   if (
     /barre|barbell|back squat|front squat|souleve de terre$|militaire debout|good morning/.test(
       n,
