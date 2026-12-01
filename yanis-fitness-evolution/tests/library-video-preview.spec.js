@@ -72,12 +72,47 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
   await expect(corrected.locator("..").locator(".library-video-warning")).toContainText(/buste penché/i);
   const failed = await findCard(page, "Squat au poids du corps");
   await expect(failed.locator("video")).toHaveCount(0);
-  // La fiche a un clip : si la vidéo échoue, on ne ressuscite pas un GIF retiré,
-  // on montre l'anatomie de la carte et on garde la consigne dans la fiche.
-  await expect(failed.locator("img")).toHaveAttribute("src", "/human/front-card.webp");
-  await expect(failed.locator(".visual-label")).toHaveText("ANATOMIE RÉALISTE");
+  // La fiche a un clip : si la vidéo échoue, on ne ressuscite pas un GIF retiré
+  // et on ne montre pas l'anatomie à la place du clip. La carte garde l'image
+  // du clip, son poster, et reste annoncée comme filmée.
+  await expect(failed.locator("img")).toHaveAttribute("src", "/videos/posters/squat-au-poids-du-corps.jpg");
+  await expect(failed.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
 });
 
+
+test("sur téléphone, une carte filmée montre l'image de son clip, jamais l'anatomie", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openLibrary(page);
+  const cards = page.locator(".exercise-library .exercise-card");
+  await expect(cards.first()).toBeVisible();
+  const total = await cards.count();
+  let filmed = 0;
+  for (let index = 0; index < Math.min(total, 18); index += 1) {
+    const card = cards.nth(index);
+    const visual = card.locator(".exercise-card-visual");
+    const hasVideo = (await visual.locator("video").count()) > 0;
+    if (!hasVideo) {
+      // Fiche sans clip : GIF ou anatomie, jamais une étiquette de démonstration.
+      await expect(visual.locator(".visual-label")).not.toHaveText(/DÉMONSTRATION/);
+      continue;
+    }
+    filmed += 1;
+    await expect(visual.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
+    await expect(visual.locator("img")).toHaveCount(0);
+    const poster = await visual.locator("video").getAttribute("poster");
+    expect(poster).toMatch(/^\/videos\/posters\/.+\.jpg$/);
+    const decoded = await visual.locator("video").evaluate(
+      v => new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => resolve(probe.naturalWidth);
+        probe.onerror = () => resolve(0);
+        probe.src = v.poster;
+      }),
+    );
+    expect(decoded).toBeGreaterThan(0);
+  }
+  expect(filmed).toBeGreaterThan(5);
+});
 
 test("les vidéos hors écran libèrent leur source et reprennent quand on revient", async ({ page }) => {
   await openLibrary(page);
