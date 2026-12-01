@@ -213,6 +213,24 @@ Trois contrôles d'APK antérieurs bloquaient la publication, sans rapport avec 
 - `verify-quadriceps-119-apk.mjs` exigeait encore que les fentes à la barre restent sans vidéo, alors que ce clip est livré depuis ; il vérifie maintenant qu'aucune fiche raccordée ne pointe vers un fichier absent ;
 - le test navigateur `library-video-preview` cherchait une fiche sans vidéo sur le front squat, qui en a une depuis le lot quadriceps ; il utilise le clamshell à l'élastique, toujours sans clip.
 
+## Une seule démonstration par fiche — APK 1.25.0 (commit `8a56ef9`)
+
+La bibliothèque montrait deux fois le même exercice : le GIF sur la carte, la vidéo au clic. Désormais la vidéo sert partout quand elle existe.
+
+- `src/data/media.js` : `exerciseGif()` ne renvoie le GIF que si la fiche n'a pas de clip ; `gifThumb()` donne sa première image pour le mouvement réduit.
+- Lecteur : plus de second média quand une vidéo existe ; le repli ne renvoie jamais vers un GIF retiré.
+- **122 GIF doublons supprimés**, 30 Mo libérés. Conservés : les 9 GIF des 13 fiches sans clip et ceux partagés avec les étirements, la piscine, les échauffements et les protocoles HIIT.
+- Étiquette unique `DÉMONSTRATION · AVEC CONSIGNE` ; la réserve reste écrite sous la carte et lue dans la fiche.
+- `tests/media-unique.test.js` verrouille la règle : le clip **ou** le GIF, jamais les deux, et jamais aucune démonstration.
+
+APK : `https://github.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/releases/download/v1.25.0-videos-uniques-20261201/yanis-fitness-evolution-1.25.0.apk`
+Version **1.25.0 / 208**, 216 Mo, SHA-256 `05207705fd599027e08b43c0a289580ba068a54200966956440c88aa9693dbd6`.
+
+Deux pièges rencontrés, à ne pas refaire :
+
+- le GIF `f1a40f2c8c8502db` est partagé par cinq fiches mollets et exigé par `verify-123-apk.mjs` : il doit rester ;
+- le GIF `666443484c7f0861` sert aussi au HIIT « Ponts fessiers » d'Émilie : le supprimer casse le chrono.
+
 ## Réserves à inscrire dans les fiches lors de la réception
 
 - **Extensions haltères incliné** : le banc de l'image est à environ 45 degrés, la fiche demande 30. Consigne à rappeler dans la voix.

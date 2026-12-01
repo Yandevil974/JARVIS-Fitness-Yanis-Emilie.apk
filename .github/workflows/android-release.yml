@@ -867,7 +867,7 @@ jobs:
 
           Les GIF sont conservés là où ils restent la seule image : les 13 fiches qui n'ont pas encore de clip, les étirements, la piscine, les échauffements et les protocoles HIIT. Aucune fiche ne perd sa démonstration.
 
-          Présentation unifiée : les cartes portent une étiquette unique « Démonstration · avec consigne », et la réserve de chaque clip n'est plus répétée sous la carte. Elle reste dans la fiche ouverte, avec la vidéo et la voix.
+          Présentation unifiée : toutes les cartes filmées portent la même étiquette « Démonstration · avec consigne », au lieu de deux libellés différents selon la provenance du clip. La réserve reste affichée sous la carte et lue dans la fiche : c'est un texte utile, pas un doublon d'image.
 
           Tests applicatifs et navigateur, contrôle du bundle actif, des médias, de la version et de la signature. SHA-256 APK : $APK_SHA ; certificat : $EXPECTED_CERT. Aucun test ni installation sur téléphone réel.
 
