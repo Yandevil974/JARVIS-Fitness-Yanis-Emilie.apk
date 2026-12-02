@@ -99,16 +99,18 @@ Coloration : le moyen fessier seulement, sur le côté de la hanche du côté le
 | Fiche | Clip | Défaut et réserve |
 | --- | --- | --- |
 | Clamshell à l'élastique | clamshell | Le bassin ne doit pas rouler en arrière ; petite amplitude. |
-| Abduction debout à la poulie | abduction-poulie | Amplitude courte et contrôlée, buste droit. |
-| Abduction hanche à la poulie | abduction-poulie | Les mains ne tirent pas la jambe. |
-| Abduction poulie myo-reps | abduction-poulie | La vidéo montre la série simple, pas les myo-reps. |
+| Abduction debout à la poulie | **livré 02/12** | Buste droit ; le genou monte parfois trop haut. 1.28.0. |
+| Abduction hanche à la poulie | **livré 02/12** | Même clip ; le genou monte trop haut. 1.27.0. |
+| Abduction poulie myo-reps | **livré 02/12** | La vidéo montre la série simple, pas les myo-reps. 1.28.0. |
 | Abduction à l'élastique | abduction-elastique | Buste vertical, pied d'appui stable. |
 | Fire hydrant | fire-hydrant | Le genou monte un peu haut et le dos se creuse : arrêter à hauteur de hanche. |
 | Abduction assise machine | abduction-assise | Ne pas pousser avec les mains, dos au dossier. |
 | Abduction assise (machine ou élastique) | abduction-assise | Version machine montrée ; à l'élastique, mouvement identique. |
 | Abduction assise en 1,5 reps | abduction-assise | La répétition et demie n'est pas montrée ; la fiche se fait au sol ou sur banc. |
 
-**9 fiches sur 9 couvertes**, GIF d'origine conservés pour toutes.
+**Trois fiches couvertes** par le clip `1796178575296` (livré en 1.27.0 puis étendu en 1.28.0). Six restent à filmer : clamshell, abduction à l'élastique, fire hydrant et les trois fiches d'abduction assise.
+
+Sur le clip livré : la jambe part bien sur le côté et le buste reste droit, mais le genou monte par moments et la jambe se plie au-delà de l'amplitude. La consigne des trois fiches rappelle la jambe tendue et l'arrêt à 35 degrés ; la réserve le dit explicitement. Aucun GIF n'a été ressuscité.
 
 Correction de matériel : « Abduction assise en 1,5 reps » était étiquetée « poids du corps » alors que la consigne décrit un travail assis ; elle est désormais en élastique et banc, matériel disponible pour les deux profils.
 
