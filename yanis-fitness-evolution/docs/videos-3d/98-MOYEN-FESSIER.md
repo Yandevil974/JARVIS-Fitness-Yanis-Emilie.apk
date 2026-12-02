@@ -20,18 +20,20 @@ Toutes les images de ce lot partent de `vague1-biceps-01-curl-ez.jpg`, la réfé
 
 ## 1. Clamshell à l'élastique
 
-**Image** : [hip-med-clamshell-v1.jpg](https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/faa8d94/yanis-fitness-evolution/docs/videos-3d/hip-med-clamshell-v1.jpg)
+**Image** : `hip-med-clamshell-v1.jpg` — **remplacée le 02/12/2026**, SHA-256 `aa1de463fd5c073c8725dcc7e7a873156b5bd8ee2eb393d36b9aed86139fb59c`. Yanis a signalé que le personnage était torse nu. Il porte maintenant un débardeur noir : le torse et le bassin sont couverts, seule la hanche reste dégagée pour montrer le moyen fessier coloré.
 
 Couvre aussi : aucune réutilisation.
 
 ```
-Même personnage que la référence : athlète argenté très musclé, casquette noire, short noir, baskets blanches. Salle claire.
+Allongé sur le côté droit sur un tapis, jambes empilées, genoux pliés à 45°, pieds joints. Élastique orange autour des deux cuisses, juste au-dessus des genoux. Le genou du dessus est ouvert vers le haut.
 
-Allongé sur le côté droit sur un tapis, genoux pliés à 45°, pieds joints. Élastique orange autour des deux cuisses, au-dessus des genoux. Le genou du dessus est ouvert vers le haut.
+Débardeur noir couvrant le torse et short noir : le haut du corps est vêtu, aucune peau nue au torse ni au ventre.
 
-Vue de trois quarts arrière. Athlète entier dans le cadre.
+Le bassin ne roule pas en arrière, les pieds restent joints, la tête repose sur le bras du bas, la main du haut sur la hanche.
 
-Coloration : le moyen fessier seulement, sur le côté de la hanche, en rouge-orangé. Rien d'autre de coloré.
+Vue de trois quarts arrière, athlète entier et tapis dans le cadre.
+
+Coloration : le moyen fessier du dessus seulement, sur le côté de la hanche, en rouge-orangé.
 ```
 
 ## 2. Abduction debout à la poulie
@@ -93,6 +95,21 @@ Vue de trois quarts arrière. Athlète entier dans le cadre.
 
 Coloration : le moyen fessier seulement, sur le côté de la hanche du côté levé, en rouge-orangé. Rien d'autre de coloré.
 ```
+
+## Coquilles signalées par Yanis le 02/12/2026
+
+| Image | Défaut | État |
+| --- | --- | --- |
+| Clamshell | personnage torse nu | **corrigé**, débardeur noir |
+| Abduction assise machine | une jambe à l'extérieur du coussin, l'autre à l'intérieur | **non corrigé**, voir ci-dessous |
+| Abduction à l'élastique | élastique non rattaché au support ni à la jambe qui travaille | **à refaire** |
+| Fire hydrant | l'élastique apparaît en trois morceaux | **à refaire** |
+
+**Abduction assise machine** : trois tentatives, dont deux à partir de l'image d'origine. Le générateur redessine la machine et laisse systématiquement une jambe derrière le coussin. Le placement « coussin entre les jambes » n'est pas obtenu. Trois issues possibles, à trancher :
+
+1. garder l'image actuelle et inscrire une réserve qui décrit le bon placement ;
+2. couvrir la fiche par le clip d'abduction debout déjà livré, avec une réserve ;
+3. faire une photo ou un clip de la vraie machine.
 
 ## Couverture
 
