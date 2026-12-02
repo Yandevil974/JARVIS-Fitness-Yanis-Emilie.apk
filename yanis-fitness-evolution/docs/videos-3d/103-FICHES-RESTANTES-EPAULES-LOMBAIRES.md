@@ -34,6 +34,44 @@ Version **1.26.0 / 209**, 216 Mo, SHA-256 `0b45ca541b0dd2f62f9fd12d4e153e4d29de8
 
 Nouveau contrôle `scripts/verify-126-apk.mjs` : les deux fiches doivent porter le clip réutilisé, un statut `coached`, une consigne lue de plus de 200 caractères et une réserve qui nomme ce qui n'est pas démontré (`sécurité` pour le militaire, `prise neutre` pour l'assis). Le compte est verrouillé à 198 fiches filmées et 11 au GIF. `verify-current-apk.mjs` a été retourné : il exigeait que ces deux fiches restent **sans** clip, il exige désormais la réutilisation avec le GIF d'origine conservé sur le disque.
 
+## Respiration diaphragmatique — image retenue
+
+Décision prise faute de réponse : la fiche a une image, mais **pas** l'athlète en salle de charge. Assis au sol sur un tapis, jambes croisées, dos droit et détendu, une main à plat sur le bas du ventre, l'autre sur le haut de la poitrine. La coloration marque le bas du ventre, la zone qui se gonfle, pas un muscle à contracter.
+
+| Fiche | Fichier | SHA-256 |
+| --- | --- | --- |
+| Respiration diaphragmatique | `tra-respiration-diaphragmatique-v1.jpg` | `ec43b33879e646505e8cabb949bfe47e41316c89ee53a4c8c3884d5e3e172749` |
+
+Si cette image ne convient pas, la fiche peut vivre sans : la consigne écrite et lue suffit, et le GIF d'origine reste en repli.
+
+```
+Même athlète, même tapis, même salle et même lumière que l'image de référence. Pars exactement de cette position, ne redessine ni le tapis ni la salle.
+
+Respiration diaphragmatique : inspirer par le nez en quatre secondes, le ventre se gonfle sous la main, la poitrine reste presque immobile ; expirer par la bouche en six secondes, le ventre redescend.
+
+Les deux mains ne bougent pas de place, les épaules ne montent pas, le dos reste droit sans se cambrer.
+
+Vue de trois quarts face, athlète entier et tapis dans le cadre.
+
+Coloration : bas du ventre seulement, sous le nombril, en rouge-orangé discret. Rien sur la poitrine, les bras, les cuisses.
+```
+
+## Moyen fessier — ce qui reste à filmer
+
+Les cinq images sont prêtes depuis le lot 98, avec leurs prompts courts : `98-MOYEN-FESSIER.md`. Rien à générer. Neuf fiches sont couvertes par cinq clips :
+
+| Clip à tourner | Fiches couvertes |
+| --- | --- |
+| Clamshell à l'élastique | Clamshell à l'élastique |
+| Abduction debout à la poulie | Abduction hanche debout à la poulie, Abduction hanche à la poulie, Abduction poulie myo-reps |
+| Abduction assise sur machine | Abduction assise machine, Abduction assise (machine ou élastique), Abduction assise en 1,5 reps |
+| Abduction hanche à l'élastique | Abduction hanche à l'élastique |
+| Fire hydrant à l'élastique | Fire hydrant à l'élastique |
+
+À vérifier sur chaque clip : le bassin ne roule pas en arrière, la jambe ne monte pas au-delà de 30 à 45 degrés, les mains ne tirent pas la jambe, le buste ne se penche pas pour gagner de l'amplitude.
+
+**Le kickback à la poulie et à l'élastique ne couvre aucune de ces fiches** : c'est une extension de hanche, pas une abduction. Vérifié image par image, la jambe part vers l'arrière, pas sur le côté. Ne pas s'en servir comme substitut.
+
 ## Ce qui bloque deux fiches, et pourquoi je ne force pas
 
 **#22 — Développé militaire, inertie depuis les pins.** C'était déjà le point d'arrêt en 1.16.0 : les essais plaçaient les sécurités trop bas ou ne montraient pas le contact barre-pins. Deux essais de plus ce jour donnent le même résultat : le générateur place la barre **dans les mains de l'athlète, à hauteur du menton**, avec les sécurités libres en dessous. L'image ne démontre donc pas l'exercice, et une vidéo construite dessus répéterait le défaut. Les deux fichiers sont supprimés.
