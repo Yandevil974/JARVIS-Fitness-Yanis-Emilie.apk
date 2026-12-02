@@ -115,15 +115,15 @@ Coloration : le moyen fessier seulement, sur le côté de la hanche du côté le
 
 | Fiche | Clip | Défaut et réserve |
 | --- | --- | --- |
-| Clamshell à l'élastique | clamshell | Le bassin ne doit pas rouler en arrière ; petite amplitude. |
+| Clamshell à l'élastique | **livré 02/12** | Le bassin roule légèrement en arrière ; amplitude courte. 1.29.0. |
 | Abduction debout à la poulie | **livré 02/12** | Buste droit ; le genou monte parfois trop haut. 1.28.0. |
 | Abduction hanche à la poulie | **livré 02/12** | Même clip ; le genou monte trop haut. 1.27.0. |
 | Abduction poulie myo-reps | **livré 02/12** | La vidéo montre la série simple, pas les myo-reps. 1.28.0. |
 | Abduction à l'élastique | abduction-elastique | Buste vertical, pied d'appui stable. |
 | Fire hydrant | fire-hydrant | Le genou monte un peu haut et le dos se creuse : arrêter à hauteur de hanche. |
-| Abduction assise machine | abduction-assise | Ne pas pousser avec les mains, dos au dossier. |
-| Abduction assise (machine ou élastique) | abduction-assise | Version machine montrée ; à l'élastique, mouvement identique. |
-| Abduction assise en 1,5 reps | abduction-assise | La répétition et demie n'est pas montrée ; la fiche se fait au sol ou sur banc. |
+| Abduction assise machine | **livré 02/12** | Ouverture faible, coussins peu lisibles ; ne pas pousser avec les mains. 1.29.0. |
+| Abduction assise (machine ou élastique) | **livré 02/12** | Version machine montrée ; à l'élastique, mouvement identique. 1.29.0. |
+| Abduction assise en 1,5 reps | **livré 02/12** | La répétition et demie n'est pas montrée ; la fiche se fait au sol ou sur banc. 1.29.0. |
 
 **Trois fiches couvertes** par le clip `1796178575296` (livré en 1.27.0 puis étendu en 1.28.0). Six restent à filmer : clamshell, abduction à l'élastique, fire hydrant et les trois fiches d'abduction assise.
 

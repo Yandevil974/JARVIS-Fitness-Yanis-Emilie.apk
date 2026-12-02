@@ -2904,6 +2904,77 @@ export const EXERCISE_VIDEOS = {
       spoken: "Respiration diaphragmatique. Assis en tailleur, dos droit et détendu, une main à plat sur le bas du ventre, l'autre sur le haut de la poitrine. Inspirez par le nez pendant quatre secondes : le ventre se gonfle sous la main, la poitrine reste presque immobile et les épaules ne montent pas. Expirez par la bouche pendant six secondes, le ventre redescend. Aucune apnée, aucun blocage. La vidéo montre la position et le ventre qui se gonfle, mais pas le décompte : suivez le chrono de la fiche. Soixante secondes au total, une série, puis reprenez quand la respiration est calme. Arrêtez si vous avez un vertige.",
     },
   },
+  // Clips du 02/12 (1796199600897, 1796200188433, 1796199217066).
+  "abduction-assise-machine": {
+    src: "/videos/abduction-assise-machine.mp4",
+    poster: "/videos/posters/abduction-assise-machine.jpg",
+    label: "Vidéo IA · Abduction assise machine",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Dos au dossier, les mains ne poussent pas.",
+      handCue: "Assis, fesses au fond du siège, dos collé au dossier, mains sur les poignées latérales.",
+      movementCue: "Écartez les deux genoux contre les coussins en deux secondes, une seconde d'arrêt, puis refermez en deux secondes sans laisser la charge toucher.",
+      notice: "Sur la vidéo, l'ouverture des genoux est faible et les coussins ne sont pas clairement à l'extérieur des cuisses. Ne poussez pas avec les mains et gardez le dos au dossier. Séries longues de 20 répétitions, tempo 2011 non démontré.",
+      spoken: "Abduction assise sur machine. Assis, fesses au fond du siège, dos collé au dossier, mains sur les poignées latérales. Écartez les deux genoux contre les coussins en deux secondes jusqu'à l'ouverture confortable, une seconde d'arrêt, puis refermez en deux secondes sans laisser la charge toucher. Les fesses ne quittent pas le siège, le dos ne décolle pas, les mains ne poussent pas les cuisses. Sur la vidéo, l'amplitude reste faible : cherchez votre propre ouverture, sans douleur. Vingt répétitions, trois séries, quarante secondes de repos.",
+    },
+  },
+  "abduction-assise-machine-ou-elastique": {
+    src: "/videos/abduction-assise-machine.mp4",
+    poster: "/videos/posters/abduction-assise-machine.jpg",
+    label: "Vidéo IA · Abduction assise (machine)",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Version machine montrée ; à l'élastique, mouvement identique.",
+      handCue: "Machine : dos au dossier, mains sur les poignées. Élastique : assis sur un banc, élastique autour des cuisses juste au-dessus des genoux.",
+      movementCue: "Écartez les genoux en deux secondes, une seconde d'arrêt, refermez en deux secondes. Séries longues de 20 répétitions.",
+      notice: "La vidéo montre la version machine. La variante à l'élastique se fait assis sur un banc, élastique au-dessus des genoux : même mouvement, même tempo, mais aucune résistance latérale montrée à l'image. Suivez la consigne de la fiche.",
+      spoken: "Abduction assise, version machine ou élastique. Sur machine : assis, dos au dossier, mains sur les poignées, écartez les deux genoux en deux secondes contre les coussins, une seconde d'arrêt, puis refermez en deux secondes. À l'élastique : assis sur un banc, élastique autour des cuisses juste au-dessus des genoux, même mouvement et même tempo. Séries longues de vingt répétitions, trois séries, quarante secondes de repos. La vidéo ne montre que la version machine.",
+    },
+  },
+  "abduction-assise-en-1-5-reps": {
+    src: "/videos/abduction-assise-machine.mp4",
+    poster: "/videos/posters/abduction-assise-machine.jpg",
+    label: "Vidéo IA · Abduction assise, série simple",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "La vidéo montre une répétition simple, pas la 1,5.",
+      handCue: "Assis sur un banc ou au sol, élastique ou machine, mains libres pour ne pas aider les genoux.",
+      movementCue: "Ouverture complète, demi-fermeture, puis réouverture : cela compte pour une répétition. Quinze répétitions au total.",
+      notice: "Le clip ne montre que des répétitions simples : ni la demi-fermeture ni la réouverture partielle. Comptez une répétition à chaque cycle complet, ouverture puis demi-retour puis réouverture.",
+      spoken: "Abduction assise en répétition et demie. Assis, saisissez l'ouverture confortable. Ouvrez les genoux complètement, refermez seulement à moitié, puis rouvrez complètement : ce cycle complet compte pour une répétition. Faites quinze répétitions. La vidéo ne montre que des répétitions simples, pas la demi-fermeture : suivez la consigne, pas le rythme de l'image. Trois séries, quarante secondes de repos.",
+    },
+  },
+  "clamshell-a-l-elastique": {
+    src: "/videos/clamshell-a-l-elastique.mp4",
+    poster: "/videos/posters/clamshell-a-l-elastique.jpg",
+    label: "Vidéo IA · Clamshell à l'élastique",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Le bassin ne roule pas en arrière.",
+      handCue: "Allongé sur le côté, genoux pliés, pieds joints, élastique autour des cuisses au-dessus des genoux.",
+      movementCue: "Ouvrez le genou du dessus en deux secondes, une seconde d'arrêt, puis redescendez en deux secondes sans que les pieds se séparent.",
+      notice: "Sur la vidéo, le bassin roule légèrement en arrière quand le genou monte et l'amplitude est courte. Gardez le bassin empilé et arrêtez avant qu'il ne bascule. Le tempo 2011 n'est pas démontré.",
+      spoken: "Clamshell à l'élastique. Allongé sur le côté, genoux pliés à quarante-cinq degrés, pieds joints l'un contre l'autre, élastique autour des deux cuisses juste au-dessus des genoux. Ouvrez le genou du dessus vers le haut en deux secondes, une seconde d'arrêt, puis redescendez en deux secondes sans que les pieds se séparent. Le bassin reste empilé et ne roule pas en arrière : arrêtez avant qu'il ne bascule. Dans la vidéo, le bassin roule légèrement et l'amplitude est courte. Quinze répétitions par côté, trois séries, quarante secondes de repos.",
+    },
+  },
+  "back-extension-45-prise-snatch": {
+    src: "/videos/back-extension-45-prise-snatch.mp4",
+    poster: "/videos/posters/back-extension-45-prise-snatch.jpg",
+    label: "Vidéo IA · Back extension 45°",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Remontez jusqu'à la ligne du dos, sans cambrer.",
+      handCue: "Bassin et haut des cuisses sur le coussin, chevilles sous les deux rouleaux, bras croisés sur la poitrine.",
+      movementCue: "Descendez en trois secondes jusqu'à l'étirement du bas du dos, remontez jusqu'à la ligne du dos, jamais au-dessus, puis enchaînez.",
+      notice: "La vidéo montre une amplitude courte et la remontée s'arrête à peine au-dessus de l'horizontale ; la pause en haut n'est pas nette. La prise snatch n'est pas montrée : les bras restent croisés. Suivez la fiche et n'allez pas chercher l'hyperextension.",
+      spoken: "Extension lombaire sur banc à quarante-cinq degrés. Bassin et haut des cuisses sur le coussin, chevilles bloquées sous les deux rouleaux, deux pieds sur la plaque, bras croisés sur la poitrine. Descendez en trois secondes jusqu'à sentir l'étirement du bas du dos sans arrondir la colonne, puis remontez jusqu'à la ligne du dos, jamais au-dessus de l'horizontale, sans cambrer. La tête reste dans le prolongement. La vidéo montre une amplitude courte et la prise dite snatch n'y est pas : les bras restent croisés. Dix à douze répétitions, trois séries, soixante secondes de repos. Arrêtez en cas de douleur lombaire.",
+    },
+  },
   // Épaule #20 : le clip du développé haltères assis est déjà dans l'app.
   // Il ne prouve pas la prise neutre tenue ni le quart d'amplitude en bas.
   "developpe-halteres-assis-prise-neutre": {
