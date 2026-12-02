@@ -2844,6 +2844,36 @@ export const EXERCISE_VIDEOS = {
       spoken: "Développé militaire debout, test de force. Échauffez-vous progressivement, sécurisez la barre avec du matériel adapté et faites-vous assister si nécessaire. Pieds stables et buste gainé, tenez la barre en pronation, poignets alignés. Poussez sans élan ni cambrure, puis descendez de façon contrôlée en quatre secondes. La vidéo est celle de l'exercice dix : elle ne montre ni le test maximal ni le tempo de cette fiche, et les mains sont peu lisibles. Ne forcez pas en cas de douleur. Cinq séries de une à cinq répétitions, trois minutes de repos.",
     },
   },
+  // Moyen fessier : clips 1796178575296 (2) et 1796177813721 (3), 02/12/2026.
+  // L'abduction est une abduction réelle, côté, buste droit ; le genou monte
+  // par moments, d'où la réserve. La respiration gonfle bien le ventre.
+  "abduction-hanche-a-la-poulie": {
+    src: "/videos/abduction-hanche-a-la-poulie.mp4",
+    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
+    label: "Vidéo IA · Abduction hanche à la poulie",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Jambe tendue, le bassin ne tourne pas.",
+      handCue: "Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant.",
+      movementCue: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes sans laisser la charge toucher.",
+      notice: "La jambe travailleuse se plie par moments et le genou monte plus haut que l'amplitude demandée ; le buste reste droit, c'est le point à garder. Gardez le genou déverrouillé mais tendu et arrêtez la montée à 35 degrés, sans dépasser la hauteur de la hanche. Le tempo 2011 n'est pas démontré.",
+      spoken: "Abduction de hanche à la poulie basse. Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant, buste droit. La jambe travailleuse reste tendue, genou déverrouillé mais jamais plié, et s'écarte sur le côté jusqu'à environ trente-cinq degrés, le pied orienté vers l'avant. Une seconde en haut, puis redescendez en deux secondes sans laisser la charge toucher. Le bassin ne tourne pas, le buste ne se penche pas. Dans la vidéo, la jambe se plie par moments et le genou monte trop haut : suivez la consigne, pas l'amplitude de l'image. Quinze répétitions par côté, trois séries, quarante-cinq secondes de repos. Arrêtez en cas de douleur à la hanche.",
+    },
+  },
+  "respiration-diaphragmatique": {
+    src: "/videos/respiration-diaphragmatique.mp4",
+    poster: "/videos/posters/respiration-diaphragmatique.jpg",
+    label: "Vidéo IA · Respiration diaphragmatique",
+    status: "coached",
+    coaching: {
+      title: "Le ventre se gonfle, la poitrine reste immobile.",
+      handCue: "Assis jambes croisées, une main à plat sur le bas du ventre, l'autre sur le haut de la poitrine.",
+      movementCue: "Inspirez par le nez en quatre secondes en gonflant le ventre sous la main, puis expirez par la bouche en six secondes, sans apnée.",
+      notice: "La vidéo montre la position des mains et le ventre qui se gonfle, mais pas le décompte exact ni l'expiration en six secondes. Suivez le chrono de la fiche : quatre secondes à l'inspiration, six à l'expiration, sans retenir l'air.",
+      spoken: "Respiration diaphragmatique. Assis en tailleur, dos droit et détendu, une main à plat sur le bas du ventre, l'autre sur le haut de la poitrine. Inspirez par le nez pendant quatre secondes : le ventre se gonfle sous la main, la poitrine reste presque immobile et les épaules ne montent pas. Expirez par la bouche pendant six secondes, le ventre redescend. Aucune apnée, aucun blocage. La vidéo montre la position et le ventre qui se gonfle, mais pas le décompte : suivez le chrono de la fiche. Soixante secondes au total, une série, puis reprenez quand la respiration est calme. Arrêtez si vous avez un vertige.",
+    },
+  },
   // Épaule #20 : le clip du développé haltères assis est déjà dans l'app.
   // Il ne prouve pas la prise neutre tenue ni le quart d'amplitude en bas.
   "developpe-halteres-assis-prise-neutre": {
