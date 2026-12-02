@@ -36,18 +36,18 @@ Coloration : le moyen fessier seulement, sur le côté de la hanche, en rouge-or
 
 ## 2. Abduction debout à la poulie
 
-**Image** : [hip-med-abduction-poulie-v1.jpg](https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/faa8d94/yanis-fitness-evolution/docs/videos-3d/hip-med-abduction-poulie-v1.jpg)
+**Image** : `hip-med-abduction-poulie-v1.jpg` — **remplacée le 02/12/2026**, SHA-256 `17f55156484799d057230a3d6214f9aa790babb6e769da77bacdc4bd29da5abc`. L'ancienne image montrait la jambe tendue **vers l'arrière**, buste penché : c'était un kickback, pas une abduction. La nouvelle : buste vertical, appui sur la colonne, jambe écartée à trente-cinq degrés sur le côté, coloration au seul moyen fessier.
 
 Couvre aussi : abduction hanche à la poulie, abduction poulie myo-reps (même clip, réserves distinctes).
 
 ```
 Même personnage que la référence : argenté très musclé, casquette noire, short noir, baskets blanches. Salle claire, sol gris.
 
-Debout de profil, une main en appui sur la colonne à poulie. La sangle de la poulie basse est attachée à la cheville extérieure, jambe tendue écartée sur le côté.
+Debout de côté par rapport à la colonne, buste droit et vertical, une main en appui sur le montant. Sangle de la poulie basse à la cheville de la jambe éloignée, jambe tendue écartée sur le côté à trente-cinq degrés, pied vers l'avant. Jambe d'appui au sol, genou souple.
 
-Vue de face légèrement de trois quarts. Athlète et machine entiers dans le cadre.
+Vue de face légèrement de trois quarts. Athlète, machine et câble entiers dans le cadre.
 
-Coloration : le moyen fessier seulement, sur le côté de la hanche de la jambe écartée, en rouge-orangé. Rien d'autre de coloré.
+Coloration : le moyen fessier seulement, sur le côté de la hanche de la jambe écartée. Les bras, les coudes, la poitrine et le bas du dos restent argentés.
 ```
 
 ## 3. Abduction assise sur machine
