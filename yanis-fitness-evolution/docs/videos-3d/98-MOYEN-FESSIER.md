@@ -70,30 +70,38 @@ Coloration : les deux moyens fessiers seulement, sur les côtés des hanches, en
 
 ## 4. Abduction à l'élastique
 
-**Image** : [hip-med-abduction-elastique-v1.jpg](https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/faa8d94/yanis-fitness-evolution/docs/videos-3d/hip-med-abduction-elastique-v1.jpg)
+**Image** : `hip-med-abduction-elastique-v1.jpg` — **remplacée le 02/12/2026**, SHA-256 `ee2eca64b5e27cff0395cc02794fb3570f9f6643d67f59f7f28c61f20fe39789`. L'ancienne avait l'élastique autour des deux chevilles et la jambe partie vers l'arrière. La nouvelle : un seul élastique du poteau à la cheville qui travaille, buste vertical, jambe ouverte sur le côté à 35 degrés.
 
 ```
-Même personnage que la référence : argenté très musclé, casquette noire, short noir, baskets blanches. Salle claire, sol gris.
+Vue de face, caméra à hauteur de hanche, toute la scène dans le cadre.
 
-Debout de profil, une main en appui sur un montant. Un élastique orange est passé autour des deux chevilles. Une jambe est tendue et écartée sur le côté, l'autre reste d'appui au sol.
+Le buste reste parfaitement vertical, épaules au-dessus des hanches, aucune inclinaison vers l'avant.
 
-Vue de face légèrement de trois quarts. Athlète entier dans le cadre.
+La jambe qui travaille part sur le côté, dans le plan de l'image, talon vers l'extérieur. Elle ne part jamais vers l'arrière : c'est une ouverture latérale de hanche, pas une extension arrière.
 
-Coloration : le moyen fessier seulement, sur le côté de la hanche de la jambe écartée, en rouge-orangé. Rien d'autre de coloré.
+Cette jambe est tendue, écartée d'environ trente-cinq degrés, pied orienté vers l'avant. La jambe d'appui est droite sous la hanche, genou souple. Une main en appui sur le poteau.
+
+Un seul élastique orange part du poteau, à hauteur de cheville, passe derrière la jambe d'appui sans la toucher ni passer sous la semelle, et s'attache à la cheville de la jambe écartée. Il reste tendu sur toute sa longueur.
+
+Coloration : le moyen fessier de la jambe écartée seulement, sur le côté de la hanche, en rouge-orangé.
 ```
 
 ## 5. Fire hydrant à l'élastique
 
-**Image** : [hip-med-fire-hydrant-v1.jpg](https://raw.githubusercontent.com/Yandevil974/JARVIS-Fitness-Yanis-Emilie.apk/faa8d94/yanis-fitness-evolution/docs/videos-3d/hip-med-fire-hydrant-v1.jpg)
+**Image** : `hip-med-fire-hydrant-v1.jpg` — **remplacée le 02/12/2026**, SHA-256 `205d0c5916777f58feec92b0fdaa22ef4fdb5003a3e58cd4c92dd3193536391e`. L'ancienne montrait un élastique en trois segments qui se croisaient. La nouvelle : un seul brin visible, tendu en ligne droite au-dessus des genoux, ne touchant ni le mollet ni la cheville.
 
 ```
-Même personnage que la référence : argenté très musclé, casquette noire, short noir, baskets blanches. Salle claire, sol gris.
+Un seul brin d'élastique orange visible, tendu en ligne droite entre le haut de la cuisse d'appui et le haut de la cuisse levée, juste au-dessus des deux genoux. Il ne touche ni le mollet ni la cheville ni le pied. Aucun autre morceau d'élastique dans l'image.
 
-À quatre pattes sur un tapis, mains à plat sous les épaules, genoux au sol. Un élastique orange autour des deux cuisses, au-dessus des genoux. Le genou droit est levé sur le côté, à hauteur de hanche, pied toujours dans l'élastique.
+À quatre pattes, mains à plat sous les épaules, genou gauche au sol, pied droit décollé.
 
-Vue de trois quarts arrière. Athlète entier dans le cadre.
+Le genou droit monte sur le côté jusqu'à hauteur de hanche, la jambe reste pliée.
 
-Coloration : le moyen fessier seulement, sur le côté de la hanche du côté levé, en rouge-orangé. Rien d'autre de coloré.
+Le dos reste plat, le bassin ne bascule pas.
+
+Vue de trois quarts arrière, athlète entier dans le cadre.
+
+Coloration : le moyen fessier droit seulement, sur le côté de la hanche levée, en rouge-orangé.
 ```
 
 ## Coquilles signalées par Yanis le 02/12/2026
@@ -102,14 +110,20 @@ Coloration : le moyen fessier seulement, sur le côté de la hanche du côté le
 | --- | --- | --- |
 | Clamshell | personnage torse nu | **corrigé**, débardeur noir |
 | Abduction assise machine | une jambe à l'extérieur du coussin, l'autre à l'intérieur | **non corrigé**, voir ci-dessous |
-| Abduction à l'élastique | élastique non rattaché au support ni à la jambe qui travaille | **à refaire** |
-| Fire hydrant | l'élastique apparaît en trois morceaux | **à refaire** |
+| Abduction à l'élastique | élastique non rattaché au support ni à la jambe qui travaille, jambe partie vers l'arrière | **corrigé** : élastique du poteau à la cheville, buste vertical, ouverture latérale |
+| Fire hydrant | l'élastique apparaît en trois morceaux | **corrigé** : un seul brin visible |
 
 **Abduction assise machine** : trois tentatives, dont deux à partir de l'image d'origine. Le générateur redessine la machine et laisse systématiquement une jambe derrière le coussin. Le placement « coussin entre les jambes » n'est pas obtenu. Trois issues possibles, à trancher :
 
 1. garder l'image actuelle et inscrire une réserve qui décrit le bon placement ;
 2. couvrir la fiche par le clip d'abduction debout déjà livré, avec une réserve ;
 3. faire une photo ou un clip de la vraie machine.
+
+## Pourquoi l'élastique sortait en trois morceaux
+
+Le prompt demandait trois choses incompatibles pour un générateur : une **boucle autour des deux cuisses**, un **genou levé à hauteur de hanche** et un **élastique tendu**. Une boucle au-dessus des genoux ne peut pas rester ronde quand un genou monte à hauteur de hanche : elle s'étire en diagonale entre les deux cuisses. Le générateur a donc dessiné trois segments pour satisfaire les trois consignes à la fois.
+
+Correction retenue : ne plus parler de boucle, mais d'**un seul brin tendu en ligne droite entre les deux cuisses**, et préciser qu'il ne touche ni le mollet ni la cheville. L'image est passée au premier essai avec cette formulation.
 
 ## Couverture
 
