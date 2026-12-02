@@ -2861,6 +2861,36 @@ export const EXERCISE_VIDEOS = {
       spoken: "Abduction de hanche à la poulie basse. Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant, buste droit. La jambe travailleuse reste tendue, genou déverrouillé mais jamais plié, et s'écarte sur le côté jusqu'à environ trente-cinq degrés, le pied orienté vers l'avant. Une seconde en haut, puis redescendez en deux secondes sans laisser la charge toucher. Le bassin ne tourne pas, le buste ne se penche pas. Dans la vidéo, la jambe se plie par moments et le genou monte trop haut : suivez la consigne, pas l'amplitude de l'image. Quinze répétitions par côté, trois séries, quarante-cinq secondes de repos. Arrêtez en cas de douleur à la hanche.",
     },
   },
+  // Même abduction à la poulie que la fiche précédente : le clip est réutilisé,
+  // avec la réserve propre à chaque prescription.
+  "abduction-hanche-debout-a-la-poulie": {
+    src: "/videos/abduction-hanche-a-la-poulie.mp4",
+    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
+    label: "Vidéo IA · Abduction hanche debout à la poulie",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Buste droit, le bassin ne tourne pas.",
+      handCue: "Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant.",
+      movementCue: "Écartez la jambe tendue sur le côté jusqu'à 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
+      notice: "Même clip que l'abduction à la poulie : la jambe travailleuse se plie par moments et le genou monte plus haut que l'amplitude demandée. Le buste droit est le point à garder. Quinze répétitions par côté, une seconde de tension en fin de course, tempo 2011 non démontré.",
+      spoken: "Abduction de hanche debout à la poulie. Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant, buste droit, aucune rotation du bassin. La jambe travailleuse reste tendue et s'écarte sur le côté jusqu'à environ trente-cinq degrés, une seconde de tension en haut, puis redescend en deux secondes. Dans la vidéo, le genou monte parfois trop haut et la jambe se plie : suivez la consigne. Quinze répétitions par côté, trois séries, quarante-cinq secondes de repos. Arrêtez en cas de douleur à la hanche.",
+    },
+  },
+  "abduction-hanche-a-la-poulie-myo-reps": {
+    src: "/videos/abduction-hanche-a-la-poulie.mp4",
+    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
+    label: "Vidéo IA · Abduction hanche à la poulie, série simple",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "La vidéo montre la série simple, pas les myo-reps.",
+      handCue: "Sangle à la cheville, main en appui sur le montant, même réglage que l'abduction simple.",
+      movementCue: "Une série de 12 à 15 répétitions proche de l'échec, puis quatre mini-séries de 3 à 5 répétitions avec 15 secondes de repos.",
+      notice: "Le clip ne montre qu'une série simple en continu : ni le travail proche de l'échec, ni les quatre mini-séries, ni les quinze secondes de repos. Le genou monte aussi parfois plus haut que l'amplitude demandée. Comptez vos répétitions vous-même.",
+      spoken: "Abduction de hanche à la poulie en myo-reps. Même position que l'abduction simple : sangle à la cheville, main en appui, buste droit. Faites une série de douze à quinze répétitions proche de l'échec, sans perdre la jambe tendue ni l'amplitude de trente-cinq degrés. Posez ensuite quinze secondes, puis enchaînez quatre mini-séries de trois à cinq répétitions, avec quinze secondes de repos entre chaque. La vidéo ne montre que la série simple, pas les mini-séries : comptez vous-même. Arrêtez en cas de douleur à la hanche.",
+    },
+  },
   "respiration-diaphragmatique": {
     src: "/videos/respiration-diaphragmatique.mp4",
     poster: "/videos/posters/respiration-diaphragmatique.jpg",

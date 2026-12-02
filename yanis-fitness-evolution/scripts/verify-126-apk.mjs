@@ -91,8 +91,8 @@ for (const ex of EXERCISES) {
 }
 // 209 fiches : 200 filmées après les clips du moyen fessier et de la
 // respiration. Restent huit fiches d'abduction et la back extension 45.
-if (films !== 200) throw new Error(`${films} fiches filmées, 200 attendues`);
-if (gifs !== 9) throw new Error(`${gifs} fiches encore au GIF, 9 attendues`);
+if (films !== 202) throw new Error(`${films} fiches filmées, 202 attendues`);
+if (gifs !== 7) throw new Error(`${gifs} fiches encore au GIF, 7 attendues`);
 
 for (const marker of ["JARVIS est prêt.", "Terminer en douceur"])
   if (!bundle.includes(marker)) throw new Error("Élément attendu absent : " + marker);
