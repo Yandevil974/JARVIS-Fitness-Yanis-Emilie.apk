@@ -41,14 +41,14 @@ test("les cartes montrent les vidéos disponibles sans recadrer, et ouvrent la f
   await expect(dialog.locator(".movement-coaching-note")).toContainText(/boucle/i);
   await dialog.getByRole("button", { name: "Fermer", exact: true }).last().click();
 
-  // Fiche sans clip : le front squat a reçu sa vidéo au lot quadriceps, donc on
-  // éprouve le repli animé sur une fiche encore sans vidéo.
-  const fallback = await findCard(page, "Clamshell à l'élastique");
+  // Fiche sans clip : le clamshell a reçu son clip en 1.29, reste une fiche
+  // encore au GIF pour éprouver le repli animé.
+  const fallback = await findCard(page, "Abduction hanche à l'élastique");
   await expect(fallback.locator("video")).toHaveCount(0);
-  await expect(fallback.locator("img")).toHaveAttribute("src", "/thumbs/491a14439fa13d26.webp");
+  await expect(fallback.locator("img")).toHaveAttribute("src", "/thumbs/0e3fd7381f21657e.webp");
   await expect.poll(() => fallback.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await fallback.click();
-  await expect(page.getByRole("dialog", { name: "Clamshell à l'élastique", exact: true }).locator(".movement-media")).toHaveAttribute("src", "/media/491a14439fa13d26.gif");
+  await expect(page.getByRole("dialog", { name: "Abduction hanche à l'élastique", exact: true }).locator(".movement-media")).toHaveAttribute("src", "/media/0e3fd7381f21657e.gif");
   expect(errors).toEqual([]);
 });
 
