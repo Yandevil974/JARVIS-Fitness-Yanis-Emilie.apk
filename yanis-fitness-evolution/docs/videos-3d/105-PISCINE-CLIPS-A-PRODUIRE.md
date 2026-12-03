@@ -34,19 +34,20 @@ Les 42 se répartissent en trois familles :
 
 ## 2 bis. Référence visuelle piscine
 
-**Décision du 03/12 : on garde le même athlète.** Même carrure, même tête, même casquette noire, en short de bain noir dans le bassin.
+**Décision du 03/12 : on garde le même athlète et la même piscine que la vidéo validée.** Yanis a validé le lieu et l'athlète par son clip de marche aquatique : c'est **lui** la référence, pas une image générée.
 
-Image de référence piscine : `pool-marche-aquatique-v1.jpg` (marche aquatique, trois quarts arrière, coloration fessiers et arrière des cuisses). Elle sert désormais de base à tous les prompts piscine, comme `vague1-biceps-01-curl-ez.jpg` sert de base en salle.
+Image de référence extraite de la vidéo validée : `pool-reference-video.jpg` (Marche aquatique, image à 1,2 s). Elle sert de base à tous les prompts piscine.
 
-Trois points appris en la fabriquant, à écrire dans chaque prompt piscine :
+**Règle absolue, corrigée le 03/12 : on ne joint jamais une image générée comme référence pour un nouveau clip.** Sinon chaque génération redessine le bassin, l'éclairage et le maillot. On joint l'image extraite de la vidéo validée.
 
-1. **La ligne d'eau doit être nommée en repère anatomique** (« passe exactement au niveau des pectoraux »), jamais en pourcentage de cadre. Sans ça, elle descend à la taille et le mouvement n'est plus le même.
-2. **L'eau doit être opaque** : préciser qu'on ne voit pas le carrelage du fond, sinon le générateur rend une eau transparente sans profondeur.
-3. **La casquette doit être exigée explicitement.** Sans « il porte sa casquette de baseball noire, et surtout pas un bonnet de bain », le générateur coiffe l'athlète d'un bonnet de natation : le personnage change d'identité entre deux clips.
-4. **La ceinture de flottaison se demande.** Pour l'aqua-jogging, sans elle la posture flotte et le buste part en arrière.
-5. **La coloration sous l'eau se lit de dos.** Vue de trois quarts face, l'arrière des cuisses est caché et la couleur glisse sur le devant de la cuisse et le mollet. Pour les fessiers et les ischios, le cadrage est trois quarts arrière.
+Quatre points à écrire dans chaque prompt piscine :
 
-## 3. Règle de rédaction, valable pour tous les prompts
+1. **Le short est nommé, avec l'interdiction inverse.** « Short de bain noir couvrant tout le bassin et les fesses, aucune partie du corps n'est nue sous la taille. » Sans cette phrase, le générateur supprime le short et rend l'athlète nu de dos. C'est arrivé le 03/12 sur l'aqua-jogging.
+2. **La casquette est exigée, le bonnet interdit.** « Sa casquette de baseball noire à visière, et surtout pas un bonnet de bain. » Sans ça, il change d'identité entre deux clips.
+3. **La ligne d'eau est nommée en repère anatomique** (« au niveau des pectoraux »), jamais en pourcentage de cadre.
+4. **La coloration sous l'eau se lit de dos.** Vue de trois quarts face, l'arrière des cuisses est caché et la couleur glisse sur le devant de la cuisse et le mollet.
+
+## 3. Règle de rédaction## 3. Règle de rédaction, valable pour tous les prompts
 
 Reprise de la règle du 02/12, étendue aux mouvements chronométrés :
 
@@ -185,7 +186,7 @@ Coloration : aucune.
 ### 5.1 Marche aquatique
 
 ```
-Piscine à eau opaque, vue de trois quarts arrière depuis le bord. La ligne d'eau passe exactement au niveau des pectoraux ; tout ce qui est au-dessous est immergé. Athlète entier dans le cadre, caméra à hauteur de la ligne d'eau.
+Piscine à eau opaque, vue de trois quarts arrière depuis le bord. La ligne d'eau passe au niveau des pectoraux ; tout ce qui est au-dessous est immergé. Short de bain noir couvrant tout le bassin, aucune partie du corps nue sous la taille. Athlète entier dans le cadre, caméra à hauteur de la ligne d'eau.
 
 ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip montre six pas complets en boucle, en avançant dans le bassin.
 
@@ -200,24 +201,26 @@ Coloration : les deux fessiers et l'arrière des deux cuisses seulement, en roug
 
 ### 5.2 Aqua-jogging
 
-**Image** : `pool-aqua-jogging-v2.jpg` — SHA-256 `645b5806acc90dbc7681f4eca82e983a6cf279161df3da3f79fd442468701738`.
+**Image** : `pool-aqua-jogging-v3.jpg` — SHA-256 `d6efb81721903334a7a9cf9c6769a24ef0cac175c7e1675f02ef9e70b37d937e`. Générée depuis `pool-reference-video.jpg`, l'image extraite de la vidéo validée.
 
 ```
-Même athlète, même piscine, même lumière que l'image de référence. Il porte sa casquette de baseball noire à visière, exactement comme sur l'image de référence, et surtout pas un bonnet de bain. Short de bain noir, pieds nus. Une ceinture de flottaison noire à la taille.
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même eau bleu-vert, même carrure, même casquette noire.
 
-La ligne d'eau passe exactement au niveau des pectoraux. L'eau est bleu-vert opaque, on ne voit pas le carrelage du fond.
+L'athlète porte obligatoirement un short de bain noir couvrant tout le bassin et les fesses, comme sur l'image de référence. Aucune partie du corps n'est nue sous la taille. Le short est bien visible et ne disparaît pas.
+
+La ligne d'eau passe au niveau des pectoraux. L'eau est opaque.
 
 ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip montre six foulées complètes en boucle, sur place.
 
-Aqua-jogging, vu de trois quarts arrière pour montrer le dos, les fesses et l'arrière des cuisses. Le genou droit monte devant à hauteur de hanche, la jambe gauche se déroule complètement vers l'arrière et se tend, pied relâché. Les pieds ne touchent pas le fond. Les bras en opposition, coudes pliés à quatre-vingt-dix degrés, mains ouvertes, va-et-vient le long du corps.
+Aqua-jogging, vu de trois quarts arrière. Le genou droit monte devant à hauteur de hanche, la jambe gauche se déroule complètement vers l'arrière et se tend, pied relâché. Les pieds ne touchent pas le fond. Les bras en opposition, coudes pliés à quatre-vingt-dix degrés, mains ouvertes.
 
 Buste droit, très légèrement penché en avant, regard à l'horizontale, épaules basses.
 
-Ce qui ne bouge pas : le buste ne bascule pas en arrière, le corps ne s'assied pas dans l'eau, les épaules restent basses, les jambes ne pédalent pas devant.
+Ce qui ne bouge pas : le buste ne bascule pas en arrière, le corps ne s'assied pas dans l'eau, les jambes ne pédalent pas devant.
 
 Athlète entier dans le cadre, caméra à hauteur de la ligne d'eau.
 
-Coloration : les deux fessiers et l'arrière des deux cuisses seulement, en rouge-orangé, arrêt net au pli du genou. Aucune couleur sur le devant des cuisses, aucune sur les mollets, aucune sur le short, aucune sur le dos.
+Coloration : l'arrière des deux cuisses seulement, en rouge-orangé, arrêt net au pli du genou. Aucune couleur sur les fesses, aucune sur le short, aucune sur le devant des cuisses, aucune sur les mollets, aucune sur le dos.
 ```
 ### 5.3 Montées de genoux
 
