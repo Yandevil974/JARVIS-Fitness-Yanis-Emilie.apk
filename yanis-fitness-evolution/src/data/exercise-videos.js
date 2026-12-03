@@ -2904,6 +2904,35 @@ export const EXERCISE_VIDEOS = {
       spoken: "Respiration diaphragmatique. Assis en tailleur, dos droit et détendu, une main à plat sur le bas du ventre, l'autre sur le haut de la poitrine. Inspirez par le nez pendant quatre secondes : le ventre se gonfle sous la main, la poitrine reste presque immobile et les épaules ne montent pas. Expirez par la bouche pendant six secondes, le ventre redescend. Aucune apnée, aucun blocage. La vidéo montre la position et le ventre qui se gonfle, mais pas le décompte : suivez le chrono de la fiche. Soixante secondes au total, une série, puis reprenez quand la respiration est calme. Arrêtez si vous avez un vertige.",
     },
   },
+  // Clips du 03/12 (1796307156639 abduction debout, 1796306669898 fire hydrant).
+  "abduction-hanche-a-l-elastique": {
+    src: "/videos/abduction-hanche-a-l-elastique.mp4",
+    poster: "/videos/posters/abduction-hanche-a-l-elastique.jpg",
+    label: "Vidéo IA · Abduction hanche à l'élastique",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "La jambe s'écarte puis revient au sol, à chaque répétition.",
+      handCue: "Debout de côté, une main sur le montant, élastique accroché au montant et passé à la cheville de la jambe qui travaille.",
+      movementCue: "Écartez la jambe tendue sur le côté jusqu'à 35 degrés en deux secondes, une seconde d'arrêt, puis ramenez-la en deux secondes près de l'autre pied, au sol. Vingt répétitions par côté, tempo 2011.",
+      notice: "Sur la vidéo, l'élastique part du bas du montant et l'amplitude est un peu plus large que 35 degrés. Arrêtez-vous dès que le bassin commence à tourner. Le retour au sol est bien montré : le pied revient près de l'autre à chaque répétition.",
+      spoken: "Abduction de hanche à l'élastique. Debout de côté, une main sur le montant, élastique accroché au montant et passé à la cheville de la jambe qui travaille. Écartez la jambe tendue sur le côté en deux secondes jusqu'à trente-cinq degrés, une seconde d'arrêt en haut, puis ramenez-la en deux secondes près de l'autre pied, au sol. La jambe ne reste jamais en l'air : elle revient au point de départ à chaque répétition. Le buste reste vertical, le bassin ne tourne pas, les orteils ne montent pas. Vingt répétitions par côté, trois séries, quarante-cinq secondes de repos.",
+    },
+  },
+  "fire-hydrant-a-l-elastique": {
+    src: "/videos/fire-hydrant-a-l-elastique.mp4",
+    poster: "/videos/posters/fire-hydrant-a-l-elastique.jpg",
+    label: "Vidéo IA · Fire hydrant à l'élastique",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Le genou remonte sur le côté, puis se repose au sol.",
+      handCue: "À quatre pattes, mains à plat sous les épaules, élastique autour des deux cuisses juste au-dessus des genoux.",
+      movementCue: "Montez le genou droit sur le côté en deux secondes jusqu'à hauteur de hanche, une seconde d'arrêt, puis reposez-le au sol en deux secondes. Quinze répétitions par côté, tempo 2011.",
+      notice: "Sur la vidéo, l'élastique forme deux brins qui se croisent et le genou monte un peu plus haut que la hanche. Le dos reste plat, le bassin ne bascule pas. Le genou touche bien le sol à chaque répétition.",
+      spoken: "Fire hydrant à l'élastique. À quatre pattes, mains à plat sous les épaules, genoux au sol, élastique autour des deux cuisses juste au-dessus des genoux. Montez le genou droit sur le côté en deux secondes jusqu'à hauteur de hanche, pas plus haut, une seconde d'arrêt, puis reposez-le au sol en deux secondes. Le genou touche le sol à chaque répétition et ne reste jamais en l'air. Le dos reste plat, le bassin ne bascule pas, les épaules restent au-dessus des mains. Quinze répétitions par côté, trois séries, quarante secondes de repos.",
+    },
+  },
   // Clips du 02/12 (1796199600897, 1796200188433, 1796199217066).
   "abduction-assise-machine": {
     src: "/videos/abduction-assise-machine.mp4",

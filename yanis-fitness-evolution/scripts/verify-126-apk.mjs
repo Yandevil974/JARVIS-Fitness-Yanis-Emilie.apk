@@ -89,10 +89,10 @@ for (const ex of EXERCISES) {
   if (!gif) throw new Error("Aucune démonstration pour " + ex.id);
   if (!entries.has("assets/public" + gif)) throw new Error(`GIF absent de l'APK : ${gif}`);
 }
-// 209 fiches : 200 filmées après les clips du moyen fessier et de la
-// respiration. Restent huit fiches d'abduction et la back extension 45.
-if (films !== 207) throw new Error(`${films} fiches filmées, 207 attendues`);
-if (gifs !== 2) throw new Error(`${gifs} fiches encore au GIF, 2 attendues`);
+// 209 fiches : toutes filmées depuis les clips du 03/12 (abduction hanche à
+// l'élastique et fire hydrant). Plus aucune fiche au GIF.
+if (films !== 209) throw new Error(`${films} fiches filmées, 209 attendues`);
+if (gifs !== 0) throw new Error(`${gifs} fiches encore au GIF, 0 attendue`);
 
 for (const marker of ["JARVIS est prêt.", "Terminer en douceur"])
   if (!bundle.includes(marker)) throw new Error("Élément attendu absent : " + marker);

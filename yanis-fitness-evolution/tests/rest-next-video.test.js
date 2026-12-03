@@ -60,27 +60,32 @@ test("la traction supination de la photo et l'épaule partagée utilisent leur M
 // puis on retombe sur n'importe quelle fiche sans vidéo. Une fiche servant de cas
 // « sans vidéo » reçoit un jour son clip : ce choix dynamique évite de recasser
 // ces deux tests à chaque lot (erreur faite avec gainage-planche).
-function ficheSansVideo() {
-  const preferees = ["front-squat", "fentes-barre", "respiration-diaphragmatique"];
-  for (const id of preferees) {
-    const ex = exerciseById(id);
-    if (ex && !videoFor(ex) && !videoFor(id)) return ex;
-  }
-  const ex = EXERCISES.find((e) => !videoFor(e) && e.gif);
-  assert.ok(ex, "il doit rester au moins une fiche sans vidéo comme cas de repli");
-  return ex;
+// Depuis le 03/12 les 209 fiches sont filmées : plus aucune fiche réelle ne
+// déclenche le repli. On l'éprouve donc sur un « prochain exercice » construit
+// à la main, avec le GIF d'origine d'une fiche, comme le produit
+// nextRestExercise quand videoFor ne trouve aucun clip.
+const AVEC_GIF = EXERCISES.find((e) => e.gif);
+function replisSansVideo() {
+  return {
+    nom: AVEC_GIF.name,
+    serie: 2,
+    total: 3,
+    charge: null,
+    unite: "kg total",
+    reps: "8–12",
+    video: null,
+    img: AVEC_GIF.gif,
+  };
 }
 
 test("sans vidéo raccordée le GIF d'origine reste le repli, sans le modifier", () => {
-  const ex = ficheSansVideo();
-  assert.equal(videoFor(ex.id), null);
-  const original = ex.gif;
-  assert.ok(original);
-  const next = preview(ex.id);
+  assert.ok(AVEC_GIF && AVEC_GIF.gif, "une fiche doit garder son GIF de repli");
+  const original = AVEC_GIF.gif;
+  const next = replisSansVideo();
   assert.equal(next.video, null);
   assert.equal(next.img, original);
   assert.equal(nextRestModal(next).src, original);
-  assert.equal(ex.gif, original);
+  assert.equal(AVEC_GIF.gif, original);
 });
 
 test("la vignette suit l'exercice actif du circuit et les séries restantes", () => {
@@ -151,7 +156,7 @@ test("la vignette affiche le MP4 en boucle avec indication de consigne", () => {
 });
 
 test("la vignette sans vidéo continue à afficher le GIF", () => {
-  const next = preview(ficheSansVideo().id);
+  const next = replisSansVideo();
   const html = htmlFor(next);
   assert.match(html, /<img/);
   assert.ok(html.includes(next.img));

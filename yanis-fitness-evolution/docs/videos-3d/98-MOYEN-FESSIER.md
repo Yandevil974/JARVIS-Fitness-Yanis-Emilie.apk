@@ -164,3 +164,14 @@ Correction de matériel : « Abduction assise en 1,5 reps » était étiquetée 
 ## Reste après ce lot
 
 23 fiches sans vidéo : abdominaux 6, quadriceps 6, triceps 4, fessiers 3, épaules antérieures 2, lombaires 1, respiration 1.
+
+## Livraison du 03/12 : plus aucune fiche au GIF
+
+Deux clips déposés par Yanis le 03/12, encodés et raccordés :
+
+| Fiche | Clip source | Défaut à signaler dans la consigne |
+| --- | --- | --- |
+| Abduction hanche à l'élastique | `1796307156639.mp4` → `abduction-hanche-a-l-elastique.mp4` | amplitude un peu plus large que 35°, élastique accroché au bas du montant. Le retour au sol est bien montré. |
+| Fire hydrant à l'élastique | `1796306669898.mp4` → `fire-hydrant-a-l-elastique.mp4` | deux brins d'élastique visibles, genou un peu plus haut que la hanche. Le genou touche bien le sol à chaque répétition. |
+
+Les deux mouvements sont des allers-retours : dans les clips, la jambe revient au point de départ et le genou se repose au sol. Couverture **209 fiches sur 209**, aucune fiche au GIF.

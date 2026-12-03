@@ -65,7 +65,7 @@ jobs:
         run: npm test
 
       - name: Browser tests for training layout and video controls
-        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-'))) }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-'))) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1117,6 +1117,63 @@ jobs:
 
           Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
           EOF
+
+      - name: Verify 1.30 last two muscles filmed
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          EXPECTED_CERT=168df81abcbcae290a23cced74bbdc10e226f5093fc6a1c419e950125b74af26
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-130.txt
+          grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-130.txt
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='213' versionName='1.30.0'"
+          unzip -Z1 "$APK" > /tmp/yfe-apk-files-130.txt
+          for id in abduction-hanche-a-l-elastique fire-hydrant-a-l-elastique; do
+            grep -Fx "assets/public/videos/$id.mp4" /tmp/yfe-apk-files-130.txt
+            grep -Fx "assets/public/videos/posters/$id.jpg" /tmp/yfe-apk-files-130.txt
+            SRC_HASH=$(sha256sum "public/videos/$id.mp4" | cut -d ' ' -f1)
+            APK_HASH=$(unzip -p "$APK" "assets/public/videos/$id.mp4" | sha256sum | cut -d ' ' -f1)
+            test "$SRC_HASH" = "$APK_HASH" || { echo "Video differente dans l'APK : $id"; exit 1; }
+          done
+          if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-130.txt; then
+            echo 'Une sauvegarde personnelle ne doit pas être intégrée à cette publication.'; exit 1
+          fi
+          APK_SHA=$(sha256sum "$APK" | cut -d ' ' -f1)
+          cat > /tmp/yfe-delivery-130.md <<EOF
+          ## JARVIS Fitness Evolution 1.30.0 — les deux derniers mouvements
+
+          APK signé du commit $GITHUB_SHA, version **1.30.0 / 213**, identifiant **app.yanis.fitness.evolution**.
+
+          **Les 209 fiches sont filmées. Aucune fiche ne montre plus de GIF.**
+
+          - **Abduction hanche à l'élastique** : la jambe s'écarte, une seconde d'arrêt, puis revient au sol à chaque répétition. Élastique du montant à la cheville.
+          - **Fire hydrant à l'élastique** : le genou monte sur le côté puis se repose au sol à chaque répétition.
+
+          Chacune a son poster, sa consigne écrite et sa consigne lue. Les réserves sont visibles sur la carte et lues à voix haute.
+
+          Prochaine chantier : la natation, en attente des trois décisions de cadrage (voir docs/videos-3d/104-NATATION-PREPARATION.md). Aucun clip ne sera produit à l'aveugle.
+
+          Tests applicatifs et navigateur, contrôle du bundle actif, des médias, de la version et de la signature. SHA-256 APK : $APK_SHA ; certificat : $EXPECTED_CERT. Aucun test ni installation sur téléphone réel.
+
+          Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
+          EOF
+
+      - name: Publish 1.30 delivery
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: JARVIS Fitness Evolution 1.30.0 — les deux derniers mouvements
+          prerelease: true
+          make_latest: false
+          body_path: /tmp/yfe-delivery-130.md
+          files: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
+          fail_on_unmatched_files: true
 
       - name: Publish 1.29 delivery
         if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') }}
