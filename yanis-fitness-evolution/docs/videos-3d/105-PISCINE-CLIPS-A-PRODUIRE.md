@@ -492,22 +492,26 @@ Tout le reste est prêt : les 42 prompts, la règle de rédaction, et le fait qu
 
 ## 10. Images piscine : état au 03/12
 
-**Ce qui a été corrigé après les retours de Yanis :**
+**Retours de Yanis et corrections, dans l'ordre où ils sont arrivés :**
 
-| Défaut signalé | Cause | Correction appliquée dans le prompt |
+| Défaut signalé | Cause | Correction appliquée |
 | --- | --- | --- |
 | Athlète nu de dos | short non nommé | « short de bain noir couvrant tout le bassin et les fesses, aucune partie du corps nue sous la taille » |
 | Bonnet de bain au lieu de la casquette | casquette non nommée | « sa casquette de baseball noire à visière, et surtout pas un bonnet de bain » |
 | Piscine et athlète différents | référence = image générée | référence = plan extrait du clip validé (`pool-reference-video.jpg`) |
-| Jambes invisibles, mouvement incompréhensible | consigne « eau opaque » | eau **translucide**, jambes et carreaux du fond visibles |
-| Jambes et ventre en écorché | mots « stries », « fibres » dans le prompt | décrire « peau claire et lisse, légèrement brillante, même ton argenté » ; ne jamais nommer l'anatomie |
-| Personnage coupé en deux | ligne d'eau décrite comme une bande | « la ligne d'eau est une fine ondulation claire, elle ne forme pas une bande sombre et ne coupe pas le personnage en deux » |
-| Coloration en aplat à bord net | « coloration » sans nuance | « une teinte orange douce qui s'estompe progressivement vers le muscle, comme un halo » |
-| Mains qui ne tiennent rien | « avant-bras posés à plat » | « les doigts se referment en crochet par-dessus l'arête, on voit le dos des mains, la prise supporte le poids du corps » |
+| Jambes invisibles | consigne « eau opaque » | eau translucide, jambes et carreaux du fond visibles |
+| Jambes et ventre en écorché | mots « stries », « fibres » | décrire « peau claire et lisse, même ton argenté » ; ne jamais nommer l'anatomie |
+| Personnage coupé en deux | ligne d'eau décrite comme une bande | « fine ondulation claire, elle ne coupe pas le personnage en deux » |
+| Mains qui ne tiennent rien | « avant-bras posés à plat » | « doigts repliés en crochet par-dessus l'arête, on voit le dos des mains » |
+| Couleur trop pâle | « orange translucide » | **« ROUGE FRANCHE et saturée, pas orange pâle, pas jaune »** |
+| Coloration en aplat | pas de nuance | « qui s'estompe en halo doux vers le muscle » |
 
-**Images retenues :**
+**Images au 03/12 :**
 
 | Mouvement | Image | Verdict |
 | --- | --- | --- |
-| Montées de genoux | `pool-montees-de-genoux-v4.jpg` | Peau argentée homogène au-dessus et sous l'eau, ligne d'eau fine, halo orange sur la hanche, genou à l'horizontale. **Bon.** |
-| Gainage vertical | `pool-gainage-vertical-v4.jpg` | Mains qui agrippent le bord (doigts en crochet), corps d'un seul tenant, halo abdominal. **Réserve** : les bras sont tendus au-dessus de la tête au lieu d'avoir les avant-bras sur la margelle. |
+| Montées de genoux | `pool-montees-de-genoux-v5.jpg` | **Bon.** Peau argentée homogène, ligne d'eau fine, genou à l'horizontale, rouge franc. Réserve : le rouge est un peu latéral, sur le côté de la hanche, et mord légèrement sur la ceinture du short. |
+| Talons-fesses | `pool-talons-fesses-v3.jpg` | Pose juste. À reprendre avec le rouge franc. |
+| Gainage vertical | `pool-gainage-vertical-v5.jpg` | **Mauvais.** Les bras sont descendus le long du corps au lieu de rester sur la margelle, et le rouge a glissé sur l'arrière du bras. Le générateur ne tient pas la consigne « avant-bras sur la margelle, coudes à 90° ». |
+
+**Piste pour le gainage, à essayer une seule fois :** passer en vue de trois quarts face plutôt que de profil, et décrire la position par ce qu'on voit du corps (« les deux coudes posés sur le bord, les avant-bras couchés vers l'extérieur, les mains vers l'intérieur, la poitrine sous le niveau du bord ») au lieu de nommer les segments. Si cette passe échoue encore, garder le guide illustré pour ce mouvement et le retirer de la liste des clips à produire : un clip faux coûte plus cher qu'un guide juste.
