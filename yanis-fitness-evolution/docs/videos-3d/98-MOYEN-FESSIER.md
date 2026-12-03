@@ -75,15 +75,23 @@ Coloration : les deux moyens fessiers seulement, sur les côtés des hanches, en
 ```
 Vue de face, caméra à hauteur de hanche, toute la scène dans le cadre.
 
-Le buste reste parfaitement vertical, épaules au-dessus des hanches, aucune inclinaison vers l'avant.
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip doit montrer au moins deux allers-retours complets en boucle :
 
-La jambe qui travaille part sur le côté, dans le plan de l'image, talon vers l'extérieur. Elle ne part jamais vers l'arrière : c'est une ouverture latérale de hanche, pas une extension arrière.
+- Départ : les deux pieds au sol, la jambe qui travaille collée à l'autre, élastique détendu mais tendu.
+- Ouverture : la jambe s'écarte sur le côté en 2 secondes jusqu'à 35 degrés, buste immobile.
+- Haut : une seconde d'arrêt, jambe tendue.
+- RETOUR : la jambe redescend en 2 secondes jusqu'à sa position de départ, le pied revient près de l'autre pied et touche le sol. Elle ne reste jamais en l'air, elle ne s'arrête pas à mi-chemin.
+- Puis on recommence depuis la position de départ, deux fois de suite.
 
-Cette jambe est tendue, écartée d'environ trente-cinq degrés, pied orienté vers l'avant. La jambe d'appui est droite sous la hanche, genou souple. Une main en appui sur le poteau.
+Le buste reste parfaitement vertical pendant tout le mouvement, épaules au-dessus des hanches, aucune inclinaison vers l'avant.
 
-Un seul élastique orange part du poteau, à hauteur de cheville, passe derrière la jambe d'appui sans la toucher ni passer sous la semelle, et s'attache à la cheville de la jambe écartée. Il reste tendu sur toute sa longueur.
+La jambe qui travaille s'ouvre sur le côté, dans le plan de l'image, talon vers l'extérieur. Elle ne part jamais vers l'arrière : c'est une ouverture latérale de hanche, pas une extension arrière.
 
-Coloration : le moyen fessier de la jambe écartée seulement, sur le côté de la hanche, en rouge-orangé.
+Au point le plus haut, cette jambe est tendue, écartée d'environ trente-cinq degrés, pied orienté vers l'avant. La jambe d'appui est droite sous la hanche, genou souple. Une main en appui sur le poteau.
+
+Un seul élastique orange part du poteau, à hauteur de cheville, passe derrière la jambe d'appui sans la toucher ni passer sous la semelle, et s'attache à la cheville de la jambe qui travaille. Il reste tendu sur toute sa longueur, y compris quand la jambe revient au départ.
+
+Coloration : le moyen fessier de la jambe écartée seulement, sur le côté de la hanche, en rouge-orangé. Il s'allume quand la jambe s'écarte et s'éteint quand elle revient au départ.
 ```
 
 ## 5. Fire hydrant à l'élastique
@@ -93,16 +101,24 @@ Coloration : le moyen fessier de la jambe écartée seulement, sur le côté de 
 ```
 Un seul brin d'élastique orange visible, tendu en ligne droite entre le haut de la cuisse d'appui et le haut de la cuisse levée, juste au-dessus des deux genoux. Il ne touche ni le mollet ni la cheville ni le pied. Aucun autre morceau d'élastique dans l'image.
 
-À quatre pattes, mains à plat sous les épaules, genou gauche au sol, pied droit décollé.
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip doit montrer au moins deux allers-retours complets en boucle :
 
-Le genou droit monte sur le côté jusqu'à hauteur de hanche, la jambe reste pliée.
+- Départ : à quatre pattes, les deux genoux au sol, mains à plat sous les épaules.
+- Montée : le genou droit monte sur le côté en 2 secondes jusqu'à hauteur de hanche, pas plus haut, la jambe reste pliée.
+- Haut : une seconde d'arrêt.
+- RETOUR : le genou droit redescend en 2 secondes et se pose au sol à côté de l'autre genou. Il touche le sol à chaque répétition, il ne reste jamais en l'air.
+- Puis on recommence depuis la position de départ, deux fois de suite.
 
-Le dos reste plat, le bassin ne bascule pas.
+Le dos reste plat pendant tout le mouvement, le bassin ne bascule pas, les épaules restent au-dessus des mains.
 
 Vue de trois quarts arrière, athlète entier dans le cadre.
 
-Coloration : le moyen fessier droit seulement, sur le côté de la hanche levée, en rouge-orangé.
+Coloration : le moyen fessier droit seulement, sur le côté de la hanche levée, en rouge-orangé. Il s'allume quand le genou monte et s'éteint quand il redescend.
 ```
+
+## Règle de rédaction des prompts vidéo
+
+Tout prompt de clip doit contenir un bloc **ANIMATION À FAIRE, PAS UNE POSE TENUE** avec le départ, l'aller, le temps de tenue, le **retour explicite** et le nombre d'allers-retours. Sans ce bloc, Yanis filme une pose figée et le clip est perdu : c'est arrivé le 02/12 sur ces deux mouvements.
 
 ## Coquilles signalées par Yanis le 02/12/2026
 
