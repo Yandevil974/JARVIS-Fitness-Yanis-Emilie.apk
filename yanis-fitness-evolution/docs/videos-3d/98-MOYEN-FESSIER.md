@@ -175,3 +175,11 @@ Deux clips déposés par Yanis le 03/12, encodés et raccordés :
 | Fire hydrant à l'élastique | `1796306669898.mp4` → `fire-hydrant-a-l-elastique.mp4` | deux brins d'élastique visibles, genou un peu plus haut que la hanche. Le genou touche bien le sol à chaque répétition. |
 
 Les deux mouvements sont des allers-retours : dans les clips, la jambe revient au point de départ et le genou se repose au sol. Couverture **209 fiches sur 209**, aucune fiche au GIF.
+
+## Commande du 03/12 : tout doit avoir sa vidéo
+
+Yanis demande que **tout** ait une vidéo, dans le programme comme dans l'onglet Cardio & piscine, exercices chronométrés compris. État et plan complet, avec les prompts de clip : `105-PISCINE-CLIPS-A-PRODUIRE.md`.
+
+Résumé : la bibliothèque est à 209/209 et l'échauffement guidé est filmé. Restent 42 démonstrations réelles à produire, qui couvrent 189 noms d'étapes de protocole (les annonces de tour, de palier et les repos étant rattachés au mouvement qu'ils encadrent, sans clip propre).
+
+La règle de rédaction des prompts s'étend aux mouvements tenus : le clip doit montrer la tenue, la respiration visible, puis le relâchement.
