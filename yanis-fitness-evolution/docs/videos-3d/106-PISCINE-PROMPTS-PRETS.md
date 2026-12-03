@@ -383,6 +383,18 @@ Coloration : aucune.
 
 ---
 
+## État de production au 03/12
+
+| Mouvement | Clip | Étapes couvertes |
+| --- | --- | --- |
+| Marche aquatique | ✅ `marche-aquatique.mp4` | 9 |
+| Aqua-jogging | ✅ `aqua-jogging.mp4` | 20 |
+| Montées de genoux | ✅ `montees-de-genoux.mp4` | 5 |
+| Talons-fesses | ✅ `talons-fesses.mp4` | 4 |
+| Gainage vertical | ✅ `gainage-vertical.mp4` | 4 |
+
+Cinq clips produits sur 19. Les prompts des 14 restants sont ci-dessus, prêts à coller.
+
 ## Ordre de production
 
 1. Talons-fesses, à reprendre avec le rouge franc.

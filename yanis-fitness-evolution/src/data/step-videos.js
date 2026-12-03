@@ -57,6 +57,12 @@ const STEP_FAMILIES = [
   // Aqua-jogging et course sur place : « Aqua-jogging — EFFORT », « Aqua-jogging
   // sur place ».
   [/aqua-?jogging/i, "aqua-jogging"],
+  // Montées de genoux et ses variantes d'effort variable.
+  [/mont[eé]es de genoux/i, "montees de genoux"],
+  // Talons-fesses et ses variantes.
+  [/talons[- ]fesses/i, "talons-fesses"],
+  // Gainage vertical au bord et ses variantes.
+  [/gainage vertical/i, "gainage vertical"],
 ];
 
 export const STEP_VIDEOS = {
@@ -87,6 +93,48 @@ export const STEP_VIDEOS = {
   "position de l enfant": STRETCH_ENFANT,
   "position de l enfant (balasana)": STRETCH_ENFANT,
   "talon vers la fesse (debout)": STRETCH_QUAD,
+  // Piscine — montées de genoux (clip du 03/12, 1796326729777).
+  "montees de genoux": {
+    src: "/videos/montees-de-genoux.mp4",
+    poster: "/videos/posters/montees-de-genoux.jpg",
+    label: "Vidéo IA · Montées de genoux",
+    status: "coached",
+    coaching: {
+      title: "Le genou monte devant, jamais sur le côté.",
+      notice:
+        "La vidéo est de profil et l'eau arrive à la taille : la résistance est plus faible qu'à la poitrine. La teinte rouge reste sur le côté de la hanche et mord un peu sur la ceinture du short. Le buste ne se penche pas et le genou ne part pas sur le côté.",
+      spoken:
+        "Montées de genoux. Buste droit, épaules basses. Le genou droit monte devant jusqu'à hauteur de hanche, la cuisse à l'horizontale, puis il redescend et le pied se pose au sol. Puis le genou gauche. Le genou monte devant, jamais sur le côté. Le bras opposé accompagne. Le buste ne se penche pas, les épaules ne remontent pas, le bassin ne tourne pas. La vidéo est filmée avec l'eau à la taille : dans un bassin plus profond, la résistance est plus forte.",
+    },
+  },
+  // Piscine — talons-fesses (clip du 03/12, 1796327034690).
+  "talons-fesses": {
+    src: "/videos/talons-fesses.mp4",
+    poster: "/videos/posters/talons-fesses.jpg",
+    label: "Vidéo IA · Talons-fesses",
+    status: "coached",
+    coaching: {
+      title: "Le talon monte vers la fesse, le genou ne part pas devant.",
+      notice:
+        "Sur la vidéo, la teinte déborde des ischio-jambiers vers le haut des fesses. Le genou droit pointe bien vers le sol. L'eau arrive à la taille, la résistance est plus faible qu'à la poitrine.",
+      spoken:
+        "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
+    },
+  },
+  // Piscine — gainage vertical au bord (clip du 03/12, 1796327154949).
+  "gainage vertical": {
+    src: "/videos/gainage-vertical.mp4",
+    poster: "/videos/posters/gainage-vertical.jpg",
+    label: "Vidéo IA · Gainage vertical au bord",
+    status: "coached",
+    coaching: {
+      title: "Les coudes portent, le corps reste droit.",
+      notice:
+        "La vidéo change de point de vue en cours de clip, du profil à la face, et les bras sont au-dessus de la tête plutôt que sur la margelle. Ne reproduisez pas cette position : accrochez le bord avec les deux mains ou les avant-bras et laissez les jambes tendues sous la surface. Le rappel qui compte : le corps ne plie pas et les hanches ne remontent pas.",
+      spoken:
+        "Gainage vertical au bord. Le dos contre la paroi du bassin, les avant-bras posés sur la margelle, les coudes sous les épaules, ou les deux mains accrochées au rebord. Les jambes sont tendues devant, à trente centimètres sous la surface. Le corps reste droit, dans l'axe, et les hanches ne remontent pas vers la surface. Respirez normalement pendant toute la tenue. La vidéo change d'angle et place les bras au-dessus de la tête : ne reproduisez pas cette position, gardez la prise sur le bord.",
+    },
+  },
   // Piscine — aqua-jogging (clip du 03/12, 1796324050110).
   // Couvre aqua-jogging, aqua-jogging sur place et aqua-jogging EFFORT.
   "aqua-jogging": {
