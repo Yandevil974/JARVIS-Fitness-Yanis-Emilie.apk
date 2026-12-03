@@ -45,7 +45,8 @@ Quatre points à écrire dans chaque prompt piscine :
 1. **Le short est nommé, avec l'interdiction inverse.** « Short de bain noir couvrant tout le bassin et les fesses, aucune partie du corps n'est nue sous la taille. » Sans cette phrase, le générateur supprime le short et rend l'athlète nu de dos. C'est arrivé le 03/12 sur l'aqua-jogging.
 2. **La casquette est exigée, le bonnet interdit.** « Sa casquette de baseball noire à visière, et surtout pas un bonnet de bain. » Sans ça, il change d'identité entre deux clips.
 3. **La ligne d'eau est nommée en repère anatomique** (« au niveau des pectoraux »), jamais en pourcentage de cadre.
-4. **La coloration sous l'eau se lit de dos.** Vue de trois quarts face, l'arrière des cuisses est caché et la couleur glisse sur le devant de la cuisse et le mollet.
+4. **Le profil est le meilleur cadrage** pour tout mouvement de jambe dans l'eau : il montre le genou levé, l'extension arrière et l'arrière des cuisses en même temps. Le trois quarts ne sert que si le mouvement se fait sur le côté (abduction, déplacements latéraux).
+5. **La coloration sous l'eau se lit de profil ou de dos.** Vue de face, l'arrière des cuisses est caché et la couleur glisse sur le devant de la cuisse et le mollet.
 
 ## 3. Règle de rédaction## 3. Règle de rédaction, valable pour tous les prompts
 
@@ -201,26 +202,26 @@ Coloration : les deux fessiers et l'arrière des deux cuisses seulement, en roug
 
 ### 5.2 Aqua-jogging
 
-**Image** : `pool-aqua-jogging-v3.jpg` — SHA-256 `d6efb81721903334a7a9cf9c6769a24ef0cac175c7e1675f02ef9e70b37d937e`. Générée depuis `pool-reference-video.jpg`, l'image extraite de la vidéo validée.
+**Image** : `pool-aqua-jogging-v4.jpg` — SHA-256 `e4e746f396e98e0c8d571c0324150028022abee588356483b3a327be73658e97`. Générée depuis `pool-reference-video.jpg`, l'image extraite de la vidéo validée par Yanis. **Cadrage de profil** (choix de Yanis, 03/12) : c'est le seul qui montre à la fois le genou levé devant, l'extension arrière de l'autre jambe et l'arrière des cuisses.
 
 ```
-Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même eau bleu-vert, même carrure, même casquette noire.
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage, même eau bleu-vert, même carrure, même casquette noire à visière.
 
-L'athlète porte obligatoirement un short de bain noir couvrant tout le bassin et les fesses, comme sur l'image de référence. Aucune partie du corps n'est nue sous la taille. Le short est bien visible et ne disparaît pas.
+Vue de PROFIL, athlète tourné sur le côté, caméra à hauteur de la ligne d'eau.
+
+L'athlète porte un short de bain noir couvrant tout le bassin et les fesses. Aucune partie du corps n'est nue sous la taille.
 
 La ligne d'eau passe au niveau des pectoraux. L'eau est opaque.
 
 ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip montre six foulées complètes en boucle, sur place.
 
-Aqua-jogging, vu de trois quarts arrière. Le genou droit monte devant à hauteur de hanche, la jambe gauche se déroule complètement vers l'arrière et se tend, pied relâché. Les pieds ne touchent pas le fond. Les bras en opposition, coudes pliés à quatre-vingt-dix degrés, mains ouvertes.
-
-Buste droit, très légèrement penché en avant, regard à l'horizontale, épaules basses.
+Aqua-jogging de profil : le genou droit monte devant jusqu'à hauteur de hanche, la jambe gauche se déroule complètement vers l'arrière et se tend, pied relâché. Les pieds ne touchent pas le fond. Le bras opposé avance, coude plié à quatre-vingt-dix degrés. Buste droit, très légèrement penché en avant, regard à l'horizontale, épaules basses.
 
 Ce qui ne bouge pas : le buste ne bascule pas en arrière, le corps ne s'assied pas dans l'eau, les jambes ne pédalent pas devant.
 
-Athlète entier dans le cadre, caméra à hauteur de la ligne d'eau.
+Athlète entier dans le cadre, de la casquette aux pieds.
 
-Coloration : l'arrière des deux cuisses seulement, en rouge-orangé, arrêt net au pli du genou. Aucune couleur sur les fesses, aucune sur le short, aucune sur le devant des cuisses, aucune sur les mollets, aucune sur le dos.
+Coloration : l'arrière des deux cuisses en rouge-orangé, arrêt net au pli du genou, visible de profil sur l'arrière de la jambe. Aucune couleur sur les fesses, aucune sur le short, aucune sur le devant des cuisses, aucune sur les mollets, aucune sur le dos, aucune sur les bras.
 ```
 ### 5.3 Montées de genoux
 
