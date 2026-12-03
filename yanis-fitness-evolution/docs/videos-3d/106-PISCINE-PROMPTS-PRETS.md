@@ -1,0 +1,394 @@
+# Piscine et cardio : prompts prêts à coller
+
+Tous les prompts sont à jour au 03/12/2026. Ils intègrent les neuf corrections tirées des retours de Yanis : short nommé avec interdiction inverse, casquette exigée, eau translucide, ligne d'eau fine, pas de vocabulaire d'anatomie, rouge franc en halo, prise en crochet, cadrage de profil, et le bloc d'animation obligatoire.
+
+## Règles applicables à chaque prompt
+
+- **Ne jamais décrire le personnage** : la référence s'en charge. Sauf les deux lignes de sécurité (short, casquette) qui, elles, doivent être écrites.
+- **Ne jamais nommer l'anatomie** (« fibres », « stries », « écorché ») : ces mots fabriquent un rendu de planche anatomique.
+- **Toujours le bloc ANIMATION** : départ, aller, tenue, retour au point de départ, nombre de répétitions.
+- **Rouge franc en halo**, jamais un aplat à bord net.
+- **Cadrage de profil** pour tout mouvement de jambe. Trois quarts seulement pour ce qui se fait sur le côté.
+
+## Le préambule commun, à mettre en tête de chaque prompt
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage, même eau bleu-vert, même carrure, même casquette noire à visière.
+
+Le personnage porte un short de bain noir couvrant tout le bassin et les fesses. Aucune partie du corps n'est nue sous la taille.
+
+Le corps garde la même apparence au-dessus et au-dessous de la ligne d'eau. La ligne d'eau est une fine ondulation claire : elle ne forme pas une bande sombre et ne coupe pas le personnage en deux.
+```
+
+---
+
+## 1. Montées de genoux — image validée
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de la ligne d'eau, athlète entier de la casquette aux pieds.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Huit montées alternées en boucle, sur place.
+
+Le genou droit monte devant jusqu'à hauteur de hanche en une seconde, la cuisse à l'horizontale, le tibia vertical. Le genou redescend et le pied se pose au sol en une seconde. Puis le genou gauche. Le genou monte devant, jamais sur le côté.
+Le bras gauche avance quand le genou droit monte.
+
+Ce qui ne bouge pas : le buste reste droit, les épaules restent basses, le bassin ne tourne pas.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur l'avant de la hanche, qui s'estompe en halo doux vers le muscle. Rouge vif, pas orange pâle. Aucune couleur sur les cuisses, aucune sur les fesses, rien sur le ventre, rien sur le short.
+```
+
+## 2. Talons-fesses
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de la ligne d'eau, athlète entier de la casquette aux pieds.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Huit alternances en boucle, sur place.
+
+Le talon droit remonte contre la fesse droite en une seconde, le genou droit pointe vers le sol et ne part pas devant. Le talon redescend en une seconde, puis c'est le gauche.
+Les bras font un va-et-vient de course, coudes pliés.
+
+Ce qui ne bouge pas : le buste reste droit, légèrement penché en avant, le bassin ne bascule pas, les genoux ne montent pas devant.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur l'arrière des deux cuisses, halo doux, arrêt net au pli du genou. Aucune couleur sur les fesses, aucune sur les mollets, rien sur le short.
+```
+
+## 3. Déplacements latéraux (4 m)
+
+```
+[Préambule commun]
+
+Vue de FACE, caméra fixe et large pour voir le déplacement d'un bord à l'autre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Un aller-retour complet en boucle : quatre pas chassés vers la droite, puis quatre pas chassés vers la gauche.
+
+Position de départ : demi-squat, genoux fléchis à trente degrés, buste droit, pieds largeur de bassin.
+Le pied droit s'écarte de soixante centimètres, le pied gauche le rejoint sans se croiser. Les pieds ne se croisent jamais. Quatre pas, puis on repart dans l'autre sens.
+
+Ce qui ne bouge pas : la hauteur du bassin reste la même pendant tout le déplacement, l'orientation du buste ne change pas, aucune rotation des épaules.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur le côté des deux hanches, halo doux. Aucune couleur sur les cuisses, rien sur le buste.
+```
+
+## 4. Ciseaux au bord
+
+```
+[Préambule commun]
+
+Vue de FACE depuis le bord opposé, caméra à hauteur de la ligne d'eau, jambes entières dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre ouvertures-fermetures complètes en boucle.
+
+Position : dos contre la paroi, deux mains agrippent la margelle de chaque côté du bassin, doigts repliés par-dessus l'arête. Buste vertical, tête hors de l'eau.
+Les jambes sont tendues devant, à trente centimètres sous la surface. Elles s'écartent latéralement de soixante centimètres en deux secondes, puis se croisent en repassant par le centre en deux secondes. Chaque jambe repasse par le centre à chaque cycle.
+
+Ce qui ne bouge pas : le buste reste collé à la paroi, les épaules restent basses, les coudes ne se plient pas, le bassin ne remonte pas vers la surface.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur l'intérieur des cuisses et le bas du ventre, halo doux. Aucune couleur sur les bras.
+```
+
+## 5. Battements de jambes au bord
+
+```
+[Préambule commun]
+
+Vue de TROIS QUARTS depuis le bord, caméra à hauteur de la ligne d'eau, jambes entières dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Vingt secondes de battement continu, en boucle.
+
+Position : allongé sur le ventre, deux avant-bras posés sur la margelle, doigts repliés par-dessus l'arête, tête au-dessus de l'eau, épaules basses.
+Les jambes sont tendues juste sous la surface. Battement alterné continu : le pied droit monte pendant que le pied gauche descend, amplitude de trente centimètres, chevilles souples, les pieds ne sortent pas de l'eau.
+
+Ce qui ne bouge pas : le bassin reste à la surface, le dos reste plat, les coudes ne glissent pas sur la margelle, la tête ne se relève pas.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur les fesses et l'arrière des cuisses, halo doux, arrêt net à l'arrière du genou. Aucune couleur sur les mollets.
+```
+
+## 6. Gainage vertical au bord
+
+Le générateur perd la position dès qu'on la décrit de profil. Une seule tentative en trois quarts face, puis on garde le guide illustré si l'essai échoue.
+
+```
+[Préambule commun]
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de la ligne d'eau, corps entier dans le cadre.
+
+Position : le bassin touche la paroi du bassin de piscine, le dos est droit contre le carrelage. Les deux coudes sont posés sur le rebord de la margelle, écartés l'un de l'autre d'une largeur d'épaules. Les avant-bras sont couchés à plat sur le rebord, les mains se rejoignent vers l'intérieur. La poitrine est juste sous le niveau du rebord, le visage au-dessus.
+Les deux jambes sortent devant, jointes et tendues, à trente centimètres sous la surface.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Position tenue dix secondes avec deux respirations visibles, puis relâchement, puis remise en place, en boucle.
+
+Ce qui ne bouge pas : le corps reste droit, le bassin ne remonte pas vers la surface, les coudes ne glissent pas sur le rebord.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur le ventre et les obliques, halo doux, arrêt net à la taille. Aucune couleur sur les bras, aucune sur les cuisses.
+```
+
+## 7. Pompes au bord
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de la ligne d'eau, buste entier dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Trois pompes complètes en boucle.
+
+Position : face à la margelle, deux mains posées sur le rebord, largeur d'épaules, bras tendus. Le corps est dans l'eau, gainé, dans l'axe.
+Descente : les coudes se plient en deux secondes jusqu'à ce que la poitrine approche du rebord, coudes à quarante-cinq degrés du buste. Remontée : les bras se tendent en deux secondes, sans verrouiller brutalement.
+
+Ce qui ne bouge pas : le corps reste gainé et dans l'axe, les hanches ne montent pas, les épaules ne remontent pas vers les oreilles.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur les pectoraux et l'arrière des bras, halo doux, arrêt net au coude et à l'aisselle. Aucune couleur sur les épaules.
+```
+
+## 8. Crawl sur place à l'élastique
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de la ligne d'eau, nageur entier dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre cycles de bras complets en boucle, sans avancer d'un centimètre.
+
+Position : corps allongé à l'horizontale juste sous la surface, tête dans l'axe, regard vers le fond.
+Le bras droit entre devant l'épaule, tire sous le corps jusqu'à la cuisse, puis revient par l'air coude haut. Le bras gauche fait l'inverse, décalé d'un demi-cycle.
+Les jambes battent en continu, six battements par cycle de bras, jambes tendues, chevilles souples.
+La tête tourne sur le côté pour souffler tous les trois cycles, puis revient dans l'axe.
+
+Un élastique orange relie la taille du nageur à un point fixe hors de l'eau, sur le bord, derrière lui. Il est tendu en ligne droite, ne passe pas entre les jambes et ne s'enroule pas.
+
+Ce qui ne bouge pas : les hanches restent hautes à la surface, le corps reste aligné de la tête aux talons, aucune cambrure.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur les deux côtés du dos, halo doux, arrêt net à la taille. Aucune couleur sur les bras, aucune sur les jambes.
+```
+
+## 9. Nager en continu
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de l'eau, ligne d'eau dégagée.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Deux longueurs de cadre en boucle, à allure soutenue constante.
+
+Position : corps allongé à l'horizontale juste sous la surface, tête dans l'axe.
+Traction complète sous le corps, retour aérien coude haut, alternance régulière des deux bras. Battement continu, six battements par cycle, chevilles souples. La tête tourne sur le côté tous les trois cycles, sans relever le menton.
+
+Ce qui ne bouge pas : les hanches restent à la surface, le corps reste aligné, le rythme reste identique du début à la fin. L'allure est soutenue mais propre : aucune dégradation en fin de clip.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur le dos et l'arrière des épaules, halo doux, arrêt net à la taille. Aucune couleur sur les bras.
+```
+
+## 10. Retour au calme
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de l'eau, plan large.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Deux longueurs de cadre en nage très lente, puis l'arrêt au bord et trois respirations.
+
+Position : nage sur le dos ou brasse très lente, corps allongé, mouvements amples et lents.
+Puis au bord : une main sur la margelle, doigts repliés sur l'arête, épaules basses. Trois respirations lentes et visibles : les épaules montent à l'inspiration, descendent à l'expiration.
+
+Ce qui ne bouge pas : aucun effort, aucune accélération. Le rythme respiratoire ralentit visiblement entre le début et la fin du clip.
+
+Coloration : aucune. C'est un retour au calme, pas un exercice musculaire.
+```
+
+## 11. Récupération complète au bord
+
+```
+[Préambule commun]
+
+Vue de FACE, caméra à hauteur de l'eau, plan buste.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Trois respirations complètes, puis le relâchement.
+
+Position : accroché au bord, une main sur la margelle, doigts repliés sur l'arête, épaules sous l'eau.
+Inspiration par le nez en deux secondes : les épaules montent légèrement, la poitrine s'ouvre.
+Expiration longue par la bouche en quatre secondes : les épaules redescendent, le visage se relâche.
+Puis la main lâche la margelle et les bras flottent.
+
+Ce qui ne bouge pas : aucun mouvement de jambes, aucune nage. Le rythme ralentit visiblement entre la première et la troisième respiration.
+
+Coloration : aucune.
+```
+
+## 12. Mobilité épaules dans l'eau
+
+```
+[Préambule commun]
+
+Vue de FACE, caméra à hauteur de poitrine.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre cercles complets de chaque bras en boucle.
+
+Position : buste droit, bras tendus sur le côté à hauteur d'épaule, sous la surface.
+Chaque bras décrit un cercle complet de trente centimètres de rayon, vers l'avant, en trois secondes. Les deux bras tournent d'abord ensemble, puis en opposition.
+
+Ce qui ne bouge pas : les épaules restent basses, le buste ne se balance pas, les coudes restent tendus.
+
+Coloration : aucune.
+```
+
+## 13. Mobilité hanches et chevilles dans l'eau
+
+```
+[Préambule commun]
+
+Vue de PROFIL, caméra à hauteur de taille.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Deux mouvements enchaînés, en boucle.
+
+Premier mouvement : une jambe se lève, genou plié à quatre-vingt-dix degrés, puis décrit trois cercles de hanche de vingt centimètres de rayon vers l'extérieur.
+Deuxième mouvement : debout sur une jambe, l'autre jambe tendue devant, le pied décrit cinq cercles de cheville complets, pointe vers le sol puis vers le haut.
+
+Ce qui ne bouge pas : le buste reste droit et immobile, la jambe d'appui reste tendue, le bassin ne bascule pas.
+
+Coloration : aucune.
+```
+
+## 14. Étirements au bord
+
+```
+[Préambule commun]
+
+Vue de TROIS QUARTS, caméra à hauteur de l'eau.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Trois étirements tenus, chacun huit secondes, puis le relâchement, en boucle.
+
+Étirement 1, mollet : une jambe tendue derrière, talon au sol, jambe avant fléchie, buste penché vers l'avant.
+Étirement 2, cuisse avant : main sur la cheville, talon vers la fesse, genoux serrés, bassin poussé en avant.
+Étirement 3, épaule : un bras tendu devant la poitrine, l'autre main le ramène doucement.
+
+Ce qui ne bouge pas : chaque position est tenue sans à-coup, la respiration reste lente et visible, aucun rebond.
+
+Coloration : aucune.
+```
+
+## 15. Tour aqua — départ
+
+```
+[Préambule commun]
+
+Vue de FACE, caméra à hauteur de taille, athlète entier dans le cadre.
+
+POSITION TENUE, PAS UN MOUVEMENT. L'athlète est en place, prêt à partir, pendant cinq secondes, en boucle.
+
+Position : debout, pieds largeur de bassin, genoux légèrement fléchis, buste droit, bras le long du corps, regard devant.
+Deux respirations lentes et visibles : les épaules montent à l'inspiration, descendent à l'expiration.
+
+Ce qui ne bouge pas : aucun pas, aucun geste de bras, aucune rotation. Seule la respiration est visible.
+
+Coloration : aucune.
+```
+
+---
+
+## Cardio : l'elliptique
+
+Ces cinq prompts se tournent en salle, pas à la piscine : pas de préambule piscine, on reprend la référence salle.
+
+### Elliptique — mise en route
+
+```
+Reprendre exactement la salle, la lumière et l'athlète de l'image de référence salle. Sur la machine, en tenue de sport.
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de taille, machine entière dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Huit foulées complètes en boucle, à allure facile.
+
+Position : debout sur les pédales, buste droit, épaules basses, regard devant, pieds à plat sur les pédales.
+Les pédales montent et descendent en alternance, genoux légèrement fléchis, amplitude moyenne.
+Les poignées mobiles vont d'avant en arrière en opposition avec les jambes, coudes souples.
+
+Ce qui ne bouge pas : le buste reste vertical, les épaules ne remontent pas, les hanches ne balancent pas d'un côté à l'autre.
+
+Coloration : aucune, c'est un échauffement.
+```
+
+### Elliptique — fractionné
+
+```
+Reprendre exactement la salle, la lumière et l'athlète de l'image de référence salle.
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de taille, machine entière dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Dix foulées rapides en boucle, cadence élevée.
+
+Position : buste légèrement penché en avant, épaules basses, regard devant.
+Cadence rapide, amplitude moyenne, genoux dans l'axe des pieds.
+Tirage franc sur les poignées mobiles, coudes pliés à quatre-vingt-dix degrés.
+
+Ce qui ne bouge pas : le buste reste dans l'axe, les épaules ne remontent pas, les pieds ne décollent pas des pédales.
+
+Coloration : aucune.
+```
+
+### Elliptique — récupération active
+
+```
+Reprendre exactement la salle, la lumière et l'athlète de l'image de référence salle.
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de taille, machine entière dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Six foulées lentes en boucle.
+
+Position : buste droit, épaules relâchées, regard devant.
+Cadence lente, amplitude courte, mouvement continu sans à-coup.
+Les poignées suivent sans forcer, coudes très souples, épaules qui descendent visiblement.
+
+Ce qui ne bouge pas : la cadence reste lente du début à la fin, aucune accélération, aucun arrêt net.
+
+Coloration : aucune.
+```
+
+### Elliptique — retour au calme
+
+```
+Reprendre exactement la salle, la lumière et l'athlète de l'image de référence salle.
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de taille, machine entière dans le cadre.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre foulées très lentes, puis l'arrêt des pédales, en boucle.
+
+Position : buste droit, épaules descendues, tête relâchée.
+Quatre foulées très lentes, puis les pédales s'immobilisent.
+Deux respirations lentes et visibles à l'arrêt, les mains sur les poignées fixes.
+
+Ce qui ne bouge pas : aucune accélération, aucun mouvement brusque, le corps se relâche progressivement.
+
+Coloration : aucune.
+```
+
+### Transition
+
+```
+Reprendre exactement la salle, la lumière et l'athlète de l'image de référence salle.
+
+Plan large, caméra fixe à hauteur de taille.
+
+POSITION TENUE, PAS UN MOUVEMENT. Trois pas calmes vers le poste suivant, puis l'arrêt, en boucle.
+
+Position : debout, buste droit, bras le long du corps, démarche normale.
+Trois pas vers la droite, puis arrêt, épaules relâchées, une respiration visible.
+
+Ce qui ne bouge pas : aucun geste sportif, aucune accélération. C'est un déplacement, pas un exercice.
+
+Coloration : aucune.
+```
+
+---
+
+## Ordre de production
+
+1. Talons-fesses, à reprendre avec le rouge franc.
+2. Ciseaux au bord et battements de jambes : les deux appuis au bord les plus fréquents.
+3. Nager en continu : couvre à lui seul le fractionné, les sprints et les pyramides.
+4. Déplacements latéraux, pompes au bord.
+5. Retour au calme, récupération, tour aqua, étirements.
+6. Mobilités, crawl sur place.
+7. Elliptique, indépendant du reste.

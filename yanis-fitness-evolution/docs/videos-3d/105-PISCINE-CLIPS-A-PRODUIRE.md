@@ -481,6 +481,10 @@ Pour que chaque livraison se voie tout de suite dans l'app, l'ordre suivant évi
 5. **Mobilités et déplacements latéraux** : les mouvements de début de séance.
 6. **Elliptique** : les cinq étapes cardio, indépendantes du reste.
 
+## 9 bis. Prompts prêts à coller
+
+Tous les prompts à jour, avec le préambule commun et les neuf corrections intégrées : `106-PISCINE-PROMPTS-PRETS.md`. C'est ce fichier qu'il faut utiliser pour produire, pas les sections 4 à 6 ci-dessous qui gardent l'historique des premières versions.
+
 ## 9. Ce qui reste à décider
 
 Deux points, et deux seulement :
