@@ -46,6 +46,16 @@ const STRETCH_QUAD = {
   },
 };
 
+// Familles de secours : un nom d'étape n'est pas toujours écrit « marche
+// aquatique ». « Récup — marche aquatique » ou « Marche aquatique — récupération
+// active » désignent le même geste. Ces règles évitent de dupliquer une entrée
+// pour chaque formulation du programme.
+const STEP_FAMILIES = [
+  // Tout ce qui marche dans l'eau : marche, récupération en marchant.
+  [/\bmarche\b/i, "marche aquatique"],
+  [/marche aquatique/i, "marche aquatique"],
+];
+
 export const STEP_VIDEOS = {
   "bras tendu contre la poitrine": {
     src: "/videos/stretch-epaule-bras-croise.mp4",
@@ -74,6 +84,22 @@ export const STEP_VIDEOS = {
   "position de l enfant": STRETCH_ENFANT,
   "position de l enfant (balasana)": STRETCH_ENFANT,
   "talon vers la fesse (debout)": STRETCH_QUAD,
+  // Piscine — marche aquatique (clip du 03/12, 1796314634441).
+  // Couvre toutes les étapes de marche aquatique : échauffement, récupération
+  // active, récupération entre les tours, récupération entre les pyramides.
+  "marche aquatique": {
+    src: "/videos/marche-aquatique.mp4",
+    poster: "/videos/posters/marche-aquatique.jpg",
+    label: "Vidéo IA · Marche aquatique",
+    status: "coached",
+    coaching: {
+      title: "Le genou monte à hauteur de hanche, le pied se pose à plat.",
+      notice:
+        "La vidéo est filmée avec l'eau à la taille, pas à la poitrine : le travail des jambes est donc plus visible, mais la résistance de l'eau est plus faible que dans la consigne. Le bassin reste stable, les épaules ne remontent pas. La coloration déborde un peu sur le devant de la cuisse et l'intérieur du mollet.",
+      spoken:
+        "Marche aquatique. Buste droit, épaules basses, regard devant. À chaque pas, montez le genou jusqu'à hauteur de hanche, tendez la jambe devant puis poussez l'eau vers l'arrière, et posez le pied à plat sans glisser. Les bras accompagnent en opposition, coudes pliés à quatre-vingt-dix degrés, mains ouvertes qui poussent l'eau. Le buste ne se penche pas, les épaules ne remontent pas, le bassin reste dans l'axe. Plus l'eau est haute, plus c'est difficile : dans la vidéo, l'eau arrive à la taille, cherchez un bassin où elle monte à la poitrine.",
+    },
+  },
   // Échauffement — E1 « Mise en route » (warmup() dans fitness.js).
   // Validée le 20/10/2026 : marche tapis, personnage + casquette conformes,
   // filigrane bref en début (PixVerse) — remplaçable sans toucher au code.
@@ -139,5 +165,10 @@ export function stepVideoFor(stepName) {
     .replace(/&/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return STEP_VIDEOS[key] || null;
+  if (STEP_VIDEOS[key]) return STEP_VIDEOS[key];
+  // Correspondance par famille, sur le nom d'origine (accents compris).
+  for (const [motif, cle] of STEP_FAMILIES) {
+    if (motif.test(stepName || "") && STEP_VIDEOS[cle]) return STEP_VIDEOS[cle];
+  }
+  return null;
 }

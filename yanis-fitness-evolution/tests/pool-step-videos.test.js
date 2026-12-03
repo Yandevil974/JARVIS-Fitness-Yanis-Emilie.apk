@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { POOL_GUIDES, CARDIO_STEPS, SOURCE_POOL_PROTOCOLS, OPTIONAL_POOL_PROTOCOLS } from "../src/data/library.js";
+import { STEP_VIDEOS, stepVideoFor } from "../src/data/step-videos.js";
+
+// Les clips piscine et cardio arrivent au compte-gouttes. Ce test garantit que
+// chaque clip déclaré existe vraiment sur le disque, avec son poster, et que
+// les étapes auxquelles il est rattaché le trouvent par correspondance de nom.
+
+test("chaque clip d'étape existe sur le disque avec son poster", () => {
+  for (const [cle, video] of Object.entries(STEP_VIDEOS)) {
+    const mp4 = new URL(`../public${video.src}`, import.meta.url).pathname;
+    assert.ok(existsSync(mp4), `clip manquant pour « ${cle} » : ${video.src}`);
+    assert.ok(
+      readFileSync(mp4).length > 10000,
+      `clip trop petit pour « ${cle} » : ${video.src}`,
+    );
+    if (video.poster) {
+      const jpg = new URL(`../public${video.poster}`, import.meta.url).pathname;
+      assert.ok(existsSync(jpg), `poster manquant pour « ${cle} » : ${video.poster}`);
+    }
+    if (video.status === "coached") {
+      assert.ok(
+        video.coaching?.spoken,
+        `clip « ${cle} » déclaré coached sans consigne lue`,
+      );
+      assert.ok(
+        video.coaching?.notice,
+        `clip « ${cle} » déclaré coached sans réserve écrite`,
+      );
+    }
+  }
+});
+
+test("la marche aquatique couvre toutes ses étapes de protocole", () => {
+  const noms = new Set();
+  for (const p of [...SOURCE_POOL_PROTOCOLS, ...OPTIONAL_POOL_PROTOCOLS]) {
+    for (const lvl of p.niveaux || []) {
+      for (const step of lvl.steps || []) noms.add(Array.isArray(step) ? step[0] : step);
+    }
+  }
+  const marche = [...noms].filter((n) => /marche aquatique/i.test(n));
+  assert.ok(marche.length >= 5, "des étapes de marche aquatique doivent exister");
+  for (const nom of marche) {
+    const video = stepVideoFor(nom);
+    assert.ok(video, `aucun clip trouvé pour l'étape « ${nom} »`);
+    assert.equal(video.src, "/videos/marche-aquatique.mp4");
+  }
+});
+
+test("les guides piscine restent illustrés tant qu'ils n'ont pas de clip", () => {
+  for (const guide of POOL_GUIDES) {
+    const video = stepVideoFor(guide.t);
+    assert.ok(
+      video || guide.img,
+      `le guide « ${guide.t} » n'a ni clip ni image`,
+    );
+  }
+});

@@ -65,7 +65,7 @@ jobs:
         run: npm test
 
       - name: Browser tests for training layout and video controls
-        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-'))) }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && (inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-'))) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1119,7 +1119,7 @@ jobs:
           EOF
 
       - name: Verify 1.30 last two muscles filmed
-        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1160,8 +1160,62 @@ jobs:
           Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
           EOF
 
+      - name: Verify 1.31 pool first clip
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.31.0-piscine-') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          EXPECTED_CERT=168df81abcbcae290a23cced74bbdc10e226f5093fc6a1c419e950125b74af26
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > /tmp/yfe-cert-131.txt
+          grep -Fi "certificate SHA-256 digest: $EXPECTED_CERT" /tmp/yfe-cert-131.txt
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -F "package: name='app.yanis.fitness.evolution' versionCode='214' versionName='1.31.0'"
+          unzip -Z1 "$APK" > /tmp/yfe-apk-files-131.txt
+          grep -Fx "assets/public/videos/marche-aquatique.mp4" /tmp/yfe-apk-files-131.txt
+          grep -Fx "assets/public/videos/posters/marche-aquatique.jpg" /tmp/yfe-apk-files-131.txt
+          SRC_HASH=$(sha256sum "public/videos/marche-aquatique.mp4" | cut -d ' ' -f1)
+          APK_HASH=$(unzip -p "$APK" "assets/public/videos/marche-aquatique.mp4" | sha256sum | cut -d ' ' -f1)
+          test "$SRC_HASH" = "$APK_HASH" || { echo 'Video differente dans l APK'; exit 1; }
+          if grep -Fxq 'assets/restoration/yanis-profile.json' /tmp/yfe-apk-files-131.txt; then
+            echo 'Une sauvegarde personnelle ne doit pas être intégrée à cette publication.'; exit 1
+          fi
+          APK_SHA=$(sha256sum "$APK" | cut -d ' ' -f1)
+          cat > /tmp/yfe-delivery-131.md <<EOF
+          ## JARVIS Fitness Evolution 1.31.0 — premier clip de la piscine
+
+          APK signé du commit $GITHUB_SHA, version **1.31.0 / 214**, identifiant **app.yanis.fitness.evolution**.
+
+          **Marche aquatique** est le premier mouvement de l'onglet Cardio & piscine à recevoir son clip. Il couvre toutes les étapes qui marchent dans l'eau : échauffement, récupération active, récupération entre les tours, récupération entre les pyramides. 9 noms d'étapes couverts par un seul clip.
+
+          Le rattachement se fait désormais aussi par famille de mouvement : « Récup — marche aquatique » et « Marche aquatique — récupération active » trouvent le même clip sans dupliquer d'entrée.
+
+          Réserve lue et affichée : l'eau est à la taille sur le clip, pas à la poitrine ; la résistance est donc plus faible que dans la consigne.
+
+          Restent 41 démonstrations à produire, listées avec leurs prompts dans docs/videos-3d/105-PISCINE-CLIPS-A-PRODUIRE.md. Même athlète, même piscine pour la suite.
+
+          Tests applicatifs et navigateur, contrôle du bundle actif, des médias, de la version et de la signature. SHA-256 APK : $APK_SHA ; certificat : $EXPECTED_CERT. Aucun test ni installation sur téléphone réel.
+
+          Avant toute mise à jour, exportez et vérifiez séparément les sauvegardes des deux profils. Installez par-dessus sans désinstaller. Si Android refuse, ne désinstallez pas et n'effacez pas les données.
+          EOF
+
+      - name: Publish 1.31 delivery
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.31.0-piscine-') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: JARVIS Fitness Evolution 1.31.0 — premier clip de la piscine
+          prerelease: true
+          make_latest: false
+          body_path: /tmp/yfe-delivery-131.md
+          files: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
+          fail_on_unmatched_files: true
+
       - name: Publish 1.30 delivery
-        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-') }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
@@ -1221,7 +1275,7 @@ jobs:
           fail_on_unmatched_files: true
 
       - name: Publish GitHub Release with APK
-        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-')))) }}
+        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-')))) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}

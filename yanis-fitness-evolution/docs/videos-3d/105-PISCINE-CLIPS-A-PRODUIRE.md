@@ -2,6 +2,14 @@
 
 **Commande de Yanis, 03/12/2026 :** tout doit avoir sa vidéo, dans le programme comme dans l'onglet Cardio & piscine, **y compris les exercices chronométrés**. Ce document liste tout ce qui n'en a pas encore, et les prompts de clip pour chaque démonstration.
 
+## État au 03/12 : 1 clip sur 42
+
+| Livré | Clip | Étapes couvertes |
+| --- | --- | --- |
+| ✅ | Marche aquatique (`marche-aquatique.mp4`) | 9 noms : échauffement, récupération active, entre les tours, entre les pyramides |
+
+Réserve de ce clip : l'eau est à la taille sur la vidéo, pas à la poitrine. La consigne le dit et demande de chercher un bassin plus profond.
+
 ## 1. Ce qui est déjà filmé
 
 | Famille | État |
