@@ -404,3 +404,27 @@ Cinq clips produits sur 19. Les prompts des 14 restants sont ci-dessus, prêts �
 5. Retour au calme, récupération, tour aqua, étirements.
 6. Mobilités, crawl sur place.
 7. Elliptique, indépendant du reste.
+
+---
+
+## 03/12 — Fiche « Élévations latérales »
+
+Yanis : « c'est un exercice à la poulie et l'explication n'a rien à voir. »
+Vérifié sur les images du clip : la vidéo montre une machine à poulie, pas des
+haltères. Aucune consigne d'haltères ne pouvait donc rester attachée à ce
+fichier.
+
+Corrigé dans l'app (1.32.0) :
+
+- la fiche garde son nom de programme, son GIF et sa prescription (3 × 8-10,
+  tempo 3010, 60 s), mais son matériel passe de « Poids du corps » à
+  « Poulie » et sa note de mise en place décrit la poulie basse ;
+- la consigne parle poulie basse, poignée simple, un bras à la fois, main
+  libre sur le montant, coude fixe, arrêt à hauteur d'épaule ;
+- la réserve est affichée sur la carte (`avoidSilentPreview`) et dit que
+  l'image ne montre ni le bon matériel ni le bon geste ;
+- la fiche « Élévations latérales haltères » garde sa prescription aux
+  haltères et prévient que son clip montre une machine à poulie.
+
+Reste à produire par Yanis : un clip d'élévations latérales à la poulie basse,
+un bras à la fois, de trois quarts face, bras qui s'arrête à hauteur d'épaule.

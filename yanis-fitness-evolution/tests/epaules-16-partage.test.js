@@ -9,16 +9,25 @@ import { exerciseIntroCue, techniqueCue } from "../src/engine/voice-coach.js";
 const path = name => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const hash = name => createHash("sha256").update(readFileSync(path(name))).digest("hex");
 
-test("épaules #16 réutilise la vidéo #02, avec programme, GIF et voix propres", () => {
+// 03/12 : Yanis signale que « Élévations latérales » est un exercice à la
+// poulie et que l'ancienne consigne (haltères debout, notice « réutilisée »)
+// n'avait rien à voir avec l'image. La fiche garde son nom, son GIF et sa
+// prescription (3 × 8-10, tempo 3010, 60 s), et gagne l'équipement poulie.
+// Le clip est le même fichier, mais la consigne décrit désormais la poulie et
+// la réserve interdit de copier la position filmée.
+test("épaules #16 : fiche à la poulie, clip conservé, réserve qui interdit de copier", () => {
   const e = EXERCISES.find(x => x.id === "elevations-laterales");
   const old = EXERCISES.find(x => x.id === "elevations-laterales-halteres");
-  assert.deepEqual([e.defaultSets, e.repScheme, e.tempo, e.rest, e.gif, e.equipment], [3, "8-10", "3010", 60, "/media/8f4f4491bc6c575d.gif", ["bodyweight"]]);
+  assert.deepEqual([e.defaultSets, e.repScheme, e.tempo, e.rest, e.gif, e.equipment], [3, "8-10", "3010", 60, "/media/8f4f4491bc6c575d.gif", ["cable"]]);
   const v = videoFor(e), original = videoFor(old);
   assert.equal(v.status, "coached");
   assert.equal(v.src, original.src);
   assert.equal(v.poster, original.poster);
-  assert.match(v.coaching.notice, /mains et les charges sont peu lisibles/i);
-  assert.match(v.coaching.spoken, /trois séries de huit à dix répétitions, soixante secondes de repos/i);
+  assert.equal(v.avoidSilentPreview, true);
+  assert.match(v.coaching.notice, /ne reproduisez ni la position ni le geste/i);
+  assert.match(v.coaching.notice, /poulie basse, un bras à la fois/i);
+  assert.doesNotMatch(v.coaching.spoken, /haltère/i);
+  assert.match(v.coaching.spoken, /trois séries de huit à dix répétitions par bras, soixante secondes de repos/i);
   assert.match(exerciseIntroCue(e, null).text, /tempo 3010/i);
   assert.match(techniqueCue(e, null).text, /trois secondes/i);
   assert.match(original.coaching.spoken, /quinze répétitions, quarante-cinq secondes de repos/i);

@@ -2628,17 +2628,24 @@ export const EXERCISE_VIDEOS = {
       spoken: "Développé militaire haltères assis. Asseyez-vous, dos soutenu et pieds au sol. Tenez un haltère fermement dans chaque main, poignets alignés. Poussez les deux haltères vers le haut en une seconde sans cambrer. Maintenez une seconde en haut sans bloquer brutalement les coudes, puis redescendez en deux secondes à une hauteur confortable, sans pause en bas. Les haltères sortent partiellement du cadre en haut de la vidéo et son rythme ne montre pas clairement le tempo 2011. Suivez la consigne plutôt que l'image, sans forcer l'amplitude et arrêtez avant toute douleur. Trois séries de dix à douze répétitions, soixante-quinze secondes de repos.",
     },
   },
+  // Le fichier élevations-laterales-halteres.mp4 ne montre pas d'haltères : il
+  // montre une machine à poulie. La fiche garde sa prescription aux haltères,
+  // mais la réserve dit la vérité sur l'image (constat du 03/12) pour que
+  // personne ne compare la charge ni ne copie la position.
   "elevations-laterales-halteres": {
     src: "/videos/elevations-laterales-halteres.mp4",
     poster: "/videos/posters/elevations-laterales-halteres.jpg",
-    label: "Vidéo IA · Élévations latérales haltères",
+    label: "Vidéo IA · Élévations latérales, machine à poulie",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
       title: "Levez les bras sans élan, au maximum à hauteur des épaules.",
       handCue: "Tenez un haltère léger dans chaque main, poignets confortables sans rotation forcée.",
       movementCue: "Montez en une seconde, maintenez une seconde, puis redescendez en deux secondes.",
-      notice: "Les mains et les charges sont peu lisibles pendant le mouvement ; les bras montent légèrement au-dessus de l'horizontale et le rythme de la vidéo ne montre pas clairement le tempo 2011. Limitez la hauteur à celle des épaules et suivez la consigne.",
-      spoken: "Élévations latérales haltères. Debout, pieds stables et buste droit, prenez un haltère léger dans chaque main. Poignets confortables, coudes légèrement souples. Écartez les bras en une seconde sans élan, au maximum jusqu'à la hauteur des épaules. Maintenez une seconde, puis descendez en deux secondes, sans pause en bas. Ne forcez aucune rotation des poignets et arrêtez avant toute douleur. La vidéo monte légèrement au-dessus de l'horizontale et le rythme n'illustre pas clairement le tempo 2011 ; respectez la hauteur et le rythme de la consigne. Trois séries de quinze répétitions, quarante-cinq secondes de repos.",
+      notice:
+        "Le clip montre une machine à poulie, pas des haltères : la charge et la position de départ ne correspondent pas à cette fiche. Tenez un haltère léger dans chaque main, buste droit, et arrêtez-vous à hauteur d'épaule. Un clip haltères reste à produire.",
+      spoken:
+        "Élévations latérales aux haltères. Attention, le clip montre une machine à poulie et non des haltères : ne copiez ni la position ni la charge. Debout, pieds stables et buste droit, prenez un haltère léger dans chaque main. Poignets confortables, coudes légèrement souples. Écartez les bras en une seconde sans élan, au maximum jusqu'à la hauteur des épaules. Maintenez une seconde, puis descendez en deux secondes, sans pause en bas. Ne forcez aucune rotation des poignets et arrêtez avant toute douleur. Trois séries de quinze répétitions, quarante-cinq secondes de repos.",
     },
   },
   "face-pull-a-l-elastique": {
@@ -3036,18 +3043,30 @@ export const EXERCISE_VIDEOS = {
       spoken: "Développé militaire, inertie depuis les pins. Réglez les deux sécurités du rack à hauteur du front. La barre repose complètement dessus à chaque répétition, immobile, avant de pousser. Deux mains en pronation à largeur d'épaules. Poussez vers le haut sans élan ni cambrure, puis descendez en trois secondes jusqu'au contact contrôlé et immobilisez deux secondes avant la répétition suivante. La vidéo est celle de l'exercice dix, le développé debout : elle ne montre ni les sécurités, ni le contact de la barre, ni la pause en bas. Suivez la fiche, ne déduisez pas la charge de l'image. Cinq séries de six à huit répétitions, deux minutes de repos. Arrêtez en cas de douleur à l'épaule.",
     },
   },
-  // Épaule #16 : même mouvement debout que #02. Yanis demande de réutiliser sa vidéo.
+  // Fiche « Élévations latérales » du programme elite.
+  // Le clip joint ne montre PAS des élévations latérales : il montre un tirage
+  // à la poulie haute, les deux mains à la taille. Signalé par Yanis le 03/12.
+  // La consigne décrit donc le vrai exercice, et la réserve dit ce que montre
+  // l'image pour qu'elle ne soit pas copiée. avoidSilentPreview impose la
+  // réserve visible sur la carte.
   "elevations-laterales": {
+    // Le clip réellement présent dans l'app. Le nom du fichier parle d'haltères,
+    // mais l'image montre une machine à poulie : la consigne le dit franchement.
     src: "/videos/elevations-laterales-halteres.mp4",
     poster: "/videos/posters/elevations-laterales-halteres.jpg",
-    label: "Vidéo IA · Élévations latérales debout",
+    label: "Vidéo IA · Élévations latérales, machine à poulie",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title: "Montez au maximum à hauteur d'épaules, sans balancer.",
-      handCue: "Tenez un haltère léger dans chaque main, avec des poignets confortables et sans rotation forcée.",
-      movementCue: "Écartez les bras en une seconde, puis redescendez en trois secondes sans pause.",
-      notice: "Cette vidéo est celle de l'épaule 02, réutilisée à la demande de Yanis. Les mains et les charges sont peu lisibles et les bras dépassent légèrement l'horizontale. Suivez la hauteur des épaules et le tempo 3010 de cette fiche, pas le rythme de la vidéo.",
-      spoken: "Élévations latérales debout. Pieds stables, buste droit, prenez un haltère léger dans chaque main et gardez les poignets confortables. Écartez les bras sur les côtés en une seconde, coudes légèrement souples, au maximum jusqu'à la hauteur des épaules. Redescendez en trois secondes sans pause et sans balancer. La vidéo est celle de l'exercice deux : les mains sont peu lisibles et les bras montent légèrement trop haut. Respectez la hauteur des épaules et le tempo 3010 de cette fiche plutôt que le rythme de l'image. Arrêtez avant toute douleur. Trois séries de huit à dix répétitions, soixante secondes de repos.",
+      title: "La vidéo ne montre ni le bon matériel ni le bon geste : ne la copiez pas.",
+      handCue:
+        "Poulie réglée au plus bas, poignée simple dans la main la plus éloignée de la machine. L'autre main tient le montant.",
+      movementCue:
+        "Le coude monte sur le côté en une seconde jusqu'à hauteur d'épaule, une seconde d'arrêt, puis redescend en trois secondes. Un bras à la fois.",
+      notice:
+        "Le clip ne montre pas une élévation latérale : la machine, la position et le geste ne correspondent pas à cette fiche. Ne reproduisez ni la position ni le geste. Faites l'exercice à la poulie basse, un bras à la fois, et arrêtez le coude à hauteur d'épaule. Un clip conforme reste à produire.",
+      spoken:
+        "Élévations latérales. Attention, la vidéo ne montre ni le bon matériel ni le bon mouvement : la machine, la position et le geste ne correspondent pas à cette fiche. Ne reproduisez ni la position ni le geste. L'exercice se fait à la poulie basse, poignée simple dans la main la plus éloignée de la machine, l'autre main tenant le montant. Le coude légèrement fléchi et fixe, montez le bras sur le côté en une seconde jusqu'à hauteur d'épaule, sans monter la main plus haut que le coude. Une seconde d'arrêt, puis redescendez en trois secondes en gardant le câble tendu. Le buste ne se balance pas, les épaules restent basses. Respectez le tempo 3010 de la fiche plutôt que le rythme de l'image. Trois séries de huit à dix répétitions par bras, soixante secondes de repos. Arrêtez en cas de douleur à l'épaule.",
     },
   },
   // Épaules #10, #13 et #14 : MP4 déposés par Yanis, conservés en l'état.

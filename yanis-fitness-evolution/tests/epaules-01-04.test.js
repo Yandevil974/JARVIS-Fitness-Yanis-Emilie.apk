@@ -11,7 +11,9 @@ const path = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) => createHash("sha256").update(readFileSync(path(name))).digest("hex");
 const cases = [
   ["developpe-militaire-halteres-assis", "1794029524905.mp4", "36b8de7fcac4de278220161659ec9bcee2967cf23583f06362e49db528769ffe", "10-12", 75, /hors cadre/i, /sortent partiellement du cadre/i],
-  ["elevations-laterales-halteres", "1794028540590.mp4", "468b595c00e0f29072990ccc9a44daa538a7e235e56d86986e7359c6fc0d2f55", "15", 45, /au-dessus de l'horizontale/i, /maximum jusqu'à la hauteur des épaules/i],
+  // Le fichier ne montre pas des haltères mais une machine à poulie : la notice
+// doit le dire (constat du 03/12) au lieu de décrire une amplitude.
+  ["elevations-laterales-halteres", "1794028540590.mp4", "468b595c00e0f29072990ccc9a44daa538a7e235e56d86986e7359c6fc0d2f55", "15", 45, /machine à poulie/i, /maximum jusqu'à la hauteur des épaules/i],
   ["face-pull-a-l-elastique", "1794028776811.mp4", "a067343915505928313299c6085a58c3d484530d8f60cffb392b5de1e3cd7522", "15", 45, /ancrage/i, /jamais autour des poignets/i],
   ["face-pull-a-la-poulie", "1794042930308.mp4", "bbfd719a5c2097035949aff9f6509ff53c2a4e901fe6df07e975e02452bca997", "15", 45, /redescendent vers le buste au retour/i, /Ne laissez pas les mains descendre/i],
 ];

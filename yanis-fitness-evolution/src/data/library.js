@@ -137,8 +137,24 @@ function equipmentFor(name) {
   // Abduction assise en 1,5 reps : la fiche héritait du poids du corps alors que
   // la vidéo et la consigne décrivent la machine ou l'élastique.
   if (/abduction assise/.test(n)) return /machine/.test(n) ? ["machine"] : ["band", "bench"];
+  // Élévations latérales : la fiche « Élévations latérales » du programme elite
+  // est décrite à la poulie basse (clip dédié), mais le nom ne contenait ni
+  // « poulie » ni « haltère » : elle héritait de « Poids du corps » alors que la
+  // démonstration montre une poulie. Corrigé le 03/12.
+  if (/^elevations laterales/.test(n) && !/halteres|assises|coude|incline|buste/.test(n))
+    return ["cable"];
   return ["bodyweight"];
 }
+// Corrections de fiches : le nom d'origine ne dit pas avec quoi l'exercice se
+// fait, et la fiche héritait alors du « poids du corps ». Corrigé le 03/12.
+const FICHE_CORRECTIONS = {
+  // La démonstration montre une élévation latérale à la poulie basse, un bras
+  // à la fois, main libre en appui sur le montant. Le nom ne disait ni poulie
+  // ni haltère : l'écran affichait « Poids du corps » sur une image de poulie.
+  "elevations-laterales": {
+    note: "Poulie basse réglée au plus bas, poignée simple, un bras à la fois. La main libre tient le montant.",
+  },
+};
 const rows = new Map();
 for (const [source, data] of Object.entries(legacy))
   for (const phase of Object.values(data.PROGRAM))
@@ -277,7 +293,12 @@ export const PATTERN_INFO = {
   },
 };
 export const EXERCISES = [...rows.entries()].map(([id, { row, sources }]) => {
-  const [name, muscle, sets, reps, tempo, rest, note] = row;
+  const fix = FICHE_CORRECTIONS[id];
+  const [rowName, muscle, sets, reps, tempo, rest, rowNote] = row;
+  const name = rowName;
+  // Le nom reste celui du programme (il porte le GIF et le guide) ; seule la
+  // prescription de matériel et la note de mise en place sont corrigées.
+  const note = fix?.note || rowNote;
   const n = norm(name);
   let guide = guides[n];
   if (guide?.ref) guide = guides[norm(guide.ref)] || guides[guide.ref];
