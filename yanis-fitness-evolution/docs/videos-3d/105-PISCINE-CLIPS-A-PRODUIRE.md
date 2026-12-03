@@ -490,19 +490,27 @@ Deux points, et deux seulement :
 
 Tout le reste est prêt : les 42 prompts, la règle de rédaction, et le fait que les 42 clips couvrent les 189 noms d'étapes sans modifier le programme.
 
-## 10. Images piscine validées le 03/12
+## 10. Images piscine : état au 03/12
 
-**Ce qui avait échoué :** trois liens publiés avant génération (fichiers inexistants), et surtout une consigne « eau opaque » de ma part qui contredisait la vidéo validée. Sur le clip de Yanis, l'eau est **translucide** : on voit les jambes et les carreaux du fond. Avec une eau opaque, les genoux levés disparaissent et le mouvement devient incompréhensible.
+**Deux défauts signalés par Yanis, tous deux réels :**
 
-**Règles corrigées :**
+1. **Le rendu métallique est perdu.** La partie haute (bras, pectoraux, épaules) garde la peau argentée polie du personnage validé, mais **les jambes et le ventre sont rendus en écorché anatomique** : fibres rouges, aspect de planche d'anatomie. Ce n'est plus le personnage des clips validés.
+2. **Le gainage : les mains ne tiennent rien.** Les paumes sont posées à plat, doigts ouverts, sans prise sur l'arête. Rien ne porte le poids du corps : le personnage coule.
 
-1. **L'eau doit rester translucide**, comme sur la vidéo validée : les jambes visibles sous la surface, les carreaux du fond derrière. Ne jamais écrire « eau opaque ».
-2. **La référence jointe est un plan extrait de la vidéo validée** (`pool-reference-video.jpg`, recadré sur l'athlète).
-3. **La coloration est translucide sur le muscle**, jamais en aplat : « en orange translucide sur le muscle, pas en aplat ».
-4. **Le lien d'une image n'est publié qu'après génération et vérification.**
+**Ce qui a déjà été corrigé et ne doit plus bouger :**
 
-| Mouvement | Image | Remarque |
+- Eau **translucide**, jamais opaque : on doit voir les jambes et les carreaux du fond.
+- Référence = plan extrait du clip validé (`pool-reference-video.jpg`).
+- Coloration en teinte translucide sur le muscle, jamais en aplat.
+- Aucun lien d'image publié avant génération et vérification.
+
+**Direction pour la prochaine passe :**
+
+- Décrire la peau comme **une surface lisse et polie, comme une statue de chrome**, et **retirer du prompt les mots « écorché », « fibres », « stries »** : les nommer, même pour les interdire, les fait apparaître.
+- Pour la prise : dire que **les doigts se referment par-dessus l'arête du bord, en crochet**, que l'on voit le dos des mains, et que **la prise supporte le poids du corps**, au lieu de « mains posées à plat ».
+
+| Mouvement | Image | Verdict |
 | --- | --- | --- |
-| Montées de genoux | `pool-montees-de-genoux-v2.jpg` | Genou à l'horizontale, jambe d'appui tendue, jambes visibles sous l'eau. Coloration légèrement remontée sur le bas du ventre. **Bon.** |
-| Talons-fesses | `pool-talons-fesses-v2.jpg` | Talon contre la fesse, genou vers le sol, coloration des ischio-jambiers visible et translucide. **Bon.** |
-| Gainage vertical | `pool-gainage-vertical-v2.jpg` | Buste vertical dos à la paroi, jambes horizontales tendues sous la surface, appui sur la margelle. Coloration abdominale translucide. **Bon.** |
+| Montées de genoux | `pool-montees-de-genoux-v3.jpg` | Pose juste, genou à l'horizontale. Jambes encore en écorché. |
+| Talons-fesses | `pool-talons-fesses-v3.jpg` | Pose juste, coloration des ischios correcte. Jambes encore en écorché. |
+| Gainage vertical | `pool-gainage-vertical-v3.jpg` | Position et coloration bonnes. **Mains ouvertes sans prise : à refaire.** |
