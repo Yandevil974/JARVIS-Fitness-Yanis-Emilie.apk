@@ -24,6 +24,18 @@ Les 42 se répartissent en trois familles :
 - **5 étapes d'elliptique** : section 6.
 - **4 mouvements déjà présents dans la bibliothèque filmée** : fentes, gainage, pompes. Ils seront raccordés par correspondance, sans nouveau clip (section 7).
 
+## 2 bis. Référence visuelle piscine
+
+**Décision du 03/12 : on garde le même athlète.** Même carrure, même tête, même casquette noire, en short de bain noir dans le bassin.
+
+Image de référence piscine : `pool-marche-aquatique-v1.jpg` (marche aquatique, trois quarts arrière, coloration fessiers et arrière des cuisses). Elle sert désormais de base à tous les prompts piscine, comme `vague1-biceps-01-curl-ez.jpg` sert de base en salle.
+
+Trois points appris en la fabriquant, à écrire dans chaque prompt piscine :
+
+1. **La ligne d'eau doit être nommée en repère anatomique** (« passe exactement au niveau des pectoraux »), jamais en pourcentage de cadre. Sans ça, elle descend à la taille et le mouvement n'est plus le même.
+2. **L'eau doit être opaque** : préciser qu'on ne voit pas le carrelage du fond, sinon le générateur rend une eau transparente sans profondeur.
+3. **La coloration sous l'eau se lit de dos.** Vue de trois quarts face, l'arrière des cuisses est caché et la couleur glisse sur le devant de la cuisse et le mollet. Pour les fessiers et les ischios, le cadrage est trois quarts arrière.
+
 ## 3. Règle de rédaction, valable pour tous les prompts
 
 Reprise de la règle du 02/12, étendue aux mouvements chronométrés :
@@ -163,7 +175,7 @@ Coloration : aucune.
 ### 5.1 Marche aquatique
 
 ```
-Piscine, eau à hauteur de poitrine, vu de trois quarts depuis le bord, caméra à hauteur de taille, athlète entier dans le cadre.
+Piscine à eau opaque, vue de trois quarts arrière depuis le bord. La ligne d'eau passe exactement au niveau des pectoraux ; tout ce qui est au-dessous est immergé. Athlète entier dans le cadre, caméra à hauteur de la ligne d'eau.
 
 ANIMATION À FAIRE, PAS UNE POSE TENUE. Le clip montre six pas complets en boucle, en avançant dans le bassin.
 
@@ -173,7 +185,7 @@ Bras : opposition franche, coudes pliés à 90 degrés, mains ouvertes qui pouss
 
 Ce qui ne bouge pas : le buste ne se penche pas en avant, les épaules ne remontent pas, le bassin reste dans l'axe.
 
-Coloration : les fessiers et l'arrière des cuisses, en rouge-orangé. Rien sur les mollets.
+Coloration : les deux fessiers et l'arrière des deux cuisses seulement, en rouge-orangé, arrêt net au pli du genou. Aucune couleur sur le devant des cuisses, aucune sur les mollets, aucune sur le short.
 ```
 
 ### 5.2 Aqua-jogging
