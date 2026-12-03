@@ -1215,7 +1215,7 @@ jobs:
           fail_on_unmatched_files: true
 
       - name: Publish 1.30 delivery
-        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-') }}
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
