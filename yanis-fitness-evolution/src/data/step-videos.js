@@ -54,6 +54,9 @@ const STEP_FAMILIES = [
   // Tout ce qui marche dans l'eau : marche, récupération en marchant.
   [/\bmarche\b/i, "marche aquatique"],
   [/marche aquatique/i, "marche aquatique"],
+  // Aqua-jogging et course sur place : « Aqua-jogging — EFFORT », « Aqua-jogging
+  // sur place ».
+  [/aqua-?jogging/i, "aqua-jogging"],
 ];
 
 export const STEP_VIDEOS = {
@@ -84,6 +87,21 @@ export const STEP_VIDEOS = {
   "position de l enfant": STRETCH_ENFANT,
   "position de l enfant (balasana)": STRETCH_ENFANT,
   "talon vers la fesse (debout)": STRETCH_QUAD,
+  // Piscine — aqua-jogging (clip du 03/12, 1796324050110).
+  // Couvre aqua-jogging, aqua-jogging sur place et aqua-jogging EFFORT.
+  "aqua-jogging": {
+    src: "/videos/aqua-jogging.mp4",
+    poster: "/videos/posters/aqua-jogging.jpg",
+    label: "Vidéo IA · Aqua-jogging",
+    status: "coached",
+    coaching: {
+      title: "Le genou monte devant, la jambe se déroule derrière.",
+      notice:
+        "La vidéo est de profil et l'eau arrive à la taille, pas à la poitrine : la résistance est plus faible que dans un grand bain. La coloration déborde un peu sous la fesse et sur l'intérieur du mollet. Le buste reste droit sur le clip, ne basculez pas en arrière et ne pédalez pas.",
+      spoken:
+        "Aqua-jogging. Buste droit, très légèrement penché en avant, regard à l'horizontale, épaules basses. Le genou monte devant jusqu'à hauteur de hanche, puis la jambe se déroule complètement vers l'arrière et se tend, pied relâché. Les pieds ne touchent pas le fond. Les bras accompagnent en opposition, coudes pliés à quatre-vingt-dix degrés. Ne basculez pas en arrière et ne pédalez pas devant : c'est l'erreur classique. Dans la vidéo, l'eau arrive à la taille, cherche un bassin plus profond si tu peux.",
+    },
+  },
   // Piscine — marche aquatique (clip du 03/12, 1796314634441).
   // Couvre toutes les étapes de marche aquatique : échauffement, récupération
   // active, récupération entre les tours, récupération entre les pyramides.

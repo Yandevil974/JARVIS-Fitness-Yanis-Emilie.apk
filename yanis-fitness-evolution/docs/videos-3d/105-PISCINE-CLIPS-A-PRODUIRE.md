@@ -2,11 +2,14 @@
 
 **Commande de Yanis, 03/12/2026 :** tout doit avoir sa vidéo, dans le programme comme dans l'onglet Cardio & piscine, **y compris les exercices chronométrés**. Ce document liste tout ce qui n'en a pas encore, et les prompts de clip pour chaque démonstration.
 
-## État au 03/12 : 1 clip sur 42
+## État au 03/12 : 2 clips sur 42, 111 noms d'étapes sur 188 couverts
 
 | Livré | Clip | Étapes couvertes |
 | --- | --- | --- |
 | ✅ | Marche aquatique (`marche-aquatique.mp4`) | 9 noms : échauffement, récupération active, entre les tours, entre les pyramides |
+| ✅ | Aqua-jogging (`aqua-jogging.mp4`, de profil) | 20 noms : aqua-jogging, sur place, EFFORT |
+
+Restent 29 familles dont 25 sont des annonces de tour, de tabata, de repos ou des variantes de récupération, qui se rattacheront aux clips déjà produits ou à venir. Les vraies démonstrations encore à produire : déplacements latéraux, montées de genoux, ciseaux au bord, battements de jambes, gainage vertical, talons-fesses, pompes au bord, nage en continu, nage statique, retour au calme, mobilités, étirements et elliptique.
 
 Réserve de ce clip : l'eau est à la taille sur la vidéo, pas à la poitrine. La consigne le dit et demande de chercher un bassin plus profond.
 

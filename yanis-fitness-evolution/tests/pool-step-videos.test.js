@@ -49,6 +49,24 @@ test("la marche aquatique couvre toutes ses étapes de protocole", () => {
   }
 });
 
+test("l'aqua-jogging couvre ses variantes d'effort et de récupération", () => {
+  const noms = new Set();
+  for (const p of [...SOURCE_POOL_PROTOCOLS, ...OPTIONAL_POOL_PROTOCOLS]) {
+    for (const lvl of p.niveaux || []) {
+      for (const step of lvl.steps || []) noms.add(Array.isArray(step) ? step[0] : step);
+    }
+  }
+  const jogging = [...noms].filter((n) => /aqua-?jogging/i.test(n));
+  assert.ok(jogging.length >= 3, "les variantes d'aqua-jogging doivent exister");
+  for (const nom of jogging) {
+    assert.equal(
+      stepVideoFor(nom)?.src,
+      "/videos/aqua-jogging.mp4",
+      `l'étape « ${nom} » doit trouver le clip d'aqua-jogging`,
+    );
+  }
+});
+
 test("les guides piscine restent illustrés tant qu'ils n'ont pas de clip", () => {
   for (const guide of POOL_GUIDES) {
     const video = stepVideoFor(guide.t);
