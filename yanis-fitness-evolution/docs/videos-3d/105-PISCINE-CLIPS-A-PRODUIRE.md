@@ -490,14 +490,19 @@ Deux points, et deux seulement :
 
 Tout le reste est prêt : les 42 prompts, la règle de rédaction, et le fait que les 42 clips couvrent les 189 noms d'étapes sans modifier le programme.
 
-## 10. Images piscine proposées le 03/12 (à valider)
+## 10. Images piscine validées le 03/12
 
-Trois images générées depuis `pool-reference-video.jpg`, l'image extraite du clip de marche aquatique validé. Liens vers des fichiers qui existent réellement dans le dépôt.
+**Ce qui avait échoué :** trois liens publiés avant génération (fichiers inexistants), et surtout une consigne « eau opaque » de ma part qui contredisait la vidéo validée. Sur le clip de Yanis, l'eau est **translucide** : on voit les jambes et les carreaux du fond. Avec une eau opaque, les genoux levés disparaissent et le mouvement devient incompréhensible.
 
-| Mouvement | Image | SHA-256 | État |
-| --- | --- | --- | --- |
-| Montées de genoux | `pool-montees-de-genoux-v1.jpg` | `ca2f14206bcc7ccd75a126f6ad4e3247f5ca95d1085d0717ed95571a145c40d3` | **à refaire** : les jambes sont sous l'eau opaque, on ne voit pas le genou levé. Resserrer le cadrage et remonter la ligne d'eau apparente. |
-| Talons-fesses | `pool-talons-fesses-v1.jpg` | `94303b386401939386423e3efa4bd00ebf211a35758ff937f4aa6da6b20981c7` | Bon pour la pose et le short. **Coloration absente** : l'arrière des cuisses n'est pas coloré sous l'eau. |
-| Gainage vertical | `pool-gainage-vertical-v1.jpg` | `94e4b828b66e377cbe0a888da2287942dc8bcf746cf88e0cbfadbdb11982262a` | Bonne position et bon appui sur la margelle. **La coloration est une plaque rouge opaque sur le ventre**, pas une teinte musculaire. |
+**Règles corrigées :**
 
-**Cause de l'erreur « pas d'image » signalée par Yanis le 03/12** : trois liens avaient été publiés dans le chat avant que les images soient générées. Ils pointaient vers des fichiers inexistants. Règle ajoutée : **on ne publie jamais un lien d'image avant de l'avoir générée et vérifiée**.
+1. **L'eau doit rester translucide**, comme sur la vidéo validée : les jambes visibles sous la surface, les carreaux du fond derrière. Ne jamais écrire « eau opaque ».
+2. **La référence jointe est un plan extrait de la vidéo validée** (`pool-reference-video.jpg`, recadré sur l'athlète).
+3. **La coloration est translucide sur le muscle**, jamais en aplat : « en orange translucide sur le muscle, pas en aplat ».
+4. **Le lien d'une image n'est publié qu'après génération et vérification.**
+
+| Mouvement | Image | Remarque |
+| --- | --- | --- |
+| Montées de genoux | `pool-montees-de-genoux-v2.jpg` | Genou à l'horizontale, jambe d'appui tendue, jambes visibles sous l'eau. Coloration légèrement remontée sur le bas du ventre. **Bon.** |
+| Talons-fesses | `pool-talons-fesses-v2.jpg` | Talon contre la fesse, genou vers le sol, coloration des ischio-jambiers visible et translucide. **Bon.** |
+| Gainage vertical | `pool-gainage-vertical-v2.jpg` | Buste vertical dos à la paroi, jambes horizontales tendues sous la surface, appui sur la margelle. Coloration abdominale translucide. **Bon.** |
