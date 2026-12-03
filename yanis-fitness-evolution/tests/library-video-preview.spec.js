@@ -41,14 +41,12 @@ test("les cartes montrent les vidéos disponibles sans recadrer, et ouvrent la f
   await expect(dialog.locator(".movement-coaching-note")).toContainText(/boucle/i);
   await dialog.getByRole("button", { name: "Fermer", exact: true }).last().click();
 
-  // Fiche sans clip : le clamshell a reçu son clip en 1.29, reste une fiche
-  // encore au GIF pour éprouver le repli animé.
-  const fallback = await findCard(page, "Abduction hanche à l'élastique");
-  await expect(fallback.locator("video")).toHaveCount(0);
-  await expect(fallback.locator("img")).toHaveAttribute("src", "/thumbs/0e3fd7381f21657e.webp");
-  await expect.poll(() => fallback.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  await fallback.click();
-  await expect(page.getByRole("dialog", { name: "Abduction hanche à l'élastique", exact: true }).locator(".movement-media")).toHaveAttribute("src", "/media/0e3fd7381f21657e.gif");
+  // Depuis la 1.30 les 209 fiches sont filmées : le clamshell, dernier cas de
+  // repli animé, montre désormais la vidéo de son clip sur sa carte.
+  const filmed = await findCard(page, "Clamshell à l'élastique");
+  await expect(filmed.locator("video")).toHaveCount(1);
+  await expect(filmed.locator("video")).toHaveAttribute("poster", "/videos/posters/clamshell-a-l-elastique.jpg");
+  await expect(filmed.locator("img")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
