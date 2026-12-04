@@ -76,3 +76,16 @@ test("les guides piscine restent illustrés tant qu'ils n'ont pas de clip", () =
     );
   }
 });
+
+test("les ciseaux au bord couvrent leurs variantes d'effort et de mains", () => {
+  // Le clip du 04/12 ouvre et referme les jambes sans les croiser : la réserve
+  // doit le dire, sinon on laisse croire que le ciseau est démontré.
+  const video = stepVideoFor("Ciseaux au bord");
+  assert.equal(video?.src, "/videos/ciseaux-au-bord.mp4");
+  assert.equal(video.status, "coached");
+  assert.match(video.coaching.notice, /sans les croiser/i);
+  assert.match(video.coaching.spoken, /se croisent/i);
+  for (const nom of ["Ciseaux au bord effort", "Ciseaux mains au bord", "Ciseaux aubord"]) {
+    assert.equal(stepVideoFor(nom)?.src, "/videos/ciseaux-au-bord.mp4", nom);
+  }
+});

@@ -63,6 +63,10 @@ const STEP_FAMILIES = [
   [/talons[- ]fesses/i, "talons-fesses"],
   // Gainage vertical au bord et ses variantes.
   [/gainage vertical/i, "gainage vertical"],
+  // Ciseaux au bord et ses variantes d'effort (« Ciseaux au bord effort »,
+  // « Ciseaux mains au bord »). Accolé « aubord » pour les variantes mal
+  // orthographiées du programme.
+  [/ciseaux.*bord/i, "ciseaux au bord"],
 ];
 
 export const STEP_VIDEOS = {
@@ -119,6 +123,21 @@ export const STEP_VIDEOS = {
         "Sur la vidéo, la teinte déborde des ischio-jambiers vers le haut des fesses. Le genou droit pointe bien vers le sol. L'eau arrive à la taille, la résistance est plus faible qu'à la poitrine.",
       spoken:
         "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
+    },
+  },
+  // Piscine — ciseaux au bord (clip du 04/12, 1796382532907).
+  "ciseaux au bord": {
+    src: "/videos/ciseaux-au-bord.mp4",
+    poster: "/videos/posters/ciseaux-au-bord.jpg",
+    label: "Vidéo IA · Ciseaux au bord",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Jambes tendues devant, elles s'écartent puis se croisent.",
+      notice:
+        "Le clip ouvre et referme les jambes sans les croiser : il ne montre pas le ciseau. Les jambes doivent rester tendues devant, à l'horizontale sous la surface, et se croiser au centre en alternant la jambe qui passe devant. Le buste ne bouge pas et les coudes restent tendus.",
+      spoken:
+        "Ciseaux au bord. Le dos collé à la paroi, buste vertical, les deux mains agrippent la margelle de chaque côté, bras tendus et épaules basses. Les deux jambes sont tendues devant, à l'horizontale, à trente centimètres sous la surface, genoux serrés. Elles s'écartent de soixante centimètres en deux secondes, puis se croisent devant vous en deux secondes : la droite passe devant la gauche, puis au cycle suivant la gauche passe devant. Les genoux ne se plient jamais, les pieds restent sous l'eau et ne touchent pas le fond. La vidéo ouvre et referme les jambes sans le croisement : ajoutez le croisement, c'est lui qui fait le ciseau. Gardez le buste collé à la paroi et les coudes tendus. Travaillez sans à-coups et arrêtez si le bassin remonte.",
     },
   },
   // Piscine — gainage vertical au bord (clip du 03/12, 1796327154949).

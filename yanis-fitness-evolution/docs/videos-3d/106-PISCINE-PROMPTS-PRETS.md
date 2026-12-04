@@ -392,8 +392,13 @@ Coloration : aucune.
 | Montées de genoux | ✅ `montees-de-genoux.mp4` | 5 |
 | Talons-fesses | ✅ `talons-fesses.mp4` | 4 |
 | Gainage vertical | ✅ `gainage-vertical.mp4` | 4 |
+| Ciseaux au bord | ✅ `ciseaux-au-bord.mp4` | 4 |
 
-Cinq clips produits sur 19. Les prompts des 14 restants sont ci-dessus, prêts à coller.
+Six clips produits sur 19. Les prompts des 13 restants sont ci-dessus, prêts à coller.
+
+Ciseaux au bord (reçu le 04/12, source `1796382532907.mp4`) : le clip ouvre et
+referme les jambes, il ne les croise pas. Le croisement n'est donc pas démontré
+et la réserve le dit. Planche de contrôle : `clips-03-12/ciseaux-au-bord.jpg`.
 
 ## Ordre de production
 
