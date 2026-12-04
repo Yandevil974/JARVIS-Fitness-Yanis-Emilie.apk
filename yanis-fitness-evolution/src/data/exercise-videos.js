@@ -2824,17 +2824,26 @@ export const EXERCISE_VIDEOS = {
       spoken: "Élévations latérales inclinées au poteau. Placez les pieds ensemble près d'un poteau bien fixé et tenez-le d'une main avec une prise sûre. Inclinez le corps confortablement, sans vous balancer. Avec un haltère léger dans l'autre main, écartez le bras en une seconde jusqu'à hauteur d'épaule au maximum, puis redescendez en trois secondes sans pause. La vidéo ne montre qu'un côté ; la prise de l'haltère est peu lisible et le rythme ne démontre pas clairement le tempo. Travaillez les deux côtés et arrêtez avant toute douleur. Quatre séries de douze à quinze répétitions, soixante secondes de repos.",
     },
   },
+  // Fiche « Élévations latérales lean away » (programme 11, J1 #5).
+  // Clip vérifié image par image : le corps est PENCHÉ DU CÔTÉ DE LA POULIE et
+  // s'éloigne du poteau, d'où le nom lean away. La fiche disait l'inverse
+  // (corps incliné en s'appuyant au poteau). Corrigé le 03/12.
   "elevations-laterales-lean-away": {
     src: "/videos/elevations-laterales-incline-au-poteau.mp4",
     poster: "/videos/posters/elevations-laterales-incline-au-poteau.jpg",
     label: "Vidéo IA · Élévation latérale lean away",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title: "Gardez le corps stable et marquez une seconde en haut.",
-      handCue: "Tenez un poteau fixe d'une main et un haltère léger de l'autre, avec une prise sûre.",
-      movementCue: "Élevez le bras libre sur le côté en une seconde, marquez une seconde en haut, puis redescendez en trois secondes.",
-      notice: "Même mouvement incliné au poteau que l'épaule 18 : sa vidéo est réutilisée. Elle montre un seul côté, une prise peu lisible et ne démontre pas clairement la pause ni le tempo 3011 de cette fiche.",
-      spoken: "Élévations latérales lean away. Pieds ensemble près d'un poteau bien fixé, tenez-le d'une main et inclinez le corps confortablement. Tenez un haltère léger de l'autre main. Écartez le bras en une seconde jusqu'à hauteur d'épaule au maximum, marquez une seconde en haut, puis redescendez en trois secondes sans élan. La vidéo est celle de l'exercice dix-huit : la prise est peu lisible et la pause en haut n'est pas clairement démontrée. Suivez le tempo 3011 de cette fiche, travaillez les deux côtés et arrêtez avant toute douleur. Trois séries de douze à quinze répétitions, soixante secondes de repos.",
+      title: "Le corps s'éloigne du poteau : ne restez pas droit contre lui.",
+      handCue:
+        "Haltère léger dans la main libre. L'autre main tient le poteau, bras tendu, et sert d'axe.",
+      movementCue:
+        "Pieds près du poteau, laissez le corps partir du côté opposé en restant gainé, puis montez le bras libre en une seconde, une seconde en haut, trois secondes de descente.",
+      notice:
+        "Le clip montre un seul côté et une charge peu lisible. Il ne démontre pas clairement la pause d'une seconde en haut ni le tempo 3011. Surtout, ne restez pas vertical : le corps part du côté opposé au poteau, sinon l'exercice devient une élévation latérale simple.",
+      spoken:
+        "Élévations latérales lean away. Pieds près d'un poteau bien fixé, tenez-le d'une main, bras tendu. Laissez le corps s'éloigner du poteau du côté opposé, en restant gainé, jusqu'à former une ligne droite des pieds aux épaules. Avec un haltère léger dans l'autre main, montez le bras sur le côté en une seconde, jusqu'à hauteur d'épaule au maximum, marquez une seconde en haut, puis redescendez en trois secondes. Le buste ne se balance pas et ne se redresse pas pendant la série. Le clip ne montre qu'un côté, la charge est peu lisible et la pause en haut n'est pas clairement démontrée : respectez le tempo 3011 de la fiche. Travaillez les deux côtés et arrêtez avant toute douleur. Trois séries de douze à quinze répétitions, soixante secondes de repos.",
     },
   },
   // Épaule #23 : même développé debout que #10, mais consignes et test propres.

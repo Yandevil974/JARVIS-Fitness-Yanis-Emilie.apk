@@ -448,3 +448,23 @@ Ce qui ne bouge pas : le buste ne se balance pas, les épaules restent basses, l
 
 Coloration : une teinte ROUGE FRANCHE et saturée sur l'épaule droite uniquement, côté extérieur, en halo doux. Aucune couleur sur les autres muscles, aucune sur les bras, aucune sur les jambes.
 ```
+
+---
+
+## 03/12 — Fiche « Élévations latérales lean away »
+
+Vérifié sur les images du clip et sur le poster : le corps **s'éloigne du
+poteau**, penché du côté de la charge, une seule main sur le poteau qui sert
+d'axe. La consigne disait l'inverse (« tenez-le d'une main et inclinez le corps
+confortablement » en s'appuyant au poteau), ce qui décrit une élévation latérale
+inclinée ordinaire, pas un lean away.
+
+Corrigé en 1.32.0 : consigne et voix réécrites (pieds près du poteau, corps qui
+part du côté opposé, ligne droite des pieds aux épaules, haltère dans la main
+libre, une seconde en haut, tempo 3011), et réserve affichée sur la carte
+(`avoidSilentPreview`) puisque le clip ne montre qu'un côté et ne démontre ni la
+pause ni le tempo.
+
+À ne pas confondre : la fiche « Élévations latérales incliné » (épaule #18)
+garde la consigne d'appui au poteau, c'est bien son exercice. Les deux fiches
+partagent le même fichier mais pas la même consigne.
