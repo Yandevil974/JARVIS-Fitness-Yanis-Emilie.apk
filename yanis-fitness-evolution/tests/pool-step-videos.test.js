@@ -89,3 +89,13 @@ test("les ciseaux au bord couvrent leurs variantes d'effort et de mains", () => 
     assert.equal(stepVideoFor(nom)?.src, "/videos/ciseaux-au-bord.mp4", nom);
   }
 });
+
+test("les battements de jambes au bord trouvent leur clip", () => {
+  const video = stepVideoFor("Battements de jambes au bord");
+  assert.equal(video?.src, "/videos/battements-de-jambes.mp4");
+  assert.match(video.coaching.spoken, /trente centimètres/i);
+  assert.match(video.coaching.notice, /bassin/i);
+  for (const nom of ["Battements jambes au bord", "Battements de jambes"]) {
+    assert.equal(stepVideoFor(nom)?.src, "/videos/battements-de-jambes.mp4", nom);
+  }
+});

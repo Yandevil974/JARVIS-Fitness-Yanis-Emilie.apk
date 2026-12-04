@@ -393,8 +393,9 @@ Coloration : aucune.
 | Talons-fesses | ✅ `talons-fesses.mp4` | 4 |
 | Gainage vertical | ✅ `gainage-vertical.mp4` | 4 |
 | Ciseaux au bord | ✅ `ciseaux-au-bord.mp4` | 4 |
+| Battements de jambes | ✅ `battements-de-jambes.mp4` | 3 |
 
-Six clips produits sur 19. Les prompts des 13 restants sont ci-dessus, prêts à coller.
+Sept clips produits sur 19. Les prompts des 12 restants sont ci-dessus, prêts à coller.
 
 Ciseaux au bord (reçu le 04/12, source `1796382532907.mp4`) : le clip ouvre et
 referme les jambes, il ne les croise pas. Le croisement n'est donc pas démontré
@@ -551,3 +552,9 @@ fesses sont couvertes.
 Recette pour rechanger le vêtement sans perdre la position : partir de l'image
 validée, écrire « reprendre EXACTEMENT cette image, ne changer qu'une chose : le
 vêtement », puis interdire explicitement « aucune couleur sur le short ».
+
+Battements de jambes (reçu le 04/12, source `1796392775789.mp4`) : battement
+alterné régulier, jambes tendues, short qui couvre le bassin, rouge sur l'arrière
+des cuisses. Planche : `clips-03-12/battements-de-jambes.jpg`. Réserve : le
+rythme filmé est lent, l'amplitude réelle de trente centimètres n'est pas
+mesurable à l'image.

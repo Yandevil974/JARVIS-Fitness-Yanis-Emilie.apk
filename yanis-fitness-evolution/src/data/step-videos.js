@@ -67,6 +67,8 @@ const STEP_FAMILIES = [
   // « Ciseaux mains au bord »). Accolé « aubord » pour les variantes mal
   // orthographiées du programme.
   [/ciseaux.*bord/i, "ciseaux au bord"],
+  // Battements de jambes au bord et ses variantes (« Battements jambes bord »).
+  [/battements?.*jambe/i, "battements de jambes"],
 ];
 
 export const STEP_VIDEOS = {
@@ -123,6 +125,20 @@ export const STEP_VIDEOS = {
         "Sur la vidéo, la teinte déborde des ischio-jambiers vers le haut des fesses. Le genou droit pointe bien vers le sol. L'eau arrive à la taille, la résistance est plus faible qu'à la poitrine.",
       spoken:
         "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
+    },
+  },
+  // Piscine — battements de jambes au bord (clip du 04/12, 1796392775789).
+  "battements de jambes": {
+    src: "/videos/battements-de-jambes.mp4",
+    poster: "/videos/posters/battements-de-jambes.jpg",
+    label: "Vidéo IA · Battements de jambes au bord",
+    status: "coached",
+    coaching: {
+      title: "Jambes tendues, elles battent sans jamais sortir de l'eau.",
+      notice:
+        "Le clip montre un battement lent et régulier : l'amplitude réelle est d'environ trente centimètres, une jambe monte pendant que l'autre descend. Les genoux restent tendus et le bassin affleure la surface. Si les pieds sortent de l'eau, réduisez l'amplitude.",
+      spoken:
+        "Battements de jambes au bord. Allongé sur le ventre le long de la paroi, les deux avant-bras à plat sur la margelle, doigts repliés par-dessus, épaules basses et tête au-dessus de l'eau. Le dos reste plat, le bassin affleure la surface. Les jambes sont tendues derrière, juste sous la surface, chevilles souples. Le pied droit monte pendant que le pied gauche descend, sur trente centimètres, puis l'inverse, en continu. Les genoux ne se plient pas, les pieds ne sortent pas de l'eau et ne touchent pas le fond. La vidéo montre un battement lent : gardez ce rythme régulier plutôt que des coups de jambe. Arrêtez si le dos se creuse ou si les lombaires tirent.",
     },
   },
   // Piscine — ciseaux au bord (clip du 04/12, 1796382532907).
