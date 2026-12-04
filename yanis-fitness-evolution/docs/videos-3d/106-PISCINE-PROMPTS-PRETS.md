@@ -504,3 +504,22 @@ qu'elles doivent rester à l'horizontale sous la surface.
 Défaut à corriger si on refait l'image : les jambes descendent presque à la
 verticale alors qu'elles doivent être tendues devant, à trente centimètres sous
 la surface.
+
+---
+
+## 04/12 — Battements de jambes au bord : image de référence
+
+- **v1** : jambes pliées, genoux cassés, rouge brun sur la peau. Supprimée.
+- **v2** : même défaut, genou plié et cuisses brunies. Supprimée.
+- **v3** `clips-03-12/battements-de-jambes-v3.jpg` : **retenue**. Corps en une
+  seule ligne horizontale, jambes tendues sans pli, cinq orteils, short lisible,
+  avant-bras posés sur la margelle, épaules basses, fine ondulation à la ligne
+  d'eau, rouge franc et lumineux sur les fesses et l'arrière des cuisses.
+
+Ce qu'il faut animer à partir de v3 : battement alterné continu, amplitude de
+trente centimètres, une jambe monte pendant que l'autre descend, chevilles
+souples, pieds jamais hors de l'eau, bassin à la surface, genoux jamais pliés.
+
+Réglages qui ont débloqué l'image, à réutiliser : « si un genou doit plier pour
+tenir dans le cadre, éloigner la caméra et garder les jambes droites » et
+« rouge vif de signalisation, surtout pas marron ».
