@@ -539,3 +539,15 @@ comme un tissu (« tissu épais et mat, qui recouvre entièrement les fesses
 jusqu'à mi-cuisse, bord nettement visible, sans transparence, sans remonter
 entre les fesses ») et déplacer la coloration sur les cuisses, puisque les
 fesses sont couvertes.
+
+- **v4** : short correct mais le bas du short bavait en masse noire et la
+  coloration débordait sur le tissu. Remplacée.
+- **v5** : même défaut, du noir débordait au-dessus du bassin. Supprimée.
+- **v6** `clips-03-12/battements-de-jambes-v6.jpg` : **retenue**. Cadrage de v3
+  conservé à l'identique (demande de Yanis), short noir épais ajusté qui
+  descend jusqu'à mi-cuisse et couvre tout le bassin, bord du tissu net, rouge
+  franc sur l'arrière des cuisses sous le bord du short.
+
+Recette pour rechanger le vêtement sans perdre la position : partir de l'image
+validée, écrire « reprendre EXACTEMENT cette image, ne changer qu'une chose : le
+vêtement », puis interdire explicitement « aucune couleur sur le short ».
