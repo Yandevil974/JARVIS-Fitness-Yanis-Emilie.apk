@@ -468,3 +468,27 @@ pause ni le tempo.
 À ne pas confondre : la fiche « Élévations latérales incliné » (épaule #18)
 garde la consigne d'appui au poteau, c'est bien son exercice. Les deux fiches
 partagent le même fichier mais pas la même consigne.
+
+---
+
+## 03/12 — Ciseaux au bord : image de référence produite
+
+Trois essais, un seul est retenu comme image fixe de référence pour le clip.
+
+- **v1** `clips-03-12/ciseaux-au-bord-v1.jpg` : montre bien l'ouverture et la
+  fermeture, jambes sous l'eau, mais le générateur a empilé des jambes fantômes
+  et un pied à six orteils. Utilisable comme repère de mouvement, pas comme
+  image de carte.
+- **v2** : écartèlement en grand écart, coloration à l'entrejambe, huit orteils.
+  Supprimée, elle n'est pas dans le dépôt.
+- **v3** `clips-03-12/ciseaux-au-bord-v3.jpg` : **retenue**. Jambes tendues et
+  jointes, cinq orteils par pied, short lisible, eau translucide, pas de membre
+  dédoublé, rouge franc en halo sur l'intérieur des cuisses.
+
+Ce qu'il faut ajouter au générateur de vidéo à partir de v3 : les jambes
+s'écartent de soixante centimètres puis se croisent, sans jamais plier les
+genoux ni sortir les pieds de l'eau. Le buste reste collé à la paroi.
+
+Défaut à corriger si on refait l'image : les jambes descendent presque à la
+verticale alors qu'elles doivent être tendues devant, à trente centimètres sous
+la surface.
