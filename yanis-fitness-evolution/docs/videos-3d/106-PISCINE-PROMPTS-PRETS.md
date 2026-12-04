@@ -523,3 +523,19 @@ souples, pieds jamais hors de l'eau, bassin à la surface, genoux jamais pliés.
 Réglages qui ont débloqué l'image, à réutiliser : « si un genou doit plier pour
 tenir dans le cadre, éloigner la caméra et garder les jambes droites » et
 « rouge vif de signalisation, surtout pas marron ».
+
+### 04/12 — Correction du short (v4)
+
+Yanis : « Avec un short ce serait mieux il est nu. » Sur v3, le short remontait
+et laissait les fesses découvertes.
+
+- **v4** `clips-03-12/battements-de-jambes-v4.jpg` : **retenue**. Short noir
+  épais qui couvre tout le bassin et les fesses jusqu'à mi-cuisse, bord net sur
+  les hanches, jambes tendues, une jambe plus haute que l'autre, cinq orteils,
+  rouge franc sur l'arrière des cuisses seulement.
+
+Formule qui a corrigé le vêtement, à réutiliser telle quelle : décrire le short
+comme un tissu (« tissu épais et mat, qui recouvre entièrement les fesses
+jusqu'à mi-cuisse, bord nettement visible, sans transparence, sans remonter
+entre les fesses ») et déplacer la coloration sur les cuisses, puisque les
+fesses sont couvertes.
