@@ -481,13 +481,20 @@ Trois essais, un seul est retenu comme image fixe de référence pour le clip.
   image de carte.
 - **v2** : écartèlement en grand écart, coloration à l'entrejambe, huit orteils.
   Supprimée, elle n'est pas dans le dépôt.
-- **v3** `clips-03-12/ciseaux-au-bord-v3.jpg` : **retenue**. Jambes tendues et
-  jointes, cinq orteils par pied, short lisible, eau translucide, pas de membre
-  dédoublé, rouge franc en halo sur l'intérieur des cuisses.
+- **v3** : jambes propres mais bras repliés le long de la paroi, position qui ne
+  correspond pas au ciseau. Remplacée, supprimée du dépôt.
+- **v4** `clips-03-12/ciseaux-au-bord-v4.jpg` : **retenue** (03/12, demande de
+  Yanis : « refait v3 avec les bras de v1 »). Bras tendus de chaque côté, mains
+  loin l'une de l'autre sur la margelle, épaules basses et immergées, comme v1.
+  Jambes tendues, propres, cinq orteils, pas de membre dédoublé, short lisible,
+  eau translucide, rouge franc en halo sur l'intérieur des cuisses.
 
 Ce qu'il faut ajouter au générateur de vidéo à partir de v3 : les jambes
 s'écartent de soixante centimètres puis se croisent, sans jamais plier les
 genoux ni sortir les pieds de l'eau. Le buste reste collé à la paroi.
+
+Défaut restant de v4 : les jambes partent en diagonale vers le bas, alors
+qu'elles doivent rester à l'horizontale sous la surface.
 
 Défaut à corriger si on refait l'image : les jambes descendent presque à la
 verticale alors qu'elles doivent être tendues devant, à trente centimètres sous
