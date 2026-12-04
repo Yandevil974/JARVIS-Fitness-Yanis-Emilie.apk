@@ -428,3 +428,23 @@ Corrigé dans l'app (1.32.0) :
 
 Reste à produire par Yanis : un clip d'élévations latérales à la poulie basse,
 un bras à la fois, de trois quarts face, bras qui s'arrête à hauteur d'épaule.
+
+---
+
+## 03/12 — Prompt du clip « Élévations latérales à la poulie »
+
+Image de référence salle verrouillée : `vague1-biceps-01-curl-ez.jpg`.
+
+```
+Reprendre exactement le personnage, la tenue et la salle de cette image : même peau métallique argentée polie, casquette noire, short de sport noir, baskets blanches, même salle grise avec la poulie et le banc au fond.
+
+Vue de TROIS QUARTS FACE, caméra à hauteur de taille, corps entier dans le cadre.
+
+Appareil : poulie réglée tout en bas, poignée simple tenue dans la main droite, câble tendu en diagonale vers le sol. Le bras gauche est tendu et tient le montant de la machine. Le buste est légèrement incliné du côté opposé à la poulie, pieds écartés d'une largeur de hanches.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Le bras droit monte sur le côté, coude légèrement fléchi et fixe, jusqu'à ce que le bras soit à l'horizontale, à hauteur d'épaule, en une seconde. Une seconde d'arrêt, puis redescente en trois secondes. Trois répétitions en boucle.
+
+Ce qui ne bouge pas : le buste ne se balance pas, les épaules restent basses, la main ne monte jamais plus haut que le coude, la main gauche ne lâche pas le montant.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur l'épaule droite uniquement, côté extérieur, en halo doux. Aucune couleur sur les autres muscles, aucune sur les bras, aucune sur les jambes.
+```
