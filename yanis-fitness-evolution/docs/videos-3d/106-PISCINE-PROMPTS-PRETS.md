@@ -561,23 +561,28 @@ mesurable à l'image.
 
 ---
 
-## 04/12 — Nager en continu : essais d'image
+## 04/12 — Nager en continu : image de référence
 
-- **v1** : bras aérien dédoublé, deux mains visibles, rouge sur la nuque.
-  Supprimée.
-- **v2** : même bras fantôme malgré la correction, rouge encore sur la nuque.
-  Supprimée.
-- **v3** `clips-03-12/nager-en-continu-v3.jpg` : **pose correcte** — corps
-  allongé et droit sous la surface, deux bras dans l'eau rattachés aux épaules,
-  battement visible, short en place, cinq doigts. **Défaut : le rouge a débordé
-  en aplat, on dirait un maillot rouge sur tout le torse.** À reprendre sur la
-  seule coloration.
+Six tentatives jetées avant celle-ci. Défauts rencontrés, dans l'ordre : bras
+aérien dédoublé en deux mains, deuxième bras fantôme, rouge débordé en maillot
+sur tout le torse, bras qui s'arrête au coude, visage masqué par la casquette.
 
-Piège payé : la description du retour aérien (coude haut au-dessus de l'eau)
-fabrique systématiquement un second bras. Décrire les deux bras DANS l'eau
-supprime le défaut.
+- **v7** `clips-03-12/nager-en-continu-v7.jpg` : **retenue**. Vue trois quarts
+  arrière, corps allongé et droit sous la surface, les deux bras rattachés aux
+  épaules (un devant la tête, un le long du corps), jambes tendues avec
+  battement, pieds à cinq orteils, short qui couvre le bassin, casquette droite,
+  visage lisible, et surtout un rouge en halo translucide sur le haut du dos,
+  sans aplat et sans faux maillot.
 
-Formule à utiliser pour la prochaine tentative, sur v3 : « le rouge ne forme
-aucun vêtement, aucun aplat : c'est un halo diffus sur le haut du dos
-seulement, la peau reste argentée partout ailleurs, y compris sur la poitrine
-et sous le short ».
+Ce qu'il faut animer à partir de v7 : deux longueurs de cadre à allure
+constante, alternance régulière des deux bras, six battements par cycle,
+chevilles souples, tête qui tourne sur le côté sans relever le menton, hanches
+à la surface, allure identique du début à la fin.
+
+Pièges payés, à ne pas refaire :
+- décrire un retour aérien fabrique un second bras : décrire les deux bras dans
+  l'eau ;
+- demander « rouge saturé » sur un torse fabrique un maillot : demander un halo
+  translucide sur le haut du dos, peau argentée partout ailleurs ;
+- corriger le visage sur une image ratée ne marche pas : changer d'angle
+  (trois quarts arrière) et repartir de la référence.
