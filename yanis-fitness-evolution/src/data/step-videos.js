@@ -82,6 +82,8 @@ const STEP_FAMILIES = [
   // le côté, marche latérale. Placé avant la famille « marche » pour que
   // « marche latérale » ne parte pas sur le clip de marche aquatique avant.
   [/d[eé]placements? lat[eé]ra|pas chass[eé]|marche lat[eé]rale|d[eé]placement.*c[oô]t[eé]/i, "deplacements lateraux"],
+  // Pompes au bord du bassin et ses variantes d'effort.
+  [/pompes?.{0,12}bord/i, "pompes au bord"],
   // Tout ce qui marche dans l'eau : marche, récupération en marchant. Déclaré
   // après les familles plus spécifiques (« marche latérale », « marche
   // aquatique »), sinon elles sont capturées par le motif générique.

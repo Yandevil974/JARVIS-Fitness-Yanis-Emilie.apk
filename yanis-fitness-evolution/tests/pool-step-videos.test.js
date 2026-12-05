@@ -139,3 +139,13 @@ test("les déplacements latéraux couvrent leurs variantes d'effort", () => {
   assert.match(v.coaching.notice, /ne se croisent jamais|pas chassés/i);
   assert.match(v.coaching.spoken, /quatre pas/i);
 });
+
+test("les pompes au bord disent que les genoux ne plient pas", () => {
+  const guide = POOL_GUIDES.find((g) => /pompes au bord/i.test(g.t));
+  assert.ok(guide, "le guide des pompes au bord doit exister");
+  const texte = guide.h.join(" ");
+  assert.match(texte, /genoux ne plient jamais/i);
+  assert.match(texte, /tendues et immobiles/i);
+  assert.match(texte, /coudes/i);
+  assert.doesNotMatch(texte, /jambes tendues derrière/i);
+});

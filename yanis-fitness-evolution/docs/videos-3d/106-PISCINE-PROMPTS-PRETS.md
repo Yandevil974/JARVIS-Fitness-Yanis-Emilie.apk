@@ -776,3 +776,25 @@ Réglage qui a incliné le corps : écrire « environ quarante-cinq degrés par
 rapport à l'horizontale », « épaules hautes, complètement hors de l'eau »,
 « pente raide vers l'arrière et vers le bas », « pieds bas et profonds, proches
 du fond ».
+
+---
+
+## 05/12 — Pompes au bord : explication corrigée avant le clip
+
+Yanis : « il plie les jambes à chaque fois ». Le guide de la fiche disait
+seulement « jambes tendues derrière » et ne nommait pas l'erreur, donc l'image
+générée et le geste filmé partaient sur une flexion des genoux.
+
+Guide réécrit, avec l'erreur nommée et interdite :
+
+- mains à plat sur la margelle, largeur d'épaules ;
+- corps incliné en diagonale, épaules hautes, pieds bas et profonds ;
+- **jambes tendues et immobiles : les genoux ne plient jamais, c'est l'erreur
+  à éviter** ;
+- **pliez seulement les coudes**, poitrine vers le bord, puis poussez dans la
+  pierre ;
+- ne poussez pas sur le fond du bassin, ne vous aidez pas des jambes.
+
+Consigne à appliquer à la vidéo : ce sont les coudes qui plient, deux secondes
+en descente, deux secondes en remontée, genoux verrouillés en extension du
+début à la fin de la série.
