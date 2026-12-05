@@ -732,3 +732,13 @@ Réglage qui a fait poser les deux pieds : demander « les deux talons et les de
 plantes reposent sur le carrelage, les deux pieds à la même hauteur, à la même
 distance de la paroi », puis interdire « ni talon levé, ni plante levée, ni pied
 suspendu, ni jambe en l'air ».
+
+- **v5** : jambes tendues mais les deux pieds décollent du fond. Supprimée.
+- **v6** : pieds au sol et jambes tendues ensemble, mais **image molle**
+  (netteté 172,5 contre 206,9 pour la référence : -16,6 %), à refaire avant
+  toute utilisation. Ne pas s'en servir comme image de carte.
+
+La bonne géométrie, à redemander sur une image nette : pieds à plat sur le fond
+côte à côte, jambes tendues sans pli, corps en DIAGONALE jusqu'à la margelle,
+mains à largeur d'épaules sur le rebord, poitrine proche du rebord, tête
+au-dessus, dos qui ne se creuse pas.
