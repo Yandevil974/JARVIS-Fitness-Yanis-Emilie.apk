@@ -631,3 +631,16 @@ Ce qu'il faut animer à partir de v1 : quatre pas chassés vers la droite puis
 quatre vers la gauche, en boucle. Les pieds ne se croisent jamais, la hauteur
 du bassin ne change pas, le buste reste face à la caméra et les épaules ne
 roulent pas.
+
+- **v2 et v3** : les mains tombaient devant le short, main sur le bassin, ce
+  n'était pas une position de préparation. Supprimées.
+- **v5** `clips-03-12/deplacements-lateraux-v5.jpg` : **retenue** (demande de
+  Yanis : « garde la même image mais replie les bras comme quelqu'un qui se
+  prépare »). Même cadrage, mêmes jambes, même coloration. Les deux coudes sont
+  pliés à angle droit près du corps, les avant-bras à l'horizontale devant le
+  buste, les mains ouvertes, paumes vers le sol, doigts détendus, chacune
+  rattachée à son épaule, cinq doigts par main.
+
+Formule qui a débloqué les bras : décrire les coudes **près du corps** et les
+avant-bras **à l'horizontale devant le buste**, puis interdire explicitement
+« ni devant le short, ni sur les hanches, ni collées au ventre ».
