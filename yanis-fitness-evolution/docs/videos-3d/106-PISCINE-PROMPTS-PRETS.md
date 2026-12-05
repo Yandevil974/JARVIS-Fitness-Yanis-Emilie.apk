@@ -705,3 +705,19 @@ garde conformes à v11, épaules basses, bassin à la bonne hauteur, short en pl
 Réserve : l'amplitude filmée est courte et le retour ne fait pas quatre pas
 complets ; la consigne demande de vrais pas chassés de soixante centimètres.
 Planche : `clips-03-12/deplacements-lateraux.jpg`.
+
+---
+
+## 05/12 — Pompes au bord : image de référence
+
+- **v1** : pose juste mais le rouge débordait en plaque sur le bras et le dos.
+- **v2** `clips-03-12/pompes-au-bord-v2.jpg` : **retenue**. Profil à hauteur de
+  ligne d'eau, mains à plat sur la margelle à largeur d'épaules, coudes vers
+  l'arrière à quarante-cinq degrés, poitrine proche du rebord, corps gainé dans
+  l'axe, jambes tendues sous la surface, short en place, cinq orteils par pied.
+  Le rouge reste un halo translucide sur les pectoraux et le bas du bras.
+
+Ce qu'il faut animer à partir de v2 : trois pompes complètes en boucle,
+deux secondes de descente jusqu'à ce que la poitrine approche du rebord, deux
+secondes de remontée sans verrouiller les coudes. Le corps reste gainé et dans
+l'axe, les hanches ne montent pas, les épaules ne remontent pas vers les oreilles.
