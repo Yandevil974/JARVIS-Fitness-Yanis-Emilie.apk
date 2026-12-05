@@ -586,3 +586,20 @@ Pièges payés, à ne pas refaire :
   translucide sur le haut du dos, peau argentée partout ailleurs ;
 - corriger le visage sur une image ratée ne marche pas : changer d'angle
   (trois quarts arrière) et repartir de la référence.
+
+### 04/12 — v8 : la bonne silhouette de nageur
+
+Yanis sur v7 : « c'est pas un nageur ça ». Vrai : sur v7 le torse était
+relevé, les bras courts, le corps cassé en deux — une personne qui barbote,
+pas quelqu'un qui nage.
+
+- **v8** `clips-03-12/nager-en-continu-v8.jpg` : **retenue**. Profil au ras de
+  l'eau, corps en une seule ligne horizontale tendue à la surface, bras droit
+  allongé loin devant la tête, bras gauche en retour aérien coude haut, jambes
+  longues et tendues avec un léger battement, pieds à cinq orteils (vérifié en
+  agrandissant), visage tourné pour respirer, halo rouge translucide sur le haut
+  du dos sans faux maillot.
+
+Ce qui fait lire « nageur » : allongement maximum, nuque dans l'axe du dos,
+épaule étirée devant, et deux jambes qui restent dans le prolongement du corps.
+Une posture assise ou un torse relevé cassent immédiatement la lecture.
