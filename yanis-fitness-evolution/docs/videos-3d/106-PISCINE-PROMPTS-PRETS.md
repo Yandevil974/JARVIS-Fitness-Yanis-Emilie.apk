@@ -751,3 +751,15 @@ jambes tendues, le générateur produit une image molle. Deux pistes restent
 ouvertes, à trancher avec Yanis : garder **v2** (jambes tendues, pieds dans
 l'eau, nette à 206,9) pour le clip, ou produire un plan à nouveau cadrage
 (jambe de profil serrée) pour gagner en netteté.
+
+- **v8** : la margelle est revenue, mais le rouge est sorti orange saumon.
+- **v9** `clips-03-12/pompes-au-bord-v9.jpg` : **retenue**. On voit nettement la
+  margelle en pierre claire, épaisse, avec son arête et son ombre sur l'eau, les
+  deux mains posées à plat dessus, les bras fléchis, la poitrine près du rebord.
+  Sous l'eau : corps dans l'axe, jambes tendues, pieds pointés. Le halo est
+  rouge franc (mesuré au pixel : 157, 26, 18 au cœur du halo), pas orange.
+  Netteté 213,8 (+3,3 % sur la référence v2).
+
+Leçon : une margelle décrite seulement comme « rebord » disparaît. Il faut
+écrire « margelle en pierre claire, épaisse, qui dépasse au-dessus de l'eau,
+arête franche, face carrelée, ombre sur l'eau ».
