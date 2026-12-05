@@ -558,3 +558,26 @@ alterné régulier, jambes tendues, short qui couvre le bassin, rouge sur l'arri
 des cuisses. Planche : `clips-03-12/battements-de-jambes.jpg`. Réserve : le
 rythme filmé est lent, l'amplitude réelle de trente centimètres n'est pas
 mesurable à l'image.
+
+---
+
+## 04/12 — Nager en continu : essais d'image
+
+- **v1** : bras aérien dédoublé, deux mains visibles, rouge sur la nuque.
+  Supprimée.
+- **v2** : même bras fantôme malgré la correction, rouge encore sur la nuque.
+  Supprimée.
+- **v3** `clips-03-12/nager-en-continu-v3.jpg` : **pose correcte** — corps
+  allongé et droit sous la surface, deux bras dans l'eau rattachés aux épaules,
+  battement visible, short en place, cinq doigts. **Défaut : le rouge a débordé
+  en aplat, on dirait un maillot rouge sur tout le torse.** À reprendre sur la
+  seule coloration.
+
+Piège payé : la description du retour aérien (coude haut au-dessus de l'eau)
+fabrique systématiquement un second bras. Décrire les deux bras DANS l'eau
+supprime le défaut.
+
+Formule à utiliser pour la prochaine tentative, sur v3 : « le rouge ne forme
+aucun vêtement, aucun aplat : c'est un halo diffus sur le haut du dos
+seulement, la peau reste argentée partout ailleurs, y compris sur la poitrine
+et sous le short ».
