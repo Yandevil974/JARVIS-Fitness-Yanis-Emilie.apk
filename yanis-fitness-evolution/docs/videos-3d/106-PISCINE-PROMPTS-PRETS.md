@@ -655,3 +655,13 @@ avant-bras **à l'horizontale devant le buste**, puis interdire explicitement
 Formule retenue pour cette position : décrire les coudes **collés près du corps
 à hauteur de taille**, les avant-bras **qui remontent**, les mains **à hauteur
 de poitrine devant le sternum**, poignets plus hauts que les coudes.
+
+- **v7** `clips-03-12/deplacements-lateraux-v7.jpg` : **retenue** (correction de
+  Yanis : « descends les coudes vers le corps, trop écartés encore »). Les coudes
+  sont descendus, collés contre les côtes sous les aisselles, ils pointent vers
+  le sol, les bras ne forment plus d'ailes. Les avant-bras remontent vers les
+  mains, jointes devant le sternum à hauteur de poitrine.
+
+Réglage qui a corrigé les coudes : demander « collés contre les côtes, sans
+espace visible entre le coude et le buste, coudes bas à hauteur du bas des
+pectoraux, qui pointent vers le sol et non vers l'extérieur ».
