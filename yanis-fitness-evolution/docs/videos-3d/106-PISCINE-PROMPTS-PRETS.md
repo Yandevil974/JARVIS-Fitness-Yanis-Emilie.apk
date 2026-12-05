@@ -675,3 +675,15 @@ pectoraux, qui pointent vers le sol et non vers l'extérieur ».
 
 En une phrase, la position : « garde de self-défense, mains ouvertes devant
 chaque pectoral, coudes rentrés vers les côtes, paumes vers l'avant ».
+
+- **v8** : position validée par Yanis mais image devenue molle après trop de
+  retouches successives. Supprimée du dépôt.
+- **v10** `clips-03-12/deplacements-lateraux-v10.jpg` : **retenue**. Régénérée
+  depuis la référence piscine, pas depuis v8, donc nette. Même position de garde
+  (mains ouvertes devant chaque pectoral, coudes bas serrés). Défaut mineur : la
+  ligne d'eau est plus haute, elle passe à la poitrine au lieu de la taille.
+
+Règle de netteté, outillée : `yanis-fitness-evolution/scripts/nettete-image.py`.
+Une retouche au-delà de deux générations successives ramollit l'image ; il faut
+repartir de la référence ou de l'image validée non retouchée. Mesures : v1 =
+135,6 ; v9 (retouchée depuis v1) = 137,4 ; v10 (régénérée) = 149,3.
