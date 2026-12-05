@@ -763,3 +763,16 @@ l'eau, nette à 206,9) pour le clip, ou produire un plan à nouveau cadrage
 Leçon : une margelle décrite seulement comme « rebord » disparaît. Il faut
 écrire « margelle en pierre claire, épaisse, qui dépasse au-dessus de l'eau,
 arête franche, face carrelée, ombre sur l'eau ».
+
+- **v10** `clips-03-12/pompes-au-bord-v10.jpg` : **retenue** (demande de Yanis :
+  « pas assez incliné »). Le corps est franchement oblique : épaules hautes
+  au-dessus du bord, tête et haut de poitrine hors de l'eau, puis une pente
+  raide vers l'arrière et le bas, jambes tendues qui descendent en profondeur,
+  pieds pointés près du fond. Margelle en pierre visible, mains à plat dessus,
+  halo rouge franc sur les pectoraux, short en place. Netteté 205,2 (dans la
+  tolérance de ±0,8 % sur la référence v2).
+
+Réglage qui a incliné le corps : écrire « environ quarante-cinq degrés par
+rapport à l'horizontale », « épaules hautes, complètement hors de l'eau »,
+« pente raide vers l'arrière et vers le bas », « pieds bas et profonds, proches
+du fond ».
