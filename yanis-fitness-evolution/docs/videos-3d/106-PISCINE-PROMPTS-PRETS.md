@@ -394,8 +394,15 @@ Coloration : aucune.
 | Gainage vertical | ✅ `gainage-vertical.mp4` | 4 |
 | Ciseaux au bord | ✅ `ciseaux-au-bord.mp4` | 4 |
 | Battements de jambes | ✅ `battements-de-jambes.mp4` | 3 |
+| Nager en continu | ✅ `nager-en-continu.mp4` | 96 |
 
-Sept clips produits sur 19. Les prompts des 12 restants sont ci-dessus, prêts à coller.
+Neuf clips produits sur 19. Les prompts des 10 restants sont ci-dessus, prêts à coller.
+
+Nager en continu (reçu le 05/12, source `1796450775931.mp4`) couvre à lui seul
+96 noms d'étapes : fractionné 1/6 à 10/10, sprint 1/8 à 12/12, pyramides 1/2 et
+2/2 palier 1/9, nage libre, crawl, longueurs. La nage douce, la nage statique,
+le retour au calme et l'échauffement restent sans clip : ce ne sont pas des
+longueurs à allure soutenue.
 
 Ciseaux au bord (reçu le 04/12, source `1796382532907.mp4`) : le clip ouvre et
 referme les jambes, il ne les croise pas. Le croisement n'est donc pas démontré
@@ -603,3 +610,9 @@ pas quelqu'un qui nage.
 Ce qui fait lire « nageur » : allongement maximum, nuque dans l'axe du dos,
 épaule étirée devant, et deux jambes qui restent dans le prolongement du corps.
 Une posture assise ou un torse relevé cassent immédiatement la lecture.
+
+Nager en continu, vérification du clip : corps allongé et tendu à la surface,
+bras qui se relaient avec un retour aérien coude haut, jambes qui battent,
+short en place, halo rouge sur le haut du dos sans faux maillot. Planche :
+`clips-03-12/nager-en-continu.jpg`. Réserve : la tête ne tourne pas
+visiblement tous les trois cycles et la fin de longueur n'est pas montrée.

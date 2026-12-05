@@ -99,3 +99,24 @@ test("les battements de jambes au bord trouvent leur clip", () => {
     assert.equal(stepVideoFor(nom)?.src, "/videos/battements-de-jambes.mp4", nom);
   }
 });
+
+test("nager en continu couvre le fractionné, les sprints et les pyramides", () => {
+  const noms = new Set();
+  for (const p of [...SOURCE_POOL_PROTOCOLS, ...OPTIONAL_POOL_PROTOCOLS]) {
+    for (const lvl of p.niveaux || []) {
+      for (const step of lvl.steps || []) noms.add(Array.isArray(step) ? step[0] : step);
+    }
+  }
+  const nage = [...noms].filter((n) => /nag|crawl|longueur|fractionn|sprint|pyramide/i.test(n));
+  const effort = nage.filter(
+    (n) => !/douce|calme|echauffement|échauffement|statique|respiration|gainage|marche/i.test(n),
+  );
+  assert.ok(effort.length >= 40, "les séries de nage d'effort doivent exister");
+  for (const nom of effort) {
+    assert.equal(stepVideoFor(nom)?.src, "/videos/nager-en-continu.mp4", nom);
+  }
+  // La nage douce ne doit pas hériter du crawl soutenu.
+  for (const nom of nage.filter((n) => /douce|calme|statique/i.test(n))) {
+    assert.equal(stepVideoFor(nom), null, nom);
+  }
+});

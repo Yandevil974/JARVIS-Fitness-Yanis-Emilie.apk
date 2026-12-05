@@ -69,6 +69,17 @@ const STEP_FAMILIES = [
   [/ciseaux.*bord/i, "ciseaux au bord"],
   // Battements de jambes au bord et ses variantes (« Battements jambes bord »).
   [/battements?.*jambe/i, "battements de jambes"],
+  // Nage en continu : crawl, nage libre, longueurs, fractionné, sprints,
+  // pyramides. Tout ce qui nage d'un bord à l'autre et non sur place.
+  // Nage d'effort : « Nager — fractionné 3/8 », « Nage en pyramide 2/5 — palier
+  // 4/7 », « Nager sprint 5/12 », nage libre, crawl, longueurs, nage continue.
+  // Exclu volontairement : nage douce, nage statique, retour au calme et
+  // échauffement, qui ne se nagent pas à l'allure soutenue du clip. Le \b évite
+  // de capturer « gainage ».
+  [
+    /\b(?:nager|nage|nage libre|crawl|longueurs?)\b(?![^]*\b(?:douce|calme|echauffement|échauffement|statique|respiration)\b)/i,
+    "nager en continu",
+  ],
 ];
 
 export const STEP_VIDEOS = {
@@ -125,6 +136,20 @@ export const STEP_VIDEOS = {
         "Sur la vidéo, la teinte déborde des ischio-jambiers vers le haut des fesses. Le genou droit pointe bien vers le sol. L'eau arrive à la taille, la résistance est plus faible qu'à la poitrine.",
       spoken:
         "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
+    },
+  },
+  // Piscine — nager en continu (clip du 05/12, 1796450775931).
+  "nager en continu": {
+    src: "/videos/nager-en-continu.mp4",
+    poster: "/videos/posters/nager-en-continu.jpg",
+    label: "Vidéo IA · Nager en continu",
+    status: "coached",
+    coaching: {
+      title: "Allure constante : le rythme ne baisse pas du début à la fin.",
+      notice:
+        "Le clip montre un crawl propre et régulier, visage tourné pour respirer. Il ne montre pas la tête qui tourne tous les trois cycles, ni la fin de longueur à l'aller-retour. Gardez l'allure identique et ne relevez pas le menton pour respirer.",
+      spoken:
+        "Nager en continu. Corps allongé à l'horizontale juste sous la surface, tête dans l'axe, regard vers le fond. Un bras passe devant la tête puis tire sous le corps, l'autre revient au-dessus de l'eau, coude haut, et les deux se relaient régulièrement. Les jambes battent en continu, six battements par cycle de bras, chevilles souples, genoux tendus. La tête tourne sur le côté tous les trois cycles pour respirer, sans relever le menton. Les hanches restent à la surface, le corps reste aligné, et l'allure ne baisse pas en fin de longueur. La vidéo montre un crawl régulier : gardez ce rythme du début à la fin plutôt que de partir vite. Arrêtez si vous perdez la respiration ou si le dos se creuse.",
     },
   },
   // Piscine — battements de jambes au bord (clip du 04/12, 1796392775789).
