@@ -721,3 +721,14 @@ Ce qu'il faut animer à partir de v2 : trois pompes complètes en boucle,
 deux secondes de descente jusqu'à ce que la poitrine approche du rebord, deux
 secondes de remontée sans verrouiller les coudes. Le corps reste gainé et dans
 l'axe, les hanches ne montent pas, les épaules ne remontent pas vers les oreilles.
+
+- **v3** : un seul pied au sol, l'autre en l'air. Supprimée.
+- **v4** `clips-03-12/pompes-au-bord-v4.jpg` : **retenue** (demande de Yanis :
+  « pieds au sol après on est bon »). Les deux pieds sont posés à plat sur le
+  fond, côte à côte, talons et orteils en appui, bassin entre les mains sur la
+  margelle et les pieds au fond, corps en appui gainé.
+
+Réglage qui a fait poser les deux pieds : demander « les deux talons et les deux
+plantes reposent sur le carrelage, les deux pieds à la même hauteur, à la même
+distance de la paroi », puis interdire « ni talon levé, ni plante levée, ni pied
+suspendu, ni jambe en l'air ».
