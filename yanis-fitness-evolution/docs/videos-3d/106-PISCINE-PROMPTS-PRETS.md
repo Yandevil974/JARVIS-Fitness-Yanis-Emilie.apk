@@ -742,3 +742,12 @@ La bonne géométrie, à redemander sur une image nette : pieds à plat sur le f
 côte à côte, jambes tendues sans pli, corps en DIAGONALE jusqu'à la margelle,
 mains à largeur d'épaules sur le rebord, poitrine proche du rebord, tête
 au-dessus, dos qui ne se creuse pas.
+
+- **v7** : même géométrie que v6, régénérée depuis la référence, mais netteté
+  168,6 (-18,5 %). Supprimée aussi.
+
+Constat sur cette fiche : dès qu'on demande la diagonale pieds au fond plus
+jambes tendues, le générateur produit une image molle. Deux pistes restent
+ouvertes, à trancher avec Yanis : garder **v2** (jambes tendues, pieds dans
+l'eau, nette à 206,9) pour le clip, ou produire un plan à nouveau cadrage
+(jambe de profil serrée) pour gagner en netteté.
