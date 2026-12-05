@@ -51,9 +51,7 @@ const STRETCH_QUAD = {
 // active » désignent le même geste. Ces règles évitent de dupliquer une entrée
 // pour chaque formulation du programme.
 const STEP_FAMILIES = [
-  // Tout ce qui marche dans l'eau : marche, récupération en marchant.
-  [/\bmarche\b/i, "marche aquatique"],
-  [/marche aquatique/i, "marche aquatique"],
+
   // Aqua-jogging et course sur place : « Aqua-jogging — EFFORT », « Aqua-jogging
   // sur place ».
   [/aqua-?jogging/i, "aqua-jogging"],
@@ -80,6 +78,15 @@ const STEP_FAMILIES = [
     /\b(?:nager|nage|nage libre|crawl|longueurs?)\b(?![^]*\b(?:douce|calme|echauffement|échauffement|statique|respiration)\b)/i,
     "nager en continu",
   ],
+  // Déplacements latéraux : pas chassés d'un bord à l'autre, déplacements sur
+  // le côté, marche latérale. Placé avant la famille « marche » pour que
+  // « marche latérale » ne parte pas sur le clip de marche aquatique avant.
+  [/d[eé]placements? lat[eé]ra|pas chass[eé]|marche lat[eé]rale|d[eé]placement.*c[oô]t[eé]/i, "deplacements lateraux"],
+  // Tout ce qui marche dans l'eau : marche, récupération en marchant. Déclaré
+  // après les familles plus spécifiques (« marche latérale », « marche
+  // aquatique »), sinon elles sont capturées par le motif générique.
+  [/marche aquatique/i, "marche aquatique"],
+  [/\bmarche\b/i, "marche aquatique"],
 ];
 
 export const STEP_VIDEOS = {
@@ -136,6 +143,20 @@ export const STEP_VIDEOS = {
         "Sur la vidéo, la teinte déborde des ischio-jambiers vers le haut des fesses. Le genou droit pointe bien vers le sol. L'eau arrive à la taille, la résistance est plus faible qu'à la poitrine.",
       spoken:
         "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
+    },
+  },
+  // Piscine — déplacements latéraux (clip du 05/12, 1796454503900).
+  "deplacements lateraux": {
+    src: "/videos/deplacements-lateraux.mp4",
+    poster: "/videos/posters/deplacements-lateraux.jpg",
+    label: "Vidéo IA · Déplacements latéraux",
+    status: "coached",
+    coaching: {
+      title: "Pas chassés : les pieds ne se croisent jamais.",
+      notice:
+        "Le clip montre le déplacement de côté avec les mains en garde, mais l'amplitude filmée est courte et le retour ne fait pas quatre pas complets. Faites de vrais pas chassés d'environ soixante centimètres, sans croiser les pieds, et gardez la même hauteur de bassin.",
+      spoken:
+        "Déplacements latéraux. En demi-squat, genoux fléchis à trente degrés, pieds écartés d'une largeur de bassin, buste droit et face devant. Les bras restent en garde, coudes bas serrés contre les côtes, mains ouvertes devant la poitrine. Le pied droit s'écarte de soixante centimètres, le pied gauche le rejoint sans jamais croiser devant ni derrière. Quatre pas vers la droite, puis quatre pas vers la gauche. La hauteur du bassin ne change pas, le buste ne tourne pas, les épaules ne roulent pas. La vidéo montre un déplacement court : faites de vrais pas chassés. Arrêtez si les genoux tirent.",
     },
   },
   // Piscine — nager en continu (clip du 05/12, 1796450775931).

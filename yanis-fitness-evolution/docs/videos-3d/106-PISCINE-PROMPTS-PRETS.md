@@ -395,8 +395,9 @@ Coloration : aucune.
 | Ciseaux au bord | ✅ `ciseaux-au-bord.mp4` | 4 |
 | Battements de jambes | ✅ `battements-de-jambes.mp4` | 3 |
 | Nager en continu | ✅ `nager-en-continu.mp4` | 96 |
+| Déplacements latéraux | ✅ `deplacements-lateraux.mp4` | 6 |
 
-Neuf clips produits sur 19. Les prompts des 10 restants sont ci-dessus, prêts à coller.
+Dix clips produits sur 19. Les prompts des 9 restants sont ci-dessus, prêts à coller.
 
 Nager en continu (reçu le 05/12, source `1796450775931.mp4`) couvre à lui seul
 96 noms d'étapes : fractionné 1/6 à 10/10, sprint 1/8 à 12/12, pyramides 1/2 et
@@ -698,3 +699,9 @@ repartir de la référence ou de l'image validée non retouchée. Mesures : v1 =
 
 En une phrase pour le générateur : « garde de boxe française, mains nues,
 paumes vers l'intérieur, doigts joints en lame, coudes bas serrés ».
+
+Déplacements latéraux (reçu le 05/12, source `1796454503900.mp4`) : mains en
+garde conformes à v11, épaules basses, bassin à la bonne hauteur, short en place.
+Réserve : l'amplitude filmée est courte et le retour ne fait pas quatre pas
+complets ; la consigne demande de vrais pas chassés de soixante centimètres.
+Planche : `clips-03-12/deplacements-lateraux.jpg`.

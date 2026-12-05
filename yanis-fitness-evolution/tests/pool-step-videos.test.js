@@ -120,3 +120,22 @@ test("nager en continu couvre le fractionné, les sprints et les pyramides", () 
     assert.equal(stepVideoFor(nom), null, nom);
   }
 });
+
+test("les déplacements latéraux couvrent leurs variantes d'effort", () => {
+  const noms = new Set();
+  for (const p of [...SOURCE_POOL_PROTOCOLS, ...OPTIONAL_POOL_PROTOCOLS]) {
+    for (const lvl of p.niveaux || []) {
+      for (const step of lvl.steps || []) noms.add(Array.isArray(step) ? step[0] : step);
+    }
+  }
+  const lateraux = [...noms].filter((n) => /d[eé]placements? lat[eé]ra|pas chass/i.test(n));
+  assert.ok(lateraux.length >= 4, "les déplacements latéraux doivent exister");
+  for (const nom of lateraux) {
+    assert.equal(stepVideoFor(nom)?.src, "/videos/deplacements-lateraux.mp4", nom);
+  }
+  // La marche aquatique ne doit pas être capturée par les déplacements latéraux.
+  assert.equal(stepVideoFor("Marche aquatique")?.src, "/videos/marche-aquatique.mp4");
+  const v = stepVideoFor("Déplacements latéraux (4 m)");
+  assert.match(v.coaching.notice, /ne se croisent jamais|pas chassés/i);
+  assert.match(v.coaching.spoken, /quatre pas/i);
+});
