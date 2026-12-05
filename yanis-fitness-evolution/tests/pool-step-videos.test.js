@@ -149,3 +149,12 @@ test("les pompes au bord disent que les genoux ne plient pas", () => {
   assert.match(texte, /coudes/i);
   assert.doesNotMatch(texte, /jambes tendues derrière/i);
 });
+
+test("les pompes au bord ont leur clip et nomment l'erreur des genoux", () => {
+  const video = stepVideoFor("Pompes au bord");
+  assert.equal(video?.src, "/videos/pompes-au-bord.mp4");
+  assert.equal(video.avoidSilentPreview, true);
+  assert.match(video.coaching.notice, /genoux/i);
+  assert.match(video.coaching.spoken, /ne plient jamais/i);
+  assert.equal(stepVideoFor("Pompes au bord — EFFORT")?.src, "/videos/pompes-au-bord.mp4");
+});

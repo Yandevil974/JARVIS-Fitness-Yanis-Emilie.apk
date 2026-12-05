@@ -147,6 +147,23 @@ export const STEP_VIDEOS = {
         "Talons-fesses. Buste droit, très légèrement penché en avant. Le talon droit remonte contre la fesse droite, le genou droit pointe vers le sol et ne part pas devant. Puis le talon redescend, et c'est le gauche. Les bras font un va-et-vient de course, coudes pliés. Le bassin ne bascule pas, les genoux ne montent pas devant. C'est l'arrière des cuisses qui travaille, pas les mollets.",
     },
   },
+  // Piscine — pompes au bord (clip du 05/12, 1796460026734). Yanis prévient
+  // qu'il ne peut pas faire mieux : les jambes plient un peu en fin de clip,
+  // la consigne nomme donc l'erreur au lieu de la taire.
+  "pompes au bord": {
+    src: "/videos/pompes-au-bord.mp4",
+    poster: "/videos/posters/pompes-au-bord.jpg",
+    label: "Vidéo IA · Pompes au bord",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Seuls les coudes plient : les genoux restent tendus.",
+      notice:
+        "Dans la vidéo, les genoux se plient par moments et le corps s'aide des jambes. Ne reproduisez pas ce point : gardez les jambes tendues et immobiles, dans le prolongement du corps. Seuls les coudes plient et se tendent.",
+      spoken:
+        "Pompes au bord du bassin. Deux mains à plat sur la margelle, écartées d'une largeur d'épaules, doigts vers l'avant. Le corps est en appui, incliné en diagonale : épaules hautes près du bord, bassin et jambes qui descendent vers le fond. Les genoux restent tendus et ne plient jamais : les jambes sont immobiles, dans le prolongement du corps. Pour descendre, pliez seulement les coudes en deux secondes jusqu'à ce que la poitrine approche de la margelle. Pour remonter, tendez les bras en deux secondes sans verrouiller brutalement, en poussant dans la pierre. Ne vous aidez pas des jambes et ne poussez pas sur le fond du bassin. Le dos reste droit, le bassin ne remonte pas. La vidéo plie un peu les genoux par moments : ne reproduisez pas ce point, gardez les jambes tendues. Arrêtez si l'épaule tire.",
+    },
+  },
   // Piscine — déplacements latéraux (clip du 05/12, 1796454503900).
   "deplacements lateraux": {
     src: "/videos/deplacements-lateraux.mp4",

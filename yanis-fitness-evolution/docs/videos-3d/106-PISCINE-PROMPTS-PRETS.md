@@ -396,8 +396,9 @@ Coloration : aucune.
 | Battements de jambes | ✅ `battements-de-jambes.mp4` | 3 |
 | Nager en continu | ✅ `nager-en-continu.mp4` | 96 |
 | Déplacements latéraux | ✅ `deplacements-lateraux.mp4` | 6 |
+| Pompes au bord | ✅ `pompes-au-bord.mp4` | 3 |
 
-Dix clips produits sur 19. Les prompts des 9 restants sont ci-dessus, prêts à coller.
+Onze clips produits sur 19. Les prompts des 8 restants sont ci-dessus, prêts à coller.
 
 Nager en continu (reçu le 05/12, source `1796450775931.mp4`) couvre à lui seul
 96 noms d'étapes : fractionné 1/6 à 10/10, sprint 1/8 à 12/12, pyramides 1/2 et
@@ -798,3 +799,10 @@ Guide réécrit, avec l'erreur nommée et interdite :
 Consigne à appliquer à la vidéo : ce sont les coudes qui plient, deux secondes
 en descente, deux secondes en remontée, genoux verrouillés en extension du
 début à la fin de la série.
+
+Pompes au bord (reçu le 05/12, source `1796460026734.mp4`, « impossible de faire
+mieux » côté production) : margelle bien visible, mains à plat dessus, corps
+incliné, poitrine qui descend vers le rebord, rouge franc sur les pectoraux et
+le bras, short en place. **Réserve** : les genoux plient par moments et le corps
+s'aide des jambes. La consigne et la carte disent de garder les jambes tendues.
+Planche : `clips-03-12/pompes-au-bord.jpg`.
