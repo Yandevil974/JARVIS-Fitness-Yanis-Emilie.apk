@@ -644,3 +644,14 @@ roulent pas.
 Formule qui a débloqué les bras : décrire les coudes **près du corps** et les
 avant-bras **à l'horizontale devant le buste**, puis interdire explicitement
 « ni devant le short, ni sur les hanches, ni collées au ventre ».
+
+- **v6** `clips-03-12/deplacements-lateraux-v6.jpg` : **retenue** (précision de
+  Yanis : « les coudes fléchis près du corps et les mains hauteur poitrine »).
+  Coudes fléchis le long des côtes, avant-bras qui remontent, poignets plus
+  hauts que les coudes, mains ouvertes à hauteur de poitrine, paumes face à
+  face, cinq doigts par main, deux bras seulement. Short en place, ligne d'eau
+  fine, halo rouge sur les hanches.
+
+Formule retenue pour cette position : décrire les coudes **collés près du corps
+à hauteur de taille**, les avant-bras **qui remontent**, les mains **à hauteur
+de poitrine devant le sternum**, poignets plus hauts que les coudes.
