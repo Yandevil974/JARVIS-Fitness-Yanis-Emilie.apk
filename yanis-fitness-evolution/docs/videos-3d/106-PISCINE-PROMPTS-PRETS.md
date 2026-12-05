@@ -616,3 +616,18 @@ bras qui se relaient avec un retour aérien coude haut, jambes qui battent,
 short en place, halo rouge sur le haut du dos sans faux maillot. Planche :
 `clips-03-12/nager-en-continu.jpg`. Réserve : la tête ne tourne pas
 visiblement tous les trois cycles et la fin de longueur n'est pas montrée.
+
+---
+
+## 05/12 — Déplacements latéraux : image de référence
+
+- **v1** `clips-03-12/deplacements-lateraux-v1.jpg` : **retenue du premier coup**.
+  Vue de face, eau à la taille, demi-squat, pied droit écarté au milieu d'un pas
+  chassé, short qui couvre le bassin, cinq orteils par pied, deux jambes
+  seulement, halo rouge translucide sur le côté des hanches, sans aplat et sans
+  faux vêtement, ligne d'eau en fine ondulation.
+
+Ce qu'il faut animer à partir de v1 : quatre pas chassés vers la droite puis
+quatre vers la gauche, en boucle. Les pieds ne se croisent jamais, la hauteur
+du bassin ne change pas, le buste reste face à la caméra et les épaules ne
+roulent pas.
