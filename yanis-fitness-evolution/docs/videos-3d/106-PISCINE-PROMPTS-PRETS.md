@@ -806,3 +806,18 @@ incliné, poitrine qui descend vers le rebord, rouge franc sur les pectoraux et
 le bras, short en place. **Réserve** : les genoux plient par moments et le corps
 s'aide des jambes. La consigne et la carte disent de garder les jambes tendues.
 Planche : `clips-03-12/pompes-au-bord.jpg`.
+
+---
+
+## 05/12 — Retour au calme : image de référence
+
+- **v1** `clips-03-12/retour-au-calme-v1.jpg` : **retenue**. Profil, plan large,
+  debout dans l'eau à hauteur de poitrine, les deux avant-bras posés sur la
+  margelle en pierre, doigts repliés sur l'arête, épaules basses, visage serein,
+  jambes détendues sous l'eau, short qui couvre le bassin, **aucune coloration**
+  (c'est un retour au calme, pas un exercice musculaire).
+
+Ce qu'il faut animer à partir de v1 : nage très lente sur deux longueurs, puis
+l'arrêt au bord et trois respirations lentes et visibles, les épaules qui montent
+à l'inspiration et descendent à l'expiration. Aucun effort, aucune accélération,
+le rythme respiratoire ralentit visiblement.
