@@ -687,3 +687,14 @@ Règle de netteté, outillée : `yanis-fitness-evolution/scripts/nettete-image.p
 Une retouche au-delà de deux générations successives ramollit l'image ; il faut
 repartir de la référence ou de l'image validée non retouchée. Mesures : v1 =
 135,6 ; v9 (retouchée depuis v1) = 137,4 ; v10 (régénérée) = 149,3.
+
+- **v11** `clips-03-12/deplacements-lateraux-v11.jpg` : **retenue** (orientation
+  des mains demandée par Yanis, « comme autodéfense »). Garde de boxe française
+  mains nues : coudes bas serrés contre les côtes, avant-bras qui remontent,
+  chaque main devant son pectoral à hauteur du menton, **paumes tournées vers
+  l'intérieur vers son propre visage**, doigts joints formant une lame plate,
+  vingt-cinq centimètres entre les deux mains. Ce n'est ni un poing ni une paume
+  ouverte face caméra. Netteté 163,4, la meilleure de la série (+20 % sur v1).
+
+En une phrase pour le générateur : « garde de boxe française, mains nues,
+paumes vers l'intérieur, doigts joints en lame, coudes bas serrés ».
