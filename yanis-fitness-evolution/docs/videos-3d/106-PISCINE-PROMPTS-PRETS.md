@@ -665,3 +665,13 @@ de poitrine devant le sternum**, poignets plus hauts que les coudes.
 Réglage qui a corrigé les coudes : demander « collés contre les côtes, sans
 espace visible entre le coude et le buste, coudes bas à hauteur du bas des
 pectoraux, qui pointent vers le sol et non vers l'extérieur ».
+
+- **v8** `clips-03-12/deplacements-lateraux-v8.jpg` : **retenue** (Yanis : les
+  mains ne se joignent pas, garder deux mains séparées « en position
+  autodéfense »). Chaque main est devant son pectoral, à vingt-cinq centimètres
+  l'une de l'autre, paumes ouvertes vers l'avant, doigts détendus et légèrement
+  fléchis, coudes bas et serrés contre les côtes. Espace vide net entre les deux
+  mains, cinq doigts par main, deux bras seulement.
+
+En une phrase, la position : « garde de self-défense, mains ouvertes devant
+chaque pectoral, coudes rentrés vers les côtes, paumes vers l'avant ».
