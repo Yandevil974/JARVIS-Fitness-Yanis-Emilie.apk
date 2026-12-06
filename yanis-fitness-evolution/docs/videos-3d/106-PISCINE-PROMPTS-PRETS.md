@@ -821,3 +821,28 @@ Ce qu'il faut animer à partir de v1 : nage très lente sur deux longueurs, puis
 l'arrêt au bord et trois respirations lentes et visibles, les épaules qui montent
 à l'inspiration et descendent à l'expiration. Aucun effort, aucune accélération,
 le rythme respiratoire ralentit visiblement.
+
+---
+
+## 05/12 — Coquilles d'échauffement signalées par Yanis
+
+Deux trous distincts, tous deux visibles dans le chrono.
+
+**1. Des étapes d'échauffement sans clip.** « Échauffement progressif » (générateurs
+cardio et HIIT sans eau), « Échauffement », « Marche sur place », « Marche rapide »,
+« Récupération » et « Récupération active » n'étaient reliés à aucune entrée :
+le chrono retombait sur l'ancien GIF d'illustration de « transition » (un homme
+qui boit) et parfois sur le clip de marche DANS L'EAU pour un échauffement de salle.
+Corrigé : ces noms pointent sur `warmup-mise-en-route.mp4` avec une consigne lue,
+et une famille « marche au sol » placée avant « marche aquatique » empêche le
+mélange des deux domaines. Les étapes piscine « Échauffement — battements au bord »
+et « Échauffement — battements + mobilité » pointent sur `battements-de-jambes.mp4`.
+
+**2. Les clips piscine n'étaient pas dans l'APK.** `public/` les contenait, mais le
+dossier `release/` — celui que Capacitor embarque — n'avait jamais été reconstruit
+depuis la 1.31.0 : neuf clips et neuf posters manquaient, et `media-index.json`
+(export portable) était figé à 1134 entrées. Corrigé : `release/` reconstruit,
+index à 1152 entrées, identique dans `public` et `release`.
+
+Trois tests ajoutés : associations d'échauffement, index complet, égalité des deux
+index. `npm test` : 349 verts.

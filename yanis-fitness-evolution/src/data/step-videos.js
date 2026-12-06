@@ -65,8 +65,11 @@ const STEP_FAMILIES = [
   // « Ciseaux mains au bord »). Accolé « aubord » pour les variantes mal
   // orthographiées du programme.
   [/ciseaux.*bord/i, "ciseaux au bord"],
-  // Battements de jambes au bord et ses variantes (« Battements jambes bord »).
-  [/battements?.*jambe/i, "battements de jambes"],
+  // Battements de jambes au bord et ses variantes (« Battements jambes bord »),
+  // y compris les étapes d'échauffement piscine « Échauffement — battements au
+  // bord » et « Échauffement — battements + mobilité », qui n'avaient aucun
+  // clip et retombaient sur l'ancien GIF d'illustration.
+  [/battements/i, "battements de jambes"],
   // Nage en continu : crawl, nage libre, longueurs, fractionné, sprints,
   // pyramides. Tout ce qui nage d'un bord à l'autre et non sur place.
   // Nage d'effort : « Nager — fractionné 3/8 », « Nage en pyramide 2/5 — palier
@@ -84,12 +87,33 @@ const STEP_FAMILIES = [
   [/d[eé]placements? lat[eé]ra|pas chass[eé]|marche lat[eé]rale|d[eé]placement.*c[oô]t[eé]/i, "deplacements lateraux"],
   // Pompes au bord du bassin et ses variantes d'effort.
   [/pompes?.{0,12}bord/i, "pompes au bord"],
+  // Marche AU SOL (échauffement cardio, HIIT sans eau, marche sur tapis). Sans
+  // cette règle, « Marche sur place » et « Marche rapide » tombaient dans la
+  // famille « marche » et affichaient le clip de marche DANS L'EAU : un bassin
+  // pour un échauffement de salle.
+  [/marche (?:sur place|rapide|sur tapis|ext[eé]rieure)|marche sur place/i, "marche au sol"],
   // Tout ce qui marche dans l'eau : marche, récupération en marchant. Déclaré
   // après les familles plus spécifiques (« marche latérale », « marche
   // aquatique »), sinon elles sont capturées par le motif générique.
   [/marche aquatique/i, "marche aquatique"],
   [/\bmarche\b/i, "marche aquatique"],
 ];
+
+// Clip de marche au sol, partagé par « Mise en route », « Échauffement
+// progressif » et « Marche au sol » : un seul fichier, plusieurs noms d'étape.
+const WARMUP_WALK = {
+  src: "/videos/warmup-mise-en-route.mp4",
+  poster: "/videos/posters/warmup-mise-en-route.jpg",
+  label: "Vidéo 3D · Marche d'échauffement",
+  status: "coached",
+  coaching: {
+    title: "Allure facile, vous devez pouvoir parler.",
+    notice:
+      "La vidéo montre une marche sur tapis en salle. En extérieur ou en marche sur place, le geste est le même : pas réguliers, buste droit, épaules basses. Restez à une allure où vous pouvez parler sans être essoufflé.",
+    spoken:
+      "Mise en route. Marchez à allure facile, buste droit, épaules basses, regard devant. Les pas restent réguliers et souples, les bras accompagnent sans se raidir. Vous devez pouvoir parler sans être essoufflé : si vous êtes obligé de vous arrêter pour reprendre votre souffle, ralentissez. Cette marche sert à monter la température du corps et à préparer les hanches, les genoux et les chevilles, pas à vous fatiguer avant la séance.",
+  },
+};
 
 export const STEP_VIDEOS = {
   "bras tendu contre la poitrine": {
@@ -266,6 +290,19 @@ export const STEP_VIDEOS = {
         "Marche aquatique. Buste droit, épaules basses, regard devant. À chaque pas, montez le genou jusqu'à hauteur de hanche, tendez la jambe devant puis poussez l'eau vers l'arrière, et posez le pied à plat sans glisser. Les bras accompagnent en opposition, coudes pliés à quatre-vingt-dix degrés, mains ouvertes qui poussent l'eau. Le buste ne se penche pas, les épaules ne remontent pas, le bassin reste dans l'axe. Plus l'eau est haute, plus c'est difficile : dans la vidéo, l'eau arrive à la taille, cherchez un bassin où elle monte à la poitrine.",
     },
   },
+  // Échauffement « progressif » des générateurs cardio et HIIT sans eau.
+  // Aucun clip n'était rattaché : l'écran affichait l'ancien GIF d'illustration
+  // (un homme qui boit, GIF de transition) alors que le clip de marche existe.
+  "echauffement progressif": WARMUP_WALK,
+  "echauffement": WARMUP_WALK,
+  // Marche au sol : même geste que la mise en route, jamais le bassin.
+  "marche au sol": WARMUP_WALK,
+  // Récupérations d'un échauffement sans eau : le GIF de transition (un homme
+  // qui boit) servait aussi d'image d'étape. Le clip de marche facile dit mieux
+  // quoi faire entre deux blocs. « Transition » reste volontairement sans clip :
+  // cette étape demande de boire et de rejoindre le bassin, ce n'est pas un geste.
+  "recuperation active": WARMUP_WALK,
+  "recuperation": WARMUP_WALK,
   // Échauffement — E1 « Mise en route » (warmup() dans fitness.js).
   // Validée le 20/10/2026 : marche tapis, personnage + casquette conformes,
   // filigrane bref en début (PixVerse) — remplaçable sans toucher au code.

@@ -723,3 +723,34 @@ test("les cinq vidéos de l'échauffement test7 et l'aperçu sont intégrés", (
   assert.ok(publicAssetExists(WARMUP_OVERVIEW.src));
   assert.ok(publicAssetExists(WARMUP_OVERVIEW.poster));
 });
+
+test("aucune étape d'échauffement ne retombe sur un ancien GIF de transition", () => {
+  // Coquille signalée le 05/12 : « Échauffement progressif » (cardio et HIIT
+  // sans eau) et « Marche sur place / rapide » n'étaient reliés à aucun clip.
+  // Le chrono affichait l'ancien GIF d'illustration — un homme qui boit, image
+  // de « transition » — alors que le clip de marche existe depuis l'échauffement
+  // filmé. Les battements d'échauffement piscine tombaient aussi sur un vieux GIF.
+  const attendus = {
+    "Échauffement progressif": "/videos/warmup-mise-en-route.mp4",
+    "Échauffement": "/videos/warmup-mise-en-route.mp4",
+    "Marche sur place": "/videos/warmup-mise-en-route.mp4",
+    "Marche rapide": "/videos/warmup-mise-en-route.mp4",
+    "Marche sur tapis": "/videos/warmup-mise-en-route.mp4",
+    "Échauffement — battements au bord": "/videos/battements-de-jambes.mp4",
+    "Échauffement — battements + mobilité": "/videos/battements-de-jambes.mp4",
+    "Récupération": "/videos/warmup-mise-en-route.mp4",
+    "Récupération active": "/videos/warmup-mise-en-route.mp4",
+  };
+  for (const [nom, src] of Object.entries(attendus)) {
+    const video = stepVideoFor(nom);
+    assert.ok(video, `aucun clip pour l'étape d'échauffement « ${nom} »`);
+    assert.equal(video.src, src, nom);
+    assert.ok(publicAssetExists(video.src), `clip absent : ${nom}`);
+    assert.ok(publicAssetExists(video.poster), `poster absent : ${nom}`);
+    assert.ok(video.coaching?.spoken, `consigne lue absente : ${nom}`);
+  }
+  // La marche au sol ne doit jamais envoyer sur le bassin, et la marche
+  // aquatique ne doit jamais envoyer sur une salle.
+  assert.equal(stepVideoFor("Marche aquatique").src, "/videos/marche-aquatique.mp4");
+  assert.notEqual(stepVideoFor("Récup — marche aquatique").src, "/videos/warmup-mise-en-route.mp4");
+});
