@@ -4,14 +4,13 @@ import {
   STRETCH_IMAGES,
   POOL_STEP_IMAGES,
   CARDIO_STEPS,
-  WARMUP_IMAGES,
 } from "./visuals.js";
 import { GIF_OVERRIDES, POOL_IMG_OVERRIDES } from "./gif-overrides.js";
 import { stepGif, STRETCH_KEY_BY_NAME } from "./visuals-gifs.js";
 import { METCON_PROTOCOLS } from "./metcon-emilie.js";
 import { OPTIONAL_POOL_PROTOCOLS } from "./pool-diversity.js";
 export { legacy };
-export { STRETCH_IMAGES, POOL_STEP_IMAGES, CARDIO_STEPS, WARMUP_IMAGES };
+export { STRETCH_IMAGES, POOL_STEP_IMAGES, CARDIO_STEPS };
 export const MUSCLES = {
   pec: "Pectoraux",
   dos: "Dos",

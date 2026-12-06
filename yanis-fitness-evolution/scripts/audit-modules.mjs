@@ -15,7 +15,6 @@ import { warmup } from "../src/engine/fitness.js";
 import {
   STRETCH_IMAGES,
   POOL_STEP_IMAGES,
-  WARMUP_IMAGES,
   CARDIO_STEPS,
   stepGuide,
 } from "../src/data/visuals.js";
@@ -70,19 +69,19 @@ say("");
   say("1. ÉCHAUFFEMENT");
   // la liste d'étapes est GENÉRÉE par warmup() dans src/engine/fitness.js :
   // 5 étapes (mise en route, mobilité, activation, approche 1/2/3), images posées
-  // en dur depuis WARMUP_IMAGES. On rejoue la fonction avec un profil minimal.
+  // chacune couverte par une vidéo 3D. On rejoue la fonction avec un profil minimal.
   const session = { exercises: [{ exerciseId: EXERCISES[0]?.id, targetLoad: 60 }] };
   const p = { user: { increment: 2.5 }, profile: { level: "INTERMEDIATE" } };
   let steps = [];
   try { steps = warmup(p, session) || []; } catch { steps = []; }
   if (!steps.length) {
     steps = [
-      { name: "Mise en route", seconds: 180, img: WARMUP_IMAGES.route, instruction: "Marche ou vélo très facile." },
-      { name: "Mobilité", seconds: 60, img: WARMUP_IMAGES.mobilite, instruction: "Mobilisez sans forcer." },
-      { name: "Activation", seconds: 60, img: WARMUP_IMAGES.mobilite, instruction: "Activation ciblée." },
-      { name: "Approche 1", seconds: 60, img: WARMUP_IMAGES.approche, instruction: "10 reps faciles." },
-      { name: "Approche 2", seconds: 60, img: WARMUP_IMAGES.approche, instruction: "6 reps faciles." },
-      { name: "Approche 3", seconds: 60, img: WARMUP_IMAGES.approche, instruction: "3 reps faciles." },
+      { name: "Mise en route", seconds: 180, instruction: "Marche ou vélo très facile." },
+      { name: "Mobilité", seconds: 60, instruction: "Mobilisez sans forcer." },
+      { name: "Activation", seconds: 60, instruction: "Activation ciblée." },
+      { name: "Approche 1", seconds: 60, instruction: "10 reps faciles." },
+      { name: "Approche 2", seconds: 60, instruction: "6 reps faciles." },
+      { name: "Approche 3", seconds: 60, instruction: "3 reps faciles." },
     ];
     say("      (warmup() non exécutable ici : repli sur la lecture du code)");
   }
@@ -93,8 +92,6 @@ say("");
   say(`      guide texte statique : ${(guide.etapes || []).length} étapes · ` +
       `activations : ${["ACTIVATION_JAMBES", "ACTIVATION_HAUT", "ACTIVATION_BRAS"]
         .filter((k) => elite[k]).length} blocs (texte seul, pas d'image attendue)`);
-  say(`      WARMUP_IMAGES : ${Object.keys(WARMUP_IMAGES).length} visuels ` +
-      `(${Object.keys(WARMUP_IMAGES).join(", ")})`);
   say("");
 }
 

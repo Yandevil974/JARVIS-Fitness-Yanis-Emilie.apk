@@ -22,8 +22,12 @@ modifiée, ni remplacée.
   compte à rebours d’étape [5-3-2-1], annonces de fin par type, file
   d’annonces anti-répétition par minuteur (pause, prolongation, double
   minuteur testés unitairement).
-- **Échauffement / refroidissement** : images par étape, guide contextuel
-  (piscine ≠ vélo), bandeau « Repos hors séquence », rappel cooldown.
+- **Échauffement / refroidissement** : une vidéo 3D par étape (mise en route,
+  mobilité, activation, approches), guide contextuel (piscine ≠ vélo), bandeau
+  « Repos hors séquence », rappel cooldown. Depuis la 1.32.1, aucune étape
+  d’échauffement muscu ne porte plus d’image GIF de repli : une image d’étape ne
+  peut plus passer devant le clip, et un mp4 illisible laisse le poster du clip
+  au lieu de réafficher un ancien GIF.
 - **Menu profil en tête d’écran**, séparation stricte Yanis / Émilie.
 - **Zoom images** : toutes les animations et photos ouvrent une visionneuse ;
   chaque animation reste explicitement associée à son exercice (aucune

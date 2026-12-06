@@ -52,11 +52,9 @@ export const POOL_STEP_IMAGES = {
   "Retour au calme": "/media/7ff5fea738f927d8.gif",
   "Déplacements latéraux (4 m)": "/media/0bddac76645e3de9.gif",
 };
-export const WARMUP_IMAGES = {
-  route: "/media/4d6d57f97bdd691e.gif",
-  mobilite: "/media/6d278876a579cbc8.gif",
-  approche: "/media/0c5a8fe6ba79eb47.gif",
-};
+// L'échauffement muscu n'a plus d'image GIF générique : chaque étape porte sa
+// vidéo 3D (WARMUP_IMAGES.route/mobilite/approche ressortait l'ancien GIF de
+// salle et passait devant le clip — défaut signalé le 06/12).
 export const CARDIO_STEPS = [
   {
     k: ["echauffement elliptique", "elliptique"],

@@ -92,6 +92,17 @@ const STEP_FAMILIES = [
   // famille « marche » et affichaient le clip de marche DANS L'EAU : un bassin
   // pour un échauffement de salle.
   [/marche (?:sur place|rapide|sur tapis|ext[eé]rieure)|marche sur place/i, "marche au sol"],
+  // Étapes d'échauffement muscu écrites autrement : le nom exact de la table
+  // (« Mobilité hanches & chevilles ») ne couvre ni « et chevilles », ni
+  // « mobilité épaules » sans article, ni les noms suivis d'une précision entre
+  // parenthèses. Ces variantes retombaient sur l'ancien GIF d'illustration.
+  // Placées AVANT la famille « marche » pour ne jamais finir sur un clip d'eau.
+  // (Les variantes de mobilité sont traitées par clé exacte plus bas : une
+  // famille sur « mobilité … hanches … chevilles » attraperait aussi l'étape
+  // piscine « Mobilité hanches / chevilles » et lui donnerait un clip de salle.)
+  [/^activation fessiers?\b/i, "activation fessiers"],
+  [/^activation scapulaire\b/i, "activation scapulaire"],
+  [/^mise en route\b/i, "mise en route"],
   // Tout ce qui marche dans l'eau : marche, récupération en marchant. Déclaré
   // après les familles plus spécifiques (« marche latérale », « marche
   // aquatique »), sinon elles sont capturées par le motif générique.
@@ -319,6 +330,19 @@ export const STEP_VIDEOS = {
     poster: "/videos/posters/warmup-mobilite-epaules.jpg",
     label: "Vidéo 3D · Mobilité des épaules",
   },
+  // Variantes de nom de la mobilité, sans parenthèse ni esperluette : le
+  // programme écrit parfois « Mobilité hanches et chevilles ». La forme piscine
+  // « Mobilité hanches / chevilles » garde son guide de bassin.
+  "mobilite hanches et chevilles": {
+    src: "/videos/warmup-mobilite-hanches.mp4",
+    poster: "/videos/posters/warmup-mobilite-hanches.jpg",
+    label: "Vidéo 3D · Mobilité hanches & chevilles",
+  },
+  "mobilite epaules": {
+    src: "/videos/warmup-mobilite-epaules.mp4",
+    poster: "/videos/posters/warmup-mobilite-epaules.jpg",
+    label: "Vidéo 3D · Mobilité des épaules",
+  },
   // Échauffement — E3 « Mobilité hanches & chevilles » (séances jambes).
   // Validée le 20/10/2026 : squat profond tenu + remontée, mouvement confirmé,
   // filigrane PixVerse — remplaçable sans toucher au code.
@@ -358,6 +382,11 @@ export const WARMUP_OVERVIEW = {
   label: "Vidéo 3D · Tout l'échauffement",
   duration: "30 s",
 };
+
+/** Vrai si une démonstration filmée couvre cette étape (aucune image de repli). */
+export function hasStepVideo(stepName) {
+  return stepVideoFor(stepName) != null;
+}
 
 /** Retourne la vidéo validée d'une étape nommée, ou null (→ affichage actuel). */
 export function stepVideoFor(stepName) {

@@ -68,7 +68,12 @@ export function TimerModal() {
   });
   // Vidéo 3D validée de l’étape en cours (chronomètre guidé), sinon image actuelle.
   const stepVideoCandidate = t.done ? null : stepVideoFor(step.name);
-  const stepVideo = stepVideoCandidate?.src === failedStepVideo ? null : stepVideoCandidate;
+  const stepVideoOk = stepVideoCandidate?.src !== failedStepVideo ? stepVideoCandidate : null;
+  // Si l'étape est filmée, son clip (ou, à défaut de lecture, le poster de ce
+  // clip) reste la SEULE démonstration : on ne retombe jamais sur un ancien GIF
+  // quand un mp4 ne se lit pas sur l'appareil.
+  const stepVideo =
+    stepVideoOk || (stepVideoCandidate ? { ...stepVideoCandidate, src: null } : null);
   // Étape adossée à un exercice (approches d'échauffement) : sa démo
   // (vidéo 3D validée sinon GIF) au lieu de l'image générique dupliquée.
   const stepExercise =
@@ -141,9 +146,9 @@ export function TimerModal() {
           (stepVideo ? (
             <button
               type="button"
-              className="timer-step-visual has-video"
-              title="Agrandir la vidéo"
-              onClick={() =>
+              className={`timer-step-visual${stepVideo.src ? " has-video" : ""}`}
+              title={stepVideo.src ? "Agrandir la vidéo" : stepVideo.label}
+              onClick={() => stepVideo.src &&
                 setModal({
                   type: "image",
                   src: stepVideo.src,
@@ -156,19 +161,19 @@ export function TimerModal() {
               }
             >
               <video
-                src={assetSrc(stepVideo.src)}
+                src={stepVideo.src ? assetSrc(stepVideo.src) : undefined}
                 poster={
                   stepVideo.poster ? assetSrc(stepVideo.poster) : undefined
                 }
                 title={stepVideo.label}
-                onError={() => setFailedStepVideo(stepVideo.src)}
+                onError={() => setFailedStepVideo(stepVideoCandidate.src)}
                 autoPlay={!p.preferences.reducedMotion}
                 muted
                 loop
                 playsInline
                 preload="metadata"
               />
-              <Icon name="Maximize2" size={15} />
+              {stepVideo.src && <Icon name="Maximize2" size={15} />}
             </button>
           ) : stepExercise ? (
             <Movement exercise={stepExercise} small controls={false} />

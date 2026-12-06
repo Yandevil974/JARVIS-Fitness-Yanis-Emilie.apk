@@ -754,3 +754,21 @@ test("aucune étape d'échauffement ne retombe sur un ancien GIF de transition",
   assert.equal(stepVideoFor("Marche aquatique").src, "/videos/marche-aquatique.mp4");
   assert.notEqual(stepVideoFor("Récup — marche aquatique").src, "/videos/warmup-mise-en-route.mp4");
 });
+
+test("les variantes de nom de l'échauffement muscu trouvent aussi leur clip", () => {
+  // Le programme écrit « Mobilité hanches et chevilles » (avec « et ») : le nom
+  // exact de la table ne suffisait pas, la fiche affichait l'ancien GIF.
+  const variantes = {
+    "Mobilité hanches et chevilles": "/videos/warmup-mobilite-hanches.mp4",
+    "Mobilité hanches & chevilles": "/videos/warmup-mobilite-hanches.mp4",
+    "Mobilité épaules": "/videos/warmup-mobilite-epaules.mp4",
+    "Activation fessiers (pont fessier)": "/videos/warmup-pont-fessier.mp4",
+    "Activation scapulaire (élastique)": "/videos/warmup-activation-scapulaire.mp4",
+    "Mise en route — 3 min": "/videos/warmup-mise-en-route.mp4",
+  };
+  for (const [nom, src] of Object.entries(variantes)) {
+    assert.equal(stepVideoFor(nom)?.src, src, nom);
+  }
+  // La mobilité en piscine reste dans l'eau : aucun clip de salle.
+  assert.equal(stepVideoFor("Mobilité hanches / chevilles"), null);
+});

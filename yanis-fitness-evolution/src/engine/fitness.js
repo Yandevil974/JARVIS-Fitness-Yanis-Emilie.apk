@@ -18,7 +18,6 @@ import { plannedSessions } from "./plan-memory.js";
 import { validDate } from "./validation.js";
 import { loadForExercise, forceSourceLabel, parseTargetReps } from "./force.js";
 import { stepGif } from "../data/visuals-gifs.js";
-import { WARMUP_IMAGES } from "../data/visuals.js";
 export function estimate1RM(weight, reps) {
   const w = num(weight),
     r = num(reps);
@@ -566,7 +565,6 @@ export function warmup(p, session) {
       name: "Mise en route",
       seconds: 180,
       pattern: "walk",
-      img: WARMUP_IMAGES.route,
       instruction:
         "Marche ou vélo très facile. Vous devez pouvoir parler confortablement.",
     },
@@ -574,7 +572,6 @@ export function warmup(p, session) {
       name: lower ? "Mobilité hanches & chevilles" : "Mobilité des épaules",
       seconds: 60,
       pattern: lower ? "lunge" : "lat",
-      img: WARMUP_IMAGES.mobilite,
       instruction: lower
         ? "Mobilisez doucement les chevilles et les hanches, sans forcer."
         : "Cercles d’épaules lents, puis mouvements scapulaires contrôlés.",
@@ -583,7 +580,6 @@ export function warmup(p, session) {
       name: lower ? "Activation fessiers" : "Activation scapulaire",
       seconds: 60,
       pattern: lower ? "bridge" : "row",
-      img: WARMUP_IMAGES.mobilite,
       instruction: lower
         ? "Ponts fessiers au sol, 10 répétitions contrôlées."
         : "Avec l’élastique : bras tendus devant vous, écartez en serrant les omoplates. Mouvement lent, sans fatigue.",
@@ -593,9 +589,9 @@ export function warmup(p, session) {
       seconds: 60,
       pattern: ex?.pattern || "squat",
       // L'approche rejoue le 1er exercice de la séance : sa démo (vidéo 3D
-      // validée sinon GIF exact) remplace l'image générique dupliquée.
+      // validée sinon GIF exact). Aucune image générique ici : elle passait
+      // devant le clip et ressortait l'ancien GIF de salle.
       exerciseId: ex?.id || null,
-      img: WARMUP_IMAGES.approche,
       instruction: `${ex ? ex.name + " — " : ""}${[10, 6, 3][i]} répétitions faciles${w > 0 ? " à environ " + Math.round(pct * 100) + " % de la charge de travail connue" : ". Donnée insuffisante pour une charge chiffrée"}. Repos selon le besoin.`,
     })),
   ];

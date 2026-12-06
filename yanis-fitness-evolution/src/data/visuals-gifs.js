@@ -4,6 +4,8 @@
 // de cardio et d'étirements, pour que le chrono affiche toujours un humain animé.
 // ECHAUFFEMENT (module 1, valide le 13/10) : variantes HOMME pointees sur les GIF valides
 // de la chaine athlete/décor E1. Les variantes FEMME (Emilie) sont inchangees.
+import { hasStepVideo } from "./step-videos.js";
+
 export const GIF_STEPS = {
  "cardio-elliptique-fractionne": {
   "femme": "/media/17b2e2fcfe181f96.gif",
@@ -396,8 +398,20 @@ export function resolveTimerStepGif(
   profil,
   { pool = false, guideImg = null, exerciseGif = null } = {},
 ) {
+  // Une image de repli ne doit jamais passer devant la démonstration d'une
+  // étape déjà filmée : c'est ce qui ressortait l'ancien GIF de l'échauffement
+  // muscu alors que le clip existait. Si un clip couvre l'étape, l'image est
+  // ignorée ; sinon elle garde sa priorité historique.
+  // Étape filmée : l'image de l'étape est totalement ignorée (le clip, puis les
+  // replis historiques, prennent la main). Étape non filmée : priorité
+  // historique à son image.
+  if (hasStepVideo(step.name)) return _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
+  return step.img || _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
+}
+
+// Repli final : aucune image de l'étape n'entre ici (elle est traitée après).
+function _resoudreSansImage(step, profil, { pool = false, guideImg = null, exerciseGif = null }) {
   return (
-    step.img ||
     guideImg ||
     (pool ? stepGifByPattern(step.pattern, profil, true) : null) ||
     stepGif(STRETCH_KEY_BY_NAME[step.name], profil) ||

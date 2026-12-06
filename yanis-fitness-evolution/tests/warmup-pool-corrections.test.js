@@ -9,6 +9,7 @@ import { generatePlan } from "../src/engine/planner.js";
 import { newProfile } from "../src/store/model.js";
 import { stepGif } from "../src/data/visuals-gifs.js";
 import { stepVideoFor } from "../src/data/step-videos.js";
+import { resolveTimerStepGif } from "../src/data/visuals-gifs.js";
 
 const upperExercise = EXERCISES.find((exercise) => exercise.muscle === "pec");
 const lowerExercise = EXERCISES.find((exercise) => exercise.muscle === "qua");
@@ -122,4 +123,32 @@ test("le planning relie la séance piscine post-musculation aux étapes du minut
   );
   assert.match(pool.instructions, /effort 7\/10/);
   assert.ok(steps.some((step) => /Fractionné/.test(step.name)));
+});
+
+test("échauffement muscu : aucune étape ne porte d'ancien GIF, chacune sort sa vidéo", () => {
+  for (const exercise of [upperExercise, lowerExercise]) {
+    const steps = warmup(
+      { id: "elite", user: { increment: 2.5 }, sessions: [] },
+      { exercises: [{ exerciseId: exercise.id, targetLoad: 80 }] },
+    );
+    for (const step of steps) {
+      // Défaut signalé le 06/12 : « dans échauffement muscu, il y avait un
+      // ancien gif ». Plus aucune étape ne pose d'image de repli, et chaque
+      // étape nommée est couverte par un clip (les approches par l'exercice).
+      assert.equal(step.img, undefined, `image résiduelle : ${step.name}`);
+      if (/^Approche/.test(step.name)) {
+        assert.ok(step.exerciseId, `approche sans exercice : ${step.name}`);
+        continue;
+      }
+      assert.ok(stepVideoFor(step.name), `clip manquant : ${step.name}`);
+      // Une image de repli injectée à la main ne doit plus influencer le
+      // visuel d'une étape filmée : c'est exactement ce qui affichait l'ancien
+      // GIF du chrono alors que le clip existait.
+      assert.equal(
+        resolveTimerStepGif({ ...step, img: "/media/marqueur-interdit.gif" }, "elite"),
+        resolveTimerStepGif({ ...step, img: null }, "elite"),
+        `une image de repli prime encore : ${step.name}`,
+      );
+    }
+  }
 });
