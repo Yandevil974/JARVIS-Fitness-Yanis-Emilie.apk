@@ -1,0 +1,167 @@
+# Production des clips piscine — le dossier de travail
+
+**Une ligne par mouvement : l'image à utiliser, le prompt à coller, le fichier à rendre.**
+Rien d'autre à chercher. Les essais rejetés sont en fin de document, ne pas les reprendre.
+
+Référence de départ de toutes les images : `pool-reference-video.jpg` (plan du clip de marche aquatique validé par Yanis). Jamais un GIF.
+
+## Le tableau à suivre
+
+| # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | État |
+| --- | --- | --- | --- | --- |
+| 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | image prête, clip à produire |
+| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | image prête, clip à produire |
+| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | image prête, clip à produire |
+| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | image prête, clip à produire |
+| 5 | Retour au calme | `pool-retour-au-calme-v1.jpg` | `pool-retour-au-calme.mp4` | image prête, clip à produire |
+| 6 | Récupération complète au bord | — | — | **abandonné**, guide illustré conservé |
+| 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | raccordement au code |
+| 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | raccordement au code |
+
+Les 5 fichiers vidéo vont dans `public/videos/`. Le poster est extrait de la première image du clip.
+
+## Réglages communs aux 5 clips
+
+- Format 16:9 ou 4:5, **1024×768** comme les clips existants, H.264, sans son.
+- Durée : 5 à 8 secondes, **boucle propre** (le dernier plan doit pouvoir enchaîner sur le premier).
+- Une seule prise, pas de montage, pas de coupe, pas de texte à l'écran.
+- Le mouvement doit être visible en entier : **animation, pas une pose tenue**.
+
+---
+
+## 1. Nage à l'élastique
+
+Image : `pool-nage-elastique-v2.jpg`
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
+
+Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire.
+
+Vue de PROFIL STRICT, caméra à hauteur de la ligne d'eau, athlète entier dans le cadre, de la casquette aux pieds, aucun membre coupé.
+
+Le nageur est allongé à plat, à l'horizontale, le corps entier juste sous la surface, aligné de la tête aux talons, comme une planche. Les deux jambes sont TENDUES et SERRÉES l'une contre l'autre, cuisses collées, et battent à peine, amplitude de vingt centimètres ; elles ne s'écartent jamais, ne se plient jamais, ne descendent jamais vers le fond.
+
+Un seul bras travaille sous l'eau : la main entre devant l'épaule et tire le long du corps. L'autre bras revient au-dessus de la surface, coude levé plus haut que la main, main visible hors de l'eau.
+
+La tête est dans l'axe du corps, le visage tourné sur le côté, la joue au ras de l'eau, la bouche hors de l'eau, visible.
+
+Un élastique orange relie sa taille à un point fixe sur le bord derrière lui : tendu, en ligne droite, il ne passe pas entre les jambes et ne s'enroule pas.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre cycles de bras complets, en boucle, sans que le nageur avance d'un centimètre.
+
+Ce qui ne bouge pas : les hanches restent hautes à la surface, le corps reste rigoureusement droit, aucune cambrure, aucun écartement des jambes.
+
+Coloration : une teinte ROUGE FRANCHE et saturée sur un côté du dos, sous l'omoplate, qui s'estompe en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
+```
+
+## 2. Mobilité épaules dans l'eau
+
+Image : `pool-mobilite-epaules-eau-v1.jpg`
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
+
+Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire.
+
+Vue de FACE, caméra à hauteur de poitrine, athlète entier jusqu'à la taille dans le cadre.
+
+L'athlète est debout dans l'eau, de face, buste droit, épaules basses et relâchées. Ses deux bras sont tendus et écartés sur les côtés, à hauteur d'épaule, les coudes tendus, les paumes vers le bas, les mains ouvertes, les doigts allongés. Les deux bras sont parfaitement symétriques, à la même hauteur. L'eau arrive au niveau des pectoraux et les avant-bras sont sous la surface.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE : quatre cercles complets de chaque bras, lents, trente centimètres de rayon, vers l'avant ; les bras tournent ensemble, puis en opposition. En boucle.
+
+Ce qui ne bouge pas : le buste reste droit et immobile, il ne se balance pas, les épaules ne montent pas, les coudes restent tendus, la tête reste droite.
+
+Ce qu'il ne fait pas : il ne lève pas les bras au-dessus de la tête, il ne plie pas les coudes, il ne touche pas le bord, il ne nage pas.
+
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
+```
+
+## 3. Mobilité hanches et chevilles dans l'eau
+
+Image : `pool-mobilite-hanches-eau-v1.jpg`
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
+
+Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire.
+
+Vue de PROFIL, caméra à hauteur de taille, athlète entier jusqu'aux genoux dans le cadre.
+
+L'athlète est debout dans l'eau sur la jambe gauche, tendue, le pied au sol. La jambe droite est levée devant lui, genou plié à angle droit, cuisse à l'horizontale, tibia vertical, pied relâché. Le buste est droit et immobile, les bras le long du corps, les épaules basses, la tête droite.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE : le genou levé décrit trois cercles lents de vingt centimètres de rayon vers l'extérieur, puis la jambe se pose et l'autre jambe se lève à son tour. Ensuite, debout sur une jambe, l'autre jambe tendue devant, le pied décrit cinq cercles de cheville complets, pointe vers le sol puis vers le haut. En boucle.
+
+Ce qui ne bouge pas : le buste reste droit, la jambe d'appui reste tendue, le bassin ne bascule pas, les bras ne bougent pas.
+
+Ce qu'il ne fait pas : il ne touche pas le bord, il ne s'accroupit pas, il ne nage pas, il ne lève pas les bras.
+
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
+```
+
+## 4. Étirements au bord
+
+Image : `pool-etirements-au-bord-v1.jpg`
+Réserve de l'image : une seule main est sur la margelle, l'autre est le long du corps. Ce n'est pas gênant pour un étirement du mollet, la consigne ne parle que du talon contre la paroi.
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
+
+Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire.
+
+Vue de TROIS QUARTS, caméra à hauteur de l'eau, athlète entier dans le cadre.
+
+Étirement du mollet, au bord : l'athlète est debout dans l'eau, à côté de la paroi, tourné vers elle. Son pied droit est posé à plat contre le carrelage de la paroi, talon contre la paroi, la jambe droite tendue devant lui. Sa jambe gauche est fléchie, pied au sol. Sa main droite est posée à plat sur la margelle, bras tendu, épaules basses. Le buste est légèrement penché vers l'avant, vers la paroi.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE : la position est tenue huit secondes, le talon pousse doucement contre le mur, puis il relâche, puis il recommence. Trois fois, en boucle.
+
+Ce qui ne bouge pas : la jambe droite reste tendue, le talon reste collé à la paroi, la main ne lâche pas la margelle, le dos reste droit.
+
+Ce qu'il ne fait pas : il ne plie pas la jambe tendue, il ne tire pas sur son pied avec la main, il ne nage pas.
+
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
+```
+
+## 5. Retour au calme
+
+Image : `pool-retour-au-calme-v1.jpg`
+
+```
+Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
+
+Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire, elle ne coupe pas le personnage en deux.
+
+Vue de TROIS QUARTS, caméra à hauteur de la ligne d'eau, athlète entier dans le cadre.
+
+L'athlète nage la brasse très lentement, de face, vers la caméra. Les deux bras sont écartés devant lui sous la surface, les deux jambes sont fléchies puis s'écartent, en position d'allongement. La tête est hors de l'eau, le visage détendu, le regard devant, la bouche ouverte en expiration calme. Les épaules sont basses et relâchées.
+
+ANIMATION À FAIRE, PAS UNE POSE TENUE : deux cycles de brasse très lents, sans effort, puis l'athlète ralentit encore et s'arrête au bord. En boucle.
+
+Ce qui ne bouge pas : aucun effort, aucune accélération, les épaules restent basses du début à la fin, le rythme respiratoire ralentit visiblement.
+
+Ce qu'il ne fait pas : il ne nage pas vite, il ne tourne pas la tête pour respirer, il ne fait pas de crawl, il ne s'éclabousse pas.
+
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
+```
+
+---
+
+## Essais rejetés — ne pas reprendre
+
+| Fichier | Pourquoi il est rejeté |
+| --- | --- |
+| `pool-nage-elastique-v1.jpg` | Jambes écartées, bras qui plonge vers le fond : le corps est cassé. |
+| `pool-recuperation-au-bord-v1.jpg` | La main flotte au-dessus de la margelle, le bras traverse l'eau pour l'atteindre. |
+| `pool-recuperation-au-bord-v2.jpg` | Un bras traverse la poitrine, une main en trop sur le ventre. |
+| `pool-recuperation-au-bord-v3.jpg` | Les mains reposent sur l'eau, la margelle reste derrière l'athlète. |
+
+Trois passes sur la récupération au bord, trois échecs de prise : le générateur ne tient pas « avant-bras à plat sur la margelle » sur un plan buste. Le guide illustré reste la démonstration de ce mouvement.
+
+## Ce qui se fait dans le code, sans image
+
+- **Crawl sur place** → `nager-en-continu.mp4`, avec réserve écrite : le clip ne montre pas la résistance de l'élastique.
+- **Tour aqua — départ** → le clip du mouvement qui suit (aqua-jogging, montées de genoux…), avec réserve : le clip ne montre pas le départ.
+
+## L'elliptique, à part
+
+5 étapes, référence salle et non piscine : mise en route, fractionné, récupération active, retour au calme, transition. Aucune image faite à ce jour.
