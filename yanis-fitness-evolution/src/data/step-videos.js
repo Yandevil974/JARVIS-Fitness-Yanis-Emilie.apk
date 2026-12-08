@@ -263,11 +263,11 @@ export const STEP_VIDEOS = {
     label: "Vidéo IA · Gainage vertical au bord",
     status: "coached",
     coaching: {
-      title: "Les coudes portent, le corps reste droit.",
+      title: "Mains sur la margelle au-dessus de la tête, corps droit.",
       notice:
-        "La vidéo change de point de vue en cours de clip, du profil à la face, et les bras sont au-dessus de la tête plutôt que sur la margelle. Ne reproduisez pas cette position : accrochez le bord avec les deux mains ou les avant-bras et laissez les jambes tendues sous la surface. Le rappel qui compte : le corps ne plie pas et les hanches ne remontent pas.",
+        "La vidéo est juste : les deux mains agrippent la margelle au-dessus de la tête, les bras portent le corps, les jambes pendent vers le fond. Le plan s'élargit en fin de clip et prend un peu de recul : gardez la même tenue. Le rappel qui compte : le corps reste droit, les hanches ne remontent pas, les coudes ne se plient pas.",
       spoken:
-        "Gainage vertical. Mains sur le bord, jambes tendues. Le corps reste droit, les hanches ne remontent pas.",
+        "Gainage vertical. Les deux mains tiennent la margelle au-dessus de la tête, le corps reste droit, les hanches ne remontent pas.",
     },
   },
   // Piscine — aqua-jogging (clip du 03/12, 1796324050110).

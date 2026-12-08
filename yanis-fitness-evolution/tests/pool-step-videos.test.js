@@ -158,3 +158,16 @@ test("les pompes au bord ont leur clip et nomment l'erreur des genoux", () => {
   assert.match(video.coaching.spoken, /ne plient jamais/i);
   assert.equal(stepVideoFor("Pompes au bord — EFFORT")?.src, "/videos/pompes-au-bord.mp4");
 });
+
+test("06/12 : la réserve du gainage vertical décrit la position réelle du clip", () => {
+  // Défaut corrigé : la notice affirmait « les bras sont au-dessus de la tête
+  // plutôt que sur la margelle » alors que le clip montre les mains sur la
+  // margelle au-dessus de la tête. Un texte qui contredit l'image trompe plus
+  // qu'il n'aide : il ne doit plus jamais demander de « ne pas reproduire ».
+  const video = stepVideoFor("Gainage vertical");
+  assert.equal(video?.src, "/videos/gainage-vertical.mp4");
+  assert.match(video.coaching.spoken, /margelle/i);
+  assert.doesNotMatch(video.coaching.notice, /ne reproduisez pas/i);
+  assert.doesNotMatch(video.coaching.notice, /plutôt que sur la margelle/i);
+  assert.match(video.coaching.notice, /mains .*margelle|margelle/i);
+});

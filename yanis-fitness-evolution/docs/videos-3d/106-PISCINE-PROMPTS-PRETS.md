@@ -109,15 +109,13 @@ Coloration : une teinte ROUGE FRANCHE et saturée sur les fesses et l'arrière d
 
 ## 6. Gainage vertical au bord
 
-**Constat du 06/12, décision en attente.** Le clip `gainage-vertical.mp4` contredit la consigne écrite du guide (« Mains sur la margelle, bras tendus ») sur deux points :
+**Vérification du 06/12 : le clip est conforme, rien à refaire.**
 
-1. il s'ouvre **de profil**, bras le long du corps : rien ne tient le bord ;
-2. il bascule ensuite **face à la caméra**, coudes au-dessus de la tête, buste hors de l'eau, jambes pendantes — ce n'est plus le mouvement décrit ;
-3. aucun plan ne montre les avant-bras posés sur la margelle, la seule prise que demande la consigne.
+Le fichier `gainage-vertical.mp4` montre les deux mains posées sur la margelle au-dessus de la tête, les bras qui portent le corps, le buste droit et les jambes qui pendent vers le fond. Il s'ouvre de profil puis s'élargit en face : ce changement de point de vue n'est pas un défaut de position.
 
-Contrôle visuel : `docs/videos-3d/controle-gainage-vertical-06-12.jpg` (4 plans du clip + la position du guide).
+Ce qui était faux, c'est le texte. La consigne du clip affirmait que « les bras sont au-dessus de la tête plutôt que sur la margelle » et demandait de ne pas reproduire la position : c'est cette phrase qui a été corrigée, pas l'image. Le prompt n'est plus à produire.
 
-Deux options, à trancher par Yanis : garder le guide illustré seul (aucun clip faux à l'écran), ou refaire une passe unique en trois quarts face avec le prompt ci-dessous. Le prompt est conservé tel quel.
+Contrôle visuel : `docs/videos-3d/controle-gainage-vertical-06-12.jpg` (12 plans du clip).
 
 ```
 [Préambule commun]
