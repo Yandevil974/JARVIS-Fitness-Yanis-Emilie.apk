@@ -22,10 +22,24 @@ Les 5 fichiers vidéo vont dans `public/videos/`. Le poster est extrait de la pr
 
 ## Réglages communs aux 5 clips
 
-- Format 16:9 ou 4:5, **1024×768** comme les clips existants, H.264, sans son.
-- Durée : 5 à 8 secondes, **boucle propre** (le dernier plan doit pouvoir enchaîner sur le premier).
+**Rien ne peut dépasser du cadre, et c'est garanti par l'app, pas par le clip.**
+Toutes les vidéos sont affichées en `object-fit: contain` (carte d'exercice, chrono, échauffement, visionneuse) : l'app réduit le clip pour le faire tenir en entier, elle ne rogne jamais les bords. Un clip carré reste carré, un clip large reste large, aucun membre ne sort.
+
+Le seul vrai risque est l'inverse : un clip trop allongé ou trop large devient petit dans la carte du chrono. Les clips piscine déjà en production donnent les gabarits à respecter :
+
+| Clip existant | Dimensions |
+| --- | --- |
+| marche-aquatique, aqua-jogging | 640×496 |
+| nager-en-continu | 640×608 |
+| ciseaux-au-bord | 576×640 |
+
+- **Format** : l'un de ces trois gabarits, au choix selon le cadrage. Portrait serré (576×640) pour les plans buste, paysage (640×496) pour les plans larges. H.264, **sans son**.
+- **Durée** : 5 secondes, comme les clips existants. Boucle propre : le dernier plan doit enchaîner sur le premier.
 - Une seule prise, pas de montage, pas de coupe, pas de texte à l'écran.
 - Le mouvement doit être visible en entier : **animation, pas une pose tenue**.
+- **Cadrage** : laisser une marge de dix centimètres autour du corps. C'est cette marge qui protège des arrondis de la carte, pas le format.
+
+Contrôle automatique avant intégration : `node scripts/verifier-clips-piscine.mjs` lit les dimensions, la durée et la piste audio de chaque clip déposé dans `public/videos/` et signale tout écart.
 
 ---
 
