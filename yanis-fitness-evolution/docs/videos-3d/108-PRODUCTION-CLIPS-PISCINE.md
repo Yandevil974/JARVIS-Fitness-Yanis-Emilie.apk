@@ -155,7 +155,7 @@ Ce qui ne bouge pas : aucun effort, aucune accélération, les épaules restent 
 
 Ce qu'il ne fait pas : il ne nage pas vite, il ne tourne pas la tête pour respirer, il ne fait pas de crawl, il ne s'éclabousse pas.
 
-Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
+Coloration : ROUGE FRANCHE et saturée sur les deux côtés du dos et l'arrière des épaules, en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
 ```
 
 ---
