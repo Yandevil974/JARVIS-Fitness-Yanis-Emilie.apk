@@ -56,7 +56,7 @@ Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d
 
 Vue de PROFIL STRICT, caméra à hauteur de la ligne d'eau, athlète entier dans le cadre, de la casquette aux pieds, aucun membre coupé.
 
-Le nageur est allongé à plat, à l'horizontale, le corps entier juste sous la surface, aligné de la tête aux talons, comme une planche. Les deux jambes sont TENDUES et SERRÉES l'une contre l'autre, cuisses collées, et battent à peine, amplitude de vingt centimètres ; elles ne s'écartent jamais, ne se plient jamais, ne descendent jamais vers le fond.
+Le nageur est allongé à plat, à l'horizontale, le corps entier juste sous la surface, aligné de la tête aux talons, comme une planche. Les deux jambes sont TENDUES et SERRÉES l'une contre l'autre, cuisses collées, pieds tendus, chevilles souples. Elles ne s'écartent jamais, ne se plient jamais, ne descendent jamais vers le fond.
 
 Un seul bras travaille sous l'eau : la main entre devant l'épaule et tire le long du corps. L'autre bras revient au-dessus de la surface, coude levé plus haut que la main, main visible hors de l'eau.
 
@@ -64,9 +64,16 @@ La tête est dans l'axe du corps, le visage tourné sur le côté, la joue au ra
 
 Un élastique orange relie sa taille à un point fixe sur le bord derrière lui : tendu, en ligne droite, il ne passe pas entre les jambes et ne s'enroule pas.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE. Quatre cycles de bras complets, en boucle, sans que le nageur avance d'un centimètre.
+ANIMATION À FAIRE, PAS UNE POSE TENUE. Deux mouvements en même temps, jamais l'un sans l'autre :
 
-Ce qui ne bouge pas : les hanches restent hautes à la surface, le corps reste rigoureusement droit, aucune cambrure, aucun écartement des jambes.
+1. Les JAMBES BATTENT SANS INTERRUPTION, du début à la fin du clip, sans jamais s'arrêter. Battement continu et régulier, six battements par seconde environ, amplitude bien visible de trente centimètres : une jambe monte, l'autre descend, puis l'inverse, en alternance. Le mouvement part de la hanche, les genoux restent presque tendus, les pieds fouettent légèrement. Les cuisses restent serrées, les jambes ne s'écartent pas, ne s'ouvrent pas en ciseaux, ne se plient pas.
+2. Quatre cycles de bras complets, en boucle.
+
+Le nageur n'avance pas d'un centimètre : les pieds restent au même endroit malgré le battement.
+
+Ce qui ne bouge pas : les hanches restent hautes à la surface, le corps reste rigoureusement droit, aucune cambrure, les cuisses restent collées.
+
+Ce qu'il ne fait pas : il ne cesse pas de battre des jambes, il ne fait pas de ciseaux avec les jambes, il ne plie pas les genoux, il ne donne pas de coup de pied de brasse.
 
 Coloration : une teinte ROUGE FRANCHE et saturée sur un côté du dos, sous l'omoplate, qui s'estompe en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
 ```
