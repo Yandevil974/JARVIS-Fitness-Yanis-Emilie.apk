@@ -7,16 +7,18 @@ Référence de départ de toutes les images : `pool-reference-video.jpg` (plan d
 
 ## Le tableau à suivre
 
-| # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | État |
+Règle de coloration : **rouge uniquement sur un muscle qui travaille activement.** Mobilité et étirements n'en ont aucune.
+
+| # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | Coloration | État |
 | --- | --- | --- | --- | --- |
-| 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | image prête, clip à produire |
-| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | image prête, clip à produire |
-| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | image prête, clip à produire |
-| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | image prête, clip à produire |
-| 5 | Retour au calme | `pool-retour-au-calme-v1.jpg` | `pool-retour-au-calme.mp4` | image prête, clip à produire |
-| 6 | Récupération complète au bord | — | — | **abandonné**, guide illustré conservé |
-| 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | raccordement au code |
-| 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | raccordement au code |
+| 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | image prête, clip à produire |
+| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | **aucune** | image prête, clip à produire |
+| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | **aucune** | image prête, clip à produire |
+| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | **aucune** | image prête, clip à produire |
+| 5 | Retour au calme | `pool-retour-au-calme-v1.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | image prête, clip à produire |
+| 6 | Récupération complète au bord | — | — | aucune | **abandonné**, guide illustré conservé |
+| 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | rouge (clip existant) | raccordement au code |
+| 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | rouge (clip existant) | raccordement au code |
 
 Les 5 fichiers vidéo vont dans `public/videos/`. Le poster est extrait de la première image du clip.
 
