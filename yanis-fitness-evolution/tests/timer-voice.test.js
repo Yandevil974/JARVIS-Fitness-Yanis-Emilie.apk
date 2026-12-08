@@ -5,6 +5,7 @@ import {
   timerStepAnnouncement,
   newTimerMemo,
 } from "../src/engine/voice-coach.js";
+import { stepVideoFor } from "../src/data/step-videos.js";
 // Comportement vocal des minuteurs (port 1.5.0 : jalons de repos + compte à
 // rebours d'étape, avec anneaux anti-répétition).
 test("jalons de repos : 5/3/2/1/10/15/30/60 exactement", () => {
@@ -106,4 +107,29 @@ test("fin de minuteur : une seule annonce, selon le type", () => {
     timerStepAnnouncement({ done: true, meta: {} }, newTimerMemo()).text,
     "Séance terminée. Bravo.",
   );
+});
+
+test("06/12 : la voix des chronos reste une phrase courte, jamais la consigne entière", () => {
+  // Sur un chrono, la consigne est écrite à l'écran. À l'oreille on ne veut
+  // qu'un repère bref : le nom de l'étape (+ la réserve si le geste est risqué).
+  const t0 = {
+    id: "t1",
+    meta: { type: "source-combo" },
+    steps: [
+      { name: "Étape A", seconds: 30, kind: "work" },
+      { name: "Ciseaux au bord", seconds: 45, kind: "work" },
+    ],
+    index: 0,
+    remaining: 30,
+    done: false,
+    paused: false,
+  };
+  const prime = timerStepAnnouncement(t0, newTimerMemo());
+  const t1 = { ...t0, index: 1, remaining: 45 };
+  const cue = timerStepAnnouncement(t1, prime.memo);
+  assert.equal(cue.text, "Au suivant : Ciseaux au bord.");
+  const words = cue.text.split(/\s+/).length;
+  const video = stepVideoFor("Ciseaux au bord");
+  assert.ok(video.coaching.spoken.split(/\s+/).length > words * 10);
+  assert.ok(words <= 6, `annonce trop longue : ${cue.text}`);
 });

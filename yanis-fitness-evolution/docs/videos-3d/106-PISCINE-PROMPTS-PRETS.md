@@ -109,7 +109,15 @@ Coloration : une teinte ROUGE FRANCHE et saturée sur les fesses et l'arrière d
 
 ## 6. Gainage vertical au bord
 
-Le générateur perd la position dès qu'on la décrit de profil. Une seule tentative en trois quarts face, puis on garde le guide illustré si l'essai échoue.
+**Constat du 06/12, décision en attente.** Le clip `gainage-vertical.mp4` contredit la consigne écrite du guide (« Mains sur la margelle, bras tendus ») sur deux points :
+
+1. il s'ouvre **de profil**, bras le long du corps : rien ne tient le bord ;
+2. il bascule ensuite **face à la caméra**, coudes au-dessus de la tête, buste hors de l'eau, jambes pendantes — ce n'est plus le mouvement décrit ;
+3. aucun plan ne montre les avant-bras posés sur la margelle, la seule prise que demande la consigne.
+
+Contrôle visuel : `docs/videos-3d/controle-gainage-vertical-06-12.jpg` (4 plans du clip + la position du guide).
+
+Deux options, à trancher par Yanis : garder le guide illustré seul (aucun clip faux à l'écran), ou refaire une passe unique en trois quarts face avec le prompt ci-dessous. Le prompt est conservé tel quel.
 
 ```
 [Préambule commun]

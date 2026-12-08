@@ -67,6 +67,9 @@ export function TimerModal() {
     exerciseGif: findExercise(step.name)?.gif,
   });
   // Vidéo 3D validée de l’étape en cours (chronomètre guidé), sinon image actuelle.
+  // Règle du 06/12 : « simple, précis, court ». La consigne est écrite à l'écran
+  // et annoncée en une phrase par le coach vocal (nom de l'étape + repère), pas
+  // relue en entier pendant l'effort.
   const stepVideoCandidate = t.done ? null : stepVideoFor(step.name);
   const stepVideoOk = stepVideoCandidate?.src !== failedStepVideo ? stepVideoCandidate : null;
   // Si l'étape est filmée, son clip (ou, à défaut de lecture, le poster de ce
@@ -156,7 +159,9 @@ export function TimerModal() {
                   title: stepVideo.label,
                   notice: stepVideo.coaching?.notice,
                   noticeTitle: stepVideo.coaching?.title,
-                  spoken: p.preferences.voice ? stepVideo.coaching?.spoken : null,
+                  // Pendant un chrono, la consigne est écrite à l'écran : on ne
+                  // la relit pas dans la visionneuse (trop long à l'écoute).
+                  spoken: null,
                 })
               }
             >

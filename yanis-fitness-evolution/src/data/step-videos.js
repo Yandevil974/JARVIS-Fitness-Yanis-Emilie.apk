@@ -267,7 +267,7 @@ export const STEP_VIDEOS = {
       notice:
         "La vidéo change de point de vue en cours de clip, du profil à la face, et les bras sont au-dessus de la tête plutôt que sur la margelle. Ne reproduisez pas cette position : accrochez le bord avec les deux mains ou les avant-bras et laissez les jambes tendues sous la surface. Le rappel qui compte : le corps ne plie pas et les hanches ne remontent pas.",
       spoken:
-        "Gainage vertical au bord. Le dos contre la paroi du bassin, les avant-bras posés sur la margelle, les coudes sous les épaules, ou les deux mains accrochées au rebord. Les jambes sont tendues devant, à trente centimètres sous la surface. Le corps reste droit, dans l'axe, et les hanches ne remontent pas vers la surface. Respirez normalement pendant toute la tenue. La vidéo change d'angle et place les bras au-dessus de la tête : ne reproduisez pas cette position, gardez la prise sur le bord.",
+        "Gainage vertical. Mains sur le bord, jambes tendues. Le corps reste droit, les hanches ne remontent pas.",
     },
   },
   // Piscine — aqua-jogging (clip du 03/12, 1796324050110).
