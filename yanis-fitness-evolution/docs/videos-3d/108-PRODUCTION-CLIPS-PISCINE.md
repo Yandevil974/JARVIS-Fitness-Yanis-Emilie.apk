@@ -37,6 +37,7 @@ Le seul vrai risque est l'inverse : un clip trop allongé ou trop large devient 
 
 - **Format** : l'un de ces trois gabarits, au choix selon le cadrage. Portrait serré (576×640) pour les plans buste, paysage (640×496) pour les plans larges. H.264, **sans son**.
 - **Durée** : 5 secondes, comme les clips existants. Boucle propre : le dernier plan doit enchaîner sur le premier.
+- **Compter les répétitions dans ces 5 secondes.** Un cycle lent de bras ou une poussée d'étirement prend environ 1,5 à 2 secondes : on ne peut donc pas demander « huit secondes de tenue », « trois fois » ou « quatre cercles » dans un clip de 5 secondes. Tout prompt qui promet plus que ce que 5 secondes contiennent produit un clip accéléré ou un clip qui ne boucle pas. Chaque prompt ci-dessous est déjà calibré sur 5 secondes.
 - Une seule prise, pas de montage, pas de coupe, pas de texte à l'écran.
 - Le mouvement doit être visible en entier : **animation, pas une pose tenue**.
 - **Cadrage** : laisser une marge de dix centimètres autour du corps. C'est cette marge qui protège des arrondis de la carte, pas le format.
@@ -117,11 +118,11 @@ Vue de FACE, caméra à hauteur de poitrine, athlète entier jusqu'à la taille 
 
 L'athlète est debout dans l'eau, de face, buste droit, épaules basses et relâchées. Ses deux bras sont tendus et écartés sur les côtés, à hauteur d'épaule, les coudes tendus, les paumes vers le bas, les mains ouvertes, les doigts allongés. Les deux bras sont parfaitement symétriques, à la même hauteur. L'eau arrive au niveau des pectoraux et les avant-bras sont sous la surface.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE : quatre cercles complets de chaque bras, lents, trente centimètres de rayon, vers l'avant ; les bras tournent ensemble, puis en opposition. En boucle.
+ANIMATION À FAIRE, PAS UNE POSE TENUE : trois cercles complets de chaque bras, lents, trente centimètres de rayon, toujours vers l'avant, les deux bras ensemble et parfaitement symétriques, sans jamais s'arrêter entre deux cercles. Le troisième cercle se termine exactement là où le premier a commencé, pour que le clip boucle. En cinq secondes.
 
 Ce qui ne bouge pas : le buste reste droit et immobile, il ne se balance pas, les épaules ne montent pas, les coudes restent tendus, la tête reste droite.
 
-Ce qu'il ne fait pas : il ne lève pas les bras au-dessus de la tête, il ne plie pas les coudes, il ne touche pas le bord, il ne nage pas.
+Ce qu'il ne fait pas : il ne lève pas les bras au-dessus de la tête, il ne plie pas les coudes, il ne touche pas le bord, il ne nage pas, il ne fait pas un bras puis l'autre, il ne change pas de sens en cours de route.
 
 Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange. La peau est uniformément argentée.
 ```
@@ -135,11 +136,14 @@ Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de
 
 Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire.
 
-Vue de PROFIL, caméra à hauteur de taille, athlète entier jusqu'aux genoux dans le cadre.
+Vue de PROFIL, caméra à hauteur de taille, athlète entier dans le cadre, de la casquette aux PIEDS, les pieds bien visibles parce que les cercles de cheville font partie du mouvement.
 
 L'athlète est debout dans l'eau sur la jambe gauche, tendue, le pied au sol. La jambe droite est levée devant lui, genou plié à angle droit, cuisse à l'horizontale, tibia vertical, pied relâché. Le buste est droit et immobile, les bras le long du corps, les épaules basses, la tête droite.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE : le genou levé décrit trois cercles lents de vingt centimètres de rayon vers l'extérieur, puis la jambe se pose et l'autre jambe se lève à son tour. Ensuite, debout sur une jambe, l'autre jambe tendue devant, le pied décrit cinq cercles de cheville complets, pointe vers le sol puis vers le haut. En boucle.
+ANIMATION À FAIRE, PAS UNE POSE TENUE, en deux temps qui s'enchaînent dans les cinq secondes :
+1. Le genou levé décrit DEUX cercles lents de vingt centimètres de rayon vers l'extérieur.
+2. La jambe se pose, puis la même jambe se tend devant, pied décollé du sol, et le pied décrit TROIS cercles de cheville complets, pointe vers le sol puis vers le haut.
+Puis on revient exactement à la position de départ, pour que le clip boucle.
 
 Ce qui ne bouge pas : le buste reste droit, la jambe d'appui reste tendue, le bassin ne bascule pas, les bras ne bougent pas.
 
@@ -162,7 +166,7 @@ Vue de TROIS QUARTS, caméra à hauteur de l'eau, athlète entier dans le cadre.
 
 Étirement du mollet, au bord : l'athlète est debout dans l'eau, à côté de la paroi, tourné vers elle. Son pied droit est posé à plat contre le carrelage de la paroi, talon contre la paroi, la jambe droite tendue devant lui. Sa jambe gauche est fléchie, pied au sol. Sa main droite est posée à plat sur la margelle, bras tendu, épaules basses. Le buste est légèrement penché vers l'avant, vers la paroi.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE : la position est tenue huit secondes, le talon pousse doucement contre le mur, puis il relâche, puis il recommence. Trois fois, en boucle.
+ANIMATION À FAIRE, PAS UNE POSE TENUE, dans les cinq secondes : la position de départ est tenue une seconde, puis le talon pousse doucement contre la paroi pendant deux secondes, puis il relâche pendant une seconde, puis il repousse une dernière fois. Le mouvement est lent et continu, jamais saccadé, et le talon ne quitte jamais le mur. Le clip boucle sur la position de départ.
 
 Ce qui ne bouge pas : la jambe droite reste tendue, le talon reste collé à la paroi, la main ne lâche pas la margelle, le dos reste droit.
 
@@ -184,11 +188,11 @@ Vue de TROIS QUARTS, caméra à hauteur de la ligne d'eau, athlète entier dans 
 
 L'athlète nage la brasse très lentement, de face, vers la caméra. Les deux bras sont écartés devant lui sous la surface, les deux jambes sont fléchies puis s'écartent, en position d'allongement. La tête est hors de l'eau, le visage détendu, le regard devant, la bouche ouverte en expiration calme. Les épaules sont basses et relâchées.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE : deux cycles de brasse très lents, sans effort, puis l'athlète ralentit encore et s'arrête au bord. En boucle.
+ANIMATION À FAIRE, PAS UNE POSE TENUE : UN SEUL cycle de brasse très lent et complet dans les cinq secondes — les bras s'écartent, les jambes se fléchissent puis s'écartent, puis tout se referme — sans effort et sans jamais s'arrêter. Le cycle se termine exactement dans la position de départ, pour que le clip boucle proprement. L'athlète ne s'arrête pas et ne touche pas le bord : un arrêt casserait la boucle.
 
 Ce qui ne bouge pas : aucun effort, aucune accélération, les épaules restent basses du début à la fin, le rythme respiratoire ralentit visiblement.
 
-Ce qu'il ne fait pas : il ne nage pas vite, il ne tourne pas la tête pour respirer, il ne fait pas de crawl, il ne s'éclabousse pas.
+Ce qu'il ne fait pas : il ne nage pas vite, il ne tourne pas la tête pour respirer, il ne fait pas de crawl, il ne s'éclabousse pas, il ne s'arrête pas au bord.
 
 Coloration : ROUGE FRANCHE et saturée sur les deux côtés du dos et l'arrière des épaules, en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
 ```
