@@ -14,6 +14,19 @@ const ffmpeg = (() => {
     return process.env.FFMPEG || "ffmpeg";
   }
 })();
+// Sans ffmpeg, chaque clip sortirait « 0x0, 0.0 s » : une fausse alerte qui
+// laisse croire que le clip est mauvais alors que c'est l'outil qui manque.
+try {
+  execFileSync(ffmpeg, ["-version"], { stdio: "ignore" });
+} catch {
+  console.log(
+    `ffmpeg introuvable (${ffmpeg}).\n` +
+      "Installez-le une fois avec « npm install --no-save imageio-ffmpeg », " +
+      "ou lancez le script avec FFMPEG=/chemin/vers/ffmpeg.",
+  );
+  process.exit(2);
+}
+
 const ATTENDUS = [
   "nage-elastique.mp4",
   "pool-mobilite-epaules.mp4",
