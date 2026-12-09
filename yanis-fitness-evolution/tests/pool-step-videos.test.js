@@ -115,9 +115,15 @@ test("nager en continu couvre le fractionné, les sprints et les pyramides", () 
   for (const nom of effort) {
     assert.equal(stepVideoFor(nom)?.src, "/videos/nager-en-continu.mp4", nom);
   }
-  // La nage douce ne doit pas hériter du crawl soutenu.
-  for (const nom of nage.filter((n) => /douce|calme|statique/i.test(n))) {
-    assert.equal(stepVideoFor(nom), null, nom);
+  // La nage douce et le retour au calme ne doivent pas hériter du crawl
+  // soutenu : ces étapes se nagent lentement, le clip d'effort est faux.
+  for (const nom of nage.filter((n) => /douce|calme/i.test(n))) {
+    assert.notEqual(stepVideoFor(nom)?.src, "/videos/nager-en-continu.mp4", nom);
+  }
+  // 09/12 : la nage statique a désormais son clip, tourné à l'élastique et
+  // sur place. Elle ne doit pas partir sur le crawl qui traverse le bassin.
+  for (const nom of nage.filter((n) => /statique/i.test(n))) {
+    assert.equal(stepVideoFor(nom)?.src, "/videos/nage-elastique.mp4", nom);
   }
 });
 

@@ -11,7 +11,7 @@ Règle de coloration : **rouge uniquement sur un muscle qui travaille activement
 
 | # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | Coloration | État |
 | --- | --- | --- | --- | --- |
-| 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | image prête, clip à produire |
+| 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | **livré le 09/12**, intégré |
 | 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | **aucune** | image prête, clip à produire |
 | 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | **aucune** | image prête, clip à produire |
 | 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | **aucune** | image prête, clip à produire |
@@ -77,6 +77,32 @@ Ce qu'il ne fait pas : il ne cesse pas de battre des jambes, il ne fait pas de c
 
 Coloration : une teinte ROUGE FRANCHE et saturée sur un côté du dos, sous l'omoplate, qui s'estompe en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
 ```
+
+## 1 bis. Le clip livré, contrôlé le 09/12
+
+Yanis a déposé `1796789487176.mp4` à la racine du dépôt. Renommé `public/videos/nage-elastique.mp4`, sans son (l'original en avait une piste AAC), poster extrait de la première image.
+
+Mesures et vérifications faites image par image :
+
+| Contrôle | Résultat |
+| --- | --- |
+| Format | **640×608**, gabarit existant (`nager-en-continu`), H.264, 24 fps |
+| Durée | **5,04 s**, boucle : l'écart première/dernière image est du même ordre que sur les clips déjà en service |
+| Son | piste AAC présente dans le fichier déposé → **retirée** |
+| Jambes | battement **continu et alterné** sur tout le clip, amplitude mesurée **62 px** (≈ 37 cm à l'échelle du bassin), cuisses serrées, genoux quasi tendus |
+| Bras | quatre cycles complets, retour au-dessus de l'eau visible, coude levé |
+| Tête | joue au ras de l'eau, bouche hors de l'eau, casquette noire |
+| Élastique | orange, tendu en ligne droite, visible sur 119 images sur 121 |
+| Rouge | **dos, sous l'omoplate**, halo doux, arrêt net à la taille. Cadre du rouge : y 258-359, donc au-dessus de la ligne d'eau. Rien sur les bras, rien sur les jambes |
+| Marges | corps entier dans le cadre, **aucun membre coupé**. À deux instants (0,50 s et 1,83 s), la main effleure les 8 dernières colonnes sans être tronquée : voir la réserve ci-dessous |
+
+Réserves à écrire dans la consigne (fait dans `step-videos.js`) :
+
+- **un seul bras visible à la fois** : le retour de l'autre bras passe sous le corps, on ne le voit pas remonter hors de l'eau ;
+- **battement lent** : environ une jambe qui monte pendant que l'autre descend, 37 cm d'amplitude, pas un battement de sprint ;
+- la main avant **effleure le bord droit du cadre** à deux reprises, sans être coupée.
+
+Mouvements du programme couverts par ce clip (vérifié par test) : `Nage statique (à l'élastique)`, `Nage statique douce`, `Nage statique Z2`, `Nage statique Z2/Z3`.
 
 ## 2. Mobilité épaules dans l'eau
 

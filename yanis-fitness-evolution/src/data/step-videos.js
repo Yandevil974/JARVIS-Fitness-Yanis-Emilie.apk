@@ -70,6 +70,12 @@ const STEP_FAMILIES = [
   // bord » et « Échauffement — battements + mobilité », qui n'avaient aucun
   // clip et retombaient sur l'ancien GIF d'illustration.
   [/battements/i, "battements de jambes"],
+  // Nage statique : « Nage statique douce », « Nage statique Z2 »,
+  // « Nage statique Z2/Z3 », « Nage statique (à l'élastique) ». Toutes ces
+  // étapes se font sur place, retenues par l'élastique : elles ne doivent pas
+  // partir sur le clip du crawl qui traverse le bassin. La règle « nage » plus
+  // bas excluait déjà ces noms, elles n'avaient donc aucun clip.
+  [/nage statique/i, "nage statique a l elastique"],
   // Nage en continu : crawl, nage libre, longueurs, fractionné, sprints,
   // pyramides. Tout ce qui nage d'un bord à l'autre et non sur place.
   // Nage d'effort : « Nager — fractionné 3/8 », « Nage en pyramide 2/5 — palier
@@ -211,6 +217,22 @@ export const STEP_VIDEOS = {
         "Le clip montre le déplacement de côté avec les mains en garde, mais l'amplitude filmée est courte et le retour ne fait pas quatre pas complets. Faites de vrais pas chassés d'environ soixante centimètres, sans croiser les pieds, et gardez la même hauteur de bassin.",
       spoken:
         "Déplacements latéraux. En demi-squat, genoux fléchis à trente degrés, pieds écartés d'une largeur de bassin, buste droit et face devant. Les bras restent en garde, coudes bas serrés contre les côtes, mains ouvertes devant la poitrine. Le pied droit s'écarte de soixante centimètres, le pied gauche le rejoint sans jamais croiser devant ni derrière. Quatre pas vers la droite, puis quatre pas vers la gauche. La hauteur du bassin ne change pas, le buste ne tourne pas, les épaules ne roulent pas. La vidéo montre un déplacement court : faites de vrais pas chassés. Arrêtez si les genoux tirent.",
+    },
+  },
+  // Piscine — nage statique à l'élastique (clip du 09/12, 1796789487176).
+  // C'est la démonstration des étapes « Nage statique … » : le nageur reste
+  // sur place, retenu par l'élastique, et bat des jambes en continu.
+  "nage statique a l elastique": {
+    src: "/videos/nage-elastique.mp4",
+    poster: "/videos/posters/nage-elastique.jpg",
+    label: "Vidéo IA · Nage statique à l'élastique",
+    status: "coached",
+    coaching: {
+      title: "Le nageur ne bouge pas d'un centimètre : l'élastique le retient.",
+      notice:
+        "Le clip montre un côté du bassin et un seul bras à la fois : le retour de l'autre bras passe sous l'eau, on ne le voit pas remonter. Le battement de jambes est volontairement lent, environ une jambe qui monte pendant que l'autre descend sur trente centimètres. Restez à la même place, cuisses serrées, sans laisser les talons descendre vers le fond.",
+      spoken:
+        "Nage statique à l'élastique. L'élastique est accroché au bord et retenu à la taille : vous restez sur place, sans avancer. Corps allongé à l'horizontale juste sous la surface, tête dans l'axe, visage tourné sur le côté, joue au ras de l'eau. Un bras entre devant l'épaule puis tire le long du corps, l'autre revient au-dessus de l'eau, coude plus haut que la main. Les jambes restent tendues, cuisses serrées, et battent en continu sur trente centimètres sans jamais s'arrêter. Le clip montre un battement lent : gardez ce rythme régulier plutôt que des coups de jambe. Arrêtez si les hanches coulent ou si le dos se creuse.",
     },
   },
   // Piscine — nager en continu (clip du 05/12, 1796450775931).
