@@ -12,10 +12,10 @@ Règle de coloration (rappelée le 09/12 par Yanis) : **les cinq mouvements port
 | # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | Coloration | État |
 | --- | --- | --- | --- | --- |
 | 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | **livré le 09/12**, intégré |
-| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | **rouge** sur les deux épaules | image prête, clip à produire |
-| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | **rouge** sur la hanche et la cheville | image prête, clip à produire |
-| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | **rouge** sur le mollet étiré | image prête, clip à produire |
-| 5 | Retour au calme | `pool-retour-au-calme-v1.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | image prête, clip à produire |
+| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v2.jpg` | `pool-mobilite-epaules.mp4` | **rouge** sur les deux épaules | **image colorée v2 prête**, clip à produire |
+| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v2.jpg` | `pool-mobilite-hanches.mp4` | **rouge** sur la cuisse et la cheville | **image colorée v2 prête**, clip à produire |
+| 4 | Étirements au bord | `pool-etirements-au-bord-v2.jpg` | `pool-etirements-au-bord.mp4` | **rouge** sur le mollet étiré | **image colorée v2 prête**, clip à produire |
+| 5 | Retour au calme | `pool-retour-au-calme-v2.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | **image colorée v2 prête**, clip à produire |
 | 6 | Récupération complète au bord | — | — | aucune | **abandonné**, guide illustré conservé |
 | 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | rouge (clip existant) | raccordement au code |
 | 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | rouge (clip existant) | raccordement au code |
@@ -107,7 +107,7 @@ Mouvements du programme couverts par ce clip (vérifié par test) : `Nage statiq
 
 ## 2. Mobilité épaules dans l'eau
 
-Image : `pool-mobilite-epaules-eau-v1.jpg`
+Image : `pool-mobilite-epaules-eau-v2.jpg`
 
 ```
 Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
@@ -129,7 +129,7 @@ Coloration : une teinte ROUGE FRANCHE et saturée sur les DEUX ÉPAULES en même
 
 ## 3. Mobilité hanches et chevilles dans l'eau
 
-Image : `pool-mobilite-hanches-eau-v1.jpg`
+Image : `pool-mobilite-hanches-eau-v2.jpg`
 
 ```
 Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
@@ -154,7 +154,7 @@ Coloration : une teinte ROUGE FRANCHE et saturée à DEUX endroits seulement —
 
 ## 4. Étirements au bord
 
-Image : `pool-etirements-au-bord-v1.jpg`
+Image : `pool-etirements-au-bord-v2.jpg`
 Réserve de l'image : une seule main est sur la margelle, l'autre est le long du corps. Ce n'est pas gênant pour un étirement du mollet, la consigne ne parle que du talon contre la paroi.
 
 ```
@@ -177,7 +177,7 @@ Coloration : une teinte ROUGE FRANCHE et saturée uniquement sur l'arrière du M
 
 ## 5. Retour au calme
 
-Image : `pool-retour-au-calme-v1.jpg`
+Image : `pool-retour-au-calme-v2.jpg`
 
 ```
 Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
@@ -198,6 +198,19 @@ Coloration : ROUGE FRANCHE et saturée sur les deux côtés du dos et l'arrière
 ```
 
 ---
+
+## Les images colorées (09/12)
+
+Les images d'origine sont argentées : le rouge n'existe pas dessus. Les quatre images ci-dessous sont les versions **colorées**, retouchées une par une et contrôlées à l'œil avant livraison.
+
+| Mouvement | Image à utiliser | Rouge posé sur | Réserve |
+| --- | --- | --- | --- |
+| Mobilite épaules | `pool-mobilite-epaules-eau-v2.jpg` | sommet des deux épaules | 🟢 propre, rien d'autre touché |
+| Mobilité hanches | `pool-mobilite-hanches-eau-v2.jpg` | cuisse de la jambe levée + bas du mollet d'appui | la hanche elle-même est sous le short : le rouge est sur la cuisse, c'est le même travail |
+| Étirements au bord | `pool-etirements-au-bord-v2.jpg` | arrière du mollet tendu | 🟢 propre |
+| Retour au calme | `pool-retour-au-calme-v1… v2.jpg` | dos et arrière de l'épaule | un seul côté est bien rouge, l'autre reste plus discret |
+
+Essais écartés : `pool-mobilite-epaules-eau-v1-rouge.jpg` (rouge débordant sur les pectoraux et halo brun sur le haut du dos), `pool-mobilite-hanches-eau-v1-rouge.jpg` et `-rouge-v2.jpg` (le rouge bavait sur le short noir).
 
 ## Essais rejetés — ne pas reprendre
 
