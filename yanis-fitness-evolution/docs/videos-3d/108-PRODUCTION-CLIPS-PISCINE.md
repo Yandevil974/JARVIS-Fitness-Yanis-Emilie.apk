@@ -7,14 +7,14 @@ Référence de départ de toutes les images : `pool-reference-video.jpg` (plan d
 
 ## Le tableau à suivre
 
-Règle de coloration (revue le 09/12 à la demande de Yanis) : **la couleur montre toujours où ça travaille, sur les cinq mouvements.** Un exercice d'effort marque le muscle moteur en ROUGE FRANCHE ; une mobilité ou un étirement, où le muscle est étiré et non sollicité, le marque en ORANGE AMBRÉ, plus doux, pour ne pas confondre les deux lectures.
+Règle de coloration (arrêtée le 09/12 sur décision de Yanis) : **aucune couleur sur les images, aucune couleur sur les mobilisations et les étirements.** Les cinq images de référence restent uniformément argentées. L'orange ambré essayé une fois est abandonné : les images sont livrées neutres.
 
 | # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | Coloration | État |
 | --- | --- | --- | --- | --- |
 | 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | **livré le 09/12**, intégré |
-| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | **orange ambré** sur les deux épaules | image prête, clip à produire |
-| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | **orange ambré** sur la hanche et la cheville | image prête, clip à produire |
-| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | **orange ambré** sur le mollet étiré | image prête, clip à produire |
+| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v1.jpg` | `pool-mobilite-epaules.mp4` | **aucune** | image prête, clip à produire |
+| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v1.jpg` | `pool-mobilite-hanches.mp4` | **aucune** | image prête, clip à produire |
+| 4 | Étirements au bord | `pool-etirements-au-bord-v1.jpg` | `pool-etirements-au-bord.mp4` | **aucune** | image prête, clip à produire |
 | 5 | Retour au calme | `pool-retour-au-calme-v1.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | image prête, clip à produire |
 | 6 | Récupération complète au bord | — | — | aucune | **abandonné**, guide illustré conservé |
 | 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | rouge (clip existant) | raccordement au code |
@@ -124,7 +124,7 @@ Ce qui ne bouge pas : le buste reste droit et immobile, il ne se balance pas, le
 
 Ce qu'il ne fait pas : il ne lève pas les bras au-dessus de la tête, il ne plie pas les coudes, il ne touche pas le bord, il ne nage pas, il ne fait pas un bras puis l'autre, il ne change pas de sens en cours de route.
 
-Coloration : ORANGE AMBRÉ, doux et saturé, sans rouge, sur les DEUX ÉPAULES ensemble — le sommet de l'épaule et le deltoïde, des deux côtés, en halo qui s'estompe vers le bras et vers le cou. C'est là que le travail se fait quand les bras tournent. Rien sur les pectoraux, rien sur les avant-bras, rien sur les jambes, rien sur le short.
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange, aucune teinte colorée. La peau reste uniformément argentée sur tout le corps.
 ```
 
 ## 3. Mobilité hanches et chevilles dans l'eau
@@ -149,7 +149,7 @@ Ce qui ne bouge pas : le buste reste droit, la jambe d'appui reste tendue, le ba
 
 Ce qu'il ne fait pas : il ne touche pas le bord, il ne s'accroupit pas, il ne nage pas, il ne lève pas les bras.
 
-Coloration : ORANGE AMBRÉ, doux et saturé, sans rouge, à deux endroits seulement — 1. la HANCHE de la jambe levée, sur le côté extérieur, là où le genou décrit ses cercles ; 2. la CHEVILLE et le mollet de la jambe tendue, là où le pied décrit ses cercles. En halo qui s'estompe. Rien sur le buste, rien sur les bras, rien sur l'autre jambe, rien sur le short.
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange, aucune teinte colorée. La peau reste uniformément argentée sur tout le corps.
 ```
 
 ## 4. Étirements au bord
@@ -172,7 +172,7 @@ Ce qui ne bouge pas : la jambe droite reste tendue, le talon reste collé à la 
 
 Ce qu'il ne fait pas : il ne plie pas la jambe tendue, il ne tire pas sur son pied avec la main, il ne nage pas.
 
-Coloration : ORANGE AMBRÉ, doux et saturé, sans rouge, uniquement sur l'arrière du MOLLET de la jambe tendue contre la paroi, du talon jusqu'au-dessous du genou, en halo qui s'estompe sur les côtés. C'est le muscle étiré. Rien sur l'autre jambe, rien sur les fesses, rien sur le dos, rien sur les bras, rien sur le short.
+Coloration : AUCUNE coloration musculaire, aucune zone rouge, aucune zone orange, aucune teinte colorée. La peau reste uniformément argentée sur tout le corps.
 ```
 
 ## 5. Retour au calme
