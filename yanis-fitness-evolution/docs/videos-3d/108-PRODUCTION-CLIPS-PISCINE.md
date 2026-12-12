@@ -15,7 +15,7 @@ Règle de coloration (rappelée le 09/12 par Yanis) : **les cinq mouvements port
 | 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v2.jpg` | `pool-mobilite-epaules.mp4` | **rouge** sur les deux épaules | **image colorée v2 prête**, clip à produire |
 | 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v2.jpg` | `pool-mobilite-hanches.mp4` | **rouge** sur la cuisse et la cheville | **image colorée v2 prête**, clip à produire |
 | 4 | Étirements au bord | `pool-etirements-au-bord-v2.jpg` | `pool-etirements-au-bord.mp4` | **rouge** sur le mollet étiré | **image colorée v2 prête**, clip à produire |
-| 5 | Retour au calme | `pool-retour-au-calme-v2.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | **image colorée v2 prête**, clip à produire |
+| 5 | Retour au calme | `pool-retour-au-calme-v4.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | **image refaite v4**, vraie glisse de brasse, clip à produire |
 | 6 | Récupération complète au bord | — | — | aucune | **abandonné**, guide illustré conservé |
 | 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | rouge (clip existant) | raccordement au code |
 | 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | rouge (clip existant) | raccordement au code |
@@ -177,25 +177,30 @@ Coloration : une teinte ROUGE FRANCHE et saturée uniquement sur l'arrière du M
 
 ## 5. Retour au calme
 
-Image : `pool-retour-au-calme-v2.jpg`
+Image : `pool-retour-au-calme-v4.jpg` (refaite le 09/12 : vraie **glisse de brasse**, jambes tendues, bras devant, rouge sur le dos seulement)
 
 ```
 Reprendre exactement le lieu, la lumière, le bassin et l'athlète de l'image de référence : même piscine, même carrelage bleu-vert, même eau translucide où l'on voit le fond, même carrure, même peau claire et lisse au ton argenté, même casquette noire à visière.
 
 Il porte un short de bain noir couvrant tout le bassin et les fesses. La ligne d'eau est une fine ondulation claire, elle ne coupe pas le personnage en deux.
 
-Vue de TROIS QUARTS, caméra à hauteur de la ligne d'eau, athlète entier dans le cadre.
+Vue de TROIS QUARTS depuis le côté, caméra à hauteur de la ligne d'eau, athlète entier dans le cadre, de la casquette aux pieds.
 
-L'athlète nage la brasse très lentement, de face, vers la caméra. Les deux bras sont écartés devant lui sous la surface, les deux jambes sont fléchies puis s'écartent, en position d'allongement. La tête est hors de l'eau, le visage détendu, le regard devant, la bouche ouverte en expiration calme. Les épaules sont basses et relâchées.
+Le nageur est à plat sur l'eau, à l'horizontale, aligné de la tête aux talons. Le torse et le visage sont hors de l'eau. Les bras sont TENUS DEVANT, tendus, parallèles, mains jointes paume contre paume, collés près des oreilles comme une flèche : c'est la glisse de la brasse. Les jambes sont TENDUES et SERRÉES, cuisses collées, genoux presque droits, pieds pointés vers l'arrière. La tête est basse entre les bras, dans l'axe, le visage détendu et visible.
 
-ANIMATION À FAIRE, PAS UNE POSE TENUE : UN SEUL cycle de brasse très lent et complet dans les cinq secondes — les bras s'écartent, les jambes se fléchissent puis s'écartent, puis tout se referme — sans effort et sans jamais s'arrêter. Le cycle se termine exactement dans la position de départ, pour que le clip boucle proprement. L'athlète ne s'arrête pas et ne touche pas le bord : un arrêt casserait la boucle.
+ANIMATION À FAIRE, PAS UNE POSE TENUE, un seul cycle de brasse très lent dans les cinq secondes :
+1. Depuis la glisse, les mains s'écartent vers l'extérieur et les bras s'ouvrent jusqu'à la largeur des épaules, paumes qui s'orientent vers l'extérieur.
+2. Les coudes se plient, les mains se rapprochent sous la poitrine, tandis que les genoux se fléchissent et remontent légèrement vers le bassin.
+3. Les bras repartent devant et se rejoignent, les jambes se tendent et se serrent de nouveau : retour exact à la position de l'image, pour que le clip boucle.
 
-Ce qui ne bouge pas : aucun effort, aucune accélération, les épaules restent basses du début à la fin, le rythme respiratoire ralentit visiblement.
+Ce qui ne bouge pas : aucun effort, aucune accélération, les épaules restent basses, le visage reste hors de l'eau et détendu, le corps reste à l'horizontale.
 
-Ce qu'il ne fait pas : il ne nage pas vite, il ne tourne pas la tête pour respirer, il ne fait pas de crawl, il ne s'éclabousse pas, il ne s'arrête pas au bord.
+Ce qu'il ne fait pas : il ne tourne pas la tête sur le côté pour respirer, il ne fait pas de crawl, il n'a jamais les jambes écartées, il ne s'éclabousse pas, il ne s'arrête pas au bord.
 
-Coloration : ROUGE FRANCHE et saturée sur les deux côtés du dos et l'arrière des épaules, en halo doux, arrêt net à la taille. Rien sur les bras, rien sur les jambes, rien sur le short.
+Coloration : la teinte ROUGE FRANCHE de l'image de référence sur le dos et l'arrière des épaules reste EXACTEMENT la même place pendant tout le cycle, sans scintiller ni s'effacer, avec un arrêt net à la taille. Rien sur les bras tendus devant, rien sur les mains, rien sur le ventre, rien sur les jambes, rien sur le short.
 ```
+
+
 
 ---
 
@@ -208,7 +213,9 @@ Les images d'origine sont argentées : le rouge n'existe pas dessus. Les quatre 
 | Mobilite épaules | `pool-mobilite-epaules-eau-v2.jpg` | sommet des deux épaules | 🟢 propre, rien d'autre touché |
 | Mobilité hanches | `pool-mobilite-hanches-eau-v2.jpg` | cuisse de la jambe levée + bas du mollet d'appui | la hanche elle-même est sous le short : le rouge est sur la cuisse, c'est le même travail |
 | Étirements au bord | `pool-etirements-au-bord-v2.jpg` | arrière du mollet tendu | 🟢 propre |
-| Retour au calme | `pool-retour-au-calme-v1… v2.jpg` | dos et arrière de l'épaule | un seul côté est bien rouge, l'autre reste plus discret |
+| Retour au calme | `pool-retour-au-calme-v4.jpg` | dos et arrière des épaules | rouge posé sur l'épaule visible, le bras tendu reste argenté |
+
+Essais écartés pour le retour au calme : `pool-retour-au-calme-v1.jpg` et `-v2.jpg` (jambes pliées, position de brasse peu lisible), `pool-retour-au-calme-v3.jpg` (genoux pliés et rouge qui débordait sur le bras tendu).
 
 Essais écartés : `pool-mobilite-epaules-eau-v1-rouge.jpg` (rouge débordant sur les pectoraux et halo brun sur le haut du dos), `pool-mobilite-hanches-eau-v1-rouge.jpg` et `-rouge-v2.jpg` (le rouge bavait sur le short noir).
 
