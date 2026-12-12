@@ -52,9 +52,9 @@ appliquée sépare strictement les deux canaux :
 
 Le **point de vigilance** n'est donc pas une phrase prononcée : c'est la
 `notice` de la fiche, qui reste affichée à l'écran pendant l'effort. Sur les 226
-fiches, **59 notices** nomment explicitement un défaut du clip (geste différent,
+fiches, **182 notices décrivent le clip** et **59** nomment explicitement un défaut du clip (geste différent,
 tempo non respecté, membre masqué, cadrage coupé, athlète différent, coloration
-qui migre). Le seuil de sécurité, lui, reste dans la voix : **81 consignes
+qui migre). Le seuil de sécurité, lui, reste dans la voix : **83 consignes
 courtes** finissent par « Arrêtez si ça fait mal. ».
 
 Pourquoi ne pas lire la notice à voix haute : additionnée au geste, elle
@@ -96,7 +96,7 @@ fichiers de données passent `node --check`, et le contrôle final donne :
 | Longueur minimale / médiane / maximale | 11 / 22 / 30 mots |
 | Dépassements de 32 mots | 0 |
 | Textes affectés à la mauvaise fiche | 0 |
-| Avertissements de sécurité conservés dans la voix | 81 |
+| Avertissements de sécurité conservés dans la voix | 83 |
 | Notices qui nomment un défaut du clip | 59 |
 | Suite de tests | 349 tests, 0 échec |
 
