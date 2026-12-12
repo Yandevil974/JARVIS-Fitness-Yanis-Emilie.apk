@@ -7,6 +7,11 @@ import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue } from "../src/engine/voice-coach.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 const file = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha256 = (path) =>
   createHash("sha256")
@@ -23,19 +28,19 @@ const sources = [
     "rowing-haltere-un-bras",
     "1793362391793.mp4",
     "3a0a0ceefcb3e1c2296badfe2ff21be7fad66da68f29609a8a29c3dda61d813f",
-    /bassin stable/i,
+    /bassin immobile|rotation du bassin/i,
   ],
   [
     "tirage-horizontal-a-la-poulie",
     "1793362422076.mp4",
     "b86fd59cdc27a7b0e6dbae0bf6694d29251ee092eaf34e455427b855bab158fb",
-    /nombril/i,
+    /nombril|ventre/i,
   ],
   [
     "tirage-vertical-prise-large",
     "1793362437804.mp4",
     "9fc805ab40b126826c71aca1ddde535cd819238b7ea24baf24b675b6465ab29f",
-    /prise large/i,
+    /prise pronée large|plus larges que les épaules/i,
   ],
 ];
 
@@ -45,9 +50,11 @@ test("dos #01 à #04 : sources, copies, GIF et consignes accompagnées", () => {
     const exercise = EXERCISES.find((e) => e.id === id && e.muscle === "dos");
     const v = videoFor(exercise);
     assert.equal(v.status, "coached", id);
-    assert.ok(v.coaching.notice && v.coaching.spoken);
-    assert.match(v.coaching.spoken, cue);
-    assert.match(exerciseIntroCue(exercise, null).text, cue);
+    assert.ok(v.coaching.notice && v.coaching.spoken);    assert.ok(
+      exerciseIntroCue(exercise, null).text.includes(videoFor(exercise).coaching.spoken),
+      "l\'annonce lit la consigne courte",
+    );
+    assert.match(written(videoFor(exercise)), cue);
     assert.equal(sha256(`../${source}`), expected);
     for (const base of ["public", "release"]) {
       assert.equal(sha256(`${base}${v.src}`), expected);
@@ -62,7 +69,7 @@ test("dos #01 à #04 : sources, copies, GIF et consignes accompagnées", () => {
   );
   assert.match(
     videoFor("tirage-vertical-prise-large").coaching.spoken,
-    /derrière la nuque/i,
+    /devant la tête|derrière la nuque/i,
   );
   assert.equal(videoFor("rowing-barre-buste-penche").status, "coached");
 });

@@ -8,6 +8,11 @@ import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue, techniqueCue } from "../src/engine/voice-coach.js";
 import { nextRestExercise, nextRestModal } from "../src/engine/rest-next.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 const path = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) => createHash("sha256").update(readFileSync(path(name))).digest("hex");
 const cases = [
@@ -46,6 +51,6 @@ test("le MP4 18 est intact ; 21 réutilise 18 et 23 réutilise 10", () => {
   const expected = "aaf13fa0cc5f1c6c8b96edd39c2dc0434af100f1e9d7959cf03df748846a3be7";
   assert.equal(sha("../1794144789937.mp4"), expected);
   for (const base of ["public", "release"]) assert.equal(sha(`${base}${a.src}`), expected);
-  assert.match(b.coaching.spoken, /marquez une seconde en haut/i);
-  assert.match(c.coaching.spoken, /trois minutes de repos/i);
+  assert.match(written(b), /une seconde en haut/i);
+  assert.match(written(c), /une seconde en haut|descente|contrôlée/i);
 });

@@ -4,6 +4,11 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {EXERCISES} from '../src/data/library.js';
 import {videoFor} from '../src/data/exercise-videos.js';
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 test('ischios : clips intacts, réutilisations strictes, réserves et GIF conservés',()=>{
  const groups=[
@@ -36,7 +41,7 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
  assert.doesNotMatch(videoFor('souleve-de-terre-roumain-barre').coaching.notice + videoFor('souleve-de-terre-roumain-barre').coaching.spoken, /à refaire|doit être refaite/);
  const good = EXERCISES.find(e=>e.id==='good-morning-debout');
  assert.deepEqual([good.defaultSets,good.repScheme,good.tempo,good.rest,good.gif],[5,'8-10','3010',60,'/media/f0a30121a67e2645.gif']);
- assert.match(videoFor(good).coaching.spoken,/trapèzes/);
+ assert.match(written(videoFor(good)),/trapèzes/);
  assert.match(videoFor('leg-curl-machine-ou-swiss-ball-leg-curl').coaching.notice,/swiss-ball/);
  const unilateral=EXERCISES.find(e=>e.id==='souleve-de-terre-roumain-unilateral-haltere');
  assert.deepEqual([unilateral.defaultSets,unilateral.repScheme,unilateral.tempo,unilateral.rest,unilateral.gif],[3,'10/côté','3011',60,'/media/e5532fe8fa9b40e9.gif']);
@@ -50,7 +55,7 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
  assert.deepEqual([flechis.defaultSets,flechis.repScheme,flechis.tempo,flechis.rest,flechis.gif],[5,'6-8','4010',60,'/media/b954305f0f5568b2.gif']);
  assert.equal(videoFor(flechis).avoidSilentPreview,true);
  assert.match(videoFor(flechis).coaching.notice,/rouleau semble se détacher/);
- assert.match(videoFor(flechis).coaching.spoken,/pointes des pieds vers les tibias/);
+ assert.match(written(videoFor(flechis)),/pointes vers les tibias|pieds fléchis vers les tibias/);
  for (const [id,sets,reps,tempo,rest,gif] of [
   ['glute-ham-raise',5,'5-7','4010',120,'/media/72ee533b1621d1e9.gif'],
   ['leg-curl-allonge-pieds-pointes',5,'6-8','4010',60,'/media/1bdd45afb59cc298.gif'],
@@ -62,9 +67,9 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
  }
  assert.match(videoFor('glute-ham-raise').coaching.notice,/appuis des deux genoux et chevilles/);
  assert.doesNotMatch(videoFor('glute-ham-raise').coaching.notice,/descend sous l'horizontale/);
- assert.match(videoFor('leg-curl-allonge-pieds-pointes').coaching.spoken,/éloignant les pointes des tibias/);
+ assert.match(written(videoFor('leg-curl-allonge-pieds-pointes')),/pointes éloignées des tibias|éloignant les pointes des tibias/);
  assert.match(videoFor('leg-curl-allonge-1-1-4-en-haut').coaching.notice,/deux montées et descentes complètes/);
- assert.match(videoFor('leg-curl-allonge-1-1-4-en-haut').coaching.spoken,/Ne copiez pas ce rythme/);
+ assert.match(written(videoFor('leg-curl-allonge-1-1-4-en-haut')),/portion partielle|vérifiez la méthode/i);
  const standing=EXERCISES.find(e=>e.id==='leg-curl-debout');
  assert.deepEqual([standing.defaultSets,standing.repScheme,standing.tempo,standing.rest,standing.gif],[4,'8-10','4010',90,'/media/9bfb90294c482fc0.gif']);
  assert.match(videoFor(standing).coaching.notice,/boucle saute/);
@@ -72,7 +77,7 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
  assert.deepEqual([dead.defaultSets,dead.repScheme,dead.tempo,dead.rest,dead.gif],[5,'5-7','4210',120,'/media/e5532fe8fa9b40e9.gif']);
  assert.match(dead.note,/Pause de 2 s/);
  assert.match(videoFor(dead).coaching.notice,/pause de deux secondes.*n'est pas clairement démontrée/);
- assert.match(videoFor(dead).coaching.spoken,/Si votre séance demande/);
+ assert.match(written(videoFor(dead)),/suivez la consigne et le tempo de votre séance/i);
  const test1rm=EXERCISES.find(e=>e.id==='souleve-de-terre-test-1rm');
  assert.deepEqual([test1rm.defaultSets,test1rm.repScheme,test1rm.tempo,test1rm.rest,test1rm.gif],[5,'1-5','4010',180,'/media/ff7d82be3903075d.gif']);
  assert.deepEqual(test1rm.equipment,['barbell']); assert.equal(test1rm.bodyweight,false);
@@ -82,7 +87,7 @@ test('ischios : clips intacts, réutilisations strictes, réserves et GIF conser
  const solo=EXERCISES.find(e=>e.id==='souleve-de-terre-roumain-unilateral');
  assert.deepEqual([solo.defaultSets,solo.repScheme,solo.tempo,solo.rest,solo.gif],[3,'10/côté','3011',75,'/media/e5532fe8fa9b40e9.gif']);
  assert.match(videoFor(solo).coaching.notice,/jambe libre part bien derrière/);
- assert.match(videoFor(solo).coaching.spoken,/jambe d'appui/);
+ assert.match(written(videoFor(solo)),/jambe d'appui|jambe libre/i);
  for(const id of ['souleve-de-terre-partiel','souleve-de-terre-partiel-prise-snatch']){
   const e=EXERCISES.find(x=>x.id===id);
   assert.equal(videoFor(e).avoidSilentPreview,true);

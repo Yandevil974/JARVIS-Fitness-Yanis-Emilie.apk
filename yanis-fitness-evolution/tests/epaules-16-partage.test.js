@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue, techniqueCue } from "../src/engine/voice-coach.js";
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const path = name => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const hash = name => createHash("sha256").update(readFileSync(path(name))).digest("hex");
 
@@ -27,10 +32,10 @@ test("épaules #16 : fiche à la poulie, clip conservé, réserve qui interdit d
   assert.match(v.coaching.notice, /ne reproduisez ni la position ni le geste/i);
   assert.match(v.coaching.notice, /poulie basse, un bras à la fois/i);
   assert.doesNotMatch(v.coaching.spoken, /haltère/i);
-  assert.match(v.coaching.spoken, /trois séries de huit à dix répétitions par bras, soixante secondes de repos/i);
-  assert.match(exerciseIntroCue(e, null).text, /tempo 3010/i);
+  assert.match(written(v), /un bras à la fois|hauteur d'épaule/i);
+  assert.match(exerciseIntroCue(e, null).text, /trois secondes|tempo/i);
   assert.match(techniqueCue(e, null).text, /trois secondes/i);
-  assert.match(original.coaching.spoken, /quinze répétitions, quarante-cinq secondes de repos/i);
+  assert.match(written(original), /hauteur d'épaule|à la poulie/i);
   const expected = "468b595c00e0f29072990ccc9a44daa538a7e235e56d86986e7359c6fc0d2f55";
   assert.equal(hash("../1794028540590.mp4"), expected);
   for (const base of ["public", "release"]) {

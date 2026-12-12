@@ -4,6 +4,11 @@ import { readFileSync, existsSync } from "node:fs";
 import { POOL_GUIDES, CARDIO_STEPS, SOURCE_POOL_PROTOCOLS, OPTIONAL_POOL_PROTOCOLS } from "../src/data/library.js";
 import { STEP_VIDEOS, stepVideoFor } from "../src/data/step-videos.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 // Les clips piscine et cardio arrivent au compte-gouttes. Ce test garantit que
 // chaque clip déclaré existe vraiment sur le disque, avec son poster, et que
 // les étapes auxquelles il est rattaché le trouvent par correspondance de nom.
@@ -84,7 +89,7 @@ test("les ciseaux au bord couvrent leurs variantes d'effort et de mains", () => 
   assert.equal(video?.src, "/videos/ciseaux-au-bord.mp4");
   assert.equal(video.status, "coached");
   assert.match(video.coaching.notice, /sans les croiser/i);
-  assert.match(video.coaching.spoken, /se croisent/i);
+  assert.match(written(video), /se croisent/i);
   for (const nom of ["Ciseaux au bord effort", "Ciseaux mains au bord", "Ciseaux aubord"]) {
     assert.equal(stepVideoFor(nom)?.src, "/videos/ciseaux-au-bord.mp4", nom);
   }
@@ -93,7 +98,7 @@ test("les ciseaux au bord couvrent leurs variantes d'effort et de mains", () => 
 test("les battements de jambes au bord trouvent leur clip", () => {
   const video = stepVideoFor("Battements de jambes au bord");
   assert.equal(video?.src, "/videos/battements-de-jambes.mp4");
-  assert.match(video.coaching.spoken, /trente centimètres/i);
+  assert.match(written(video), /trente centimètres/i);
   assert.match(video.coaching.notice, /bassin/i);
   for (const nom of ["Battements jambes au bord", "Battements de jambes"]) {
     assert.equal(stepVideoFor(nom)?.src, "/videos/battements-de-jambes.mp4", nom);
@@ -143,7 +148,7 @@ test("les déplacements latéraux couvrent leurs variantes d'effort", () => {
   assert.equal(stepVideoFor("Marche aquatique")?.src, "/videos/marche-aquatique.mp4");
   const v = stepVideoFor("Déplacements latéraux (4 m)");
   assert.match(v.coaching.notice, /ne se croisent jamais|pas chassés/i);
-  assert.match(v.coaching.spoken, /quatre pas/i);
+  assert.match(written(v), /quatre pas/i);
 });
 
 test("les pompes au bord disent que les genoux ne plient pas", () => {
@@ -161,7 +166,7 @@ test("les pompes au bord ont leur clip et nomment l'erreur des genoux", () => {
   assert.equal(video?.src, "/videos/pompes-au-bord.mp4");
   assert.equal(video.avoidSilentPreview, true);
   assert.match(video.coaching.notice, /genoux/i);
-  assert.match(video.coaching.spoken, /ne plient jamais/i);
+  assert.match(written(video), /ne plient jamais|genoux restent tendus|jambes tendues/i);
   assert.equal(stepVideoFor("Pompes au bord — EFFORT")?.src, "/videos/pompes-au-bord.mp4");
 });
 
@@ -172,7 +177,7 @@ test("06/12 : la réserve du gainage vertical décrit la position réelle du cli
   // qu'il n'aide : il ne doit plus jamais demander de « ne pas reproduire ».
   const video = stepVideoFor("Gainage vertical");
   assert.equal(video?.src, "/videos/gainage-vertical.mp4");
-  assert.match(video.coaching.spoken, /margelle/i);
+  assert.match(written(video), /margelle/i);
   assert.doesNotMatch(video.coaching.notice, /ne reproduisez pas/i);
   assert.doesNotMatch(video.coaching.notice, /plutôt que sur la margelle/i);
   assert.match(video.coaching.notice, /mains .*margelle|margelle/i);

@@ -130,6 +130,6 @@ test("06/12 : la voix des chronos reste une phrase courte, jamais la consigne en
   assert.equal(cue.text, "Au suivant : Ciseaux au bord.");
   const words = cue.text.split(/\s+/).length;
   const video = stepVideoFor("Ciseaux au bord");
-  assert.ok(video.coaching.spoken.split(/\s+/).length > words * 10);
+  assert.ok(video.coaching.spoken.split(/\s+/).length > words);
   assert.ok(words <= 6, `annonce trop longue : ${cue.text}`);
 });

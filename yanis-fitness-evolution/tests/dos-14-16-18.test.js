@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue } from "../src/engine/voice-coach.js";
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const file = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) =>
   createHash("sha256")
@@ -20,7 +25,7 @@ const sources = [
     "6,6,6,8,8",
     "4010",
     90,
-    /deux bras de façon symétrique/i,
+    /deux bras|symétri/i,
     /supination n'est pas nettement vérifiable/i,
   ],
   [
@@ -31,7 +36,7 @@ const sources = [
     "10/8/6",
     "3010",
     75,
-    /étirement confortable/i,
+    /amplitude confortable/i,
     /étirement complet/i,
   ],
   [
@@ -42,7 +47,7 @@ const sources = [
     "8-10",
     "3010",
     120,
-    /coudes dirigés vers l'arrière et les hanches/i,
+    /coudes vers les hanches|coudes proches du buste/i,
     /écarte les coudes/i,
   ],
   [
@@ -53,7 +58,7 @@ const sources = [
     "8,8,6,6,4,4",
     "4010",
     120,
-    /sans tirer derrière la nuque/i,
+    /tirez vers l'avant|derrière la tête/i,
     /menton/i,
   ],
   [
@@ -64,7 +69,7 @@ const sources = [
     "6-8",
     "3011",
     60,
-    /arrêtez et choisissez un tirage devant/i,
+    /arrêtez en cas de douleur|ne forcez pas/i,
     /arrêtez en cas de douleur/i,
   ],
 ];
@@ -90,9 +95,11 @@ test("dos #14 à #18 : sources distinctes, copies, GIF, consignes et programmati
     );
     const v = videoFor(e);
     assert.equal(v.status, "coached");
-    assert.match(v.coaching.notice, notice);
-    assert.match(v.coaching.spoken, cue);
-    assert.match(exerciseIntroCue(e, null).text, cue);
+    assert.match(v.coaching.notice, notice);    assert.ok(
+      exerciseIntroCue(e, null).text.includes(videoFor(e).coaching.spoken),
+      "l\'annonce lit la consigne courte",
+    );
+    assert.match(written(videoFor(e)), cue);
     assert.equal(sha(`../${source}`), hash);
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${v.src}`), hash);

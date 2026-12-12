@@ -4,6 +4,11 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {EXERCISES,alternatives} from '../src/data/library.js';
 import {videoFor} from '../src/data/exercise-videos.js';
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 
 test('mollets : clips intacts, réutilisations strictes, réserves et GIF conservés',()=>{
@@ -62,5 +67,5 @@ test('mollets : réserves écrites conformes aux défauts constatés',()=>{
   assert.match(videoFor('mollets-debout').coaching.notice,/flotte/);
   assert.match(videoFor('mollets-assis').coaching.notice,/machine à levier/);
   assert.match(videoFor('mollets-unilateraux').coaching.notice,/descente/);
-  assert.match(videoFor('mollets-a-la-presse').coaching.spoken,/Vous n'avez pas de presse/);
+  assert.match(written(videoFor('mollets-a-la-presse')),/Vous n'avez pas de presse/);
 });

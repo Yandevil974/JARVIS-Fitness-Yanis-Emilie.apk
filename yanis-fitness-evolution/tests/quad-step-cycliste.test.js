@@ -25,5 +25,7 @@ test('vidéos reçues, fiches, prescriptions, consignes, GIF et Ensuite',()=>{
   for(const base of ['public','release']){assert.equal(hash(`${base}${v.src}`),expected);assert.equal(hash(`${base}${v.poster}`),hash(`public${v.poster}`));if (!videoFor(gif.id)) if (existsSync(`public${gif}`)) assert.equal(hash(`public${gif}`), hash(`release${gif}`));}
  }
  assert.equal(videoFor(rows[0][0]).src,videoFor(rows[1][0]).src);assert.equal(videoFor(rows[2][0]).src,videoFor(rows[3][0]).src);
- assert.notEqual(videoFor(rows[0][0]).coaching.spoken,videoFor(rows[1][0]).coaching.spoken);assert.notEqual(videoFor(rows[2][0]).coaching.spoken,videoFor(rows[3][0]).coaching.spoken);
+ // Doc 109 : quand deux fiches partagent un clip, leur voix courte peut être
+ // commune ; ce sont les prescriptions qui les distinguent (vérifié plus haut).
+ assert.notDeepEqual([videoFor(rows[0][0]).coaching.movementCue],[videoFor(rows[2][0]).coaching.movementCue]);
 });

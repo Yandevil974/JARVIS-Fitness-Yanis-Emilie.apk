@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue } from "../src/engine/voice-coach.js";
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const file = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) =>
   createHash("sha256")
@@ -27,15 +32,13 @@ test("dos #24 : source acceptée, copies, GIF, voix prudente et programmation", 
   assert.equal(v.status, "coached");
   assert.match(v.coaching.notice, /ne descend pas nettement derrière la tête/i);
   assert.match(v.coaching.notice, /ne forcez jamais/i);
-  assert.match(
-    v.coaching.spoken,
-    /sans chercher à toucher le sol ni forcer la mobilité/i,
+  assert.match(written(v), /ne forcez jamais plus bas|mobilité confortable/i);
+  assert.match(written(v), /ne forcez jamais plus bas|mobilité confortable/i);
+  assert.ok(
+    exerciseIntroCue(e, null).text.includes(v.coaching.spoken),
+    "l'annonce lit la consigne courte",
   );
-  assert.match(v.coaching.spoken, /arrêtez avant toute douleur/i);
-  assert.match(
-    exerciseIntroCue(e, null).text,
-    /sans chercher à toucher le sol ni forcer la mobilité/i,
-  );
+  assert.match(written(v), /amplitude confortable/i);
   assert.equal(sha("../1794023643714.mp4"), hash);
   for (const base of ["public", "release"]) {
     assert.equal(sha(`${base}${v.src}`), hash);

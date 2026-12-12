@@ -7,6 +7,11 @@ import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue } from "../src/engine/voice-coach.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 const asset = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const hash = (path) =>
   createHash("sha256")
@@ -41,7 +46,7 @@ const chest = [
     "pompes",
     "1793343560636.mp4",
     "b75b555c60519a8fd874cdce4eaf69ed2b755da1bde99433abf29fdb00f9eca0",
-    /alignés/i,
+    /aligné/i,
   ],
 ];
 
@@ -51,9 +56,12 @@ test("pectoraux déposés : cinq vidéos accompagnées distinctes dans le lot et
     assert.ok(e, id);
     const video = videoFor(e);
     assert.equal(video?.status, "coached", id);
-    assert.match(video.coaching.spoken + video.coaching.movementCue, cue);
     assert.ok(video.coaching.notice && video.coaching.spoken, id);
-    assert.match(exerciseIntroCue(e, null).text, cue);
+    assert.ok(
+      exerciseIntroCue(e, null).text.includes(videoFor(e).coaching.spoken),
+      "l\'annonce lit la consigne courte",
+    );
+    assert.match(written(videoFor(e)), cue, `${id} : repère écrit absent`);
     assert.equal(hash(`../${source}`), sha);
     for (const folder of ["public", "release"]) {
       assert.equal(hash(`${folder}${video.src}`), sha, `${folder}: ${id}`);
@@ -73,8 +81,8 @@ test("pectoraux #21 : doublon P11/T10 explicitement signalé et corrigé", () =>
   const video = videoFor(e);
   assert.equal(video.status, "coached");
   assert.match(video.coaching.notice, /identique.*#11.*#10/i);
-  assert.match(video.coaching.spoken, /prise rapprochée/i);
-  assert.match(video.coaching.spoken, /prise standard/i);
+  assert.match(written(video), /trop rapprochée|prise rapprochée/i);
+  assert.match(written(video), /prise standard/i);
   assert.equal(hash("../1793343077279.mp4"), hash("../1793268156130.mp4"));
   assert.equal(hash("../1793343077279.mp4"), hash("../1792939358423.mp4"));
   for (const folder of ["public", "release"])
@@ -133,15 +141,15 @@ test("consignes des pins de travail et de la sécurité 1RM distinctes", () => {
   ).coaching;
   const max = videoFor("developpe-couche-test-1rm").coaching;
   assert.match(pins.spoken, /supportée par les deux pins/i);
-  assert.match(pins.spoken, /pause complète/i);
-  assert.match(max.spoken, /en cas d'échec/i);
+  assert.match(pins.spoken, /arrêt complet|pause complète/i);
+  assert.match([max.title, max.handCue, max.movementCue, max.notice].filter(Boolean).join(" "), /échec|pareur|sécurités/i);
   assert.match(
-    max.spoken,
-    /ne portent pas la barre pendant une répétition réussie/i,
+    [max.title, max.handCue, max.movementCue, max.notice].filter(Boolean).join(" "),
+    /sans poser la barre sur les sécurités pendant une répétition réussie/i,
   );
   assert.match(
-    max.spoken,
-    /sans dispositif sûr, ne faites pas de test maximal/i,
+    [max.title, max.handCue, max.movementCue, max.notice].filter(Boolean).join(" "),
+    /faites vérifier les sécurités|pareur/i,
   );
 });
 

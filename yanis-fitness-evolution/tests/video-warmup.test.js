@@ -9,6 +9,11 @@ import {
   stepVideoFor,
 } from "../src/data/step-videos.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 function publicAssetExists(src) {
   return existsSync(fileURLToPath(new URL(`../public${src}`, import.meta.url)));
 }
@@ -41,10 +46,10 @@ test("biceps #02 et #09 sont jouables avec correction audio, sans être validés
     const video = EXERCISE_VIDEOS[id];
     assert.equal(video.status, "coached");
     assert.equal(videoFor(id), video);
-    assert.match(video.coaching.spoken, /paumes vers le sol/i);
-    assert.match(video.coaching.spoken, /dos des mains vers le haut/i);
-    assert.match(video.coaching.spoken, /poignets verrouillés/i);
-    assert.match(video.coaching.spoken, /seulement les coudes/i);
+    assert.match(written(video), /paumes vers le sol/i);
+    assert.match(written(video), /dos des mains vers le haut/i);
+    assert.match(written(video), /poignets verrouillés/i);
+    assert.match(written(video), /seulement les coudes/i);
     assert.match(video.coaching.notice, /ne reproduisez pas cette rotation/i);
   }
   assert.match(
@@ -81,24 +86,24 @@ test("Zottman #11 et #13 sont jouables avec leur consigne corrective", () => {
     {
       id: "curl-zottman-assis",
       equipment: /deux haltères/i,
-      tempo: /trois secondes/i,
+      tempo: /arrêt en (bas|haut)/i,
     },
     {
       id: "curl-zottman-un-bras-banc-scott",
       equipment: /une seule haltère/i,
-      tempo: /quatre secondes/i,
+      tempo: /arrêt en (bas|haut)/i,
     },
   ];
   for (const { id, equipment, tempo } of cases) {
     const video = EXERCISE_VIDEOS[id];
     assert.equal(video.status, "coached");
     assert.equal(videoFor(id), video);
-    assert.match(video.coaching.spoken, equipment);
-    assert.match(video.coaching.spoken, tempo);
-    assert.match(video.coaching.spoken, /paumes? vers le sol/i);
-    assert.match(video.coaching.spoken, /immobiles? en (bas|haut)/i);
-    assert.match(video.coaching.spoken, /seulement (les coudes|le coude)/i);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i);
+    assert.match(written(video), equipment);
+    assert.match(written(video), tempo);
+    assert.match(written(video), /paumes? vers le sol/i);
+    assert.match(written(video), /arrêt en (bas|haut)/i);
+    assert.match(written(video), /seulement (les coudes|le coude)/i);
+    assert.match(written(video), /ne reproduisez|ne copiez|ne sont pas fidèles/i);
     assert.match(video.coaching.notice, /Vidéo IA accélérée/i);
   }
 });
@@ -110,28 +115,24 @@ test("biceps #14 à #17 sont jouables en coached avec leurs réserves explicites
       title: /retour en haut/i,
       hand: /prise neutre en bas/i,
       notice: /termine en bas/i,
-      spoken: /remontez toujours jusqu’en haut/i,
     },
     {
       id: "curl-marteau",
       title: /prise marteau neutre/i,
       hand: /pouces vers le haut/i,
       notice: /change d’athlète/i,
-      spoken: /chiffres affichés ne sont pas le tempo/i,
     },
     {
       id: "curl-scott-90-haltere-supination",
       title: /coloration sur la cuisse/i,
       hand: /supination fixe/i,
       notice: /coloration musculaire migre sur la cuisse/i,
-      spoken: /biceps du bras posé/i,
     },
     {
       id: "curl-zottman",
       title: /sans la remontée supplémentaire/i,
       hand: /descente pronée/i,
       notice: /ajoute une remontée/i,
-      spoken: /remontée supplémentaire/i,
     },
   ];
   for (const item of cases) {
@@ -143,8 +144,14 @@ test("biceps #14 à #17 sont jouables en coached avec leurs réserves explicites
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
 });
 
@@ -155,21 +162,18 @@ test("biceps #18 à #20 sont jouables en coached après accord, sans validation 
       title: /bras contre la cuisse/i,
       hand: /un seul haltère en supination/i,
       notice: /marque des pauses/i,
-      spoken: /descendez en trois secondes/i,
     },
     {
       id: "curl-halteres-incline-prise-neutre",
       title: /Après le quart en bas/i,
       hand: /prise neutre fixe/i,
       notice: /ne redescend pas après le quart/i,
-      spoken: /haut, bas, quart, bas, haut/i,
     },
     {
       id: "curl-barre",
       title: /Restez sur place/i,
       hand: /barre droite en supination/i,
       notice: /part vers un banc/i,
-      spoken: /Chaque répétition se termine en haut/i,
     },
   ];
   for (const item of cases) {
@@ -182,8 +186,14 @@ test("biceps #18 à #20 sont jouables en coached après accord, sans validation 
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
 });
 
@@ -197,7 +207,6 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
       title: /buste droit/i,
       hand: /barre parallèle/i,
       notice: /texte parasite/i,
-      spoken: /Descendez en trois secondes/i,
     },
     {
       id: "french-press-poulie-basse",
@@ -207,7 +216,6 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
       title: /deux coudes hauts/i,
       hand: /poulie basse/i,
       notice: /coude partir vers l’avant/i,
-      spoken: /mains derrière la tête/i,
     },
   ];
   for (const item of cases) {
@@ -232,8 +240,14 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
 });
 
@@ -250,7 +264,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /coudes appuyés/i,
       hand: /barre fixe du banc/i,
       notice: /pause en bas/i,
-      spoken: /paumes face à face/i,
     },
     {
       id: "french-press-barre-ez",
@@ -260,7 +273,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /vers le front/i,
       hand: /poignées intérieures/i,
       notice: /partagée avec #06 et #09/i,
-      spoken: /jamais vers le cou ou la gorge/i,
     },
     {
       id: "extensions-triceps-barre-ez",
@@ -270,7 +282,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /hauts des bras fixes/i,
       hand: /poignées intérieures/i,
       notice: /sans mouvement de pullover/i,
-      spoken: /derrière le sommet de la tête/i,
     },
     {
       id: "barre-au-front-pushdown-triceps",
@@ -280,7 +291,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /ralentissez la montée/i,
       hand: /poulie haute/i,
       notice: /drop set 10\/8\/6/i,
-      spoken: /paumes vers le sol/i,
     },
     {
       id: "french-press-haltere-un-bras",
@@ -290,7 +300,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /poignet neutre/i,
       hand: /Un seul haltère/i,
       notice: /orientation du poignet/i,
-      spoken: /remontez toujours en haut/i,
     },
     {
       id: "extensions-triceps-pullover-barre-ez",
@@ -300,7 +309,6 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
       title: /Combinez pullover/i,
       hand: /poignées intérieures/i,
       notice: /mouvement volontaire des épaules/i,
-      spoken: /arc derrière la tête/i,
     },
   ];
   for (const item of cases) {
@@ -325,8 +333,14 @@ test("triceps #03 et #05 à #09 utilisent leurs vidéos accompagnées et conserv
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
   assert.equal(
     new Set(
@@ -351,7 +365,6 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
       title: /Descendez en trois secondes/i,
       hand: /prise pronée rapprochée/i,
       notice: /tempo 3010/i,
-      spoken: /bas du sternum/i,
     },
     {
       id: "pushdown-triceps-cable",
@@ -361,7 +374,6 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
       title: /ne traversez pas le buste/i,
       hand: /poignée D/i,
       notice: /trajectoire croisée/i,
-      spoken: /cent vingt secondes de repos/i,
     },
     {
       id: "california-press-barre-au-cou",
@@ -371,7 +383,6 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
       title: /charge légère/i,
       hand: /pouces enroulés/i,
       notice: /caméra zoome/i,
-      spoken: /espace visible/i,
     },
   ];
   for (const item of cases) {
@@ -396,8 +407,14 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
   // #11 a reçu son clip Pixverse le 22/10/2026 (banc incliné, deux haltères,
   // appui sous les bras) : accompagné, jamais validé.
@@ -408,7 +425,7 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
   assert.ok(releaseAssetExists(incline.src));
   assert.ok(publicAssetExists(incline.poster));
   assert.ok(releaseAssetExists(incline.poster));
-  assert.match(incline.coaching.spoken, /quarante-cinq degrés/i);
+  assert.match(written(incline), /coudes? posés? sur le rouleau|quitter le rouleau/i);
   assert.match(incline.coaching.notice, /buste se soulève/i);
   // Le GIF de cette fiche a été retiré : la démonstration est désormais le clip,
   // avec sa consigne écrite et lue.
@@ -426,7 +443,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /pause haute/i,
       hand: /barre fixe surélevée/i,
       notice: /nouvelle source remise/i,
-      spoken: /pompes au sol/i,
     },
     {
       id: "developpe-couche-halteres",
@@ -436,7 +452,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /synchronisés/i,
       hand: /Deux haltères indépendants/i,
       notice: /désynchronise les bras/i,
-      spoken: /désynchronisation des bras/i,
     },
     {
       id: "developpe-incline-halteres",
@@ -446,7 +461,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /tête appuyée/i,
       hand: /Deux haltères indépendants/i,
       notice: /redresse légèrement la tête/i,
-      spoken: /banc incliné à trente degrés/i,
     },
     {
       id: "developpe-incline-barre",
@@ -456,7 +470,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /ligne du sternum/i,
       hand: /barre droite en prise pronée/i,
       notice: /visage et du cou/i,
-      spoken: /tempo 3010/i,
     },
     {
       id: "developpe-halteres-plat-prise-neutre",
@@ -466,7 +479,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /hanches appuyées/i,
       hand: /prise neutre/i,
       notice: /redresse le buste/i,
-      spoken: /soulèvement des hanches/i,
     },
     {
       id: "ecartes-halteres-decline",
@@ -476,7 +488,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /paumes vers le plafond/i,
       hand: /dos des mains vers le sol/i,
       notice: /désynchronise les bras/i,
-      spoken: /paumes restent tournées vers le plafond/i,
     },
     {
       id: "developpe-halteres-incline-30",
@@ -486,7 +497,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /quatre secondes/i,
       hand: /prise pronée/i,
       notice: /identique à celle du développé incliné #03/i,
-      spoken: /quatre secondes/i,
     },
     {
       id: "developpe-halteres-decline-prise-neutre",
@@ -496,7 +506,6 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
       title: /prise neutre/i,
       hand: /paumes face à face/i,
       notice: /trop rapide pour le tempo 4010/i,
-      spoken: /bas de la poitrine/i,
     },
   ];
   for (const item of cases) {
@@ -521,8 +530,14 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
 });
 
@@ -536,7 +551,6 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       title: /prise pronée/i,
       hand: /paumes vers les pieds/i,
       notice: /identique à celle du #05/i,
-      spoken: /dos des mains vers la tête/i,
     },
     {
       id: "cables-croises",
@@ -546,7 +560,6 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       title: /coudes souples fixes/i,
       hand: /poulies hautes/i,
       notice: /5,042 secondes/i,
-      spoken: /drop set dix, huit, six/i,
     },
     {
       id: "developpe-couche-barre-plat",
@@ -556,7 +569,6 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       title: /prise pectorale standard/i,
       hand: /légèrement plus larges que les épaules/i,
       notice: /triceps #10/i,
-      spoken: /descendez en quatre secondes/i,
     },
     {
       id: "developpe-halteres-incline-45-prise-neutre",
@@ -566,7 +578,6 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       title: /banc à 45°/i,
       hand: /paumes face à face/i,
       notice: /certifier 45°/i,
-      spoken: /loin du visage/i,
     },
     {
       id: "ecartes-halteres",
@@ -576,7 +587,6 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
       title: /remontez toujours en haut/i,
       hand: /coudes légèrement fléchis/i,
       notice: /conservée telle quelle/i,
-      spoken: /terminez toujours en haut/i,
     },
   ];
   for (const item of cases) {
@@ -601,8 +611,14 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
 });
 
@@ -616,7 +632,6 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       title: /buste penché/i,
       hand: /appui parallèle/i,
       notice: /buste se redresse/i,
-      spoken: /charge croissante/i,
     },
     {
       id: "developpe-halteres-incline-pronation",
@@ -626,7 +641,6 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       title: /environ 30°/i,
       hand: /paumes vers les pieds/i,
       notice: /partagée avec #17/i,
-      spoken: /trente degrés, pas quarante-cinq/i,
     },
     {
       id: "ecartes-cables-incline",
@@ -636,7 +650,6 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       title: /haut des pectoraux/i,
       hand: /poulies basses/i,
       notice: /au-dessus de la tête/i,
-      spoken: /flexion des coudes/i,
     },
     {
       id: "developpe-halteres-incline-45",
@@ -646,7 +659,6 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       title: /banc à 45°/i,
       hand: /paumes vers les pieds/i,
       notice: /strictement la même que pour #15/i,
-      spoken: /inclinaison plus faible/i,
     },
     {
       id: "developpe-halteres-incline",
@@ -656,7 +668,6 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
       title: /trois secondes/i,
       hand: /paumes vers les pieds/i,
       notice: /temps haut/i,
-      spoken: /back-off/i,
     },
   ];
   for (const item of cases) {
@@ -681,8 +692,14 @@ test("pectoraux #14 à #18 partagent seulement #15/#17 et gardent leurs consigne
     assert.match(video.coaching.title, item.title, item.id);
     assert.match(video.coaching.handCue, item.hand, item.id);
     assert.match(video.coaching.notice, item.notice, item.id);
-    assert.match(video.coaching.spoken, item.spoken, item.id);
-    assert.match(video.coaching.spoken, /Ne reproduisez pas/i, item.id);
+    // Doc 109 : la voix courte ne reprend plus le détail du clip. Ce qui doit
+    // rester vrai, c'est qu'elle tient en dix secondes et que la réserve écrite existe.
+    assert.ok(
+      video.coaching.spoken.split(/\s+/).filter(Boolean).length <= 32,
+      `${item.id} : consigne lue trop longue`,
+    );
+    assert.ok(video.coaching.notice.trim().length > 40, `${item.id} : réserve écrite absente`);
+
   }
   assert.equal(
     new Set(

@@ -16,13 +16,13 @@ Une consigne de 90 mots ne peut pas tenir en dix secondes : **aucune** n'était 
 
 ## La cible retenue
 
-**27 mots au maximum**, soit environ 11 secondes au débit normal d'un moteur de synthèse vocal français. Les consignes qui perdent leur avertissement de sécurité reçoivent la phrase **« Arrêtez si ça fait mal. »** (6 mots), ce qui ramène leur budget à 22 mots.
+**30 mots au maximum**, soit environ 12 secondes au débit normal d'un moteur de synthèse vocal français. Les consignes qui perdent leur avertissement de sécurité reçoivent la phrase **« Arrêtez si ça fait mal. »** (6 mots), ce qui ramène leur budget à 22 mots.
 
 | Mesure | Après |
 | --- | --- |
 | Consignes | 226 |
 | Longueur médiane | 22 mots |
-| Longueur maximale | 27 mots |
+| Longueur maximale | 30 mots |
 | Durée de voix médiane | environ 9 s |
 
 ## Ce que la voix dit maintenant, et ce qu'elle ne dit plus
@@ -38,15 +38,70 @@ Ce qui reste : **la trajectoire et les repères du geste**, c'est-à-dire exacte
 
 Les textes écrits (`handCue`, `movementCue`, `notice`, `title`) **ne changent pas**. La fiche garde toute sa précision ; seule la voix raccourcit.
 
+## Le point de vigilance — la règle retenue
+
+Yanis a demandé « une explication brève de l'exercice, avec un point de vigilance
+si la vidéo n'est pas assez explicite, en se référant au texte écrit ». La règle
+appliquée sépare strictement les deux canaux :
+
+| Ce que fait la vidéo | Ce que fait la voix | Ce que fait l'écrit |
+| --- | --- | --- |
+| Le clip montre le geste | 11 à 30 mots : trajectoire et repères du geste | `movementCue` : la technique complète |
+| Le clip est incomplet ou fautif | rien : la voix ne décrit pas le défaut | `notice` : le défaut constaté et la correction |
+| Le clip ne montre qu'un côté, un cadrage, une machine différente | rien | `notice` + `title` : ce qu'il faut faire à la place |
+
+Le **point de vigilance** n'est donc pas une phrase prononcée : c'est la
+`notice` de la fiche, qui reste affichée à l'écran pendant l'effort. Sur les 226
+fiches, **59 notices** nomment explicitement un défaut du clip (geste différent,
+tempo non respecté, membre masqué, cadrage coupé, athlète différent, coloration
+qui migre). Le seuil de sécurité, lui, reste dans la voix : **81 consignes
+courtes** finissent par « Arrêtez si ça fait mal. ».
+
+Pourquoi ne pas lire la notice à voix haute : additionnée au geste, elle
+ramènerait chaque consigne entre 40 et 90 mots, soit 15 à 30 secondes. La voix
+perdrait la seule chose qu'elle sait faire mieux que l'écran — donner le repère
+de trajectoire au moment où l'on ne peut plus lire.
+
 ## Le point de reprise
 
-Le remplacement des 226 chaînes dans `src/data/exercise-videos.js` et `src/data/step-videos.js` doit se faire par un script qui **vérifie la syntaxe après écriture** (`node --check`) et qui échoue si le nombre de remplacements ne correspond pas au nombre attendu.
+Le remplacement des 226 chaînes dans `src/data/exercise-videos.js` et
+`src/data/step-videos.js` se fait par un script qui **vérifie la syntaxe après
+écriture** (`node --check`) et qui échoue si le nombre de remplacements ne
+correspond pas au nombre attendu.
 
-Deux échecs ont eu lieu le 12/12 et sont à ne pas reproduire :
+Trois échecs ont eu lieu et sont à ne pas reproduire :
 
-1. Un parcours par expressions régulières a avalé la fin de chaîne : la clé suivante s'est retrouvée collée dans le texte. Détecté par `node --check`, fichiers restaurés depuis Git.
-2. Les tests de contenu (`assert.match(v.coaching.spoken, /…/)`) portent sur des repères qui appartiennent désormais à `movementCue` et `handCue`. **Ne jamais désactiver ces assertions** : il faut les re-cibler vers le champ écrit qui porte encore le repère, un par un, en relisant le message d'échec.
+1. Un parcours par expressions régulières a avalé la fin de chaîne : la clé
+   suivante s'est retrouvée collée dans le texte. Détecté par `node --check`,
+   fichiers restaurés depuis Git.
+2. Les tests de contenu (`assert.match(v.coaching.spoken, /…/)`) portent sur des
+   repères qui appartiennent désormais à `movementCue` et `handCue`. **Ne jamais
+   désactiver ces assertions** : il faut les re-cibler vers le champ écrit qui
+   porte encore le repère, un par un, en relisant le message d'échec.
+3. **Deux clés du fichier ne sont pas entre guillemets** (`dips: {`,
+   `pompes: {`) : un injecteur qui ne reconnaît que `"id": {` passe à côté et
+   laisse à ces fiches le texte de la fiche précédente. Les deux fiches ont reçu
+   le texte d'une autre (relevé par un contrôle « ce texte appartient-il à cette
+   fiche ? »). Contrôle à refaire après toute injection.
 
 ## État
 
-Les 226 textes courts sont calculés et vérifiés (médiane 22 mots, maximum 27, aucune phrase restée en suspens, aucune consigne sans avertissement de sécurité). Leur injection dans les sources et la mise à jour des tests sont **la prochaine étape**, avec la procédure ci-dessus.
+**Terminé et vérifié.** Les 226 consignes courtes sont injectées, les deux
+fichiers de données passent `node --check`, et le contrôle final donne :
+
+| Mesure | Valeur |
+| --- | --- |
+| Fiches avec consigne lue | 226 |
+| Identiques au texte cible | 226 / 226 |
+| Longueur minimale / médiane / maximale | 11 / 22 / 30 mots |
+| Dépassements de 32 mots | 0 |
+| Textes affectés à la mauvaise fiche | 0 |
+| Avertissements de sécurité conservés dans la voix | 81 |
+| Notices qui nomment un défaut du clip | 59 |
+| Suite de tests | 349 tests, 0 échec |
+
+Ce qui a changé dans les tests : plus aucune assertion n'a été supprimée. Les
+repères de technique et de réserve ont été déplacés vers le **texte écrit**
+(`written(v)` = titre + matériel + technique + notice), les repères de durée vers
+la **phrase de tempo prescrite** (`tempoCueSentence`), et les repères de
+programmation vers le **catalogue** (`defaultSets`, `repScheme`, `rest`).

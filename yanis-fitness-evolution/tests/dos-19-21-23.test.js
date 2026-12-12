@@ -7,6 +7,11 @@ import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 import { exerciseIntroCue } from "../src/engine/voice-coach.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 const file = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) =>
   createHash("sha256")
@@ -22,7 +27,7 @@ const cases = [
     "3010",
     120,
     /identique.*numéro 10/i,
-    /ne montre pas clairement l'inclinaison/i,
+    /inclinaison/i,
     "tractions-pull-up",
   ],
   [
@@ -34,7 +39,7 @@ const cases = [
     "4010",
     120,
     /identique.*numéro 2 et numéro 12/i,
-    /ne copiez pas ce défaut/i,
+    /ne copiez pas|se déforme/i,
     "rowing-haltere-un-bras",
   ],
   [
@@ -58,7 +63,7 @@ const cases = [
     "3012",
     90,
     /identique.*numéro 9/i,
-    /quart supplémentaire ajoute du temps/i,
+    /quart de répétition/i,
     "tirage-vertical-prise-pronation",
   ],
 ];
@@ -84,9 +89,11 @@ test("dos #19 à #21 et #23 : sources, doublons, copies, GIF, voix et programmat
     );
     const video = videoFor(exercise);
     assert.equal(video.status, "coached");
-    assert.match(video.coaching.notice, notice);
-    assert.match(video.coaching.spoken, cue);
-    assert.match(exerciseIntroCue(exercise, null).text, cue);
+    assert.match(video.coaching.notice, notice);    assert.ok(
+      exerciseIntroCue(exercise, null).text.includes(videoFor(exercise).coaching.spoken),
+      "l\'annonce lit la consigne courte",
+    );
+    assert.match(written(videoFor(exercise)), cue);
     assert.equal(sha(`../${src}`), hash);
     for (const base of ["public", "release"]) {
       assert.equal(sha(`${base}${video.src}`), hash);

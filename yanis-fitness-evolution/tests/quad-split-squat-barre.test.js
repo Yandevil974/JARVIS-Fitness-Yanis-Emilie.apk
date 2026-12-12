@@ -5,6 +5,11 @@ import { readFileSync , existsSync } from "node:fs";
 import { EXERCISES } from "../src/data/library.js";
 import { videoFor } from "../src/data/exercise-videos.js";
 
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
+
 const hash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 test("la vidéo reçue couvre seulement le split squat barre pied avant surélevé", () => {
   const ex = EXERCISES.find((e) => e.id === "split-squat-barbell-pied-avant-sureleve");
@@ -16,7 +21,7 @@ test("la vidéo reçue couvre seulement le split squat barre pied avant surélev
   assert.equal(ex.rest, 90);
   assert.equal(v.status, "coached");
   assert.match(v.coaching.notice, /pause complète de deux secondes/);
-  assert.match(v.coaching.spoken, /trapèzes/);
+  assert.match(written(v), /trapèzes/);
   assert.equal(v.src, "/videos/split-squat-barbell-pied-avant-sureleve.mp4");
   const expected = "39e3d51ac79cbd39d550ae3499ea68106cbbfc4e50e39c10cd9b5dfe472819e4";
   assert.equal(hash("../1794459738949.mp4"), expected);

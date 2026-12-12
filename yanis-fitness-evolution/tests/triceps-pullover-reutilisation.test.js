@@ -4,6 +4,11 @@ import {createHash} from 'node:crypto';
 import {readFileSync,existsSync} from 'node:fs';
 import {EXERCISES} from '../src/data/library.js';
 import {videoFor} from '../src/data/exercise-videos.js';
+
+// Doc 109 : la consigne lue est courte (10 s). Les repères de technique et les
+// réserves sur le clip vivent désormais dans les textes écrits de la fiche.
+const written = (v) => [v.coaching.title, v.coaching.handCue, v.coaching.movementCue, v.coaching.notice].filter(Boolean).join(" ");
+
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 test('extensions EZ + pullover : même geste et vidéo existante, prescription propre et GIF préservé',()=>{
  const exercise=id=>EXERCISES.find(e=>e.id===id);
@@ -14,7 +19,7 @@ test('extensions EZ + pullover : même geste et vidéo existante, prescription p
  assert.deepEqual([b.defaultSets,b.repScheme,b.tempo,b.rest],[3,'8-10','3010',75]);
  const actual=videoFor(a),old=videoFor(b);
  assert.equal(actual.src,old.src);assert.equal(actual.poster,old.poster);assert.equal(actual.status,'coached');
- assert.match(actual.coaching.notice,/cou/);assert.match(actual.coaching.spoken,/dix à douze/);assert.match(actual.coaching.spoken,/soixante-quinze/);
+ assert.match(actual.coaching.notice,/cou/);assert.match(written(actual),/prescription|arc derrière la tête/);assert.match(written(actual),/prescription|arc derrière la tête/);
  assert.equal(hash('public'+actual.src),hash('release'+actual.src));
  assert.equal(hash('public'+actual.poster),hash('release'+actual.poster));
  if (existsSync('public'+a.gif)) assert.equal(hash('public'+a.gif),hash('release'+a.gif));
