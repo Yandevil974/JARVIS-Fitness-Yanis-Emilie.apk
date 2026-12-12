@@ -70,6 +70,12 @@ const STEP_FAMILIES = [
   // bord » et « Échauffement — battements + mobilité », qui n'avaient aucun
   // clip et retombaient sur l'ancien GIF d'illustration.
   [/battements/i, "battements de jambes"],
+  // Mobilités piscine, étirement au bord et retour au calme en brasse.
+  // Placées avant les familles « nage » et « marche » pour ne pas partir sur
+  // un clip de crawl.
+  [/mobilit[eé].{0,25}[eé]paules.*(aquatique|eau)|mobilit[eé] [eé]paules aquatique/i, "pool mobilite epaules"],
+  [/[eé]tirement.*bord|etirement.*mollet|mollet.*bord/i, "pool etirements au bord"],
+  [/retour au calme/i, "pool retour au calme"],
   // Nage statique : « Nage statique douce », « Nage statique Z2 »,
   // « Nage statique Z2/Z3 », « Nage statique (à l'élastique) ». Toutes ces
   // étapes se font sur place, retenues par l'élastique : elles ne doivent pas
@@ -112,6 +118,7 @@ const STEP_FAMILIES = [
   // Tout ce qui marche dans l'eau : marche, récupération en marchant. Déclaré
   // après les familles plus spécifiques (« marche latérale », « marche
   // aquatique »), sinon elles sont capturées par le motif générique.
+  [/mobilit[eé] hanches \/ chevilles/i, "pool mobilite hanches"],
   [/marche aquatique/i, "marche aquatique"],
   [/\bmarche\b/i, "marche aquatique"],
 ];
@@ -217,6 +224,60 @@ export const STEP_VIDEOS = {
         "Le clip montre le déplacement de côté avec les mains en garde, mais l'amplitude filmée est courte et le retour ne fait pas quatre pas complets. Faites de vrais pas chassés d'environ soixante centimètres, sans croiser les pieds, et gardez la même hauteur de bassin.",
       spoken:
         "Déplacements latéraux. En demi-squat, genoux fléchis à trente degrés, pieds écartés d'une largeur de bassin, buste droit et face devant. Les bras restent en garde, coudes bas serrés contre les côtes, mains ouvertes devant la poitrine. Le pied droit s'écarte de soixante centimètres, le pied gauche le rejoint sans jamais croiser devant ni derrière. Quatre pas vers la droite, puis quatre pas vers la gauche. La hauteur du bassin ne change pas, le buste ne tourne pas, les épaules ne roulent pas. La vidéo montre un déplacement court : faites de vrais pas chassés. Arrêtez si les genoux tirent.",
+    },
+  },
+  // Piscine — mobilités, étirement et retour au calme (clips du 12/12 :
+  // 1797058992621, 1797059621745, 1797059793453, 1797060101079).
+  "pool mobilite epaules": {
+    src: "/videos/pool-mobilite-epaules.mp4",
+    poster: "/videos/posters/pool-mobilite-epaules.jpg",
+    label: "Vidéo IA · Mobilité des épaules dans l'eau",
+    status: "coached",
+    coaching: {
+      title: "Des petits cercles de bras, sans jamais lever les épaules.",
+      notice:
+        "Le clip montre des cercles courts et rapides, plus petits que les trente centimètres demandés, et l'eau masque les avant-bras. Faites des cercles plus amples, lents, en gardant les épaules basses et les coudes tendus du début à la fin.",
+      spoken:
+        "Mobilité des épaules dans l'eau. Debout, buste droit, épaules basses. Les deux bras tendus sur les côtés à hauteur d'épaule, paumes vers le bas. Décrivez trois cercles lents vers l'avant, trente centimètres de rayon, les deux bras ensemble. Les épaules ne montent pas, les coudes restent tendus. Le clip montre des cercles courts : élargissez-les. Arrêtez si l'épaule pique.",
+    },
+  },
+  "pool mobilite hanches": {
+    src: "/videos/pool-mobilite-hanches.mp4",
+    poster: "/videos/posters/pool-mobilite-hanches.jpg",
+    label: "Vidéo IA · Mobilité des hanches et des chevilles",
+    status: "coached",
+    coaching: {
+      title: "Le genou décrit un cercle, puis la cheville tourne.",
+      notice:
+        "Le clip enchaîne les deux temps du mouvement mais reste sur la même jambe et ne montre pas les cercles de cheville aussi nettement que les cercles de hanche. Faites les deux jambes, et tournez vraiment le pied dans les deux sens.",
+      spoken:
+        "Mobilité des hanches et des chevilles. Debout sur une jambe, l'autre genou levé à angle droit. Le genou décrit deux cercles lents vers l'extérieur, sans bouger le buste. Puis la jambe se tend devant et le pied décrit trois cercles complets, pointe vers le sol puis vers le haut. Changez de jambe. Le clip reste sur une seule jambe : faites les deux. Arrêtez si la hanche tire.",
+    },
+  },
+  "pool etirements au bord": {
+    src: "/videos/pool-etirements-au-bord.mp4",
+    poster: "/videos/posters/pool-etirements-au-bord.jpg",
+    label: "Vidéo IA · Étirement du mollet au bord",
+    status: "coached",
+    coaching: {
+      title: "Talon contre la paroi, jambe tendue, on pousse doucement.",
+      notice:
+        "Le clip montre un appui d'une seule main sur la margelle et un mouvement de poussée court. Le talon pousse bien contre la paroi, mais l'amplitude filmée est faible : cherchez une vraie tension dans le mollet, sans jamais plier la jambe tendue.",
+      spoken:
+        "Étirement du mollet au bord. Debout dans l'eau, tourné vers la paroi. Le pied avant posé à plat contre le carrelage, talon contre la paroi, jambe tendue. L'autre jambe fléchie, pied au sol. Une main sur la margelle. Penchez doucement le buste vers la paroi jusqu'à sentir le mollet tirer, tenez, puis relâchez. Le clip montre une poussée courte : cherchez une vraie tension. Arrêtez si ça pince derrière le genou.",
+    },
+  },
+  "pool retour au calme": {
+    src: "/videos/pool-retour-au-calme.mp4",
+    poster: "/videos/posters/pool-retour-au-calme.jpg",
+    label: "Vidéo IA · Retour au calme en brasse",
+    status: "coached",
+    coaching: {
+      title: "Une brasse lente, visage hors de l'eau, sans forcer.",
+      notice:
+        "Le clip montre un cycle de brasse complet mais les jambes se fléchissent beaucoup au milieu du cycle, presque jusqu'à la position accroupie. Gardez une brasse ample et allongée : les jambes ne remontent pas sous le bassin, elles s'ouvrent puis se referment.",
+      spoken:
+        "Retour au calme en brasse. Nagez la brasse très lentement, sans effort. Les bras s'ouvrent devant, les mains reviennent sous la poitrine, puis repartent devant. Les jambes s'ouvrent et se referment en même temps. Le visage reste hors de l'eau, les épaules basses, la respiration calme. Le clip fléchit beaucoup les jambes : gardez une brasse allongée. Arrêtez si vous êtes essoufflé.",
     },
   },
   // Piscine — nage statique à l'élastique (clip du 09/12, 1796789487176).

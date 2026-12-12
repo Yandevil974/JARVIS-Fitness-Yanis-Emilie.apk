@@ -769,6 +769,10 @@ test("les variantes de nom de l'échauffement muscu trouvent aussi leur clip", (
   for (const [nom, src] of Object.entries(variantes)) {
     assert.equal(stepVideoFor(nom)?.src, src, nom);
   }
-  // La mobilité en piscine reste dans l'eau : aucun clip de salle.
-  assert.equal(stepVideoFor("Mobilité hanches / chevilles"), null);
+  // La mobilité en piscine reste dans l'eau : elle a désormais son propre clip
+  // de bassin (12/12), et ne doit surtout pas hériter d'un clip de salle.
+  assert.equal(
+    stepVideoFor("Mobilité hanches / chevilles")?.src,
+    "/videos/pool-mobilite-hanches.mp4",
+  );
 });

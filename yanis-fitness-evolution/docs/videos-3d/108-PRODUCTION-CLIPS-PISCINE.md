@@ -12,10 +12,10 @@ Règle de coloration (rappelée le 09/12 par Yanis) : **les cinq mouvements port
 | # | Mouvement | Image de référence retenue | Fichier vidéo à rendre | Coloration | État |
 | --- | --- | --- | --- | --- |
 | 1 | Nage à l'élastique (nage statique + nage douce) | `pool-nage-elastique-v2.jpg` | `nage-elastique.mp4` | **rouge** sur les côtés du dos | **livré le 09/12**, intégré |
-| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v2.jpg` | `pool-mobilite-epaules.mp4` | **rouge** sur les deux épaules | **image colorée v2 prête**, clip à produire |
-| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v2.jpg` | `pool-mobilite-hanches.mp4` | **rouge** sur la cuisse et la cheville | **image colorée v2 prête**, clip à produire |
-| 4 | Étirements au bord | `pool-etirements-au-bord-v2.jpg` | `pool-etirements-au-bord.mp4` | **rouge** sur le mollet étiré | **image colorée v2 prête**, clip à produire |
-| 5 | Retour au calme | `pool-retour-au-calme-v4.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | **image refaite v4**, vraie glisse de brasse, clip à produire |
+| 2 | Mobilité épaules dans l'eau | `pool-mobilite-epaules-eau-v2.jpg` | `pool-mobilite-epaules.mp4` | **rouge** sur les deux épaules | **livré le 12/12**, intégré |
+| 3 | Mobilité hanches et chevilles dans l'eau | `pool-mobilite-hanches-eau-v2.jpg` | `pool-mobilite-hanches.mp4` | **rouge** sur la cuisse et la cheville | **livré le 12/12**, intégré |
+| 4 | Étirements au bord | `pool-etirements-au-bord-v2.jpg` | `pool-etirements-au-bord.mp4` | **rouge** sur le mollet étiré | **livré le 12/12**, intégré |
+| 5 | Retour au calme | `pool-retour-au-calme-v4.jpg` | `pool-retour-au-calme.mp4` | **rouge** sur le dos et les épaules | **livré le 12/12**, intégré |
 | 6 | Récupération complète au bord | — | — | aucune | **abandonné**, guide illustré conservé |
 | 7 | Crawl sur place | réutiliser `nager-en-continu.mp4` | — | rouge (clip existant) | raccordement au code |
 | 8 | Tour aqua — départ | réutiliser `aqua-jogging.mp4` | — | rouge (clip existant) | raccordement au code |
@@ -218,6 +218,21 @@ Les images d'origine sont argentées : le rouge n'existe pas dessus. Les quatre 
 Essais écartés pour le retour au calme : `pool-retour-au-calme-v1.jpg` et `-v2.jpg` (jambes pliées, position de brasse peu lisible), `pool-retour-au-calme-v3.jpg` (genoux pliés et rouge qui débordait sur le bras tendu).
 
 Essais écartés : `pool-mobilite-epaules-eau-v1-rouge.jpg` (rouge débordant sur les pectoraux et halo brun sur le haut du dos), `pool-mobilite-hanches-eau-v1-rouge.jpg` et `-rouge-v2.jpg` (le rouge bavait sur le short noir).
+
+## Les quatre clips du 12/12, contrôlés
+
+Fichiers déposés à la racine du dépôt, renommés, **piste AAC retirée** (les quatre en avaient une, l'app est muette), poster extrait de la première image.
+
+| Mouvement | Fichier reçu | Dimensions | Ce que montre le clip | Réserve écrite dans la consigne |
+| --- | --- | --- | --- | --- |
+| Mobilité épaules | `1797058992621` | 592×640 | Cercles de bras complets, épaules rouges, corps dans l'eau jusqu'aux pectoraux | cercles **courts et rapides**, à élargir soi-même |
+| Mobilité hanches | `1797059621745` | 592×640 | Genou levé qui décrit ses cercles, puis cheville | reste sur **une seule jambe** |
+| Étirements au bord | `1797059793453` | 416×640 | Talon contre la paroi, poussée lente, mollet rouge | poussée **courte**, à amplifier |
+| Retour au calme | `1797060101079` | 640×624 | Un cycle de brasse complet, dos rouge | **genoux très fléchis** au milieu du cycle |
+
+Formats hors des trois gabarits historiques (640×496, 640×608, 576×640) mais l'app les affiche en `object-fit: contain` : aucun membre n'est coupé. Le 416×640 est le plus étroit, il apparaîtra un peu plus petit dans la carte.
+
+Réserve commune : le filigrane **PixVerse.ai** est présent en haut de chaque clip, comme sur tous les clips existants de l'app.
 
 ## Essais rejetés — ne pas reprendre
 
