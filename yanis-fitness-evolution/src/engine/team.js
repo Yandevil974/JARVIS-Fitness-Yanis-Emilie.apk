@@ -9,8 +9,12 @@ import { nutritionTargets } from "./nutrition.js";
 import { today, addDays, numberLabel, round, num } from "./utils.js";
 import { plannedSessions } from "./plan-memory.js";
 import { weeklyCoachState } from "./coach-state.js";
-export function teamWeek(p, index = sourcePosition(p).weekGlobal) {
-  const start = addDays(p.user.startDate || today(), index * 7),
+export function teamWeek(
+  p,
+  index = sourcePosition(p).weekGlobal,
+  periodStart,
+) {
+  const start = periodStart || addDays(p.user.startDate || today(), index * 7),
     end = addDays(start, 6);
   const planned = plannedSessions(p).filter(
     (s) => s.type === "strength" && s.date >= start && s.date <= end,
@@ -58,7 +62,8 @@ export function teamWeek(p, index = sourcePosition(p).weekGlobal) {
   };
 }
 export function teamAdvice(p, review, week = review.week) {
-  const s = teamWeek(p, week),
+  const position = sourcePosition(p, review.date || today()),
+    s = teamWeek(p, week, position.weekStart),
     messages = [];
   const add = (tag, text) => messages.push({ tag, text });
   // Une seule voix (chantier 1 — A) : la décision hebdomadaire du coach ouvre
@@ -133,7 +138,7 @@ export function teamAdvice(p, review, week = review.week) {
 }
 export function teamInsights(p, date = today()) {
   const pos = sourcePosition(p, date),
-    week = teamWeek(p, pos.weekGlobal),
+    week = teamWeek(p, pos.weekGlobal, pos.weekStart),
     nutrition = nutritionTargets(p),
     latestReview = [...(p.teamReviews || [])].sort((a, b) =>
       b.date.localeCompare(a.date),
@@ -161,7 +166,7 @@ export function teamInsights(p, date = today()) {
   return roles[p.id].map((r, i) => {
     let text = "";
     if (i === 0)
-      text = `Votre phase : ${pos.phase.titre}. Semaine ${pos.weekGlobal + 1}/52. ${pos.deload ? "Allégement prévu par le HTML : environ 50 % du volume et pas de méthode intensive." : `${week.planned} séances de musculation sont prévues cette semaine par la logique du fichier.`} Décision du coach : ${state.label}. ${state.detail}`;
+      text = `Votre phase : ${pos.phase.titre}. Semaine ${pos.weekGlobal + 1}/52. ${pos.paused ? "Semaine de repos déclarée : les séances non réalisées et la suite du calendrier sont décalées de sept jours." : pos.deload ? "Allégement prévu par le HTML : environ 50 % du volume et pas de méthode intensive." : `${week.planned} séances de musculation sont prévues cette semaine par la logique du fichier.`} Décision du coach : ${state.label}. ${state.detail} Le programme d’origine et vos adaptations éventuelles sont distincts.`;
     else if (i === 1)
       text =
         p.id === "elite"
@@ -198,7 +203,7 @@ export function teamInsights(p, date = today()) {
           : "L’activation fessiers et la mobilité de hanche précèdent les séances du fichier. Les validations d’échauffement et de retour au calme sont conservées séparément des performances."
       }`;
     else if (i === 6)
-      text = `Prescription du mois : ${pos.phase.metcon}. ${pos.deload ? "Cette semaine est allégée : pas de séance intense." : p.id === "elite" ? "Les journées METCON contiennent les deux blocs du coach source : elliptique, transition, puis piscine." : "Le cardio après musculation et les jours piscine sont affichés dans votre semaine."} Les durées réalisées se confirment à part.`;
+      text = `Prescription du mois : ${pos.phase.metcon}. ${pos.paused ? "Cette semaine est en repos ; les séances prévues reprennent la semaine prochaine selon le calendrier décalé." : pos.deload ? "Cette semaine est allégée : pas de séance intense." : p.id === "elite" ? "Les journées METCON contiennent les deux blocs du coach source : elliptique, transition, puis piscine." : "Le cardio après musculation et les jours piscine sont affichés dans votre semaine."} Les durées réalisées se confirment à part.`;
     else
       text = `${strength.length} références de force conservées. ${lastWeight ? `Dernière pesée saisie : ${numberLabel(lastWeight.weight)} kg le ${lastWeight.date}. ` : ""}${week.incomplete ? `${week.incomplete} séries de cette semaine ont des répétitions manquantes. ` : ""}Les charges de convention incertaine restent consultables mais doivent être vérifiées avant des recommandations de charge.`;
     return { ...r, text };

@@ -3,25 +3,30 @@ import {
   POOL_PROTOCOLS,
   OPTIONAL_POOL_PROTOCOLS,
 } from "../data/library.js";
+import { programSchedulePosition } from "./program-deferrals.js";
 import { today, parseDate, addDays, dayDiff, clamp, num, monday } from "./utils.js";
 
 export const SOURCE_SCHEDULE_REVISION = 3;
 export function sourcePosition(p, date = today()) {
   const start = p.user?.startDate || today(),
-    diff = dayDiff(date, start),
+    clock = programSchedulePosition(p, start, date),
+    diff = dayDiff(clock.effectiveDate, start),
     weekGlobal = clamp(Math.floor(Math.max(0, diff) / 7), 0, 51),
     phaseKey =
       weekGlobal >= 48 ? "finale" : String(Math.floor(weekGlobal / 4) + 1);
   return {
     start,
-    beforeStart: diff < 0,
-    afterEnd: diff >= 364,
+    beforeStart: clock.beforeStart,
+    afterEnd: clock.afterEnd,
+    paused: clock.paused,
     weekGlobal,
     week: (weekGlobal % 4) + 1,
     phaseKey,
     phase: legacy[p.id].PROGRAM[phaseKey],
     deload: weekGlobal >= 48 || weekGlobal % 4 === 3,
-    weekStart: addDays(start, Math.floor(Math.max(0, diff) / 7) * 7),
+    weekStart: clock.paused
+      ? clock.weekStart
+      : addDays(start, Math.floor(Math.max(0, diff) / 7) * 7 + clock.delayDays),
   };
 }
 export function sourceTrainingDays(id, frequency = 4) {
@@ -150,6 +155,13 @@ export function sourceDay(
     jsDay = parseDate(date).getDay(),
     keys = Object.keys(pos.phase.sessions || {}),
     f = Math.round(frequency);
+  if (pos.paused)
+    return {
+      date,
+      type: "rest",
+      name: "Repos · programme décalé d’une semaine",
+      ...pos,
+    };
   if (pos.beforeStart || pos.afterEnd)
     return {
       date,

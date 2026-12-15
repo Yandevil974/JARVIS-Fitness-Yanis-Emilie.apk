@@ -51,6 +51,10 @@ import {
 } from "./force.js";
 import { nutritionTargets } from "./nutrition.js";
 import { archivePlan } from "./plan-memory.js";
+import {
+  deferProgramWeek,
+  previewProgramWeekDeferral,
+} from "./program-deferrals.js";
 import { validDate } from "./validation.js";
 import { pauseTimer, advanceTimer } from "./timer.js";
 import {
@@ -743,6 +747,26 @@ export function interpretCommand(p, text) {
       navigate: "team",
       tab: "archive",
     };
+  if (
+    /cette semaine|semaine en cours/.test(q) &&
+    /repos|pause|vacances|pas pu|pas fait/.test(q) &&
+    /decal|report|repouss|reprogramm/.test(q) &&
+    /programme|semaine prochaine|tout/.test(q)
+  ) {
+    const preview = previewProgramWeekDeferral(p);
+    if (preview.alreadyDeferred)
+      return {
+        text: "Cette semaine est déjà déclarée en repos : le calendrier a été décalé de sept jours. Les séances terminées restent à leurs dates réelles.",
+      };
+    if (!preview.shifted.length)
+      return {
+        text: "Je ne trouve aucune séance planifiée cette semaine ou à venir à décaler. Le calendrier n’a pas été modifié.",
+      };
+    return {
+      text: `Oui. Je peux mettre cette semaine au repos : les ${preview.shifted.length} blocs encore planifiés cette semaine et à venir seront décalés de sept jours. La semaine prochaine reprendra les séances non faites cette semaine ; la suite du programme glissera aussi d’une semaine. Les séances déjà terminées et leurs résultats resteront intacts. Confirmez en appliquant le décalage.`,
+      action: { type: "defer-week" },
+    };
+  }
   if ((loadWord && adaptationWord) || directAdaptive)
     return adaptiveLoadAnswer(
       p,
@@ -1034,6 +1058,7 @@ export function applyCoachAction(p, action, extra = {}) {
   switch (action.type) {
     case "plan":
       archivePlan(q);
+      q.programDeferrals = [];
       q.plan = generatePlan(q, {
         frequency: action.frequency,
         weeks: action.weeks,
@@ -1047,6 +1072,7 @@ export function applyCoachAction(p, action, extra = {}) {
       const wanted = q.user.frequency || 4,
         next = Math.max(2, wanted - 1);
       archivePlan(q);
+      q.programDeferrals = [];
       q.plan = generatePlan(q, {
         frequency: next,
         weeks: q.plan?.weeks || 12,
@@ -1143,6 +1169,12 @@ export function applyCoachAction(p, action, extra = {}) {
       q.plan = moveSession(q, action.sessionId, action.date);
       detail = `Séance déplacée au ${action.date}.`;
       break;
+    case "defer-week": {
+      const result = deferProgramWeek(q);
+      q = result.profile;
+      detail = result.detail;
+      break;
+    }
     case "missed": {
       const r = rescheduleMissed(q, action.sessionId);
       q.plan = r.plan;
@@ -1251,7 +1283,10 @@ export function applyCoachAction(p, action, extra = {}) {
     id: uid(),
     date: today(),
     at: Date.now(),
-    label: "Adaptation JARVIS",
+    label:
+      action.type === "defer-week"
+        ? "Semaine de repos · programme décalé"
+        : "Adaptation JARVIS",
     detail,
     action: action.type,
   });

@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { useApp } from "../store/AppContext.jsx";
-import { Panel, SectionHeading, Icon, IconButton, Badge } from "./ui.jsx";
+import {
+  Panel,
+  SectionHeading,
+  Icon,
+  IconButton,
+  Badge,
+  Button,
+} from "./ui.jsx";
 import { today, monday, addDays, dateLabel } from "../engine/utils.js";
 import { sourcePosition } from "../engine/source-schedule.js";
 import { eventsForDay, eventTags } from "../engine/schedule-events.js";
@@ -27,12 +34,23 @@ export default function WeekSchedule() {
         title="Votre semaine complète"
         subtitle={`${dateLabel(start)} — ${dateLabel(dates[6])}`}
       >
-        <button
-          className="text-link"
-          onClick={() => navigate("program", "calendar")}
-        >
-          Calendrier <Icon name="ArrowUpRight" size={14} />
-        </button>
+        <div className="week-header-actions">
+          {offset === 0 && !position.paused && (
+            <Button
+              variant="secondary small"
+              icon="CalendarClock"
+              onClick={() => setModal({ type: "defer-program-week" })}
+            >
+              Mettre cette semaine en repos
+            </Button>
+          )}
+          <button
+            className="text-link"
+            onClick={() => navigate("program", "calendar")}
+          >
+            Calendrier <Icon name="ArrowUpRight" size={14} />
+          </button>
+        </div>
       </SectionHeading>
       <div className="week-navigation">
         <div>
@@ -50,9 +68,13 @@ export default function WeekSchedule() {
             onClick={() => setOffset((n) => n + 1)}
           />
         </div>
-        <Badge color={position.deload ? "amber" : "blue"}>
+        <Badge color={position.paused || position.deload ? "amber" : "blue"}>
           S{position.weekGlobal + 1} ·{" "}
-          {position.deload ? "Allégée (HTML)" : "Programme source"}
+          {position.paused
+            ? "Repos · programme décalé"
+            : position.deload
+              ? "Allégée (HTML)"
+              : "Programme source"}
         </Badge>
       </div>
       <div className="week-strip full-week-strip">
@@ -109,7 +131,17 @@ export default function WeekSchedule() {
           );
         })}
       </div>
-      {position.deload && (
+      {position.paused ? (
+        <div className="week-deload-note program-rest-week-note">
+          <Icon name="Info" size={16} />
+          <span>
+            Semaine de repos enregistrée. Les séances encore prévues cette
+            semaine sont reportées à la semaine prochaine ; toutes les dates à
+            venir glissent aussi de sept jours. Les séances déjà terminées et
+            leurs résultats ne bougent pas.
+          </span>
+        </div>
+      ) : position.deload ? (
         <div className="week-deload-note">
           <Icon name="Info" size={16} />
           <span>
@@ -119,7 +151,7 @@ export default function WeekSchedule() {
               : "Cardio et piscine de récupération, sans intensité."}
           </span>
         </div>
-      )}
+      ) : null}
       <div className="week-key">
         <span className="strength">Musculation</span>
         <span className="metcon">METCON</span>

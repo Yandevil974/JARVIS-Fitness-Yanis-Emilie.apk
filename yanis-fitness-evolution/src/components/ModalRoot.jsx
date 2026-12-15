@@ -1,4 +1,5 @@
 import MoveScheduleModal from "./modals/MoveScheduleModal.jsx";
+import DeferProgramWeekModal from "./modals/DeferProgramWeekModal.jsx";
 import PhotoModal from "./modals/PhotoModal.jsx";
 import {
   removeScheduledFamily,
@@ -65,6 +66,7 @@ export default function ModalRoot() {
     "copy-scheduled": (
       <MoveScheduleModal key="copy" mode="copy" sessionId={m.sessionId} />
     ),
+    "defer-program-week": <DeferProgramWeekModal />,
     "edit-photo": <PhotoModal photoId={m.photoId} />,
     "day-schedule": <DayScheduleModal date={m.date} />,
     "source-extra": <SourceExtraModal event={m.event} />,

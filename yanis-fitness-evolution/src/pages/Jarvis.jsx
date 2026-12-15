@@ -271,16 +271,24 @@ export default function Jarvis() {
                   {m.action && !m.choices?.length && !m.applied && (
                     <Button
                       variant="primary small"
-                      icon={m.action.type === "log" ? "Plus" : "Check"}
+                      icon={
+                        m.action.type === "log"
+                          ? "Plus"
+                          : m.action.type === "defer-week"
+                            ? "CalendarClock"
+                            : "Check"
+                      }
                       onClick={() => applyMessage(m)}
                     >
                       {m.action.type === "log"
                         ? "Renseigner la série"
-                        : m.action.type === "shift-week"
-                          ? "Décaler de 7 jours"
-                          : m.action.type === "adapt-loads"
-                            ? "Appliquer les charges"
-                            : "Appliquer l’adaptation"}
+                        : m.action.type === "defer-week"
+                          ? "Confirmer le décalage de 7 jours"
+                          : m.action.type === "shift-week"
+                            ? "Décaler de 7 jours"
+                            : m.action.type === "adapt-loads"
+                              ? "Appliquer les charges"
+                              : "Appliquer l’adaptation"}
                     </Button>
                   )}
                   {m.brain?.kind === "memory_confirmation_guard" && (

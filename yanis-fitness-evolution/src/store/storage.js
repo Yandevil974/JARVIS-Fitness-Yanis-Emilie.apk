@@ -167,6 +167,7 @@ export async function loadState() {
         p.user.name = "Yanis";
       if (p.sourceProgramRevision !== 2) {
         archivePlan(p);
+        p.programDeferrals = [];
         p.plan = generatePlan(p, {
           source: "legacy",
           weeks: 52,

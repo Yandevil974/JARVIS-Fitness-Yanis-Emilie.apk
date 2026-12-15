@@ -218,9 +218,31 @@ export function validateState(input) {
       "goals",
     ])
       array(p[k], k);
-    for (const k of ["archivedPlans", "reports", "notifications", "badges"]) {
+    for (const k of [
+      "archivedPlans",
+      "reports",
+      "notifications",
+      "badges",
+      "programDeferrals",
+    ]) {
       p[k] = p[k] ?? [];
       array(p[k], k);
+    }
+    unique(p.programDeferrals, "Reports de semaine");
+    if (
+      new Set(p.programDeferrals.map((deferral) => deferral.weekStart)).size !==
+      p.programDeferrals.length
+    )
+      fail("Une même semaine ne peut être reportée deux fois.");
+    for (const deferral of p.programDeferrals) {
+      date(deferral.weekStart, "Semaine reportée");
+      numeric(deferral.createdAt, 0, 8640000000000000, "Date du report", {
+        optional: false,
+      });
+      numeric(deferral.sessionsShifted, 0, 1000, "Blocs décalés", {
+        optional: false,
+        integer: true,
+      });
     }
     for (const key of ["dayReports", "teamReviews"]) {
       p[key] = p[key] || [];

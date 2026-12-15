@@ -37,6 +37,7 @@ import {
   dayDiff,
 } from "../engine/utils.js";
 import { legacy, findExercise, MUSCLES, GOALS } from "../data/library.js";
+import { programSchedulePosition } from "../engine/program-deferrals.js";
 const TYPE_ICON = {
   strength: "Dumbbell",
   metcon: "Zap",
@@ -59,7 +60,11 @@ const TYPE_LABEL = {
 };
 export default function Program() {
   const { p, tab, setTab, setModal } = useApp();
-  const value = tab || "source";
+  const value = tab || "source",
+    cycleStart = p.plan?.startDate || p.user.startDate || today(),
+    cycle = programSchedulePosition(p, cycleStart, today()),
+    cycleWeeks = p.plan?.weeks || 1,
+    cycleWeek = Math.max(1, Math.min(cycleWeeks, cycle.weekGlobal + 1));
   return (
     <>
       <PageHeading
@@ -99,22 +104,11 @@ export default function Program() {
           </div>
           <div className="plan-cycle-progress">
             <span>
-              Semaine{" "}
-              {Math.max(
-                1,
-                Math.min(
-                  p.plan?.weeks || 1,
-                  Math.floor(
-                    dayDiff(today(), p.plan?.startDate || today()) / 7,
-                  ) + 1,
-                ),
-              )}{" "}
-              / {p.plan?.weeks}
+              {cycle.paused ? "Repos · semaine" : "Semaine"} {cycleWeek} / {p.plan?.weeks}
             </span>
             <ProgressBar
               value={
-                (Math.max(0, dayDiff(today(), p.plan?.startDate || today())) /
-                  (p.plan?.weeks * 7)) *
+                (cycle.elapsedDays / (Math.max(1, p.plan?.weeks || 1) * 7)) *
                 100
               }
             />

@@ -287,6 +287,7 @@ export function restoreProfile(state, input) {
     ...old.protocolChecks,
   };
   if (old.plan && personalDataPresent(old)) archivePlan(merged);
+  merged.programDeferrals = [];
   merged.plan = generatePlan(merged, {
     source: "legacy",
     weeks: 52,

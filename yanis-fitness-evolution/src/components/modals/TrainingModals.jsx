@@ -731,6 +731,7 @@ export function GeneratePlanModal() {
     }
     updateProfile((q) => {
       archivePlan(q);
+      q.programDeferrals = [];
       q.user.frequency = Number(frequency);
       q.user.goal = goal;
       q.user.startDate = date;

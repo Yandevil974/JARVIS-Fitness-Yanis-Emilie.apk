@@ -81,6 +81,7 @@ export function newProfile(id) {
     },
     plan: null,
     archivedPlans: [],
+    programDeferrals: [],
     sessions: [],
     workout: null,
     activities: [],

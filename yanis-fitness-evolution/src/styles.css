@@ -9761,7 +9761,19 @@ textarea.input {
   }
   .week-panel .section-heading {
     align-items: flex-start;
+    flex-wrap: wrap;
     padding: 0 2px;
+  }
+  .week-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .week-header-actions .btn {
+    min-height: 32px;
+    padding: 7px 9px;
+    font-size: 8px;
   }
   .week-panel .section-heading h2 {
     font-size: 13px;
@@ -14103,6 +14115,50 @@ html:not([data-theme="dark"]) .brand-mark {
 .hero-copy h2 em,
 .hero-copy h2 {
   color: var(--text);
+}
+.week-deferral-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+.week-deferral-summary > svg {
+  flex: 0 0 auto;
+  color: var(--mint);
+}
+.week-deferral-summary strong {
+  display: block;
+  line-height: 1.5;
+}
+.week-deferral-summary p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.week-deferral-details {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.week-deferral-details li + li {
+  margin-top: 6px;
+}
+.week-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.week-header-actions .btn {
+  white-space: nowrap;
 }
 .week-navigation {
   display: flex;

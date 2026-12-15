@@ -141,6 +141,7 @@ function ProfileForm() {
       q.user = user;
       if (replan) {
         archivePlan(q);
+        q.programDeferrals = [];
         q.plan = generatePlan(q, {
           frequency: user.frequency,
           weeks: q.plan?.weeks || 52,

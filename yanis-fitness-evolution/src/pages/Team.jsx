@@ -236,7 +236,7 @@ function TeamReviewForm() {
       p,
       validDate(form.date) ? form.date : today(),
     ),
-    week = teamWeek(p, position.weekGlobal);
+    week = teamWeek(p, position.weekGlobal, position.weekStart);
   const existing = (p.teamReviews || []).find(
     (r) =>
       r.week === position.weekGlobal &&
