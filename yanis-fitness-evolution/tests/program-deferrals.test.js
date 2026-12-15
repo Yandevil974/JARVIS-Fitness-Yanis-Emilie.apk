@@ -51,6 +51,7 @@ test("A rest-week deferral shifts pending current/future schedule only and prese
   assert.ok(preview.currentWeekCount > 0);
   assert.ok(preview.shifted.length > preview.currentWeekCount);
   assert.equal(result.moved, preview.shifted.length);
+  assert.equal(result.profile.plan.weeks, snapshot.plan.weeks + 1);
   for (const session of preview.shifted) {
     assert.equal(byId.get(session.id).date, addDays(session.date, 7));
     assert.equal(byId.get(session.id).status, "planned");
@@ -182,6 +183,24 @@ test("An active scheduled workout or timer blocks a whole-program shift", () => 
   p.workout = null;
   p.timer = { meta: { planId: first.id } };
   assert.throws(() => deferProgramWeek(p), /en cours/);
+});
+
+test("A concise request to put this week at rest proposes a full-program deferral without applying it", () => {
+  const p = activeProfile(),
+    original = structuredClone(p),
+    response = interpretCommand(p, "Mets-moi en repos pour la semaine.");
+  assert.equal(response.action?.type, "defer-week");
+  assert.match(response.text, /Confirmez en appliquant le décalage/);
+  assert.deepEqual(p, original, "the request only proposes; it does not apply");
+  const result = applyCoachAction(p, response.action);
+  assert.equal(result.profile.programDeferrals.length, 1);
+  assert.equal(
+    result.profile.programDeferrals[0].sessionsShifted,
+    original.plan.sessions.filter(
+      (session) =>
+        session.status === "planned" && session.date >= monday(today()),
+    ).length,
+  );
 });
 
 test("JARVIS proposes the seven-day deferral for a natural rest-week request; confirmation applies it", () => {

@@ -4,6 +4,8 @@ name: Build Yanis Fitness Evolution APK (release)
 # app.yanis.fitness.evolution, keystore du dépôt) et l'attache au tag poussé.
 on:
   push:
+    branches:
+      - "arena/71baa94c-jarvis-fitness-yanis-emilie-ap"
     tags:
       - "v*"
   workflow_dispatch:
@@ -11,13 +13,14 @@ on:
       tag:
         description: "Tag GitHub Release cible"
         required: true
-        default: "v1.12.0-biceps-18-20-coached"
+        default: "v1-32-5-report-repos"
       delivery:
         description: "Livraison pour la branche de travail"
         required: false
         type: choice
-        default: legacy
+        default: rest-week
         options:
+          - rest-week
           - legacy
           - dos-01-04
           - dos-01-25
@@ -93,6 +96,34 @@ jobs:
             exit 1
           fi
 
+      - name: Browser test for rest-week deferral
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.delivery == 'rest-week') || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1-32-5-report-repos') || (github.ref_type == 'branch' && github.ref_name == 'arena/71baa94c-jarvis-fitness-yanis-emilie-ap'))) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          else
+            npx playwright install --with-deps chromium
+          fi
+          npm run dev >/tmp/yfe-rest-week-vite.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          node --input-type=module <<'NODE'
+          const deadline = Date.now() + 60_000;
+          while (Date.now() < deadline) {
+            try {
+              const response = await fetch('http://127.0.0.1:5173/');
+              if (response.ok) process.exit(0);
+            } catch {
+              // Vite is still starting; retry until the timeout.
+            }
+            await new Promise((resolve) => setTimeout(resolve, 250));
+          }
+          throw new Error('Vite did not become ready on port 5173.');
+          NODE
+          npx playwright test tests/rest-week.spec.js
+
       - name: Install esbuild (runtime portable)
         run: npm install --no-save esbuild
 
@@ -132,7 +163,7 @@ jobs:
       - name: Package APK with release name
         working-directory: yanis-fitness-evolution/android
         run: |
-          VERSION=$(node -p "require('../package.json').version || '1.12.0'" 2>/dev/null || echo 1.12.0)
+          VERSION=$(node -p "require('../package.json').version")
           cp app/build/outputs/apk/release/app-release.apk "yanis-fitness-evolution-${VERSION}.apk"
           sha256sum "yanis-fitness-evolution-${VERSION}.apk" > "yanis-fitness-evolution-${VERSION}.apk.sha256"
           # CONTRÔLE « RIEN NE MANQUE » (règle utilisateur du 16/10) :
@@ -1274,8 +1305,49 @@ jobs:
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
           fail_on_unmatched_files: true
 
+      - name: Upload APK artifact from the active branch without publishing a release
+        if: ${{ github.event_name == 'push' && github.ref_type == 'branch' && github.ref_name == 'arena/71baa94c-jarvis-fitness-yanis-emilie-ap' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: yanis-fitness-evolution-1.32.5-apk
+          path: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-1.32.5.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-1.32.5.apk.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish 1.32.5 rest-week delivery
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.delivery == 'rest-week') || (github.event_name == 'push' && startsWith(github.ref_name, 'v1-32-5-report-repos')) }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Yanis Fitness Evolution 1.32.5 — semaine de repos reportée
+          prerelease: false
+          make_latest: true
+          body: |
+            ## Yanis Fitness Evolution 1.32.5 (versionCode 220)
+
+            JARVIS peut mettre la semaine en cours au repos et décaler le programme complet de sept jours.
+            Les séances restantes et toutes les séances futures gardent leur ordre, leur contenu et leurs jours,
+            y compris la musculation, le cardio, la piscine et le METCON. Les entraînements réalisés et leurs
+            résultats restent dans l'historique à leurs dates réelles ; les semaines, phases, deloads et bilans
+            reprennent le calendrier décalé. La confirmation évite tout report involontaire ou doublon.
+
+            ### Installer / mettre à jour
+            Télécharger `yanis-fitness-evolution-1.32.5.apk`, autoriser l'installation depuis le navigateur si demandé,
+            puis ouvrir le fichier. Il s'agit de la même application (`app.yanis.fitness.evolution`) : les données
+            existantes sont conservées.
+
+            Vérifier l'intégrité avec `yanis-fitness-evolution-1.32.5.apk.sha256`.
+          generate_release_notes: true
+          files: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
+          fail_on_unmatched_files: true
+
       - name: Publish GitHub Release with APK
-        if: ${{ !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-')))) }}
+        if: ${{ (github.event_name != 'push' || github.ref_type == 'tag') && !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'rest-week' || inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1-32-5-report-repos') || startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-')))) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}

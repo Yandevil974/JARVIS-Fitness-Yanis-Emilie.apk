@@ -6,9 +6,18 @@ empreinte de signature) :
 | Élément                   | Valeur                                                                                                                            |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | appId / namespace         | `app.yanis.fitness.evolution`                                                                                                     |
-| versionName / versionCode | `1.13.0` / `196`                                                                                                                   |
+| versionName / versionCode | `1.32.5` / `220`                                                                                                                   |
 | Clé de release            | `android/keystore/yanis-fitness-evolution.p12` (PKCS12, alias `yanis-fitness-evolution`)                                          |
-| Stockage navigateur       | clé `yanis-fitness-evolution.v1` — l’ancienne clé `jarvis_fitness_v3` n’est lue qu’une fois, sans jamais être modifiée ni effacée |
+| Stockage navigateur       | clé `yanis_evolution_v3` — l’ancienne clé `jarvis_fitness_v3` n’est lue qu’une fois, sans jamais être modifiée ni effacée       |
+
+## Livraison 1.32.5 — semaine de repos reportée
+
+- JARVIS peut confirmer une semaine de repos depuis le calendrier ou la conversation.
+- Tous les blocs encore planifiés cette semaine et après glissent de sept jours, dans leur ordre et leurs jours : musculation, cardio, piscine et METCON compris.
+- Les réalisations et résultats restent à leurs dates réelles ; les semaines, phases, deloads et bilans suivent le calendrier décalé.
+- Le report est conservé dans le profil et une même semaine ne peut pas être reportée deux fois.
+- `npm test` : 359 tests au total (357 réussites, 0 échec, 2 ignorés).
+- Sur la branche active, le workflow exécute aussi `tests/rest-week.spec.js`, construit l’APK signé 1.32.5 / 220, contrôle la signature et les médias, puis dépose l’APK et son SHA-256 comme artefact CI sans publier de release. La release dédiée utilise le tag `v1-32-5-report-repos` (ou `workflow_dispatch` avec `rest-week`).
 
 ## Prérequis (machine locale)
 

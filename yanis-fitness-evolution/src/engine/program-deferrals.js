@@ -175,6 +175,14 @@ export function deferProgramWeek(p, date = today()) {
       a.date.localeCompare(b.date) ||
       (a.time || "").localeCompare(b.time || ""),
   );
+  if (profile.plan.startDate && profile.plan.sessions.length) {
+    const lastDate = profile.plan.sessions.at(-1).date,
+      requiredWeeks = Math.max(
+        1,
+        Math.ceil((dayDiff(lastDate, profile.plan.startDate) + 1) / 7),
+      );
+    profile.plan.weeks = Math.max(profile.plan.weeks || 0, requiredWeeks);
+  }
   profile.programDeferrals = [
     ...(profile.programDeferrals || []),
     {

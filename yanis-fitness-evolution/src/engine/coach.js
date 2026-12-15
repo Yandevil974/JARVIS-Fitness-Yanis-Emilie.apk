@@ -747,11 +747,22 @@ export function interpretCommand(p, text) {
       navigate: "team",
       tab: "archive",
     };
+  const currentWeekCue =
+      /cette semaine|semaine en cours|(?:pour|pendant) (?:toute )?la semaine(?! (?:prochaine|suivante))/.test(
+        q,
+      ),
+    restWeekCue = /repos|pause|vacances/.test(q),
+    restWeekRequestCue =
+      /(?:\b(?:mets? moi|mettez moi|me mettre|mettre moi|place moi|me placer)\b|\b(?:je veux|je voudrais|je souhaite|j ai besoin de)\b.{0,24}\b(?:repos|pause|vacances)\b)/.test(
+        q,
+      ),
+    explicitDeferralCue =
+      /decal|report|repouss|reprogramm/.test(q) &&
+      /programme|semaine prochaine|tout/.test(q);
   if (
-    /cette semaine|semaine en cours/.test(q) &&
-    /repos|pause|vacances|pas pu|pas fait/.test(q) &&
-    /decal|report|repouss|reprogramm/.test(q) &&
-    /programme|semaine prochaine|tout/.test(q)
+    currentWeekCue &&
+    restWeekCue &&
+    (restWeekRequestCue || explicitDeferralCue)
   ) {
     const preview = previewProgramWeekDeferral(p);
     if (preview.alreadyDeferred)
