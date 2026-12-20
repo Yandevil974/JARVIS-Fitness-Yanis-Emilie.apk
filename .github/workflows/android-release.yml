@@ -1245,6 +1245,31 @@ jobs:
             yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
           fail_on_unmatched_files: true
 
+      - name: Publish 1.33 delivery
+        if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.33.0-pont-yanis-') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: Yanis Fitness Evolution 1.33.0 — pont avec YANIS
+          prerelease: false
+          make_latest: false
+          body: |
+            ## Yanis Fitness Evolution 1.33.0 — pont avec YANIS
+
+            Version Android **1.33.0 / 221**, identifiant **app.yanis.fitness.evolution**. Mise à jour par-dessus la version installée : les données sont conservées.
+
+            ### Nouveau
+            - **Résumé du jour pour YANIS** : séances du jour, séance en cours (avancement), prochaine séance, bilan du jour fait ou non, jours depuis la dernière pesée et les dernières photos, rappels et alertes du coach. **Aucune photo, aucun poids, aucune mensuration, aucun repas ni texte libre ne sort de l'application.**
+            - **Lecture réservée à YANIS** : l'application vérifie le nom du paquet et la signature de l'appelant (com.yanis.arc). Aucune autre application ne reçoit le résumé.
+            - **Commandes de YANIS** par lien `yanisfit://cmd/...` : ouvrir une page, lancer la séance du jour, transmettre une phrase au coach (comme si elle était saisie dans l'application). Liste fermée : rien n'efface ni ne termine. Le lien n'est pas déclenchable depuis une page web.
+
+            Aucun test ni installation sur téléphone réel. Tests applicatifs : réussis. Installer par-dessus sans désinstaller.
+          files: |
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk
+            yanis-fitness-evolution/android/yanis-fitness-evolution-*.apk.sha256
+          fail_on_unmatched_files: true
+
       - name: Publish 1.30 delivery
         if: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'v1.30.0-209-filmees-') }}
         uses: softprops/action-gh-release@v2
@@ -1347,7 +1372,7 @@ jobs:
           fail_on_unmatched_files: true
 
       - name: Publish GitHub Release with APK
-        if: ${{ (github.event_name != 'push' || github.ref_type == 'tag') && !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'rest-week' || inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1-32-5-report-repos') || startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-')))) }}
+        if: ${{ (github.event_name != 'push' || github.ref_type == 'tag') && !((github.event_name == 'workflow_dispatch' && (inputs.delivery == 'rest-week' || inputs.delivery == 'dos-01-04' || inputs.delivery == 'dos-01-25' || inputs.delivery == 'epaules-jarvis' || inputs.delivery == 'entrainement-large' || inputs.delivery == 'serie-fusionnee' || inputs.delivery == 'diagnostic-stockage')) || (github.event_name == 'push' && (startsWith(github.ref_name, 'v1-32-5-report-repos') || startsWith(github.ref_name, 'v1.12.0-dos-01-04-') || startsWith(github.ref_name, 'v1.13.0-dos-01-25-') || startsWith(github.ref_name, 'v1.14.0-epaules-jarvis-') || startsWith(github.ref_name, 'v1.15.0-entrainement-large-') || startsWith(github.ref_name, 'v1.16.0-serie-fusionnee-') || startsWith(github.ref_name, 'v1.17.0-diagnostic-stockage-') || startsWith(github.ref_name, 'v1.18.0-jarvis-conversation-') || startsWith(github.ref_name, 'v1.19.0-videos-quadriceps-') || startsWith(github.ref_name, 'v1.20.0-bilans-menus-') || startsWith(github.ref_name, 'v1.21.0-musculation-') || startsWith(github.ref_name, 'v1.22.0-videos-') || startsWith(github.ref_name, 'v1.23.0-mollets-') || startsWith(github.ref_name, 'v1.24.0-triceps-') || startsWith(github.ref_name, 'v1.25.0-videos-uniques-') || startsWith(github.ref_name, 'v1.26.0-epaules-reutilisees-') || startsWith(github.ref_name, 'v1.27.0-moyen-fessier-') || startsWith(github.ref_name, 'v1.28.0-abduction-variantes-') || startsWith(github.ref_name, 'v1.29.0-clamshell-assise-') || startsWith(github.ref_name, 'v1.30.0-209-filmees-') || startsWith(github.ref_name, 'v1.31.0-piscine-') || startsWith(github.ref_name, 'v1.33.0-pont-yanis-')))) }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
