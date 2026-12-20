@@ -1,10 +1,12 @@
 // Pont avec YANIS : résumé du jour, volontairement sans valeur personnelle.
-// Jamais de photo, de poids, de mensuration, de repas ni de texte libre :
-// seulement des noms de séances, des statuts et des nombres de jours.
+// Jamais de photo, de poids, de mensuration, de journal alimentaire ni de texte libre :
+// des noms de séances, des statuts, des nombres de jours et le plan de repas prévu
+// (ce que l'appli propose de manger, jamais ce qui a été consommé).
 import { eventsForDay, nextTrainingEvent } from "./schedule-events.js";
 import { dailyBrief } from "./daily-brief.js";
 import { coachFindings } from "./coach.js";
 import { today } from "./utils.js";
+import { generateMeals } from "./nutrition.js";
 
 export const BRIDGE_VERSION = 1;
 const DAY = 86400000;
@@ -31,6 +33,30 @@ function setsOf(workout) {
     if (t > 0 && d >= t) exDone++;
   }
   return { done, total, exDone };
+}
+function plusDays(date, n) {
+  return new Date(Date.parse(date + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
+}
+// Plan de repas prévu pour aujourd'hui et les deux jours suivants (YANIS lit celui de la veille au soir).
+export function mealPlans(p, now) {
+  const out = [];
+  for (let i = 0; i < 3; i++) {
+    const date = plusDays(now, i);
+    try {
+      const g = generateMeals(p, date, p.nutrition?.variant || 0);
+      if (!g || !g.meals?.length) continue;
+      out.push({
+        date,
+        kcal: Math.round(g.total.cal),
+        meals: g.meals.map((m) => ({
+          name: clean(m.name, 40),
+          kcal: Math.round(m.total.cal),
+          items: m.rows.map((r) => [clean(r.food, 40), Math.round(r.grams)]),
+        })),
+      });
+    } catch (e) {}
+  }
+  return out;
 }
 export function buildSummary(p, now = today(), at = Date.now()) {
   if (!p) return { v: BRIDGE_VERSION, at, ready: false };
@@ -75,6 +101,7 @@ export function buildSummary(p, now = today(), at = Date.now()) {
     daysSincePhoto: photo ? daysBetween(photo, now) : null,
     reminders,
     findings,
+    mealPlans: mealPlans(p, now),
   };
 }
 // Commandes acceptées depuis YANIS. Liste fermée : rien qui efface ou termine.

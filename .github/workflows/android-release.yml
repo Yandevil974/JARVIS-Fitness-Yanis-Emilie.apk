@@ -1252,16 +1252,17 @@ jobs:
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: Yanis Fitness Evolution 1.33.0 — pont avec YANIS
+          name: Yanis Fitness Evolution 1.33.1 — pont avec YANIS
           prerelease: false
           make_latest: false
           body: |
-            ## Yanis Fitness Evolution 1.33.0 — pont avec YANIS
+            ## Yanis Fitness Evolution 1.33.1 — pont avec YANIS
 
-            Version Android **1.33.0 / 221**, identifiant **app.yanis.fitness.evolution**. Mise à jour par-dessus la version installée : les données sont conservées.
+            Version Android **1.33.1 / 222**, identifiant **app.yanis.fitness.evolution**. Mise à jour par-dessus la version installée : les données sont conservées.
 
             ### Nouveau
-            - **Résumé du jour pour YANIS** : séances du jour, séance en cours (avancement), prochaine séance, bilan du jour fait ou non, jours depuis la dernière pesée et les dernières photos, rappels et alertes du coach. **Aucune photo, aucun poids, aucune mensuration, aucun repas ni texte libre ne sort de l'application.**
+            - **Résumé du jour pour YANIS** : séances du jour, séance en cours (avancement), prochaine séance, bilan du jour fait ou non, jours depuis la dernière pesée et les dernières photos, rappels et alertes du coach. **Aucune photo, aucun poids, aucune mensuration, aucun journal alimentaire ni texte libre ne sort de l'application.**
+            - **Plan de repas prévu** (aujourd'hui et les deux jours suivants, tel qu'affiché dans la page Nutrition) pour que YANIS lise la fiche de la veille. Seul le plan sort, jamais ce qui a été consommé.
             - **Lecture réservée à YANIS** : l'application vérifie le nom du paquet et la signature de l'appelant (com.yanis.arc). Aucune autre application ne reçoit le résumé.
             - **Commandes de YANIS** par lien `yanisfit://cmd/...` : ouvrir une page, lancer la séance du jour, transmettre une phrase au coach (comme si elle était saisie dans l'application). Liste fermée : rien n'efface ni ne termine. Le lien n'est pas déclenchable depuis une page web.
 

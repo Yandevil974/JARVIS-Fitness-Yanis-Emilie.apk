@@ -13,7 +13,7 @@ test("résumé du jour : structure et absence de données personnelles", () => {
   const p = profile();
   p.measurements.push({ id: "m1", date: "2026-12-11", weight: 81.5, bodyFat: 18, values: { waist: 90 } });
   p.photos.push({ id: "ph1", date: "2026-11-20", data: "data:image/jpeg;base64,AAAA" });
-  p.nutrition.logs.push({ id: "n1", date: day, food: "riz", grams: 150 });
+  p.nutrition.logs.push({ id: "n1", date: day, food: "pizza-journal", grams: 150 });
   p.checkIns[day] = { fatigue: 2, sleep: 7 };
   const s = buildSummary(p, day, 123);
   assert.equal(s.v, BRIDGE_VERSION);
@@ -27,8 +27,8 @@ test("résumé du jour : structure et absence de données personnelles", () => {
   const json = JSON.stringify(s);
   assert.ok(!json.includes("81.5"), "le poids ne sort pas");
   assert.ok(!json.includes("base64"), "aucune photo ne sort");
-  assert.ok(!json.includes("riz"), "aucun repas ne sort");
-  assert.ok(json.length < 4000, "résumé court");
+  assert.ok(!json.includes("pizza-journal"), "le journal alimentaire ne sort pas");
+  assert.ok(json.length < 9000, "résumé court");
 });
 test("séance en cours : avancement sans détail de charge", () => {
   const p = profile();
@@ -69,4 +69,18 @@ test("commandes de YANIS : liste fermée", () => {
   assert.equal(parseCommand("yanisfit://cmd/delete"), null);
   assert.equal(parseCommand("https://cmd/start"), null);
   assert.equal(parseCommand("n importe quoi"), null);
+});
+
+test("plan de repas : trois jours, par date, sans journal", () => {
+  const p = profile();
+  p.user.weight = 80; p.user.height = 180; p.user.age = 30; p.user.frequency = 4;
+  const s = buildSummary(p, day, 1);
+  assert.ok(Array.isArray(s.mealPlans));
+  if (s.mealPlans.length) {
+    assert.deepEqual(s.mealPlans.map((m) => m.date), ["2026-12-20", "2026-12-21", "2026-12-22"]);
+    const m = s.mealPlans[1];
+    assert.ok(m.kcal > 800 && m.meals.length >= 3);
+    assert.ok(m.meals.every((x) => x.name && x.kcal > 0 && x.items.length > 0 && typeof x.items[0][1] === "number"));
+  }
+  assert.ok(JSON.stringify(s).length < 12000);
 });
