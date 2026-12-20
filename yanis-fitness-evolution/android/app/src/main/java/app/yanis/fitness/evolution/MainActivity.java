@@ -5,6 +5,7 @@ public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle savedInstanceState){
         registerPlugin(JarvisSpeechPlugin.class);
         registerPlugin(JarvisBackupPlugin.class);
+        registerPlugin(YanisBridgePlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

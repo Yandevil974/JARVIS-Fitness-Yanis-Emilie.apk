@@ -36,6 +36,8 @@ import {
 import { setBrainEnabled as applyBrainEnabled } from "../brain/policy.js";
 import { createTimer } from "../engine/timer.js";
 import { allSets, estimate1RM } from "../engine/fitness.js";
+import { buildSummary } from "../engine/yanis-bridge.js";
+import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
@@ -787,6 +789,53 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener("jarvis-export-error", handler);
   }, [notify]);
   const openExercise = (id) => setModal({ type: "exercise", exerciseId: id });
+  // ————— Pont avec YANIS —————
+  // Résumé du jour (sans valeurs personnelles) publié pour YANIS ; commandes
+  // reçues par lien yanisfit://cmd/… : ouvrir une page, lancer la séance du
+  // jour ou transmettre une phrase au coach, comme si elle était saisie ici.
+  const bridgeHandlers = useRef({}),
+    bridgeQueue = useRef([]);
+  bridgeHandlers.current = { startWorkout, sendCoach, navigate, p };
+  const drainBridge = () => {
+    if (!latest.current) return;
+    while (bridgeQueue.current.length) {
+      const cmd = bridgeQueue.current.shift(),
+        h = bridgeHandlers.current;
+      if (cmd.type === "open") h.navigate(cmd.page);
+      else if (cmd.type === "start") h.startWorkout();
+      else if (cmd.type === "say") {
+        h.navigate(h.p?.workout ? "training" : "jarvis", h.p?.workout ? "session" : null);
+        h.sendCoach(cmd.text);
+      }
+    }
+  };
+  useEffect(() => {
+    if (!isAndroid()) return undefined;
+    let stop = () => {},
+      disposed = false;
+    watchYanisCommands((cmd) => {
+      bridgeQueue.current.push(cmd);
+      drainBridge();
+    }).then((off) => {
+      if (disposed) off();
+      else stop = off;
+    });
+    return () => {
+      disposed = true;
+      stop();
+    };
+  }, []);
+  useEffect(() => {
+    if (state) drainBridge();
+  }, [!!state]);
+  useEffect(() => {
+    if (!isAndroid() || !state) return undefined;
+    const t = setTimeout(
+      () => publishSummary(buildSummary(state.profiles[state.activeProfile])),
+      1500,
+    );
+    return () => clearTimeout(t);
+  }, [state]);
   const value = {
     state,
     bundledBackup,
