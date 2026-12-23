@@ -43,7 +43,7 @@ test("l'échauffement test7 affiche ses vidéos dans le récap et le minuteur", 
   await expect(dialog).toBeVisible();
   const sources = await dialog
     .locator(".warmup-step-thumb.has-video video")
-    .evaluateAll((videos) => videos.map((video) => video.getAttribute("src")));
+    .evaluateAll((videos) => videos.map((video) => video.dataset.clip));
   expect(sources).toEqual(
     expect.arrayContaining([
       "/videos/warmup-mise-en-route.mp4",
@@ -54,7 +54,7 @@ test("l'échauffement test7 affiche ses vidéos dans le récap et le minuteur", 
   await expect(dialog.locator(".warmup-step-thumb.has-video video").first()).toHaveCSS("object-fit", "contain");
   await expect(dialog.locator(".warmup-overview video")).toHaveCSS("object-fit", "contain");
   await expect(dialog.locator(".warmup-overview video")).toHaveAttribute(
-    "src",
+    "data-clip",
     "/videos/warmup-apercu-complet.mp4",
   );
   await dialog

@@ -28,7 +28,16 @@ test("les trois vidéos d'étirements sont intactes, accompagnées et partagées
     assert.equal(sha("public" + v.poster), sha("release" + v.poster));
     if (!videoFor(c.id)) assert.equal(sha("public" + c.gif), sha("release" + c.gif));
   }
-  assert.equal(stepVideoFor("Étirement contre le mur"), null);
-  assert.equal(stepVideoFor("Respiration diaphragmatique allongée"), null);
+  // 23/12/2026 : tous les étirements de la bibliothèque sont filmés.
+  for (const ex of RECOVERY_EXERCISES) {
+    const v = stepVideoFor(ex.name);
+    assert.ok(v, ex.name);
+    assert.ok(v.coaching.notice && v.coaching.spoken, ex.name);
+    for (const path of [v.src, v.poster]) assert.equal(sha("public" + path), sha("release" + path), path);
+  }
+  assert.equal(stepVideoFor("Mollet en escalier").src, "/videos/stretch-mollet-marche.mp4");
+  assert.equal(stepVideoFor("Torsion allongée"), stepVideoFor("Torsion allongée genoux"));
+  assert.equal(stepVideoFor("Respiration diaphragmatique allongée").src, "/videos/respiration-diaphragmatique.mp4");
+  assert.match(stepVideoFor("Respiration diaphragmatique allongée").coaching.notice, /allongez-vous/);
   assert.notEqual(stepVideoFor("Cobra doux").src, stepVideoFor("Position de l'enfant").src);
 });

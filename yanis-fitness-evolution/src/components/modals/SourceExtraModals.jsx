@@ -12,6 +12,8 @@ import {
 } from "../ui.jsx";
 import { today, dateLabel, uid, num, assetSrc } from "../../engine/utils.js";
 import { POOL_GUIDES } from "../../data/library.js";
+import { poolStepClip, stepVideoFor } from "../../data/step-videos.js";
+import StepClip from "../StepClip.jsx";
 import { stepGuide } from "../../data/visuals.js";
 import { stepGifByPattern } from "../../data/visuals-gifs.js";
 import {
@@ -255,7 +257,7 @@ export function SourceExtraModal({ event }) {
                   .filter(
                     (s) => s.segment === (c.key === "post" ? "post" : c.key),
                   )
-                  .map((s, j) => {
+                  .map((s, j, list) => {
                     // Le format de ce bloc prime sur les mots de la prescription :
                     // « récupération active » en nage ne doit pas sélectionner le vélo.
                     const isPool = c.format === "pool";
@@ -268,9 +270,44 @@ export function SourceExtraModal({ event }) {
                       guide?.img ||
                       (isPool ? stepGifByPattern(s.pattern, p.id, true) : null);
                     const imageTitle = guide?.t || s.name;
+                    // Le clip passe avant l'image, comme dans le chrono.
+                    const { video: clip, upcoming } = isPool
+                      ? poolStepClip(s.name, list.slice(j + 1, j + 4).map((next) => next.name))
+                      : {
+                          video: stepVideoFor(
+                            s.name,
+                            s.segment === "cardio" ? "elliptical" : "ground",
+                          ),
+                          upcoming: null,
+                        };
                     return (
                       <li key={j}>
-                        {image && (
+                        {clip ? (
+                          <button
+                            type="button"
+                            className="pool-step-thumb has-video"
+                            title="Agrandir la vidéo"
+                            onClick={() =>
+                              setModal({
+                                type: "image",
+                                src: clip.src,
+                                poster: clip.poster,
+                                title: clip.label,
+                                notice: clip.coaching?.notice,
+                                noticeTitle: clip.coaching?.title,
+                              })
+                            }
+                          >
+                            <StepClip
+                              className="pool-step-img"
+                              src={clip.src}
+                              poster={clip.poster}
+                              title={clip.label}
+                              reducedMotion={p.preferences.reducedMotion}
+                            />
+                            {upcoming && <span className="clip-upcoming">À suivre</span>}
+                          </button>
+                        ) : image && (
                           <button
                             type="button"
                             className="pool-step-thumb"

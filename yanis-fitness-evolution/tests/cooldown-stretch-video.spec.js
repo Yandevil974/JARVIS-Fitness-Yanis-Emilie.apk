@@ -36,7 +36,7 @@ for (const profile of ["elite", "emilie"]) {
       const name = (await row.locator("h3").innerText()).trim();
       const video = stepVideoFor(name);
       if (video) {
-        await expect(row.locator("video")).toHaveAttribute("src", new RegExp(video.src.replace(/\./g, "\\.")));
+        await expect(row.locator("video")).toHaveAttribute("data-clip", new RegExp(video.src.replace(/\./g, "\\.")));
         videos += 1;
       } else {
         await expect(row.locator("video")).toHaveCount(0);

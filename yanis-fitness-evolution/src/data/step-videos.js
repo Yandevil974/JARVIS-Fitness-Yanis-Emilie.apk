@@ -10,6 +10,7 @@
 // - Sans entrée, l'affichage actuel (image / guide / respiration) s'applique.
 // - Formats : /videos/<fichier>.mp4 + poster /videos/posters/<fichier>.jpg.
 import { norm } from "../engine/utils.js";
+import { EXERCISE_VIDEOS } from "./exercise-videos.js";
 
 // Clips reçus, avec réserves et consignes visibles dans le guide et le chrono.
 const STRETCH_COBRA = {
@@ -76,6 +77,11 @@ const STEP_FAMILIES = [
   [/mobilit[eé].{0,25}[eé]paules.*(aquatique|eau)|mobilit[eé] [eé]paules aquatique/i, "pool mobilite epaules"],
   [/[eé]tirement.*bord|etirement.*mollet|mollet.*bord/i, "pool etirements au bord"],
   [/retour au calme/i, "pool retour au calme"],
+  // Nage douce : à l'élastique quand on nage sur place, brasse lente sinon.
+  [/nage douce sur place/i, "nage douce sur place"],
+  [/nage (?:tr[eè]s )?douce/i, "nage douce"],
+  // « Marchez doucement dans l'eau » : c'est la consigne de cette récupération.
+  [/r[eé]cup.*entre tabatas/i, "marche aquatique"],
   // Nage statique : « Nage statique douce », « Nage statique Z2 »,
   // « Nage statique Z2/Z3 », « Nage statique (à l'élastique) ». Toutes ces
   // étapes se font sur place, retenues par l'élastique : elles ne doivent pas
@@ -138,18 +144,202 @@ const WARMUP_WALK = {
   },
 };
 
-export const STEP_VIDEOS = {
-  "bras tendu contre la poitrine": {
-    src: "/videos/stretch-epaule-bras-croise.mp4",
-    poster: "/videos/posters/stretch-epaule-bras-croise.jpg",
-    label: "Vidéo IA · Étirement de l’épaule",
-    status: "coached",
-    coaching: {
-      title: "Épaule basse, sans tirer fort.",
-      notice: "La vidéo maintient la position d’un seul côté ; les mains sont petites à l’écran. Soutenez doucement le bras près du coude et faites les deux côtés.",
-      spoken: "Étirement de l’épaule. Tendez un bras devant la poitrine et rapprochez-le doucement avec l’autre main, sans tirer fort, épaule basse, puis faites les deux côtés. Arrêtez si ça fait mal.",
-    },
+// Même geste pour les épaules latérales et postérieures : un seul clip.
+const STRETCH_EPAULE_CROISE = {
+  src: "/videos/stretch-epaule-bras-croise.mp4",
+  poster: "/videos/posters/stretch-epaule-bras-croise.jpg",
+  label: "Vidéo IA · Étirement de l’épaule",
+  status: "coached",
+  coaching: {
+    title: "Épaule basse, sans tirer fort.",
+    notice: "La vidéo maintient la position d’un seul côté ; les mains sont petites à l’écran. Soutenez doucement le bras près du coude et faites les deux côtés.",
+    spoken: "Étirement de l’épaule. Tendez un bras devant la poitrine et rapprochez-le doucement avec l’autre main, sans tirer fort, épaule basse, puis faites les deux côtés. Arrêtez si ça fait mal.",
   },
+};
+
+// Étirements reçus le 23/12/2026 (clips PixVerse validés par Yanis).
+const stretchClip = (file, label, title, notice, spoken) => ({
+  src: `/videos/${file}.mp4`,
+  poster: `/videos/posters/${file}.jpg`,
+  label: `Vidéo IA · ${label}`,
+  status: "coached",
+  coaching: { title, notice, spoken },
+});
+const STRETCH_PORTE = stretchClip(
+  "stretch-pectoraux-porte",
+  "Étirement des pectoraux",
+  "Avant-bras contre le montant, épaule basse.",
+  "La vidéo montre un seul côté. Avancez doucement la poitrine sans creuser le bas du dos, puis changez de côté.",
+  "Posez l’avant-bras contre le montant, coude à hauteur d’épaule, et avancez doucement la poitrine. Changez de côté.",
+);
+const STRETCH_MUR = stretchClip(
+  "stretch-pectoraux-mur",
+  "Étirement des pectoraux au mur",
+  "Le buste tourne, l’épaule reste basse.",
+  "La vidéo montre un seul côté. Paume au mur, tournez lentement le buste à l’opposé, sans forcer sur l’épaule, puis changez de côté.",
+  "Bras tendu, paume au mur, tournez doucement le buste à l’opposé. Changez de côté.",
+);
+const STRETCH_BARRE = stretchClip(
+  "stretch-suspension-barre",
+  "Suspension à la barre",
+  "Laissez le poids du corps étirer le dos.",
+  "Dans la vidéo, les coudes restent un peu pliés. Suspendez-vous bras tendus et relâchez le dos. Posez les pieds si l’épaule tire.",
+  "Suspendez-vous à la barre, bras tendus, et laissez le poids du corps étirer le dos. Arrêtez si l’épaule tire.",
+);
+const STRETCH_TORSION = stretchClip(
+  "stretch-torsion-allongee",
+  "Torsion allongée",
+  "Les épaules restent au sol.",
+  "La vidéo montre un seul côté. Basculez les genoux doucement, regardez à l’opposé, puis changez de côté.",
+  "Sur le dos, basculez doucement les genoux d’un côté et regardez de l’autre, épaules au sol. Changez de côté.",
+);
+const STRETCH_MAINS_DOS = stretchClip(
+  "stretch-epaules-mains-dos",
+  "Mains croisées derrière le dos",
+  "Ouvrez la poitrine, sans vous pencher.",
+  "Les mains sont petites à l’écran. Bras tendus dans le dos, montez-les seulement de quelques centimètres, sans hausser les épaules.",
+  "Croisez les mains dans le dos, bras tendus, et montez-les doucement en ouvrant la poitrine.",
+);
+const STRETCH_BICEPS = stretchClip(
+  "stretch-biceps-bras-derriere",
+  "Étirement du biceps",
+  "Bras tendu derrière, sans hausser l’épaule.",
+  "La vidéo montre un seul côté. Tirez doucement la main avec l’autre, sans forcer sur l’épaule, puis changez de côté.",
+  "Tendez un bras derrière vous et tirez doucement la main avec l’autre. Changez de côté.",
+);
+const STRETCH_TRICEPS_DOS = stretchClip(
+  "stretch-triceps-main-dos",
+  "Étirement du triceps",
+  "La main descend entre les omoplates.",
+  "La vidéo montre un seul côté, vu de dos. Guidez le coude sans appuyer sur la nuque, puis changez de côté.",
+  "Glissez une main entre les omoplates et guidez doucement le coude avec l’autre main. Changez de côté.",
+);
+const STRETCH_FLECHISSEURS = stretchClip(
+  "stretch-avant-bras-flechisseurs",
+  "Étirement des fléchisseurs",
+  "Coude tendu, tirez les doigts sans à-coup.",
+  "Les mains sont petites à l’écran. Bras tendu, paume vers le haut, tirez les doigts vers le bas, puis changez de côté.",
+  "Bras tendu, paume vers le haut, tirez doucement les doigts vers le bas. Changez de côté.",
+);
+const STRETCH_EXTENSEURS = stretchClip(
+  "stretch-avant-bras-extenseurs",
+  "Étirement des extenseurs",
+  "Coude tendu, poignet plié vers vous.",
+  "Les mains sont petites à l’écran. Bras tendu, paume vers le bas, ramenez doucement le dos de la main vers vous, puis changez de côté.",
+  "Bras tendu, paume vers le bas, ramenez doucement le dos de la main vers vous. Changez de côté.",
+);
+const STRETCH_FESSIERS = stretchClip(
+  "stretch-fessiers-assis",
+  "Étirement des fessiers assis",
+  "Dos droit, penchez-vous depuis les hanches.",
+  "La vidéo montre un seul côté et le dos s’arrondit à la fin. Gardez le dos droit, puis changez de côté.",
+  "Assis, posez une cheville sur l’autre genou et penchez-vous doucement vers l’avant, dos droit. Changez de côté.",
+);
+const STRETCH_HANCHE = stretchClip(
+  "stretch-moyen-fessier-debout",
+  "Étirement du côté de la hanche",
+  "L’étirement se sent sur le côté de la hanche.",
+  "La vidéo montre un seul côté et l’inclinaison est faible. Tenez un support si besoin, puis changez de côté.",
+  "Debout, croisez une jambe derrière l’autre et penchez le buste du côté opposé à la hanche arrière. Changez de côté.",
+);
+const STRETCH_CHEVALIER = stretchClip(
+  "stretch-flechisseur-hanche",
+  "Étirement du fléchisseur de hanche",
+  "Bassin rentré, puis hanches vers l’avant.",
+  "La vidéo montre un seul côté. Rentrez le bassin avant d’avancer, sans creuser le bas du dos, puis changez de côté.",
+  "Un genou au sol, rentrez le bassin et poussez doucement les hanches vers l’avant. Changez de côté.",
+);
+const STRETCH_QUAD_SOL = stretchClip(
+  "stretch-quadriceps-allonge",
+  "Étirement du quadriceps allongé",
+  "Genoux proches, talon vers la fesse.",
+  "Dans la vidéo, le genou s’écarte et le pied reste loin de la fesse. Gardez les genoux proches et rapprochez le talon, puis changez de côté.",
+  "Allongé sur le côté, ramenez doucement le talon vers la fesse, genoux proches. Changez de côté.",
+);
+const STRETCH_FLEXION = stretchClip(
+  "stretch-flexion-avant",
+  "Flexion avant jambes tendues",
+  "Dos long, on avance depuis les hanches.",
+  "La vidéo descend loin avec le dos rond. Ne cherchez pas cette amplitude : gardez le dos long et arrêtez-vous dès que ça tire.",
+  "Assis, jambes tendues, penchez-vous vers les pieds en gardant le dos long, sans forcer.",
+);
+const STRETCH_ISCHIO = stretchClip(
+  "stretch-ischio-une-jambe",
+  "Une jambe tendue, une pliée",
+  "Penchez-vous vers le pied tendu, dos long.",
+  "La vidéo montre un seul côté. Inutile d’attraper le pied : arrêtez-vous dès que ça tire, puis changez de côté.",
+  "Assis, une jambe tendue, l’autre pliée, penchez-vous doucement vers le pied tendu. Changez de côté.",
+);
+const STRETCH_GRENOUILLE = stretchClip(
+  "stretch-adducteurs-grenouille",
+  "Grenouille, plantes jointes",
+  "Les genoux descendent d’eux-mêmes.",
+  "Le mouvement est très léger dans la vidéo. Gardez le dos droit et ne faites pas rebondir les genoux.",
+  "Assis, plantes des pieds jointes, laissez doucement descendre les genoux, dos droit.",
+);
+const STRETCH_MOLLET_MUR = stretchClip(
+  "stretch-mollet-mur",
+  "Étirement du mollet au mur",
+  "Talon arrière au sol, jambe tendue.",
+  "La vidéo montre un seul côté. Le talon de la jambe arrière ne se décolle jamais. Changez de côté.",
+  "Mains au mur, une jambe tendue derrière, poussez le talon au sol. Changez de côté.",
+);
+const STRETCH_MOLLET_MARCHE = stretchClip(
+  "stretch-mollet-marche",
+  "Mollet sur une marche",
+  "Les talons descendent sous la marche.",
+  "La vidéo montre les deux pieds ensemble. Gardez les mains en appui et laissez descendre le talon doucement, sans rebond.",
+  "Avant du pied sur la marche, mains en appui, laissez descendre doucement le talon.",
+);
+const ELLIPTIQUE = stretchClip(
+  "cardio-elliptique",
+  "Elliptique",
+  "Buste droit, pieds à plat sur les pédales.",
+  "La foulée est courte dans la vidéo et les bras alternent peu. Faites une foulée ample, en poussant et tirant les poignées.",
+  "Buste droit, regard devant, pieds à plat. Poussez et tirez les poignées, à allure régulière.",
+);
+
+const NAGE_DOUCE = stretchClip(
+  "pool-retour-au-calme",
+  "Nage douce",
+  "Des mouvements lents et amples, sans forcer.",
+  "La vidéo montre une brasse lente. Vous pouvez choisir une autre nage : gardez une allure où vous pourriez parler et soufflez longuement.",
+  "Nagez lentement, mouvements amples et relâchés, respiration calme.",
+);
+const NAGE_DOUCE_SUR_PLACE = stretchClip(
+  "nage-elastique",
+  "Nage douce sur place",
+  "Nagez sur place, sans chercher la vitesse.",
+  "La vidéo montre la nage avec un élastique, qui retient le corps sur place. Gardez des mouvements lents et relâchés.",
+  "Nagez doucement sur place, mouvements amples, respiration calme.",
+);
+
+export const STEP_VIDEOS = {
+  "nage douce": NAGE_DOUCE,
+  "nage douce sur place": NAGE_DOUCE_SUR_PLACE,
+  "etirement dans l encadrement de porte": STRETCH_PORTE,
+  "bras tendu contre le mur": STRETCH_MUR,
+  "suspension a la barre": STRETCH_BARRE,
+  "torsion allongee": STRETCH_TORSION,
+  "torsion allongee genoux": STRETCH_TORSION,
+  "mains croisees derriere le dos": STRETCH_MAINS_DOS,
+  "bras tendu derriere": STRETCH_BICEPS,
+  "main dans le dos": STRETCH_TRICEPS_DOS,
+  "etirement des flechisseurs": STRETCH_FLECHISSEURS,
+  "etirement des extenseurs": STRETCH_EXTENSEURS,
+  "pigeon assis": STRETCH_FESSIERS,
+  "etirement du piriforme assis": STRETCH_FESSIERS,
+  "adduction de la hanche debout": STRETCH_HANCHE,
+  "etirement du flechisseur de hanche (chevalier)": STRETCH_CHEVALIER,
+  "allonge sur le cote": STRETCH_QUAD_SOL,
+  "flexion avant jambes tendues": STRETCH_FLEXION,
+  "une jambe tendue, une pliee": STRETCH_ISCHIO,
+  "grenouille (plantes jointes)": STRETCH_GRENOUILLE,
+  "etirement contre le mur": STRETCH_MOLLET_MUR,
+  "mollet en escalier": STRETCH_MOLLET_MARCHE,
+  elliptique: ELLIPTIQUE,
+  "bras tendu contre la poitrine": STRETCH_EPAULE_CROISE,
+  "bras tendu devant, main tiree": STRETCH_EPAULE_CROISE,
   "coude au dessus de la tete": {
     src: "/videos/stretch-triceps-coude.mp4",
     poster: "/videos/posters/stretch-triceps-coude.jpg",
@@ -372,6 +562,7 @@ export const STEP_VIDEOS = {
   // Aucun clip n'était rattaché : l'écran affichait l'ancien GIF d'illustration
   // (un homme qui boit, GIF de transition) alors que le clip de marche existe.
   "echauffement progressif": WARMUP_WALK,
+  marche: WARMUP_WALK,
   "echauffement": WARMUP_WALK,
   // Marche au sol : même geste que la mise en route, jamais le bassin.
   "marche au sol": WARMUP_WALK,
@@ -450,24 +641,146 @@ export const WARMUP_OVERVIEW = {
   duration: "30 s",
 };
 
-/** Vrai si une démonstration filmée couvre cette étape (aucune image de repli). */
-export function hasStepVideo(stepName) {
-  return stepVideoFor(stepName) != null;
-}
+// Séances AU SOL (Tabata, HIIT, routines) : mêmes gestes que des fiches déjà
+// filmées, sous un autre nom. Sans cette table, « Ponts fessiers » montrait une
+// image alors que le clip du pont fessier existe.
+const GROUND_EXERCISES = {
+  "ponts fessiers": "pont-fessier-au-sol-activation",
+  "pont fessier": "pont-fessier-au-sol-activation",
+  squats: "squat-au-poids-du-corps",
+  "squats doux": "squat-au-poids-du-corps",
+  pompes: "pompes",
+  "pompes inclinees": "pompes-inclinees-mains-surelevees",
+  "mountain climbers": "mountain-climbers",
+  "mountain climbers lents": "mountain-climbers",
+  "fentes alternees": "fentes-avant-alternees",
+  "fentes arriere": "fentes-arriere-au-poids-du-corps",
+  "gainage planche": "gainage-planche",
+  planche: "gainage-planche",
+  "planche laterale g": "gainage-lateral",
+  "planche laterale d": "gainage-lateral",
+  "releves de jambes": "releves-de-jambes-allonge",
+  "dead bug": "dead-bug",
+  "oiseau chien": "bird-dog",
+  "respiration profonde": "respiration-diaphragmatique",
+  "respiration detendue": "respiration-diaphragmatique",
+  "cercles d epaules lents": "mobilite-des-epaules",
+};
+const RESPIRATION = EXERCISE_VIDEOS["respiration-diaphragmatique"];
+// Geste voisin déjà filmé : la consigne dit ce qui change au sol.
+const nearby = (id, notice) => {
+  const clip = EXERCISE_VIDEOS[id];
+  return { ...clip, coaching: { ...clip.coaching, notice, spoken: notice } };
+};
+const GROUND_STEPS = {
+  // Même respiration que la fiche, mais couché : la consigne le dit.
+  "respiration diaphragmatique allongee": {
+    ...RESPIRATION,
+    coaching: {
+      ...RESPIRATION.coaching,
+      notice:
+        "La vidéo montre l'exercice assis. Ici, allongez-vous sur le dos, genoux pliés, une main sur le ventre et l'autre sur la poitrine : la respiration est la même.",
+    },
+  },
+  crunch: nearby(
+    "crunch-sur-swiss-ball",
+    "La vidéo montre le geste sur un ballon. Ici, dos au sol et pieds à plat : enroulez seulement le haut du dos, sans tirer sur la nuque.",
+  ),
+  "battements de jambes": nearby(
+    "releves-de-jambes-allonge",
+    "La vidéo montre les jambes ensemble. Ici, allongé sur le dos, faites de petits battements en alternant les jambes, le bas du dos collé au sol.",
+  ),
+  "repos actif": WARMUP_WALK,
+  "retour au calme": WARMUP_WALK,
+  "echauffement progressif": WARMUP_WALK,
+  marche: WARMUP_WALK,
+};
 
-/** Retourne la vidéo validée d'une étape nommée, ou null (→ affichage actuel). */
-export function stepVideoFor(stepName) {
-  // La normalisation 1.8.8 conserve « & » alors que la table test7 l'omet.
-  // Canonicaliser ce séparateur évite de perdre la vidéo hanches/chevilles
-  // lors de la réunification des deux versions.
-  const key = norm(stepName || "")
+const canon = (name) =>
+  norm(name || "")
     .replace(/&/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+const POOL_KEYS = [
+  "montees de genoux", "talons-fesses", "pompes au bord", "deplacements lateraux",
+  "pool mobilite epaules", "pool mobilite hanches", "pool etirements au bord",
+  "pool retour au calme", "nage statique a l elastique", "nager en continu",
+  "battements de jambes", "ciseaux au bord", "gainage vertical", "aqua-jogging",
+  "marche aquatique",
+];
+const POOL_CLIPS = new Set(POOL_KEYS.map((key) => STEP_VIDEOS[key]?.src));
+
+function groundVideo(name) {
+  // « Ponts fessiers · round 3/8 » → « ponts fessiers ».
+  const key = canon(String(name).split(" · ")[0]);
+  if (GROUND_STEPS[key]) return GROUND_STEPS[key];
+  const id = GROUND_EXERCISES[key];
+  return (id && EXERCISE_VIDEOS[id]) || null;
+}
+
+function namedVideo(stepName) {
+  // La normalisation 1.8.8 conserve « & » alors que la table test7 l'omet.
+  // Canonicaliser ce séparateur évite de perdre la vidéo hanches/chevilles
+  // lors de la réunification des deux versions.
+  const key = canon(stepName);
   if (STEP_VIDEOS[key]) return STEP_VIDEOS[key];
   // Correspondance par famille, sur le nom d'origine (accents compris).
   for (const [motif, cle] of STEP_FAMILIES) {
     if (motif.test(stepName || "") && STEP_VIDEOS[cle]) return STEP_VIDEOS[cle];
   }
   return null;
+}
+
+/** Vrai si une démonstration filmée couvre cette étape (aucune image de repli). */
+export function hasStepVideo(stepName, domain) {
+  return stepVideoFor(stepName, domain) != null;
+}
+
+/**
+ * Domaine d'une étape de chrono : "pool" (bassin), "elliptical" ou "ground".
+ * Les mots d'une étape ne suffisent pas : « Retour au calme » existe dans les
+ * trois, et chacun a sa propre démonstration.
+ */
+export function stepDomain(step, meta, isPool) {
+  if (isPool) return "pool";
+  if (step?.segment === "cardio" || meta?.modality === "elliptical")
+    return "elliptical";
+  return "ground";
+}
+
+// Étapes sans geste propre dans l'eau : repos court, mise en place, départ.
+const WAITING_STEP = /^(?:repos|r[eé]cup[eé]ration)$|en place$|d[eé]part$/i;
+
+/**
+ * Clip d'une étape de piscine. Un repos ou une mise en place n'a pas de geste à
+ * montrer : on affiche le mouvement qui suit, annoncé « À suivre » (`upcoming`).
+ */
+export function poolStepClip(stepName, nextNames = []) {
+  const isWaiting = (name) => WAITING_STEP.test(String(name).trim());
+  const video = stepVideoFor(stepName, "pool");
+  if (video) return { video, upcoming: null };
+  // « Repos » puis « Tour 2/3 — en place » : on va jusqu'au vrai mouvement.
+  const upcoming = isWaiting(stepName)
+    ? nextNames.slice(0, 3).find((name) => !isWaiting(name))
+    : null;
+  const next = upcoming ? stepVideoFor(upcoming, "pool") : null;
+  return { video: next, upcoming: next ? upcoming : null };
+}
+
+/** Retourne la vidéo validée d'une étape nommée, ou null (→ affichage actuel). */
+export function stepVideoFor(stepName, domain) {
+  // Elliptique : son propre clip ou rien. Jamais le tapis, jamais la brasse.
+  if (domain === "elliptical" || /elliptique/i.test(stepName || ""))
+    return STEP_VIDEOS.elliptique || null;
+  if (domain === "ground") {
+    const ground = groundVideo(stepName);
+    if (ground) return ground;
+    const video = namedVideo(stepName);
+    return video && POOL_CLIPS.has(video.src) ? null : video;
+  }
+  const video = namedVideo(stepName);
+  // Dans l'eau, une récupération se fait en marchant dans l'eau, pas sur un tapis.
+  if (domain === "pool" && video?.src === WARMUP_WALK.src)
+    return STEP_VIDEOS["marche aquatique"];
+  return video || (domain ? null : groundVideo(stepName));
 }

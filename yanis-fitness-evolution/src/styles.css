@@ -18630,3 +18630,50 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 .photo-ai-result { margin-top: 16px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 10px; }
 .photo-ai-result ul { padding-left: 22px; }
 .photo-ai-result li { margin: 8px 0; line-height: 1.5; }
+
+/* Clips d'étape : même place que l'image qu'ils remplacent. */
+.pool-guide-content > .pool-guide-video {
+  width: 210px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #101418;
+}
+@media (max-width: 700px) {
+  .pool-guide-content > .pool-guide-video {
+    margin: auto;
+  }
+}
+
+/* Piscine et METCON : la vidéo est visible dans la liste, entière et lisible. */
+.pool-step-thumb.has-video,
+.source-combo-block ol li .pool-step-thumb.has-video {
+  width: 104px;
+  height: 92px;
+  overflow: hidden;
+  background: #17607a;
+}
+.pool-step-thumb.has-video > video,
+.source-combo-block ol li .pool-step-thumb.has-video > .pool-step-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  object-fit: contain;
+}
+.source-combo-block ol li .pool-step-thumb.has-video { margin-right: 10px; }
+.protocol-steps > div > .protocol-step-clip + label { min-width: 0; flex: 1 1 0; }
+button > .clip-upcoming,
+.source-combo-block ol li button > span.clip-upcoming {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(20, 24, 30, 0.86);
+  color: #fff !important;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}

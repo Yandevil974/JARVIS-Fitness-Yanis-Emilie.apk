@@ -25,6 +25,8 @@ test("les deux étirements sont raccordés, accompagnés et les sources et GIF c
   assert.equal(sha("public" + v.poster), sha("release" + v.poster)); if (!videoFor(c.id)) assert.equal(sha("public" + c.gif), sha("release" + c.gif));
  }
  assert.notEqual(stepVideoFor(cases[0].name).src, stepVideoFor(cases[1].name).src);
- assert.equal(stepVideoFor("Bras tendu devant, main tirée"), null);
- assert.equal(stepVideoFor("Main dans le dos"), null);
+ // 22/12 : même geste que l'épaule croisée, un seul clip pour les deux fiches.
+ assert.equal(stepVideoFor("Bras tendu devant, main tirée").src, cases[0].src);
+ // 23/12 : « Main dans le dos » a reçu son propre clip.
+ assert.equal(stepVideoFor("Main dans le dos").src, "/videos/stretch-triceps-main-dos.mp4");
 });

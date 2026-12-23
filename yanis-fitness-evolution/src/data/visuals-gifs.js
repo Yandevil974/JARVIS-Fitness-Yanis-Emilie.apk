@@ -299,6 +299,7 @@ export const MOVEMENT_GIF_BY_NAME = {
  "high knees": { "homme": "/media/d167ad11643a47cf.gif" },
  "jumping jacks": { "homme": "/media/c4d38fa88ecbf537.gif" },
  "montees de genoux": { "homme": "/media/c44c661ce50cfb15.gif", "femme": "/media/07d64eaf46c2dc2f.gif" },
+ "mollets": { "homme": "/media/2f18d124f8a83d4e.gif" },
  "montees sur mollets": { "homme": "/media/2f18d124f8a83d4e.gif" },
  "mountain climbers lents": { "homme": "/media/f45acf6d65339fce.gif" },
  "oiseau chien": { "homme": "/media/ff8da6669ded238d.gif" },
@@ -396,7 +397,7 @@ export function isPoolTimerStep(step, meta) {
 export function resolveTimerStepGif(
   step,
   profil,
-  { pool = false, guideImg = null, exerciseGif = null } = {},
+  { pool = false, guideImg = null, exerciseGif = null, domain } = {},
 ) {
   // Une image de repli ne doit jamais passer devant la démonstration d'une
   // étape déjà filmée : c'est ce qui ressortait l'ancien GIF de l'échauffement
@@ -405,8 +406,24 @@ export function resolveTimerStepGif(
   // Étape filmée : l'image de l'étape est totalement ignorée (le clip, puis les
   // replis historiques, prennent la main). Étape non filmée : priorité
   // historique à son image.
-  if (hasStepVideo(step.name)) return _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
-  return step.img || _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
+  if (hasStepVideo(step.name, domain)) return _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
+  if (step.img) return step.img;
+  // Séance elliptique : ses étapes génériques gardent l'image de la machine
+  // (avant, « Retour au calme » sortait une femme dans la piscine).
+  if (domain === "elliptical" && !pool && !guideImg) {
+    const n = CLE(step.name);
+    return stepGif(
+      n.startsWith("retour au calme")
+        ? "cardio-elliptique-retour"
+        : n.startsWith("recuperation")
+          ? "cardio-elliptique-recup"
+          : /transition/.test(n)
+            ? "cardio-transition"
+            : "cardio-elliptique-mise-en-route",
+      profil,
+    );
+  }
+  return _resoudreSansImage(step, profil, { pool, guideImg, exerciseGif });
 }
 
 // Repli final : aucune image de l'étape n'entre ici (elle est traitée après).

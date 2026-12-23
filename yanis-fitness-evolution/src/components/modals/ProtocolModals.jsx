@@ -34,12 +34,17 @@ import { advanceTimer, pauseTimer, skipTimer } from "../../engine/timer.js";
 import { useNow } from "../RestTimer.jsx";
 import { durationLabel, today, norm, assetSrc } from "../../engine/utils.js";
 import { poolRecoveryGate } from "../../engine/source-schedule.js";
-import { stepVideoFor, WARMUP_OVERVIEW } from "../../data/step-videos.js";
+import {
+  stepDomain,
+  poolStepClip,
+  stepVideoFor,
+  WARMUP_OVERVIEW,
+} from "../../data/step-videos.js";
+import StepClip from "../StepClip.jsx";
 import { videoFor } from "../../data/exercise-videos.js";
 export function TimerModal() {
   const { p, updateProfile, closeModal, setModal, notify } = useApp();
   const now = useNow();
-  const [failedStepVideo, setFailedStepVideo] = React.useState(null);
   if (!p.timer) return null;
   const t = advanceTimer(p.timer, now),
     step = t.steps[t.index],
@@ -54,15 +59,17 @@ export function TimerModal() {
   // Le segment « post » est aussi utilisé par le bloc piscine après musculation.
   // Le type/composant du chrono permet de rétablir son vrai domaine visuel.
   const isPool = isPoolTimerStep(step, t.meta);
+  const domain = stepDomain(step, t.meta, isPool);
   const guide = stepGuide(
     step.name,
-    isPool ? "pool" : step.segment,
-    POOL_GUIDES,
+    isPool ? "pool" : domain === "elliptical" ? "cardio" : step.segment,
+    isPool ? POOL_GUIDES : [],
   );
   // Résout d'abord le GIF humain du domaine piscine avant d'analyser le texte :
   // « récupération active » dans une prescription de nage ne signifie pas vélo.
   const stepImage = resolveTimerStepGif(step, p.id, {
     pool: isPool,
+    domain,
     guideImg: guide?.img,
     exerciseGif: findExercise(step.name)?.gif,
   });
@@ -70,13 +77,14 @@ export function TimerModal() {
   // Règle du 06/12 : « simple, précis, court ». La consigne est écrite à l'écran
   // et annoncée en une phrase par le coach vocal (nom de l'étape + repère), pas
   // relue en entier pendant l'effort.
-  const stepVideoCandidate = t.done ? null : stepVideoFor(step.name);
-  const stepVideoOk = stepVideoCandidate?.src !== failedStepVideo ? stepVideoCandidate : null;
-  // Si l'étape est filmée, son clip (ou, à défaut de lecture, le poster de ce
-  // clip) reste la SEULE démonstration : on ne retombe jamais sur un ancien GIF
-  // quand un mp4 ne se lit pas sur l'appareil.
-  const stepVideo =
-    stepVideoOk || (stepVideoCandidate ? { ...stepVideoCandidate, src: null } : null);
+  // Si l'étape est filmée, son clip reste la SEULE démonstration ; StepClip
+  // garde le poster du clip et retente la lecture si l'appareil la refuse.
+  // Au bassin, un repos court montre le mouvement suivant, annoncé « À suivre ».
+  const { video: stepVideo, upcoming } = t.done
+    ? { video: null, upcoming: null }
+    : domain === "pool"
+      ? poolStepClip(step.name, t.steps.slice(t.index + 1, t.index + 4).map((s) => s.name))
+      : { video: stepVideoFor(step.name, domain), upcoming: null };
   // Étape adossée à un exercice (approches d'échauffement) : sa démo
   // (vidéo 3D validée sinon GIF) au lieu de l'image générique dupliquée.
   const stepExercise =
@@ -149,9 +157,9 @@ export function TimerModal() {
           (stepVideo ? (
             <button
               type="button"
-              className={`timer-step-visual${stepVideo.src ? " has-video" : ""}`}
-              title={stepVideo.src ? "Agrandir la vidéo" : stepVideo.label}
-              onClick={() => stepVideo.src &&
+              className="timer-step-visual has-video"
+              title="Agrandir la vidéo"
+              onClick={() =>
                 setModal({
                   type: "image",
                   src: stepVideo.src,
@@ -165,20 +173,16 @@ export function TimerModal() {
                 })
               }
             >
-              <video
-                src={stepVideo.src ? assetSrc(stepVideo.src) : undefined}
-                poster={
-                  stepVideo.poster ? assetSrc(stepVideo.poster) : undefined
-                }
+              <StepClip
+                key={stepVideo.src}
+                src={stepVideo.src}
+                poster={stepVideo.poster}
                 title={stepVideo.label}
-                onError={() => setFailedStepVideo(stepVideoCandidate.src)}
-                autoPlay={!p.preferences.reducedMotion}
-                muted
-                loop
-                playsInline
-                preload="metadata"
+                reducedMotion={p.preferences.reducedMotion}
+                eager
               />
-              {stepVideo.src && <Icon name="Maximize2" size={15} />}
+              {upcoming && <span className="clip-upcoming">À suivre</span>}
+              <Icon name="Maximize2" size={15} />
             </button>
           ) : stepExercise ? (
             <Movement exercise={stepExercise} small controls={false} />
@@ -210,6 +214,7 @@ export function TimerModal() {
         </p>
         {stepVideo?.coaching && (
           <p className="movement-media-note movement-coaching-note">
+            {upcoming && <>À suivre : {upcoming}. </>}
             <strong>{stepVideo.coaching.title}</strong> {stepVideo.coaching.notice}
           </p>
         )}
@@ -267,7 +272,9 @@ export function TimerModal() {
             <summary>
               <Icon name="Info" size={15} /> Consignes du mouvement
             </summary>
-            {guide.img && <img src={assetSrc(guide.img)} alt={guide.t} />}
+            {guide.img && !stepVideo && (
+              <img src={assetSrc(guide.img)} alt={guide.t} />
+            )}
             <ul>
               {guide.h.map((s, i) => (
                 <li key={i}>{s}</li>
@@ -389,8 +396,37 @@ export function ProtocolModal({ protocolId, level = 0 }) {
                       : "swim",
                   ) || guide.img
                 : guide?.img;
+            const { video: clip, upcoming } = poolStepClip(
+              name,
+              lv.steps.slice(i + 1, i + 4).map(([next]) => next),
+            );
             return (
               <div key={i}>
+                {clip && (
+                  <button
+                    type="button"
+                    className="pool-step-thumb has-video protocol-step-clip"
+                    title="Agrandir la vidéo"
+                    onClick={() =>
+                      setModal({
+                        type: "image",
+                        src: clip.src,
+                        poster: clip.poster,
+                        title: clip.label,
+                        notice: clip.coaching?.notice,
+                        noticeTitle: clip.coaching?.title,
+                      })
+                    }
+                  >
+                    <StepClip
+                      src={clip.src}
+                      poster={clip.poster}
+                      title={clip.label}
+                      reducedMotion={p.preferences.reducedMotion}
+                    />
+                    {upcoming && <span className="clip-upcoming">À suivre</span>}
+                  </button>
+                )}
                 <label>
                   <input
                     type="checkbox"
@@ -417,7 +453,7 @@ export function ProtocolModal({ protocolId, level = 0 }) {
                       Technique <Icon name="ChevronDown" size={12} />
                     </summary>
                     <div className="pool-guide-content">
-                      {guideImage && (
+                      {!clip && guideImage && (
                         <img
                           loading="lazy"
                           src={assetSrc(guideImage)}
@@ -507,15 +543,11 @@ export function WarmupModal({ session }) {
         {steps.map((st, i) => {
           // Vidéo 3D validée si l’étape en a une, sinon démo de l’exercice
           // adossé (approches), sinon image actuelle.
-          const v = stepVideoFor(st.name);
+          const v = stepVideoFor(st.name, "ground");
           const stepEx =
             !v && st.exerciseId ? exerciseById(st.exerciseId) : null;
-          const candidateVideo = stepEx ? videoFor(stepEx) : null;
-          const fallbackDemo = stepEx ? demonstration(stepEx) : null;
-          // La miniature ne doit pas présenter sans avertissement un geste erroné.
-          const stepExVideo = candidateVideo?.avoidSilentPreview && fallbackDemo
-            ? null : candidateVideo;
-          const stepExDemo = !stepExVideo ? fallbackDemo : null;
+          const stepExVideo = stepEx ? videoFor(stepEx) : null;
+          const stepExDemo = stepEx && !stepExVideo ? demonstration(stepEx) : null;
           return (
             <div key={i}>
               <span className="warmup-step-number">0{i + 1}</span>
@@ -533,15 +565,12 @@ export function WarmupModal({ session }) {
                     })
                   }
                 >
-                  <video
+                  <StepClip
                     className="warmup-step-video"
-                    src={assetSrc(v.src)}
-                    poster={v.poster ? assetSrc(v.poster) : undefined}
+                    src={v.src}
+                    poster={v.poster}
                     title={v.label}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
+                    reducedMotion={p.preferences.reducedMotion}
                   />
                   <Icon name="Maximize2" size={13} />
                 </button>
@@ -562,19 +591,12 @@ export function WarmupModal({ session }) {
                     })
                   }
                 >
-                  <video
+                  <StepClip
                     className="warmup-step-video"
-                    src={assetSrc(stepExVideo.src)}
-                    poster={
-                      stepExVideo.poster
-                        ? assetSrc(stepExVideo.poster)
-                        : undefined
-                    }
+                    src={stepExVideo.src}
+                    poster={stepExVideo.poster}
                     title={stepExVideo.label}
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
+                    reducedMotion={p.preferences.reducedMotion}
                   />
                   <Icon name="Maximize2" size={13} />
                 </button>
@@ -642,14 +664,11 @@ export function WarmupModal({ session }) {
             })
           }
         >
-          <video
-            src={assetSrc(WARMUP_OVERVIEW.src)}
-            poster={assetSrc(WARMUP_OVERVIEW.poster)}
+          <StepClip
+            src={WARMUP_OVERVIEW.src}
+            poster={WARMUP_OVERVIEW.poster}
             title={WARMUP_OVERVIEW.label}
-            muted
-            loop
-            playsInline
-            preload="metadata"
+            reducedMotion={p.preferences.reducedMotion}
           />
           <span>
             <Icon name="Play" size={12} /> Tout l’échauffement ·{" "}
@@ -756,7 +775,7 @@ export function CooldownModal({ session }) {
         {chosen.map((ex, i) => {
           // Vidéo 3D validée si l'étirement en a une (comme dans le chrono
           // et la fiche détaillée), sinon le GIF actuel.
-          const video = stepVideoFor(ex.name);
+          const video = stepVideoFor(ex.name, "ground");
           return (
           <div key={ex.id}>
             <span className="warmup-step-number">
@@ -781,16 +800,13 @@ export function CooldownModal({ session }) {
                   })
                 }
               >
-                <video
-                  className="warmup-step-video"
-                  src={assetSrc(video.src)}
-                  poster={video.poster ? assetSrc(video.poster) : undefined}
-                  title={video.label}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                />
+                <StepClip
+                    className="warmup-step-video"
+                    src={video.src}
+                    poster={video.poster}
+                    title={video.label}
+                    reducedMotion={p.preferences.reducedMotion}
+                  />
                 <Icon name="Maximize2" size={13} />
               </button>
             ) : (
@@ -927,10 +943,8 @@ export function ImageViewer({
 }
 export function StretchModal({ exercise }) {
   const { p, setModal, closeModal, setTimer } = useApp();
-  const [failedVideo, setFailedVideo] = React.useState(null);
   const visuel = stretchImage(exercise, p.id);
-  const candidate = stepVideoFor(exercise.name);
-  const video = candidate?.src === failedVideo ? null : candidate;
+  const video = stepVideoFor(exercise.name, "ground");
   return (
     <Modal
       title={exercise.name}
@@ -948,10 +962,12 @@ export function StretchModal({ exercise }) {
             spoken: p.preferences.voice ? video.coaching?.spoken : null,
           })}
         >
-          <video
-            src={assetSrc(video.src)} poster={assetSrc(video.poster)} title={video.label}
-            autoPlay={!p.preferences.reducedMotion} muted loop playsInline preload="metadata"
-            onError={() => setFailedVideo(video.src)}
+          <StepClip
+            src={video.src}
+            poster={video.poster}
+            title={video.label}
+            reducedMotion={p.preferences.reducedMotion}
+            eager
           />
           <Icon name="Maximize2" size={15} />
         </button>
