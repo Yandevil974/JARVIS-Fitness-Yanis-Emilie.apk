@@ -1,0 +1,77 @@
+name: Essai Claude (APK)
+# Compile les branches claude/** et publie une version d'essai, sans toucher à la version « latest ».
+on:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: write
+concurrency:
+  group: essai-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: yanis-fitness-evolution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: yanis-fitness-evolution/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm ci
+      - run: npm test
+      - run: npm install --no-save esbuild
+      - name: Construire la partie web
+        run: |
+          npm run build:portable
+          npm run build
+          npx cap sync android
+          node -e "
+            const fs = require('fs');
+            const list = JSON.parse(fs.readFileSync('public/media-index.json', 'utf8')).slice().sort();
+            fs.writeFileSync('public/media-index.json', JSON.stringify(list));
+            fs.writeFileSync('release/media-index.json', JSON.stringify(list));
+          "
+          cp public/runtime.js release/runtime.js
+          cp public/runtime.css release/runtime.css
+      - name: Assembler l'APK signé
+        working-directory: yanis-fitness-evolution/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Vérifier que rien ne manque
+        id: apk
+        run: |
+          set -euo pipefail
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          VERSION=$(node -p "require('./package.json').version")
+          BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" | grep -Fi 168df81abcbcae290a23cced74bbdc10e226f5093fc6a1c419e950125b74af26
+          "$BT/aapt2" dump badging "$APK" > /tmp/badging.txt
+          grep -F "package: name='app.yanis.fitness.evolution'" /tmp/badging.txt
+          grep -F "versionName='$VERSION'" /tmp/badging.txt
+          unzip -Z1 "$APK" > /tmp/liste.txt
+          M1=$(find release/media -maxdepth 1 -type f | wc -l)
+          M2=$(grep -cE '^assets/public/media/[^/]+\.(gif|jpg|jpeg|png|webp)$' /tmp/liste.txt || true)
+          V1=$(find release/videos -maxdepth 1 -type f -name '*.mp4' | wc -l)
+          V2=$(grep -cE '^assets/public/videos/[^/]+\.mp4$' /tmp/liste.txt || true)
+          echo "médias $M1/$M2, vidéos $V1/$V2"
+          test "$M1" = "$M2"; test "$V1" = "$V2"; test "$V2" -gt 0
+          cp "$APK" "/tmp/yanis-fitness-evolution-$VERSION.apk"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Publier la version d'essai
+        if: ${{ !contains(github.event.head_commit.message, '[sans publication]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.apk.outputs.version }}
+        run: |
+          gh release create "essai-$VERSION-$GITHUB_RUN_NUMBER" "/tmp/yanis-fitness-evolution-$VERSION.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Essai $VERSION" --notes "Version d'essai compilée depuis la branche $GITHUB_REF_NAME. Faire une sauvegarde dans l'appli avant d'installer."
