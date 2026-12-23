@@ -533,7 +533,7 @@ function Sidebar({ menu, setMenu }) {
           )}
         </div>
         <div className="system-status">
-          <i /> JARVIS SYSTEM ONLINE <span>V {APP_VERSION}</span>
+          <i /> JARVIS EN LIGNE <span>V {APP_VERSION}</span>
         </div>
       </div>
     </aside>
