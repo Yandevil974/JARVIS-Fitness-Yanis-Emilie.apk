@@ -66,8 +66,8 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
   await page.route("**/videos/squat-au-poids-du-corps.mp4", route => route.abort());
   await openLibrary(page);
   const corrected = await findCard(page, "Élévations latérales haltères — myo-reps");
-  await expect(corrected.locator("video")).toHaveAttribute("src", "/videos/elevations-laterales-halteres-myo-reps.mp4");
-  await expect(corrected.locator("..").locator(".library-video-warning")).toContainText(/buste penché/i);
+  await expect(corrected.locator("video")).toHaveAttribute("src", "/videos/elevations-laterales-halteres-debout.mp4");
+  await expect(corrected.locator("..").locator(".library-video-warning")).toContainText(/myo-reps/i);
   const failed = await findCard(page, "Squat au poids du corps");
   await expect(failed.locator("video")).toHaveCount(0);
   // La fiche a un clip : si la vidéo échoue, on ne ressuscite pas un GIF retiré

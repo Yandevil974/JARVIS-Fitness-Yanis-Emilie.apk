@@ -52,7 +52,13 @@ const STRETCH_QUAD = {
 // active » désignent le même geste. Ces règles évitent de dupliquer une entrée
 // pour chaque formulation du programme.
 const STEP_FAMILIES = [
-
+  // Repos complet au bord : aucun geste à filmer, la marche lente est
+  // l'alternative et la consigne dit de souffler.
+  [/souffler/i, "souffler au bord"],
+  // Générateur « Nage en longueurs » : « Brasse · 25 m prévus · 1/10 ».
+  [/^brasse\b/i, "nage brasse"],
+  [/^(?:dos|papillon)\b/i, "nage autre style"],
+  [/^libre\b/i, "nager en continu"],
   // Aqua-jogging et course sur place : « Aqua-jogging — EFFORT », « Aqua-jogging
   // sur place ».
   [/aqua-?jogging/i, "aqua-jogging"],
@@ -61,7 +67,7 @@ const STEP_FAMILIES = [
   // Talons-fesses et ses variantes.
   [/talons[- ]fesses/i, "talons-fesses"],
   // Gainage vertical au bord et ses variantes.
-  [/gainage vertical/i, "gainage vertical"],
+  [/gainage (?:vertical|au bord)/i, "gainage vertical"],
   // Ciseaux au bord et ses variantes d'effort (« Ciseaux au bord effort »,
   // « Ciseaux mains au bord »). Accolé « aubord » pour les variantes mal
   // orthographiées du programme.
@@ -299,6 +305,34 @@ const ELLIPTIQUE = stretchClip(
   "Buste droit, regard devant, pieds à plat. Poussez et tirez les poignées, à allure régulière.",
 );
 
+// Machines cardio reçues le 24/12/2026 (clips PixVerse validés par Yanis).
+// Clé = modalité choisie dans l'onglet Cardio : toute la séance, échauffement
+// et retour au calme compris, montre la machine choisie.
+const MACHINES = {
+  elliptical: ELLIPTIQUE,
+  running: stretchClip(
+    "cardio-course",
+    "Course",
+    "Foulée souple, buste droit.",
+    "La vidéo montre la course sur tapis. Dehors, le geste est le même. Pour l’échauffement et la récupération, trottinez ou marchez.",
+    "Courez buste droit, épaules relâchées, pieds qui se posent sous le corps, à allure régulière.",
+  ),
+  bike: stretchClip(
+    "cardio-velo",
+    "Vélo",
+    "Genoux dans l’axe, épaules basses.",
+    "Réglez la selle pour garder le genou légèrement plié en bas du pédalage. Baissez la résistance à l’échauffement et en récupération.",
+    "Pédalez rond, genoux dans l’axe des pieds, épaules basses, à cadence régulière.",
+  ),
+  rowing: stretchClip(
+    "cardio-rameur",
+    "Rameur",
+    "Les jambes poussent, puis le dos, puis les bras.",
+    "Au retour, faites l’inverse : bras, dos, puis genoux. Gardez le dos droit et tirez la poignée vers le bas des côtes.",
+    "Poussez avec les jambes, penchez légèrement le buste en arrière, puis tirez la poignée vers les côtes. Revenez doucement.",
+  ),
+};
+
 const NAGE_DOUCE = stretchClip(
   "pool-retour-au-calme",
   "Nage douce",
@@ -315,6 +349,9 @@ const NAGE_DOUCE_SUR_PLACE = stretchClip(
 );
 
 export const STEP_VIDEOS = {
+  course: MACHINES.running,
+  velo: MACHINES.bike,
+  rameur: MACHINES.rowing,
   "nage douce": NAGE_DOUCE,
   "nage douce sur place": NAGE_DOUCE_SUR_PLACE,
   "etirement dans l encadrement de porte": STRETCH_PORTE,
@@ -558,6 +595,40 @@ export const STEP_VIDEOS = {
       spoken: "Marche aquatique. Buste droit, épaules basses, regard devant. À chaque pas, montez le genou jusqu'à hauteur de hanche, tendez la jambe devant. Arrêtez si ça fait mal.",
     },
   },
+  // Toutes les nages du générateur de longueurs.
+  "nage brasse": {
+    src: "/videos/pool-retour-au-calme.mp4",
+    poster: "/videos/posters/pool-retour-au-calme.jpg",
+    label: "Vidéo IA · Brasse",
+    status: "coached",
+    coaching: {
+      title: "Brasse : bras, respiration, jambes, glisse.",
+      notice: "La vidéo montre une brasse lente. Gardez ce geste et ajustez votre allure au temps cible.",
+      spoken: "Brasse. Ouvrez les bras, respirez, ramenez les mains, poussez avec les jambes, puis glissez.",
+    },
+  },
+  "nage autre style": {
+    src: "/videos/nager-en-continu.mp4",
+    poster: "/videos/posters/nager-en-continu.jpg",
+    label: "Vidéo IA · Nage en longueurs",
+    status: "coached",
+    coaching: {
+      title: "Gardez une allure régulière dans votre nage.",
+      notice: "La vidéo montre le crawl. Nagez dans le style que vous avez choisi, à allure régulière.",
+      spoken: "Nagez dans le style choisi, corps allongé, à allure régulière.",
+    },
+  },
+  "souffler au bord": {
+    src: "/videos/marche-aquatique.mp4",
+    poster: "/videos/posters/marche-aquatique.jpg",
+    label: "Vidéo IA · Récupération complète",
+    status: "coached",
+    coaching: {
+      title: "Tenez le bord et soufflez longuement.",
+      notice: "Récupérez complètement : restez au bord et soufflez, ou marchez très lentement dans l'eau comme sur la vidéo.",
+      spoken: "Récupération complète. Tenez le bord, soufflez longuement, ou marchez très lentement dans l'eau.",
+    },
+  },
   // Échauffement « progressif » des générateurs cardio et HIIT sans eau.
   // Aucun clip n'était rattaché : l'écran affichait l'ancien GIF d'illustration
   // (un homme qui boit, GIF de transition) alors que le clip de marche existe.
@@ -572,6 +643,7 @@ export const STEP_VIDEOS = {
   // cette étape demande de boire et de rejoindre le bassin, ce n'est pas un geste.
   "recuperation active": WARMUP_WALK,
   "recuperation": WARMUP_WALK,
+  "recuperation entre cycles": WARMUP_WALK,
   // Échauffement — E1 « Mise en route » (warmup() dans fitness.js).
   // Validée le 20/10/2026 : marche tapis, personnage + casquette conformes,
   // filigrane bref en début (PixVerse) — remplaçable sans toucher au code.
@@ -805,6 +877,35 @@ const GROUND_STEPS = {
     "La vidéo montre la machine. Ici, sans charge : debout, montez sur la pointe des pieds, marquez une seconde en haut, puis redescendez lentement. Appuyez une main au mur si besoin.",
   ),
   ...SOL_CLIPS,
+  // Routine « Mobilité du haut du corps » et respiration (page Récupération).
+  "retraction scapulaire douce": variant(
+    { src: "/videos/warmup-activation-scapulaire.mp4", poster: "/videos/posters/warmup-activation-scapulaire.jpg", label: "Vidéo 3D · Rétraction scapulaire", status: "coached" },
+    "Serrez les omoplates, sans hausser les épaules.",
+    "La vidéo utilise un élastique léger. Sans élastique, écartez les bras de la même façon et serrez doucement les omoplates.",
+  ),
+  "mobilite thoracique cote gauche": variant(
+    STRETCH_TORSION,
+    "Côté gauche, sans forcer.",
+    "Sur le dos, genoux pliés, laissez doucement tomber les genoux vers la droite et ouvrez le bras gauche. Les épaules restent au sol.",
+  ),
+  "mobilite thoracique cote droit": variant(
+    STRETCH_TORSION,
+    "Côté droit, sans forcer.",
+    "Sur le dos, genoux pliés, laissez doucement tomber les genoux vers la gauche et ouvrez le bras droit. Les épaules restent au sol.",
+  ),
+  "mobilite poignets et coudes": variant(
+    STRETCH_FLECHISSEURS,
+    "Poignet souple, coude tendu sans forcer.",
+    "Tendez un bras devant vous, ramenez doucement les doigts vers vous, relâchez, puis changez de main. Ajoutez quelques cercles de poignets.",
+  ),
+  "inspirez doucement": RESPIRATION,
+  "expirez et relachez": RESPIRATION,
+  "cardio libre": variant(
+    WARMUP_WALK,
+    "L’activité de votre choix.",
+    "La vidéo montre la marche. Faites l’activité que vous avez choisie, à l’allure indiquée.",
+  ),
+  "recuperation entre cycles": WARMUP_WALK,
   "repos actif": WARMUP_WALK,
   "retour au calme": WARMUP_WALK,
   "echauffement progressif": WARMUP_WALK,
@@ -852,14 +953,15 @@ export function hasStepVideo(stepName, domain) {
 }
 
 /**
- * Domaine d'une étape de chrono : "pool" (bassin), "elliptical" ou "ground".
+ * Domaine d'une étape de chrono : "pool" (bassin), "ground" ou une machine
+ * ("elliptical", "running", "bike", "rowing").
  * Les mots d'une étape ne suffisent pas : « Retour au calme » existe dans les
  * trois, et chacun a sa propre démonstration.
  */
 export function stepDomain(step, meta, isPool) {
   if (isPool) return "pool";
-  if (step?.segment === "cardio" || meta?.modality === "elliptical")
-    return "elliptical";
+  if (MACHINES[meta?.modality]) return meta.modality;
+  if (step?.segment === "cardio") return "elliptical";
   return "ground";
 }
 
@@ -884,9 +986,9 @@ export function poolStepClip(stepName, nextNames = []) {
 
 /** Retourne la vidéo validée d'une étape nommée, ou null (→ affichage actuel). */
 export function stepVideoFor(stepName, domain) {
-  // Elliptique : son propre clip ou rien. Jamais le tapis, jamais la brasse.
-  if (domain === "elliptical" || /elliptique/i.test(stepName || ""))
-    return STEP_VIDEOS.elliptique || null;
+  // Machine choisie : son propre clip, jamais celui d'une autre machine.
+  if (MACHINES[domain]) return MACHINES[domain];
+  if (/elliptique/i.test(stepName || "")) return ELLIPTIQUE;
   if (domain === "ground") {
     const ground = groundVideo(stepName);
     if (ground) return ground;

@@ -32,9 +32,9 @@ const chest = [
   ],
   [
     "developpe-couche-barre",
-    "1793343077279.mp4",
-    "de0cd5fc9ac91d055c8215f0f99fe522e2165de4ff8d39224e798872b975bf28",
-    /prise standard/i,
+    "1793343306601.mp4",
+    "59412a10eaaec743a2976050d9d6d1cce8a6c38690e531861173e43f0bc8fc5e",
+    /plus larges que les épaules/i,
   ],
   [
     "developpe-couche-test-1rm",
@@ -50,7 +50,7 @@ const chest = [
   ],
 ];
 
-test("pectoraux déposés : cinq vidéos accompagnées distinctes dans le lot et GIF conservés", () => {
+test("pectoraux déposés : cinq fiches accompagnées, prise standard filmée", () => {
   for (const [id, source, sha, cue] of chest) {
     const e = EXERCISES.find((item) => item.id === id && item.muscle === "pec");
     assert.ok(e, id);
@@ -70,23 +70,16 @@ test("pectoraux déposés : cinq vidéos accompagnées distinctes dans le lot et
     }
     if (existsSync(`public${video.poster}`)) assert.equal(hash(`public${video.poster}`), hash(`release${video.poster}`));
   }
-  assert.equal(new Set(chest.map((item) => item[2])).size, chest.length);
+  // Développé couché et test 1RM partagent le seul clip en prise standard.
+  assert.equal(new Set(chest.map((item) => item[2])).size, chest.length - 1);
 });
 
-test("pectoraux #21 : doublon P11/T10 explicitement signalé et corrigé", () => {
-  const e = EXERCISES.find(
-    (item) => item.id === "developpe-couche-barre" && item.muscle === "pec",
-  );
-  assert.ok(e);
-  const video = videoFor(e);
-  assert.equal(video.status, "coached");
-  assert.match(video.coaching.notice, /identique.*#11.*#10/i);
-  assert.match(written(video), /trop rapprochée|prise rapprochée/i);
-  assert.match(written(video), /prise standard/i);
-  assert.equal(hash("../1793343077279.mp4"), hash("../1793268156130.mp4"));
-  assert.equal(hash("../1793343077279.mp4"), hash("../1792939358423.mp4"));
-  for (const folder of ["public", "release"])
-    if (!videoFor(e.id)) assert.ok(existsSync(asset(`${folder}${e.gif}`)));
+test("pectoraux #21 : le clip prise serrée ne sert plus au développé standard", () => {
+  const serre = videoFor("developpe-couche-prise-serree").src;
+  for (const id of ["developpe-couche-barre", "developpe-couche-barre-plat"]) {
+    assert.notEqual(videoFor(id).src, serre, id);
+    assert.match(written(videoFor(id)), /plus larges que les épaules/i);
+  }
 });
 
 test("pectoraux #19 à #23 : programmation du catalogue préservée", () => {

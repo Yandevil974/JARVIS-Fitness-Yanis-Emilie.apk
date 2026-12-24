@@ -118,9 +118,9 @@ test("biceps #14 à #17 sont jouables en coached avec leurs réserves explicites
     },
     {
       id: "curl-marteau",
-      title: /prise marteau neutre/i,
+      title: /paumes face à face/i,
       hand: /pouces vers le haut/i,
-      notice: /change d’athlète/i,
+      notice: /jusqu'en bas/i,
     },
     {
       id: "curl-scott-90-haltere-supination",
@@ -201,12 +201,12 @@ test("triceps #02 et #04 sont jouables en coached après dépôt de Yanis", () =
   const cases = [
     {
       id: "triceps-dips",
-      src: "/videos/triceps-dips.mp4",
-      poster: "/videos/posters/triceps-dips.jpg",
+      src: "/videos/triceps-dips-propre.mp4",
+      poster: "/videos/posters/triceps-dips-propre.jpg",
       gif: "/media/3aea2b016706d5d4.gif",
       title: /buste droit/i,
       hand: /barre parallèle/i,
-      notice: /texte parasite/i,
+      notice: /restez droit/i,
     },
     {
       id: "french-press-poulie-basse",
@@ -368,21 +368,21 @@ test("triceps #10, #12, #13 et #11 sont accompagnés", () => {
     },
     {
       id: "pushdown-triceps-cable",
-      src: "/videos/pushdown-triceps-cable.mp4",
-      poster: "/videos/posters/pushdown-triceps-cable.jpg",
+      src: "/videos/extensions-triceps-poulie.mp4",
+      poster: "/videos/posters/extensions-triceps-poulie.jpg",
       gif: "/media/028724a3c679a470.gif",
-      title: /ne traversez pas le buste/i,
-      hand: /poignée D/i,
-      notice: /trajectoire croisée/i,
+      title: /coude reste collé/i,
+      hand: /une poignée/i,
+      notice: /un seul bras/i,
     },
     {
       id: "california-press-barre-au-cou",
-      src: "/videos/california-press-barre-au-cou.mp4",
-      poster: "/videos/posters/california-press-barre-au-cou.jpg",
+      src: "/videos/california-press-plan-unique.mp4",
+      poster: "/videos/posters/california-press-plan-unique.jpg",
       gif: "/media/843d0c24da25ffee.gif",
       title: /charge légère/i,
       hand: /pouces enroulés/i,
-      notice: /caméra zoome/i,
+      notice: /gros plan/i,
     },
   ];
   for (const item of cases) {
@@ -437,12 +437,12 @@ test("pectoraux #01 à #08 sont accompagnés avec leurs réserves propres", () =
   const cases = [
     {
       id: "pompes-inclinees-mains-surelevees",
-      src: "/videos/pompes-inclinees-mains-surelevees.mp4",
-      poster: "/videos/posters/pompes-inclinees-mains-surelevees.jpg",
+      src: "/videos/pompes-inclinees-propre.mp4",
+      poster: "/videos/posters/pompes-inclinees-propre.jpg",
       gif: "/media/7e96ab14f783b338.gif",
-      title: /pause haute/i,
-      hand: /barre fixe surélevée/i,
-      notice: /nouvelle source remise/i,
+      title: /corps droit/i,
+      hand: /barre fixe/i,
+      notice: /cadrage bouge/i,
     },
     {
       id: "developpe-couche-halteres",
@@ -563,12 +563,12 @@ test("pectoraux #09 à #13 sont accompagnés et conservent leurs GIF", () => {
     },
     {
       id: "developpe-couche-barre-plat",
-      src: "/videos/developpe-couche-barre-plat.mp4",
-      poster: "/videos/posters/developpe-couche-barre-plat.jpg",
+      src: "/videos/developpe-couche-test-1rm.mp4",
+      poster: "/videos/posters/developpe-couche-test-1rm.jpg",
       gif: "/media/e4d9c22e0a05ea25.gif",
-      title: /prise pectorale standard/i,
-      hand: /légèrement plus larges que les épaules/i,
-      notice: /triceps #10/i,
+      title: /omoplates serrées/i,
+      hand: /plus larges que les épaules/i,
+      notice: /bonne prise/i,
     },
     {
       id: "developpe-halteres-incline-45-prise-neutre",

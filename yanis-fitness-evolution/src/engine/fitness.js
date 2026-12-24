@@ -559,7 +559,7 @@ export function warmup(p, session) {
       ? workoutLoad(p, first)
       : null;
   const w = first?.targetLoad ?? load?.targetLoad;
-  const lower = ex && ["qua", "isc", "fes", "moy"].includes(ex.muscle);
+  const lower = ex && ["qua", "isc", "fes", "moy", "mol", "add"].includes(ex.muscle);
   return [
     {
       name: "Mise en route",

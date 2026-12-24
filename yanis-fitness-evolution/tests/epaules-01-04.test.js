@@ -16,9 +16,8 @@ const path = (name) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const sha = (name) => createHash("sha256").update(readFileSync(path(name))).digest("hex");
 const cases = [
   ["developpe-militaire-halteres-assis", "1794029524905.mp4", "36b8de7fcac4de278220161659ec9bcee2967cf23583f06362e49db528769ffe", "10-12", 75, /hors cadre/i, /partiellement hors cadre|pas entièrement visibles/i],
-  // Le fichier ne montre pas des haltères mais une machine à poulie : la notice
-// doit le dire (constat du 03/12) au lieu de décrire une amplitude.
-  ["elevations-laterales-halteres", "1794028540590.mp4", "468b595c00e0f29072990ccc9a44daa538a7e235e56d86986e7359c6fc0d2f55", "15", 45, /machine à poulie/i, /maximum à hauteur des épaules|à hauteur d'épaule/i],
+  // 24/12 : le vrai clip haltères debout, déposé le 5/11 et jamais raccordé.
+  ["elevations-laterales-halteres", "1794028207138.mp4", "37b72b6627dea4a3d11ae08248e09ce66e3d3e0ea62762ef3c15d311e2c2df82", "15", 45, /au-dessus des épaules/i, /hauteur des épaules, pas plus haut/i],
   ["face-pull-a-l-elastique", "1794028776811.mp4", "a067343915505928313299c6085a58c3d484530d8f60cffb392b5de1e3cd7522", "15", 45, /ancrage/i, /jamais autour des poignets/i],
   ["face-pull-a-la-poulie", "1794042930308.mp4", "bbfd719a5c2097035949aff9f6509ff53c2a4e901fe6df07e975e02452bca997", "15", 45, /redescendent vers le buste au retour/i, /sans abaisser les mains|hauteur confortable/i],
 ];

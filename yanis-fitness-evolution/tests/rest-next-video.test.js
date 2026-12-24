@@ -45,14 +45,14 @@ test("toutes les fiches avec vidéo utilisent la même source dans « Ensuite »
   assert.ok(checked > 0, "le catalogue doit contenir des vidéos raccordées");
 });
 
-test("la traction supination de la photo et l'épaule partagée utilisent leur MP4 exact", () => {
+test("la traction supination de la photo et l'épaule à la poulie utilisent leur MP4 exact", () => {
   const chinup = preview("tractions-supination-chin-up");
   assert.equal(chinup.video.src, "/videos/tractions-supination-chin-up.mp4");
   assert.equal(nextRestModal(chinup).src, chinup.video.src);
   assert.match(nextRestModal(chinup).notice, /asymétrique/);
   assert.equal(
     preview("elevations-laterales").video.src,
-    videoFor("elevations-laterales-halteres").src,
+    "/videos/elevations-laterales-incline-au-poteau.mp4",
   );
 });
 

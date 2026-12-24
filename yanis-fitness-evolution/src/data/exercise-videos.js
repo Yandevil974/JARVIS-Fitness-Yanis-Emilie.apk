@@ -1084,15 +1084,18 @@ export const EXERCISE_VIDEOS = {
     status: "validated",
   },
   "extension-triceps-a-la-poulie": {
-    // Pilote 2 — poulie / triceps (demande prioritaire de Yanis).
-    // VALIDÉE le 20/10/2026 : mannequin + casquette, pushdown 4 reps,
-    // triceps orange, compteur de phase FR, sans filigrane (8,6 s).
-    // Style v1 (mannequin gris, pas chromé) — remplaçable par une version
-    // chromée sans toucher au lecteur.
-    src: "/videos/extension-triceps-a-la-poulie.mp4",
-    poster: "/videos/posters/extension-triceps-a-la-poulie.jpg",
-    label: "Vidéo 3D · Extension triceps à la poulie",
-    status: "validated",
+    src: "/videos/barre-au-front-pushdown-triceps.mp4",
+    poster: "/videos/posters/barre-au-front-pushdown-triceps.jpg",
+    label: "Vidéo IA · Extension triceps à la poulie",
+    status: "coached",
+    avoidSilentPreview: true,
+    coaching: {
+      title: "Coudes collés au corps, bras tendus en bas.",
+      handCue: "Barre droite à la poulie haute, paumes vers le sol, poignets droits.",
+      movementCue: "Tendez les bras vers le bas, une seconde bras tendus, puis remontez en deux secondes, coudes fixes contre le corps.",
+      notice: "La vidéo va un peu vite. Gardez les coudes immobiles, tendez complètement les bras et ralentissez la remontée.",
+      spoken: "Tendez les bras vers le bas, une seconde bras tendus, puis remontez en deux secondes, coudes fixes contre le corps.",
+    },
   },
   "back-squat": {
     // Source remplacée : corps entier sur les images échantillonnées.
@@ -1280,21 +1283,17 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "curl-marteau": {
-    // B15. Réserves acceptées : rendu instable, chiffres et prise parfois perdue.
-    src: "/videos/curl-marteau.mp4",
-    poster: "/videos/posters/curl-marteau.jpg",
-    label: "Vidéo IA · Curl marteau, consigne prioritaire",
+    src: "/videos/curl-marteau-propre.mp4",
+    poster: "/videos/posters/curl-marteau-propre.jpg",
+    label: "Vidéo IA · Curl marteau",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Gardez la prise marteau neutre, quels que soient les changements de la vidéo IA.",
-      handCue:
-        "Deux haltères verticaux : paumes face à face, pouces vers le haut et poignets droits.",
-      movementCue:
-        "Descendez en trois secondes puis remontez en une seconde avec les deux bras ensemble, sans rotation des avant-bras et sans élan.",
-      notice:
-        "La vidéo IA change d’athlète, de cadrage et parfois de prise, avec des chiffres incrustés. Suivez le poster : les haltères restent verticaux et les paumes neutres pendant toute la répétition.",
-      spoken: "Descendez en trois secondes puis remontez en une seconde avec les deux bras ensemble, sans rotation des avant-bras et sans élan. Arrêtez si ça fait mal.",
+      title: "Paumes face à face, coudes immobiles.",
+      handCue: "Un haltère dans chaque main, paumes face à face, pouces vers le haut, poignets droits.",
+      movementCue: "Montez les deux haltères en une seconde, puis descendez en trois secondes, sans tourner les poignets et sans élan.",
+      notice: "La vidéo ne descend pas jusqu'en bas et va un peu plus vite que la consigne : tendez presque complètement les bras à chaque répétition, sans avancer les coudes.",
+      spoken: "Montez les deux haltères en une seconde, puis descendez en trois secondes, sans tourner les poignets et sans élan.",
     },
   },
   "curl-scott-90-haltere-supination": {
@@ -1396,21 +1395,17 @@ export const EXERCISE_VIDEOS = {
   // Les défauts visibles restent documentés : ces vidéos sont "coached",
   // avec posters, notices et audio correctifs, et non techniquement "validated".
   "triceps-dips": {
-    // T02. Réserves acceptées : buste incliné, texte IA parasite et filigrane.
-    src: "/videos/triceps-dips.mp4",
-    poster: "/videos/posters/triceps-dips.jpg",
-    label: "Vidéo IA · Triceps dips, posture et tempo prioritaires",
+    src: "/videos/triceps-dips-propre.mp4",
+    poster: "/videos/posters/triceps-dips-propre.jpg",
+    label: "Vidéo IA · Triceps dips",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Gardez le buste droit et descendez à 90°, sans copier l’inclinaison de la vidéo IA.",
-      handCue:
-        "Une main sur chaque barre parallèle, poignets alignés, épaules basses et pieds décollés.",
-      movementCue:
-        "Descendez en trois secondes jusqu’à environ 90° de flexion des coudes, buste droit, puis remontez en une seconde sans balancement.",
-      notice:
-        "La vidéo IA incline le buste et ajoute du texte parasite ainsi qu’un filigrane. Suivez le poster et le descriptif audio : buste droit, coudes près du corps, descente contrôlée et tempo 3010 du programme.",
-      spoken: "Descendez en trois secondes jusqu’à environ 90° de flexion des coudes, buste droit, puis remontez en une seconde sans balancement. Arrêtez si ça fait mal.",
+      title: "Buste droit, coudes près du corps.",
+      handCue: "Une main sur chaque barre parallèle, poignets alignés, épaules basses et pieds décollés.",
+      movementCue: "Descendez en trois secondes jusqu'à environ 90 degrés de flexion des coudes, buste droit, puis remontez en une seconde sans balancement.",
+      notice: "La vidéo descend plus vite que la consigne et le buste se penche un peu : restez droit et prenez trois secondes pour descendre.",
+      spoken: "Descendez en trois secondes jusqu'à environ 90 degrés de flexion des coudes, buste droit, puis remontez en une seconde sans balancement.",
     },
   },
   "triceps-extensions-halteres-banc-plat": {
@@ -1646,39 +1641,31 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "pushdown-triceps-cable": {
-    // T12. Matériel unilatéral lisible ; trajectoire croisée interdite.
-    src: "/videos/pushdown-triceps-cable.mp4",
-    poster: "/videos/posters/pushdown-triceps-cable.jpg",
-    label: "Vidéo IA · Pushdown unilatéral, coude fixe prioritaire",
+    src: "/videos/extensions-triceps-poulie.mp4",
+    poster: "/videos/posters/extensions-triceps-poulie.jpg",
+    label: "Vidéo IA · Pushdown triceps, un bras",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Gardez le coude contre les côtes et ne traversez pas le buste avec la main.",
-      handCue:
-        "Une seule poignée D dans la main droite à la poulie haute, prise pronée et poignet aligné ; la main gauche reste libre.",
-      movementCue:
-        "Coude droit fixe contre les côtes. Laissez l’avant-bras monter à 90° en trois secondes puis poussez près de la cuisse en une seconde, sans bouger l’épaule ni le buste.",
-      notice:
-        "La vidéo IA fait monter la main vers l’épaule opposée et traverse le buste en déplaçant le coude et l’épaule. Ne reproduisez pas cette trajectoire croisée : le poster et le descriptif audio imposent un coude fixe, le mouvement de l’avant-bras seul et le tempo 3010.",
-      spoken: "Coude droit fixe contre les côtes. Laissez l’avant-bras monter à 90° en trois secondes. Arrêtez si ça fait mal.",
+      title: "Le coude reste collé au corps, seul l'avant-bras bouge.",
+      handCue: "Une poignée à la poulie haute dans une main, poignet droit ; l'autre main reste libre.",
+      movementCue: "Tendez le bras vers le bas en une seconde, puis laissez l'avant-bras remonter à angle droit en trois secondes, coude fixe.",
+      notice: "Au début de la vidéo, les deux mains sont proches, puis un seul bras travaille. Faites toutes les répétitions d'un côté, puis changez.",
+      spoken: "Tendez le bras vers le bas en une seconde, puis laissez l'avant-bras remonter à angle droit en trois secondes, coude fixe.",
     },
   },
   "california-press-barre-au-cou": {
-    // T13. Trajectoire au cou et espace visibles ; zoom et tempo en réserve.
-    src: "/videos/california-press-barre-au-cou.mp4",
-    poster: "/videos/posters/california-press-barre-au-cou.jpg",
-    label: "Vidéo IA · California press au cou, sécurité prioritaire",
+    src: "/videos/california-press-plan-unique.mp4",
+    poster: "/videos/posters/california-press-plan-unique.jpg",
+    label: "Vidéo IA · California press",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Utilisez une charge légère et conservez un espace réel entre la barre et le cou.",
-      handCue:
-        "Une barre droite légère en prise pronée rapprochée, pouces enroulés et poignets alignés.",
-      movementCue:
-        "Allongé sur banc plat, poussez en une seconde puis descendez en trois secondes vers la base du cou, coudes proches, sans contact et sans aller au front ou à la poitrine.",
-      notice:
-        "La trajectoire au cou est visible et un espace subsiste aux instants contrôlés, mais la caméra zoome, le cycle est approximatif et la barre reste très proche du visage. Suivez le poster et le descriptif audio : charge légère, espace constant, aucun contact et tempo 3010.",
-      spoken: "Allongé sur banc plat, poussez en une seconde puis descendez en trois secondes vers la base du cou, coudes proches. Arrêtez si ça fait mal.",
+      title: "Charge légère, la barre ne touche jamais le cou.",
+      handCue: "Barre droite légère, mains rapprochées, paumes vers les pieds, pouces enroulés.",
+      movementCue: "Allongé sur le banc, descendez la barre en trois secondes vers la base du cou, coudes proches, puis poussez en une seconde.",
+      notice: "La vidéo est en gros plan et la barre penche un peu : gardez-la bien horizontale et laissez toujours un espace au-dessus du cou.",
+      spoken: "Allongé sur le banc, descendez la barre en trois secondes vers la base du cou, coudes proches, puis poussez en une seconde.",
     },
   },
 
@@ -1688,21 +1675,17 @@ export const EXERCISE_VIDEOS = {
   // "coached" : les notices et descriptifs audio priment sur les défauts IA.
   // #07 réutilise exactement la source #03, mais avec le tempo 4010 du catalogue.
   "pompes-inclinees-mains-surelevees": {
-    // P01. Support et alignement lisibles ; pause haute corrigée par l'audio.
-    src: "/videos/pompes-inclinees-mains-surelevees.mp4",
-    poster: "/videos/posters/pompes-inclinees-mains-surelevees.jpg",
-    label: "Vidéo IA · Pompes inclinées sur barre, tempo prioritaire",
+    src: "/videos/pompes-inclinees-propre.mp4",
+    poster: "/videos/posters/pompes-inclinees-propre.jpg",
+    label: "Vidéo IA · Pompes inclinées",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Enchaînez une seconde de montée et deux secondes de descente, sans la pause haute de la vidéo IA.",
-      handCue:
-        "Mains sur une barre fixe surélevée, légèrement plus larges que les épaules et poignets alignés.",
-      movementCue:
-        "Corps gainé en ligne tête–hanches–talons et coudes à 45°. Poussez en une seconde puis descendez en deux secondes vers la barre.",
-      notice:
-        "La nouvelle source remise conserve mieux l’appui et le retour que l’ancienne, mais elle marque une pause en haut. Suivez le poster et le descriptif audio : une seconde de montée, deux secondes de descente, sans pause et toujours avec les mains surélevées.",
-      spoken: "Corps gainé en ligne tête–hanches–talons et coudes à 45°. Poussez en une seconde puis descendez en deux secondes vers la barre. Arrêtez si ça fait mal.",
+      title: "Corps droit de la tête aux talons.",
+      handCue: "Mains sur une barre fixe ou un banc stable, un peu plus larges que les épaules.",
+      movementCue: "Descendez la poitrine vers le support en deux secondes, coudes à 45 degrés, puis poussez en une seconde.",
+      notice: "Le cadrage bouge un peu et les pieds sortent de l'image : ils restent au sol, immobiles, corps gainé.",
+      spoken: "Descendez la poitrine vers le support en deux secondes, coudes à 45 degrés, puis poussez en une seconde.",
     },
   },
   "developpe-couche-halteres": {
@@ -1877,21 +1860,17 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "developpe-couche-barre-plat": {
-    // P11. Source identique à T10 : prise standard et tempo 4010 obligatoires.
-    src: "/videos/developpe-couche-barre-plat.mp4",
-    poster: "/videos/posters/developpe-couche-barre-plat.jpg",
-    label: "Vidéo IA · Développé couché barre plat, prise standard prioritaire",
+    src: "/videos/developpe-couche-test-1rm.mp4",
+    poster: "/videos/posters/developpe-couche-test-1rm.jpg",
+    label: "Vidéo IA · Développé couché barre plat",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Écartez les mains pour la prise pectorale standard et descendez en quatre secondes.",
-      handCue:
-        "Une barre droite en prise pronée standard, mains légèrement plus larges que les épaules, pouces enroulés et poignets empilés.",
-      movementCue:
-        "Sur banc plat, descendez la barre en quatre secondes vers le milieu du sternum puis poussez en une seconde, sans rebond ni trajectoire vers le cou.",
-      notice:
-        "La source est strictement identique à celle du développé couché prise serrée triceps #10 : elle montre une prise rapprochée et un tempo 3010. Pour cet exercice pectoral, suivez le poster et le descriptif audio : prise standard, descente en quatre secondes et poussée en une seconde.",
-      spoken: "Sur banc plat, descendez la barre en quatre secondes vers le milieu du sternum puis poussez en une seconde. Arrêtez si ça fait mal.",
+      title: "Omoplates serrées, barre vers le milieu de la poitrine.",
+      handCue: "Barre droite, paumes vers les pieds, mains un peu plus larges que les épaules, pouces enroulés.",
+      movementCue: "Descendez la barre en quatre secondes vers le milieu de la poitrine, puis poussez en une seconde, sans rebond.",
+      notice: "La vidéo montre la bonne prise, avec une barre très chargée et un pareur derrière : prenez votre charge habituelle et descendez en quatre secondes.",
+      spoken: "Descendez la barre en quatre secondes vers le milieu de la poitrine, puis poussez en une seconde, sans rebond.",
     },
   },
   "developpe-halteres-incline-45-prise-neutre": {
@@ -2064,20 +2043,17 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "developpe-couche-barre": {
-    src: "/videos/developpe-couche-barre.mp4",
-    poster: "/videos/posters/developpe-couche-barre.jpg",
-    label: "Vidéo IA · Développé couché, prise standard prioritaire",
+    src: "/videos/developpe-couche-test-1rm.mp4",
+    poster: "/videos/posters/developpe-couche-test-1rm.jpg",
+    label: "Vidéo IA · Développé couché barre",
     status: "coached",
+    avoidSilentPreview: true,
     coaching: {
-      title:
-        "Prenez la barre en prise pectorale standard et descendez en trois secondes.",
-      handCue:
-        "Barre droite en pronation, mains légèrement plus larges que les épaules, pouces enroulés et poignets alignés.",
-      movementCue:
-        "Sur banc plat, descendez la barre en trois secondes vers le milieu des pectoraux puis poussez en une seconde sans rebond.",
-      notice:
-        "La source déposée est identique à celle du pectoral #11 et du triceps #10 : la prise visible est trop rapprochée pour cette fiche. Ne copiez pas cette prise ; suivez le poster et le descriptif audio en prise standard et tempo 3010.",
-      spoken: "Sur banc plat, descendez la barre en trois secondes vers le milieu des pectoraux puis poussez en une seconde sans rebond. Arrêtez si ça fait mal.",
+      title: "Omoplates serrées, barre vers le milieu de la poitrine.",
+      handCue: "Barre droite, paumes vers les pieds, mains un peu plus larges que les épaules, pouces enroulés.",
+      movementCue: "Descendez la barre en trois secondes vers le milieu de la poitrine, puis poussez en une seconde, sans rebond.",
+      notice: "La vidéo montre la bonne prise, avec une barre très chargée et un pareur derrière : prenez votre charge habituelle et descendez en trois secondes.",
+      spoken: "Descendez la barre en trois secondes vers le milieu de la poitrine, puis poussez en une seconde, sans rebond.",
     },
   },
   "developpe-couche-test-1rm": {
@@ -2563,18 +2539,17 @@ export const EXERCISE_VIDEOS = {
   // mais la réserve dit la vérité sur l'image (constat du 03/12) pour que
   // personne ne compare la charge ni ne copie la position.
   "elevations-laterales-halteres": {
-    src: "/videos/elevations-laterales-halteres.mp4",
-    poster: "/videos/posters/elevations-laterales-halteres.jpg",
-    label: "Vidéo IA · Élévations latérales, machine à poulie",
+    src: "/videos/elevations-laterales-halteres-debout.mp4",
+    poster: "/videos/posters/elevations-laterales-halteres-debout.jpg",
+    label: "Vidéo IA · Élévations latérales haltères",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
-      title: "Levez les bras sans élan, au maximum à hauteur des épaules.",
-      handCue: "Tenez un haltère léger dans chaque main, poignets confortables sans rotation forcée.",
-      movementCue: "Montez en une seconde, maintenez une seconde, puis redescendez en deux secondes.",
-      notice:
-        "Le clip montre une machine à poulie, pas des haltères : la charge et la position de départ ne correspondent pas à cette fiche. Tenez un haltère léger dans chaque main, buste droit, et arrêtez-vous à hauteur d'épaule. Un clip haltères reste à produire.",
-      spoken: "Montez en une seconde, maintenez une seconde, puis redescendez en deux secondes.",
+      title: "Mains à hauteur des épaules, pas plus haut.",
+      handCue: "Debout, un haltère léger dans chaque main, bras presque tendus, poignets droits.",
+      movementCue: "Montez les deux bras sur les côtés jusqu'à hauteur des épaules, une seconde en haut, puis redescendez en deux secondes.",
+      notice: "La vidéo monte un peu au-dessus des épaules : arrêtez-vous à l'horizontale. Buste droit, sans élan.",
+      spoken: "Montez les deux bras sur les côtés jusqu'à hauteur des épaules, une seconde en haut, puis redescendez en deux secondes.",
     },
   },
   "face-pull-a-l-elastique": {
@@ -2606,17 +2581,17 @@ export const EXERCISE_VIDEOS = {
   },
   // Épaules #05 à #08 : dépôts conservés avec consignes distinctes.
   "elevations-laterales-halteres-myo-reps": {
-    src: "/videos/elevations-laterales-halteres-myo-reps.mp4",
-    poster: "/videos/posters/elevations-laterales-halteres-myo-reps.jpg",
-    label: "Vidéo IA · Élévations latérales myo-reps",
+    src: "/videos/elevations-laterales-halteres-debout.mp4",
+    poster: "/videos/posters/elevations-laterales-halteres-debout.jpg",
+    label: "Vidéo IA · Élévations latérales haltères, série simple",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
-      title: "Attention : la vidéo montre le buste penché, pas la position debout de la fiche.",
-      handCue: "Debout, tenez un haltère léger dans chaque main, poignets confortables, sans rotation forcée.",
-      movementCue: "Gardez le buste droit et levez les bras sur les côtés jusqu'à hauteur des épaules au maximum.",
-      notice: "La vidéo montre des élévations buste penché au lieu du mouvement debout demandé. Ne copiez pas cette position : restez droit, suivez la fiche et son tempo 2011. La méthode myo-reps n'est pas démontrée par ce clip.",
-      spoken: "Gardez le buste droit et levez les bras sur les côtés jusqu'à hauteur des épaules au maximum.",
+      title: "La vidéo montre la série simple, pas les myo-reps.",
+      handCue: "Debout, un haltère léger dans chaque main, bras presque tendus, poignets droits.",
+      movementCue: "Montez les deux bras sur les côtés jusqu'à hauteur des épaules, une seconde en haut, puis redescendez en deux secondes.",
+      notice: "La vidéo montre une seule répétition, bras un peu trop hauts : arrêtez-vous à l'horizontale. Pour les myo-reps, suivez le nombre de répétitions et les repos courts de la fiche.",
+      spoken: "Montez les deux bras sur les côtés jusqu'à hauteur des épaules, une seconde en haut, puis redescendez en deux secondes.",
     },
   },
   "developpe-militaire-halteres-assis-test-3-5-reps": {
@@ -2792,46 +2767,46 @@ export const EXERCISE_VIDEOS = {
   // L'abduction est une abduction réelle, côté, buste droit ; le genou monte
   // par moments, d'où la réserve. La respiration gonfle bien le ventre.
   "abduction-hanche-a-la-poulie": {
-    src: "/videos/abduction-hanche-a-la-poulie.mp4",
-    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
-    label: "Vidéo IA · Abduction hanche à la poulie",
+    src: "/videos/abduction-hanche-a-l-elastique.mp4",
+    poster: "/videos/posters/abduction-hanche-a-l-elastique.jpg",
+    label: "Vidéo IA · Abduction de hanche",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
       title: "Jambe tendue, le bassin ne tourne pas.",
       handCue: "Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant.",
-      movementCue: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes sans laisser la charge toucher.",
-      notice: "La jambe travailleuse se plie par moments et le genou monte plus haut que l'amplitude demandée ; le buste reste droit, c'est le point à garder. Gardez le genou déverrouillé mais tendu et arrêtez la montée à 35 degrés, sans dépasser la hauteur de la hanche. Le tempo 2011 n'est pas démontré.",
-      spoken: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes sans laisser la charge toucher.",
+      movementCue: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
+      notice: "La vidéo montre le geste avec un élastique : à la poulie basse, le mouvement est le même, avec la sangle à la cheville. Arrêtez la montée dès que le bassin commence à pencher.",
+      spoken: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
     },
   },
   // Même abduction à la poulie que la fiche précédente : le clip est réutilisé,
   // avec la réserve propre à chaque prescription.
   "abduction-hanche-debout-a-la-poulie": {
-    src: "/videos/abduction-hanche-a-la-poulie.mp4",
-    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
-    label: "Vidéo IA · Abduction hanche debout à la poulie",
+    src: "/videos/abduction-hanche-a-l-elastique.mp4",
+    poster: "/videos/posters/abduction-hanche-a-l-elastique.jpg",
+    label: "Vidéo IA · Abduction de hanche debout",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
       title: "Buste droit, le bassin ne tourne pas.",
       handCue: "Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant.",
-      movementCue: "Écartez la jambe tendue sur le côté jusqu'à 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
-      notice: "Même clip que l'abduction à la poulie : la jambe travailleuse se plie par moments et le genou monte plus haut que l'amplitude demandée. Le buste droit est le point à garder. Quinze répétitions par côté, une seconde de tension en fin de course, tempo 2011 non démontré.",
-      spoken: "Écartez la jambe tendue sur le côté jusqu'à 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
+      movementCue: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
+      notice: "La vidéo montre le geste avec un élastique : à la poulie basse, le mouvement est le même, avec la sangle à la cheville. Quinze répétitions par côté, une seconde de tension en haut.",
+      spoken: "Écartez la jambe tendue sur le côté jusqu'à environ 35 degrés, une seconde en haut, puis redescendez en deux secondes.",
     },
   },
   "abduction-hanche-a-la-poulie-myo-reps": {
-    src: "/videos/abduction-hanche-a-la-poulie.mp4",
-    poster: "/videos/posters/abduction-hanche-a-la-poulie.jpg",
-    label: "Vidéo IA · Abduction hanche à la poulie, série simple",
+    src: "/videos/abduction-hanche-a-l-elastique.mp4",
+    poster: "/videos/posters/abduction-hanche-a-l-elastique.jpg",
+    label: "Vidéo IA · Abduction de hanche, série simple",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
       title: "La vidéo montre la série simple, pas les myo-reps.",
-      handCue: "Sangle à la cheville, main en appui sur le montant, même réglage que l'abduction simple.",
+      handCue: "Sangle à la cheville de la jambe éloignée de la machine, une main en appui sur le montant.",
       movementCue: "Une série de 12 à 15 répétitions proche de l'échec, puis quatre mini-séries de 3 à 5 répétitions avec 15 secondes de repos.",
-      notice: "Le clip ne montre qu'une série simple en continu : ni le travail proche de l'échec, ni les quatre mini-séries, ni les quinze secondes de repos. Le genou monte aussi parfois plus haut que l'amplitude demandée. Comptez vos répétitions vous-même.",
+      notice: "La vidéo montre le geste avec un élastique : à la poulie basse, le mouvement est le même, avec la sangle à la cheville. Elle ne montre ni les mini-séries ni les repos : comptez-les vous-même.",
       spoken: "Une série de 12 à 15 répétitions proche de l'échec, puis quatre mini-séries de 3 à 5 répétitions avec 15 secondes de repos.",
     },
   },
@@ -2987,22 +2962,17 @@ export const EXERCISE_VIDEOS = {
   // l'image pour qu'elle ne soit pas copiée. avoidSilentPreview impose la
   // réserve visible sur la carte.
   "elevations-laterales": {
-    // Le clip réellement présent dans l'app. Le nom du fichier parle d'haltères,
-    // mais l'image montre une machine à poulie : la consigne le dit franchement.
-    src: "/videos/elevations-laterales-halteres.mp4",
-    poster: "/videos/posters/elevations-laterales-halteres.jpg",
-    label: "Vidéo IA · Élévations latérales, machine à poulie",
+    src: "/videos/elevations-laterales-incline-au-poteau.mp4",
+    poster: "/videos/posters/elevations-laterales-incline-au-poteau.jpg",
+    label: "Vidéo IA · Élévation latérale un bras",
     status: "coached",
     avoidSilentPreview: true,
     coaching: {
-      title: "La vidéo ne montre ni le bon matériel ni le bon geste : ne la copiez pas.",
-      handCue:
-        "Poulie réglée au plus bas, poignée simple dans la main la plus éloignée de la machine. L'autre main tient le montant.",
-      movementCue:
-        "Le coude monte sur le côté en une seconde jusqu'à hauteur d'épaule, une seconde d'arrêt, puis redescend en trois secondes. Un bras à la fois.",
-      notice:
-        "Le clip ne montre pas une élévation latérale : la machine, la position et le geste ne correspondent pas à cette fiche. Ne reproduisez ni la position ni le geste. Faites l'exercice à la poulie basse, un bras à la fois, et arrêtez le coude à hauteur d'épaule. Un clip conforme reste à produire.",
-      spoken: "Le coude monte sur le côté en une seconde jusqu'à hauteur d'épaule, une seconde d'arrêt, puis redescend en trois secondes. Un bras à la fois.",
+      title: "Un bras à la fois, l'autre main tient le montant.",
+      handCue: "Poulie réglée au plus bas, poignée simple dans la main la plus éloignée de la machine. L'autre main tient le montant.",
+      movementCue: "Le bras monte sur le côté en une seconde jusqu'à hauteur d'épaule, puis redescend en trois secondes. Un bras à la fois.",
+      notice: "La vidéo montre le même geste, un bras à la fois, mais avec un haltère et le corps incliné. Ici, prenez la poignée de la poulie basse et restez droit.",
+      spoken: "Le bras monte sur le côté en une seconde jusqu'à hauteur d'épaule, puis redescend en trois secondes. Un bras à la fois.",
     },
   },
   // Épaules #10, #13 et #14 : MP4 déposés par Yanis, conservés en l'état.

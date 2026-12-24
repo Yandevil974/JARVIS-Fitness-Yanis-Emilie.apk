@@ -258,8 +258,8 @@ test("biceps #14 à #17 affichent leurs réserves et dictent le geste corrigé",
     },
     {
       name: "Curl marteau",
-      src: "/videos/curl-marteau.mp4",
-      poster: "/videos/posters/curl-marteau.jpg",
+      src: "/videos/curl-marteau-propre.mp4",
+      poster: "/videos/posters/curl-marteau-propre.jpg",
       title: /prise marteau neutre/i,
       hand: /pouces vers le haut/i,
       notice: /change d’athlète/i,
@@ -488,8 +488,8 @@ test("triceps #02 et #04 affichent leurs réserves et dictent le geste corrigé"
   const cases = [
     {
       name: "Triceps dips",
-      src: "/videos/triceps-dips.mp4",
-      poster: "/videos/posters/triceps-dips.jpg",
+      src: "/videos/triceps-dips-propre.mp4",
+      poster: "/videos/posters/triceps-dips-propre.jpg",
       title: /buste droit/i,
       hand: /barre parallèle/i,
       notice: /texte parasite/i,
@@ -748,8 +748,8 @@ test("triceps #10, #12 et #13 affichent leurs notices et dictent le geste corrig
     },
     {
       name: "Pushdown triceps câble",
-      src: "/videos/pushdown-triceps-cable.mp4",
-      poster: "/videos/posters/pushdown-triceps-cable.jpg",
+      src: "/videos/extensions-triceps-poulie.mp4",
+      poster: "/videos/posters/extensions-triceps-poulie.jpg",
       title: /ne traversez pas le buste/i,
       hand: /poignée D/i,
       notice: /trajectoire croisée/i,
@@ -757,8 +757,8 @@ test("triceps #10, #12 et #13 affichent leurs notices et dictent le geste corrig
     },
     {
       name: "California press (barre au cou)",
-      src: "/videos/california-press-barre-au-cou.mp4",
-      poster: "/videos/posters/california-press-barre-au-cou.jpg",
+      src: "/videos/california-press-plan-unique.mp4",
+      poster: "/videos/posters/california-press-plan-unique.jpg",
       title: /charge légère/i,
       hand: /pouces enroulés/i,
       notice: /caméra zoome/i,
@@ -831,8 +831,8 @@ test("pectoraux #01 à #08 affichent leurs vidéos et consignes corrigées", asy
   const cases = [
     {
       name: "Pompes inclinées (mains surélevées)",
-      src: "/videos/pompes-inclinees-mains-surelevees.mp4",
-      poster: "/videos/posters/pompes-inclinees-mains-surelevees.jpg",
+      src: "/videos/pompes-inclinees-propre.mp4",
+      poster: "/videos/posters/pompes-inclinees-propre.jpg",
       title: /pause haute/i,
       hand: /barre fixe surélevée/i,
       notice: /nouvelle source remise/i,
@@ -992,8 +992,8 @@ test("pectoraux #09 à #13 affichent leurs vidéos et le contrat de lecture guid
     {
       id: "developpe-couche-barre-plat",
       name: "Développé couché barre plat",
-      src: "/videos/developpe-couche-barre-plat.mp4",
-      poster: "/videos/posters/developpe-couche-barre-plat.jpg",
+      src: "/videos/developpe-couche-test-1rm.mp4",
+      poster: "/videos/posters/developpe-couche-test-1rm.jpg",
       title: /prise pectorale standard/i,
       hand: /prise pronée standard/i,
       notice: /triceps #10/i,
