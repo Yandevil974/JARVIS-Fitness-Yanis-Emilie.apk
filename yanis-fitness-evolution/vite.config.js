@@ -56,6 +56,8 @@ export default defineConfig({
   },
   build: {
     outDir: "release",
+    // Moteur web des tablettes Android 11 jamais mises à jour (Chromium 83).
+    target: "chrome80",
     // Keep the documented dead legacy bundle untouched; release is synchronized deliberately by CI.
     emptyOutDir: false,
     assetsInlineLimit: 10000,
