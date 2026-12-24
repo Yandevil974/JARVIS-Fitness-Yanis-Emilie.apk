@@ -173,7 +173,7 @@ test("biceps #18 à #20 sont jouables en coached après accord, sans validation 
       id: "curl-barre",
       title: /Restez sur place/i,
       hand: /barre droite en supination/i,
-      notice: /part vers un banc/i,
+      notice: /trop rapide/i,
     },
   ];
   for (const item of cases) {

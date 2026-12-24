@@ -395,7 +395,7 @@ test("biceps #18 à #20 affichent leurs réserves et dictent le geste corrigé",
       poster: "/videos/posters/curl-barre.jpg",
       title: /Restez sur place/i,
       hand: /barre droite en supination/i,
-      notice: /part vers un banc/i,
+      notice: /trop rapide/i,
       spoken: /Chaque répétition se termine en haut/i,
     },
   ];

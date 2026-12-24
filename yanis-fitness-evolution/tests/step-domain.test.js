@@ -31,6 +31,16 @@ test("Tabata au sol : le pont fessier est filmé et rien ne se passe dans l'eau"
     }
 });
 
+test("Tabata au sol : chaque exercice est filmé", () => {
+  for (const mode of legacy.elite.TABATA_MODES)
+    for (const name of mode.exos) {
+      const clip = src(`${name} · round 1/8`, "ground");
+      assert.ok(clip, `${mode.nom} · ${name}`);
+      assert.ok(existsSync(`public${clip.replace("/videos/", "/videos/posters/").replace(".mp4", ".jpg")}`), clip);
+    }
+  assert.equal(src("Montées de genoux", "ground"), "/videos/sol-montees-de-genoux.mp4");
+});
+
 test("échauffement des jambes : trois étapes filmées", () => {
   assert.equal(src("Mise en route", "ground"), "/videos/warmup-mise-en-route.mp4");
   assert.equal(src("Mobilité hanches & chevilles", "ground"), "/videos/warmup-mobilite-hanches.mp4");

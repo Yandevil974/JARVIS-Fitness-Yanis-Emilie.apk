@@ -1373,20 +1373,20 @@ export const EXERCISE_VIDEOS = {
     },
   },
   "curl-barre": {
-    // B20. Réserves acceptées : cycle rapide, déplacement et fin hors curl.
+    // B20. Le 24/12/2026, la fin hors curl (départ vers un banc) a été coupée.
     src: "/videos/curl-barre.mp4",
     poster: "/videos/posters/curl-barre.jpg",
     label: "Vidéo IA · Curl barre droite, consigne prioritaire",
     status: "coached",
     coaching: {
       title:
-        "Restez sur place et terminez en haut, sans suivre le déplacement de la vidéo IA.",
+        "Restez sur place et terminez en haut.",
       handCue:
         "Une barre droite en supination : paumes sous la barre, mains à la largeur des épaules, poignets droits.",
       movementCue:
         "Debout et gainé, descendez en trois secondes puis remontez en une seconde en pliant seulement les coudes. Barre horizontale et buste fixe.",
       notice:
-        "La vidéo IA est trop rapide puis part vers un banc et ne revient pas en haut. Ne reproduisez pas ce déplacement : restez sur place et suivez le poster et le descriptif audio.",
+        "La vidéo IA est trop rapide pour le tempo 3010 de la fiche : ne copiez pas son rythme. Elle commence avant-bras à mi-hauteur : faites des répétitions complètes, bras presque tendus en bas, et suivez la consigne écrite.",
       spoken: "Debout et gainé, descendez en trois secondes puis remontez en une seconde en pliant seulement les coudes. Barre horizontale et buste fixe. Arrêtez si ça fait mal.",
     },
   },

@@ -525,7 +525,7 @@ export const STEP_VIDEOS = {
     coaching: {
       title: "Mains sur la margelle au-dessus de la tête, corps droit.",
       notice:
-        "La vidéo est juste : les deux mains agrippent la margelle au-dessus de la tête, les bras portent le corps, les jambes pendent vers le fond. Le plan s'élargit en fin de clip et prend un peu de recul : gardez la même tenue. Le rappel qui compte : le corps reste droit, les hanches ne remontent pas, les coudes ne se plient pas.",
+        "La vidéo est juste : les deux mains agrippent la margelle au-dessus de la tête, les bras portent le corps, les jambes pendent vers le fond. Le rappel qui compte : le corps reste droit, les hanches ne remontent pas, les coudes ne se plient pas.",
       spoken: "Gainage vertical. Les deux mains tiennent la margelle au-dessus de la tête, le corps reste droit, les hanches ne remontent pas. Arrêtez si ça fait mal.",
     },
   },
@@ -641,6 +641,112 @@ export const WARMUP_OVERVIEW = {
   duration: "30 s",
 };
 
+// Gestes au sol reçus le 24/12/2026 (clips PixVerse validés par Yanis).
+const SOL_GENOUX = stretchClip(
+  "sol-montees-de-genoux",
+  "Montées de genoux",
+  "Genoux à hauteur de hanche, buste droit.",
+  "Suivez votre propre rythme, sur l’avant des pieds. Pour réduire l’impact, marchez en montant les genoux.",
+  "Montez les genoux à hauteur de hanche, buste droit, bras en mouvement. Atterrissez en douceur.",
+);
+const SOL_CHAISE = stretchClip(
+  "sol-chaise-au-mur",
+  "Chaise au mur",
+  "Dos plaqué au mur, genoux au-dessus des chevilles.",
+  "Tenez la position sans bloquer la respiration. Remontez un peu si les genoux tirent.",
+  "Dos contre le mur, cuisses proches de l’horizontale, genoux au-dessus des chevilles. Tenez et respirez.",
+);
+const SOL_BURPEE = stretchClip(
+  "sol-burpees",
+  "Burpees",
+  "Mains au sol, planche, puis saut.",
+  "Gardez le dos plat en planche et atterrissez genoux souples. Ralentissez si la technique se dégrade.",
+  "Posez les mains au sol, passez en planche, ramenez les pieds, puis sautez. Atterrissez genoux souples.",
+);
+const variant = (clip, title, text) => ({
+  ...clip,
+  coaching: { title, notice: text, spoken: text },
+});
+const SOL_CLIPS = {
+  "jumping jacks": stretchClip(
+    "sol-jumping-jacks",
+    "Jumping jacks",
+    "Bras et jambes s’ouvrent ensemble.",
+    "Atterrissez en douceur, genoux souples. Sans saut possible, écartez une jambe après l’autre.",
+    "Écartez les jambes en montant les bras, puis revenez. Atterrissez en douceur, genoux souples.",
+  ),
+  "montees de genoux": SOL_GENOUX,
+  "high knees": SOL_GENOUX,
+  "chaise au mur": SOL_CHAISE,
+  "chaise douce": variant(
+    SOL_CHAISE,
+    "Chaise haute, sans forcer.",
+    "La vidéo montre la chaise complète. Ici, restez plus haut : descendez peu, dos contre le mur, et respirez.",
+  ),
+  superman: stretchClip(
+    "sol-superman",
+    "Superman",
+    "Montez peu, regard vers le sol.",
+    "Bras et jambes décollent de quelques centimètres seulement. Ne cassez pas la nuque et n’allez pas chercher la hauteur.",
+    "Sur le ventre, décollez doucement les bras et les jambes, regard vers le sol, puis reposez.",
+  ),
+  burpees: SOL_BURPEE,
+  "burpees simplifies": variant(
+    SOL_BURPEE,
+    "Version simplifiée, sans saut.",
+    "La vidéo montre le burpee complet. Ici, reculez un pied après l’autre jusqu’à la planche, revenez de la même façon et relevez-vous sans sauter.",
+  ),
+  "squats sautes": stretchClip(
+    "sol-squats-sautes",
+    "Squats sautés",
+    "Atterrissez en douceur, genoux souples.",
+    "Genoux dans l’axe des pieds à la réception. Remplacez par un squat simple si les genoux tirent.",
+    "Descendez en squat, sautez, puis atterrissez en douceur, genoux dans l’axe des pieds.",
+  ),
+  "russian twist": stretchClip(
+    "sol-russian-twist",
+    "Russian twist",
+    "Le buste tourne, pas seulement les bras.",
+    "Dans la vidéo, les mains ne touchent pas tout à fait le sol : ce n’est pas nécessaire. Gardez le dos droit et les talons posés.",
+    "Assis, buste légèrement en arrière, dos droit, tournez le buste d’un côté puis de l’autre.",
+  ),
+  "squats sumo": stretchClip(
+    "sol-squat-sumo",
+    "Squat sumo",
+    "Pieds larges, genoux vers les pointes.",
+    "Dans la vidéo, l’écart des pieds est un peu étroit : écartez davantage, pointes vers l’extérieur, buste droit.",
+    "Pieds larges, pointes vers l’extérieur, descendez buste droit, genoux dans l’axe des pieds.",
+  ),
+  "dips au bord": stretchClip(
+    "sol-dips-au-bord",
+    "Dips au bord d’un banc",
+    "Coudes vers l’arrière, bassin près du banc.",
+    "La vidéo montre la version jambes tendues. Pliez les genoux pour l’alléger, et arrêtez avant que l’épaule tire.",
+    "Mains au bord du banc, descendez en pliant les coudes vers l’arrière, puis poussez. Gardez le bassin près du banc.",
+  ),
+  "pompes au mur": stretchClip(
+    "sol-pompes-au-mur",
+    "Pompes au mur",
+    "Corps droit de la tête aux talons.",
+    "Reculez les pieds pour durcir, rapprochez-les pour alléger. Le bassin ne se plie pas.",
+    "Mains au mur, corps droit, approchez la poitrine du mur, puis repoussez.",
+  ),
+  patineurs: stretchClip(
+    "sol-patineurs",
+    "Patineurs",
+    "Réception souple sur une jambe.",
+    "Commencez par de petits sauts. Genou fléchi dans l’axe du pied à chaque réception.",
+    "Sautez d’un côté à l’autre, réception souple sur une jambe, l’autre passe derrière.",
+  ),
+  "corde invisible": stretchClip(
+    "sol-corde-invisible",
+    "Corde invisible",
+    "Petits sauts, poignets qui tournent.",
+    "Une fine corde apparaît par moments dans la vidéo : l’exercice se fait sans corde. Sautez bas, sur l’avant des pieds.",
+    "Petits sauts pieds joints, sur l’avant des pieds, en faisant tourner les poignets, coudes près du corps.",
+  ),
+};
+
 // Séances AU SOL (Tabata, HIIT, routines) : mêmes gestes que des fiches déjà
 // filmées, sous un autre nom. Sans cette table, « Ponts fessiers » montrait une
 // image alors que le clip du pont fessier existe.
@@ -690,6 +796,15 @@ const GROUND_STEPS = {
     "releves-de-jambes-allonge",
     "La vidéo montre les jambes ensemble. Ici, allongé sur le dos, faites de petits battements en alternant les jambes, le bas du dos collé au sol.",
   ),
+  "montees sur mollets": nearby(
+    "mollets-debout",
+    "La vidéo montre la machine. Ici, sans charge : debout, montez sur la pointe des pieds, marquez une seconde en haut, puis redescendez lentement. Appuyez une main au mur si besoin.",
+  ),
+  mollets: nearby(
+    "mollets-debout",
+    "La vidéo montre la machine. Ici, sans charge : debout, montez sur la pointe des pieds, marquez une seconde en haut, puis redescendez lentement. Appuyez une main au mur si besoin.",
+  ),
+  ...SOL_CLIPS,
   "repos actif": WARMUP_WALK,
   "retour au calme": WARMUP_WALK,
   "echauffement progressif": WARMUP_WALK,
