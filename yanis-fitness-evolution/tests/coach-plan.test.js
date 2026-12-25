@@ -4,6 +4,8 @@ import { newProfile, initialState, validateState } from "../src/store/model.js";
 import { generatePlan, prepareWorkout } from "../src/engine/planner.js";
 import { weeklyCoachState, applyReviewAdaptation } from "../src/engine/coach-state.js";
 import { exerciseById } from "../src/data/library.js";
+import { recommendLoad } from "../src/engine/fitness.js";
+import { exerciseContext } from "../src/engine/set-context.js";
 import { addDays, today, monday, uid } from "../src/engine/utils.js";
 import {
   defaultCoachPlan, ensureCoachPlan, coachBlocks, currentBlock, shapeSession, nextSetAdvice, muscleReport, coachGroups,
@@ -232,4 +234,61 @@ test("paliers : la charge suit les répétitions de la série suivante, sans gra
   assert.equal(back.reps, 8);
   assert.ok(back.to < 90);
   assert.equal(nextSetAdvice(p, { ...t, repScheme: "10/8/6", repTargets: [10, 8, 6] }, { weight: 80, reps: 8, rpe: 8 }, 2), null);
+});
+// Séance avec un enchaînement (repos 0) ou des séries classiques.
+function logChain(p, date, rows, chained) {
+  p.sessions.push({
+    id: uid(), date, type: "strength", name: "Test", status: "completed", durationSec: 3000,
+    exercises: rows.map(([exerciseId, weight, reps], i) => ({
+      exerciseId, unit: exerciseById(exerciseId).unit, targetSets: 4, repsLow: 8, repsHigh: 12, rest: chained && i < rows.length - 1 ? 0 : 90,
+      sets: Array.from({ length: 4 }, () => ({ id: uid(), weight, reps, rpe: 8, rir: null, unit: exerciseById(exerciseId).unit, completed: true })),
+    })),
+  });
+}
+const bic = coachGroups("elite")[0];
+test("enchaînement : une charge plus basse n'est pas un recul", () => {
+  const p = profile();
+  [45, 38, 31].forEach((d) => logChain(p, addDays(T, -d), [["curl-halteres", 16, 10]], false));
+  [19, 12, 5].forEach((d) => logChain(p, addDays(T, -d), [["curl-barre-ez", 25, 10], ["curl-halteres", 10, 10]], true));
+  const r = muscleReport(p, bic);
+  assert.notEqual(r.status, "down");
+  assert.match(r.context, /enchaînement/);
+  assert.ok(!r.forecast || r.forecast.hi <= 30);
+});
+test("enchaînement : la vraie progression et le vrai recul restent visibles", () => {
+  for (const [sign, status] of [[1, "up"], [-1, "down"]]) {
+    const p = profile();
+    [47, 40, 33, 26, 19, 12, 5].forEach((d, i) => logChain(p, addDays(T, -d), [["curl-barre-ez", 30 + sign * i, 10], ["curl-halteres", 14 + sign * i * 0.5, 10]], true));
+    assert.equal(muscleReport(p, bic).status, status);
+  }
+});
+test("charge proposée : on reprend celle faite dans les mêmes conditions", () => {
+  const p = profile();
+  logChain(p, addDays(T, -20), [["curl-barre-ez", 25, 10], ["curl-halteres", 10, 10]], true);
+  logChain(p, addDays(T, -6), [["curl-halteres", 17.5, 10]], false);
+  const t = { exerciseId: "curl-halteres", unit: "kg/main", repsLow: 10, repsHigh: 12, repScheme: "10-12", targetSets: 4, sets: [] };
+  assert.equal(recommendLoad(p, { ...t, loadContext: "enchaine-2/2" }).weight, 10);
+  assert.equal(recommendLoad(p, { ...t, loadContext: "seul" }).weight, 17.5);
+});
+test("premier enchaînement : départ plus léger ; retour en classique : aucune hausse d'office", () => {
+  const t = { exerciseId: "curl-halteres", unit: "kg/main", repsLow: 10, repsHigh: 12, repScheme: "10-12", targetSets: 4, sets: [] };
+  const a = profile();
+  logChain(a, addDays(T, -6), [["curl-halteres", 20, 10]], false);
+  const first = recommendLoad(a, { ...t, loadContext: "enchaine-2/3" });
+  assert.equal(first.weight, 15);
+  assert.match(first.label, /enchaînement/);
+  const b = profile();
+  logChain(b, addDays(T, -6), [["curl-barre-ez", 25, 10], ["curl-halteres", 10, 12]], true);
+  assert.equal(recommendLoad(b, { ...t, loadContext: "seul" }).weight, 10);
+});
+test("programme réel : les conditions sont reconnues au lancement et dans l'historique", () => {
+  const p = profile();
+  const s = strength(p).find((x) => x.exercises.filter((e) => e.rest === 0).length >= 4);
+  const w = prepareWorkout(p, s);
+  assert.equal(w.exercises[0].loadContext, "enchaine-1/3");
+  const done = { ...structuredClone(w), status: "completed" };
+  done.exercises.forEach((e) => (e.sets = [{ completed: true }]));
+  done.exercises.forEach((e, i) => assert.equal(exerciseContext(done, i) || null, e.loadContext));
+  done.exercises.forEach((e, i) => { if (i > 0 && i < 3) e.sets = []; });
+  assert.equal(exerciseContext(done, 0), "seul");
 });

@@ -8,6 +8,7 @@
 import { exerciseById } from "../data/library.js";
 import { today, addDays, monday, num, round, numberLabel, clamp, uid, dayDiff } from "./utils.js";
 import { estimate1RM, historyFor, roundLoad } from "./fitness.js";
+import { contextLabel } from "./set-context.js";
 import { archivePlan } from "./plan-memory.js";
 import { validDate } from "./validation.js";
 
@@ -377,8 +378,8 @@ export function muscleTrend(p, group, date = today(), days = 56) {
         const loaded = LOADED.includes(s.unit) && num(s.weight) > 0;
         const v = loaded ? estimate1RM(s.weight, s.reps) : ex.bodyweight && !(num(s.weight) > 0) ? num(s.reps) : null;
         if (!(v > 0)) continue;
-        const k = loaded ? s.unit : "reps", key = `${h.date}|${k}`, old = byDate.get(key);
-        if (!old || v > old.v) byDate.set(key, { date: h.date, id, kind: k, v, weight: num(s.weight), reps: s.reps });
+        const k = loaded ? s.unit : "reps", key = `${h.date}|${k}|${s.context}`, old = byDate.get(key);
+        if (!old || v > old.v) byDate.set(key, { date: h.date, id, kind: k, context: s.context || "", v, weight: num(s.weight), reps: s.reps });
       }
     }
     rows.push(...byDate.values());
@@ -386,10 +387,11 @@ export function muscleTrend(p, group, date = today(), days = 56) {
   rows.sort((a, b) => a.date.localeCompare(b.date));
   if (!rows.length) return null;
   // Pente commune en %/semaine, chaque exercice comparé seulement à lui-même :
-  // le programme change d'exercices tous les mois.
+  // le programme change d'exercices tous les mois. Et seulement dans les mêmes
+  // conditions : une charge en enchaînement est forcément plus basse.
   const series = new Map();
   for (const r of rows) {
-    const k = `${r.id}|${r.kind}`;
+    const k = `${r.id}|${r.kind}|${r.context}`;
     series.set(k, [...(series.get(k) || []), r]);
   }
   let sxx = 0, sxy = 0, used = 0;
@@ -406,12 +408,15 @@ export function muscleTrend(p, group, date = today(), days = 56) {
   // Peu de mesures : on reste prudent en rapprochant la pente de zéro.
   const slope = clamp(raw * (used / (used + 6)), -0.015, 0.015);
   const sd = res.length > 2 ? Math.sqrt(res.reduce((n, [x, y]) => n + (y - raw * x) ** 2, 0) / (res.length - 1)) : 0.04;
-  const main = [...series.values()].sort((a, b) => b.length - a.length || b.at(-1).date.localeCompare(a.at(-1).date))[0];
-  return { rows, main, slope, sd, count: rows.length, enough };
+  // La pente doit dépasser le bruit des mesures avant de parler de hausse ou de recul.
+  const clear = sxx > 0 && Math.abs(raw) > sd / Math.sqrt(sxx);
+  const recent = (l) => (l.at(-1).date > addDays(rows.at(-1).date, -21) ? 1 : 0);
+  const main = [...series.values()].sort((a, b) => recent(b) - recent(a) || b.length - a.length || b.at(-1).date.localeCompare(a.at(-1).date))[0];
+  return { rows, main, slope, sd, count: used || rows.length, enough, clear };
 }
 const STATUS = {
   none: "Pas encore de mesure",
-  few: "Je n'ai pas encore assez de séries",
+  few: "Je n'ai pas encore assez de séries comparables",
   up: "Ça progresse",
   flat: "Ça stagne",
   down: "Ça recule un peu",
@@ -421,7 +426,7 @@ export function muscleReport(p, group, date = today()) {
   const base = { key: group.key, name: group.name, own: !!group.own, trend: t, week: weeklySets(p, date, group) };
   if (!t) return { ...base, status: "none", verdict: STATUS.none };
   const last = t.main.at(-1), ex = exerciseById(last.id), step = p.user.increment || 2.5;
-  const status = !t.enough ? "few" : t.slope > 0.003 ? "up" : t.slope < -0.003 ? "down" : "flat";
+  const status = !t.enough || (Math.abs(t.slope) > 0.003 && !t.clear) ? "few" : t.slope > 0.003 ? "up" : t.slope < -0.003 ? "down" : "flat";
   const loaded = last.kind !== "reps", unit = last.kind === "kg/main" ? " kg par haltère" : loaded ? " kg" : " répétitions";
   let forecast = null;
   if (t.enough && !group.own) {
@@ -431,7 +436,7 @@ export function muscleReport(p, group, date = today()) {
     forecast = { lo, hi, unit, reps: last.reps, exerciseId: last.id, loV: last.v * mid * (1 - margin), hiV: last.v * mid * (1 + margin), date: addDays(date, 28) };
   }
   return {
-    ...base, status, verdict: group.own ? "C'est toi qui gères" : STATUS[status], exercise: ex.name, exerciseId: last.id,
+    ...base, status, verdict: group.own ? "C'est toi qui gères" : STATUS[status], exercise: ex.name, exerciseId: last.id, context: contextLabel(last.context),
     now: loaded ? `${numberLabel(last.weight)}${last.kind === "kg/main" ? " kg par haltère" : " kg"}, ${last.reps} fois` : `${last.reps} répétitions`,
     forecast, forecastLabel: forecast ? (forecast.lo === forecast.hi ? `${numberLabel(forecast.lo)}${unit}` : `${numberLabel(forecast.lo)} à ${numberLabel(forecast.hi)}${unit}`) : null,
     trust: t.count >= 12 ? "bonne" : t.count >= 6 ? "moyenne" : "faible",
@@ -477,7 +482,7 @@ export function takeSnapshot(p, date = today()) {
     date,
     muscles: Object.fromEntries(coachGroups(p.id).filter((g) => !g.own).map((g) => {
       const r = muscleReport(p, g, date);
-      return [g.key, r.forecast ? { exerciseId: r.exerciseId, name: r.exercise, v: r.trend.main.at(-1).v, loV: r.forecast.loV, hiV: r.forecast.hiV, label: r.forecastLabel, kind: r.trend.main.at(-1).kind } : null];
+      return [g.key, r.forecast ? { exerciseId: r.exerciseId, name: r.exercise, v: r.trend.main.at(-1).v, loV: r.forecast.loV, hiV: r.forecast.hiV, label: r.forecastLabel, kind: r.trend.main.at(-1).kind, context: r.trend.main.at(-1).context } : null];
     })),
   };
 }
@@ -486,7 +491,7 @@ export function buildReview(p, date = today()) {
   const before = (p.coachPlan.snapshots || []).filter((s) => s.date < due).at(-1), from = before?.date || addDays(due, -27);
   const reports = coachGroups(p.id).filter((g) => !g.own).map((g) => muscleReport(p, g, date));
   const muscles = reports.map((r) => {
-    const s = before?.muscles?.[r.key], now = r.trend?.rows.filter((x) => x.id === s?.exerciseId && x.kind === s?.kind && x.date > from).at(-1);
+    const s = before?.muscles?.[r.key], now = r.trend?.rows.filter((x) => x.id === s?.exerciseId && x.kind === s?.kind && (s?.context == null || x.context === s.context) && x.date > from).at(-1);
     let result = null;
     if (s && now) result = now.v > s.hiV * 1.001 ? "Mieux que prévu" : now.v < s.loV * 0.999 ? "Sous la prévision" : "Comme prévu";
     return { ...r, planned: s?.label || null, result };
