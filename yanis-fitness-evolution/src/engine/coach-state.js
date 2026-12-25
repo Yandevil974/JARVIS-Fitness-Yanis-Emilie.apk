@@ -71,10 +71,12 @@ function lastReview(p, date) {
 export function coachFactors(p, date = today()) {
   const week = weekStats(p, date);
   const checks = recentCheckIns(p, date, 3);
-  const scores = checks
+  // Coach actif : le sommeil n'entre dans aucune décision, il est demandé.
+  const asks = p.coachPlan?.status === "active";
+  const scores = asks ? [] : checks
     .map((c) => recoveryScore(p, c.date).score)
     .filter((s) => s != null);
-  const recToday = recoveryScore(p, date).score;
+  const recToday = asks ? null : recoveryScore(p, date).score;
   const painDates = checks.filter((c) => c.painReported).map((c) => c.date);
   const review = lastReview(p, date);
   const past = (p.plan?.sessions || [])
@@ -286,6 +288,10 @@ export function applyCoachStateToSession(session, state) {
 export function applyReviewAdaptation(p, review) {
   const fatigue = num(review?.fatigue),
     pain = num(review?.pain);
+  // Coach actif : une fatigue déclarée ne réduit plus la séance d'office, la
+  // question est posée au moment de s'entraîner. La douleur protège toujours.
+  if (p.coachPlan?.status === "active" && !(pain != null && pain >= 3))
+    return { changed: false, detail: "" };
   if (!((fatigue != null && fatigue >= 4) || (pain != null && pain >= 3)))
     return { changed: false, detail: "" };
   const s = p.workout || nextSession(p);

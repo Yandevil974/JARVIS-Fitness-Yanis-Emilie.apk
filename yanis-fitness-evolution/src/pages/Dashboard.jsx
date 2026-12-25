@@ -34,6 +34,7 @@ import {
   numberLabel,
 } from "../engine/utils.js";
 import { GOALS, MUSCLES } from "../data/library.js";
+import CoachCard from "../components/CoachCard.jsx";
 import { CoachReview, ForceReminder } from "../components/CoachReview.jsx";
 export default function Dashboard() {
   const { p, navigate, startWorkout, setModal, sendCoach } = useApp();
@@ -79,6 +80,7 @@ export default function Dashboard() {
       </PageHeading>
       <div className="dashboard-layout">
         <div className="dashboard-main">
+          <CoachCard />
           <Panel className="dashboard-food-link">
             <div><h2>Mes menus alimentaires</h2><p>Retrouvez les propositions du jour ou de la semaine, sans les enregistrer comme consommées.</p></div>
             <div className="dashboard-food-actions">

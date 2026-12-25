@@ -1,4 +1,5 @@
 import Team from "./pages/Team.jsx";
+import Coach from "./pages/Coach.jsx";
 import Apercu from "./pages/Apercu.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { useApp } from "./store/AppContext.jsx";
@@ -42,6 +43,7 @@ const NAV = [
   ["force", "Gauge", "Bilan 1RM"],
   ["training", "Dumbbell", "Entraînement"],
   ["program", "CalendarDays", "Programme"],
+  ["coach", "Target", "Mon coach"],
   ["progress", "ChartNoAxesCombined", "Progression"],
   ["cardio", "Waves", "Cardio & piscine"],
   ["recovery", "Leaf", "Récupération"],
@@ -60,6 +62,7 @@ const PAGE = {
   nutrition: Nutrition,
   team: Team,
   apercu: Apercu,
+  coach: Coach,
 };
 export default function App() {
   const {

@@ -41,6 +41,7 @@ import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js"
 import { exerciseById } from "../data/library.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
+import { ensureCoachPlan, nextSetAdvice } from "../engine/coach-plan.js";
 import { completePlanned } from "../engine/plan-memory.js";
 import { DEFAULT_SPEECH_RATE, normalizeSpeechRate } from "../engine/speech.js";
 const Context = createContext(null);
@@ -237,6 +238,18 @@ export function AppProvider({ children }) {
       }),
     [update],
   );
+  // Le coach est intégré d'office : son plan est créé une fois par profil.
+  useEffect(() => {
+    if (p && !p.coachPlan) updateProfile((q) => { ensureCoachPlan(q); });
+  }, [p?.id, !!p?.coachPlan, updateProfile]);
+  const undoAdvice = (exerciseIndex) =>
+    updateProfile((q) => {
+      const t = q.workout?.exercises[exerciseIndex];
+      if (!t?.coachAdvice) return;
+      t.targetLoad = t.coachAdvice.from;
+      t.coachHold = true;
+      delete t.coachAdvice;
+    });
   const navigate = useCallback((next, sub = null) => {
     setPage(next);
     setTab(sub);
@@ -438,6 +451,12 @@ export function AppProvider({ children }) {
     );
     const est = ex.bodyweight || ex.timed ? null : estimate1RM(kg, r);
     const record = best > 0 && est != null && est > best;
+    const advice = nextSetAdvice(
+      p,
+      { ...target, unit: unit || target.unit },
+      { weight: ex.timed ? null : kg, reps: r, rpe: effort, rir: remaining },
+      target.targetSets - count - 1,
+    );
     updateProfile((q) => {
       const t = q.workout.exercises[exerciseIndex];
       t.sets.push({
@@ -453,7 +472,12 @@ export function AppProvider({ children }) {
       });
       t.unit = unit || t.unit;
       if (kg != null) t.targetLoad = kg;
+      if (advice) {
+        t.coachAdvice = { ...advice, setId: t.sets.at(-1).id };
+        if (advice.to != null) t.targetLoad = advice.to;
+      } else delete t.coachAdvice;
       const flow = nextWorkoutStep(q.workout, exerciseIndex);
+      if (advice?.rest && flow.rest > 0) flow.rest += advice.rest;
       q.workout.currentIndex = flow.index;
       if (record)
         q.notifications.unshift({
@@ -482,7 +506,12 @@ export function AppProvider({ children }) {
         : `Série ${count + 1} enregistrée${est ? " · 1RM estimé " + est + " kg" : ""}`,
       record ? "record" : "success",
     );
-    speak("Série enregistrée. Prenez votre récupération.", p.preferences.voice);
+    speak(
+      advice
+        ? `Série enregistrée. ${advice.msg}`
+        : "Série enregistrée. Prenez votre récupération.",
+      p.preferences.voice,
+    );
     return true;
   };
   const finishWorkout = (rpe, note, discard = false) => {
@@ -861,6 +890,7 @@ export function AppProvider({ children }) {
     startWorkout,
     setTimer,
     logSet,
+    undoAdvice,
     finishWorkout,
     sendCoach,
     applyMessage,

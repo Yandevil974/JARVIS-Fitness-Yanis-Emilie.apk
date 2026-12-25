@@ -52,6 +52,8 @@ import {
   durationLabel,
   today,
 } from "../engine/utils.js";
+import { CoachChanges, TodayChoice } from "../components/CoachCard.jsx";
+import { shapeSession, changeLabel, coachActive, FEELS, feelFrom, isOwnMuscle } from "../engine/coach-plan.js";
 import { weeklyCoachState } from "../engine/coach-state.js";
 import { advanceTimer } from "../engine/timer.js";
 export default function Training() {
@@ -100,7 +102,10 @@ export default function Training() {
 }
 function Preview() {
   const { p, startWorkout, openExercise, setModal, navigate } = useApp();
-  const next = nextSession(p) || suggestSession(p);
+  const planned = nextSession(p) || suggestSession(p);
+  // La même mise en forme sera refaite au lancement : ce qui est affiché est ce qui sera fait.
+  const shaped = shapeSession(p, planned),
+    next = shaped.session;
   const state = weeklyCoachState(p);
   return (
     <div className="training-layout">
@@ -134,6 +139,8 @@ function Preview() {
             · {next.estimatedMinutes} minutes estimées · {next.exercises.length}{" "}
             mouvements
           </p>
+          <CoachChanges note={{ why: shaped.why, changes: shaped.changes.map(changeLabel) }} />
+          <div className="coach-today-light"><TodayChoice /></div>
           <div className="preview-focus">
             {next.focus.map((m) => (
               <Badge key={m}>{MUSCLES[m]}</Badge>
@@ -142,7 +149,7 @@ function Preview() {
           <Button
             variant="primary"
             icon="Play"
-            onClick={() => startWorkout(next)}
+            onClick={() => startWorkout(planned)}
           >
             Lancer cette séance
           </Button>
@@ -252,7 +259,7 @@ function Preview() {
   );
 }
 function Workout() {
-  const { p, updateProfile, logSet, openExercise, setModal, navigate } =
+  const { p, updateProfile, logSet, undoAdvice, openExercise, setModal, navigate } =
     useApp();
   const w = p.workout,
     index = w.currentIndex || 0,
@@ -326,6 +333,12 @@ function Workout() {
     setRir("");
     setNote("");
   }, [ex.id, index]);
+  // Le coach vient de proposer une autre charge (ou elle vient d'être annulée).
+  const advice = target.coachAdvice;
+  useEffect(() => {
+    if (coachActive(p) && done > 0 && target.targetLoad != null) setWeight(target.targetLoad);
+    if (advice?.reps) setReps(advice.reps);
+  }, [advice?.setId, target.coachHold]);
   useEffect(() => {
     if (target.repTargets?.length)
       setReps(target.repTargets[done % target.repTargets.length]);
@@ -403,12 +416,15 @@ function Workout() {
         <div className="original-session-label">
           <Icon name="ShieldCheck" size={16} />
           <span>
-            {w.userAdapted || w.recoveryAdapted || w.timeBudget
+            {w.coachNote?.changes.length
+              ? "Séance ajustée par ton coach. Ton programme d’origine reste conservé."
+              : w.userAdapted || w.recoveryAdapted || w.timeBudget
               ? "Séance adaptée avec votre accord. Votre programme HTML d’origine reste conservé."
               : "Programme d’origine · vos exercices et leur ordre sont conservés."}
           </span>
         </div>
       )}
+      <CoachChanges note={w.coachNote} />
       {w.sourcePeriodNote && (
         <div className="week-deload-note">
           <Icon name="Info" size={16} />
@@ -563,6 +579,17 @@ function Workout() {
                       </Button>
                     </div>
                   )}
+                  {advice && done < target.targetSets && !w.safetyStop && (
+                    <div className="coach-advice" role="status">
+                      <strong>{advice.msg}</strong>
+                      <p>{advice.why}</p>
+                      {advice.to !== advice.from && (
+                        <Button variant="secondary" onClick={() => undoAdvice(index)}>
+                          Annuler, je garde {numberLabel(advice.from)} kg
+                        </Button>
+                      )}
+                    </div>
+                  )}
                   {done < target.targetSets && !w.safetyStop ? (
                     <form onSubmit={submit}>
                       <WorkoutLoadControl
@@ -598,7 +625,10 @@ function Workout() {
                           <Select
                             aria-label="RPE de la série"
                             value={rpe}
-                            onChange={(e) => setRpe(e.target.value)}
+                            onChange={(e) => {
+                              if (feelFrom(e.target.value) !== feelFrom(rpe, rir)) setRir("");
+                              setRpe(e.target.value);
+                            }}
                           >
                             <option value="">À renseigner</option>
                             {[5, 6, 7, 7.5, 8, 8.5, 9, 9.5, 10].map((v) => (
@@ -607,6 +637,29 @@ function Workout() {
                           </Select>
                         </Field>
                       </div>
+                      {coachActive(p) && !ex.timed && (
+                        <div className="coach-feel" role="group" aria-label="Ressenti de la série">
+                          <strong>Cette série, c'était comment ?</strong>
+                          <div>
+                            {Object.entries(FEELS).map(([key, f]) => (
+                              <button
+                                key={key}
+                                type="button"
+                                aria-pressed={feelFrom(rpe, rir) === key}
+                                className={feelFrom(rpe, rir) === key ? "active" : ""}
+                                onClick={() => {
+                                  setRpe(String(f.rpe));
+                                  setRir(String(f.rir));
+                                }}
+                              >
+                                {f.label}
+                                <small>{f.hint}</small>
+                              </button>
+                            ))}
+                          </div>
+                          {isOwnMuscle(p.id, ex.muscle) && <p className="coach-small">Je note, mais je ne change pas ta charge ici.</p>}
+                        </div>
+                      )}
                       <details className="set-details">
                         <summary>
                           RIR et note de série <Icon name="ChevronDown" size={13} />
@@ -747,7 +800,7 @@ function Workout() {
                 {num(weight) != null && num(weight) !== num(target.recommendation.weight) && " Elle diffère de la charge saisie sous la vidéo."}
               </p>
             )}
-            <small>Cette décision date du lancement de la séance ou du dernier recalcul ; elle ne change pas automatiquement après chaque série. La charge sous la vidéo reste modifiable.</small>
+            <small>Cette décision date du lancement de la séance ou du dernier recalcul ; elle ne change pas après chaque série. L’ajustement entre deux séries s’affiche au-dessus de la charge. La charge sous la vidéo reste modifiable.</small>
             {strengthLoad?.load != null && (
               <details className="force-reference">
                 <summary>Voir l’estimation 1RM indicative</summary>

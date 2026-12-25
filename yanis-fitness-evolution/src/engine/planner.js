@@ -26,8 +26,10 @@ import {
   monday,
   clamp,
   dayDiff,
+  num,
 } from "./utils.js";
-import { recommendLoad, recoveryScore, repRange, workoutLoad } from "./fitness.js";
+import { recommendLoad, recoveryScore, repRange, workoutLoad, historyFor } from "./fitness.js";
+import { coachActive, shapeSession, changeLabel, isOwnMuscle } from "./coach-plan.js";
 import { validDate, numeric } from "./validation.js";
 export const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 export const SMART_TEMPLATES = [
@@ -504,7 +506,10 @@ export function nextSession(p) {
   );
 }
 export function prepareWorkout(p, planned) {
-  const s = structuredClone(planned || suggestSession(p));
+  const shaped = planned ? shapeSession(p, planned) : null;
+  const s = structuredClone(shaped?.session || suggestSession(p));
+  const asks = coachActive(p);
+  if (shaped?.why) s.coachNote = { why: shaped.why, changes: shaped.changes.map(changeLabel) };
   s.planId = planned?.standalone ? null : planned?.id || null;
   s.preservePrescription = s.source === "legacy" || !!s.preservePrescription;
   s.id = uid();
@@ -515,7 +520,7 @@ export function prepareWorkout(p, planned) {
   s.currentIndex = 0;
   s.warmupDone = false;
   s.cooldownDone = false;
-  const recovery = recoveryScore(p).score;
+  const recovery = asks ? null : recoveryScore(p).score;
   s.equipmentChanges = [];
   s.exercises = sourceBlocks(s.exercises)
     .flatMap((e) => {
@@ -565,6 +570,19 @@ export function prepareWorkout(p, planned) {
     })
     .map((e) => {
       const load = workoutLoad(p, e);
+      if (asks) {
+        const muscle = exerciseById(e.exerciseId)?.muscle;
+        const last = historyFor(p, e.exerciseId, e.unit).at(-1)?.sets.filter((x) => num(x.weight) != null).at(-1)?.weight;
+        // Zones gérées par la personne : sa dernière charge, sans hausse ni baisse.
+        if (isOwnMuscle(p.id, muscle) && last != null) {
+          load.targetLoad = last;
+          load.autoIncrease = null;
+          load.recommendation = { ...load.recommendation, weight: last, decision: "keep", label: "À toi de choisir", color: "muted", reason: "Le coach ne change rien ici : c’est ta dernière charge, tu l’ajustes comme tu veux." };
+        } else if (s.coachLight && load.autoIncrease) {
+          load.targetLoad = load.autoIncrease.from;
+          load.autoIncrease = null;
+        }
+      }
       return {
         ...e,
         sets: [],
@@ -741,6 +759,8 @@ export function rescheduleMissed(p, id) {
   return rescheduleScheduledFamily(p, id);
 }
 export function adaptRecovery(p) {
+  // Coach actif : le bilan ne réduit pas la séance tout seul (décision de Yanis).
+  if (coachActive(p)) return { changed: false, profile: p };
   const score = recoveryScore(p).score;
   if (score == null || score >= 60) return { changed: false, profile: p };
   const q = structuredClone(p);

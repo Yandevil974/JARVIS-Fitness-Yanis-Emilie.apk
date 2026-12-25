@@ -11,6 +11,7 @@ import {
   BRAIN_TEXT_MAX,
   defaultBrainState,
 } from "../brain/policy.js";
+import { validCoachPlan } from "../engine/coach-plan.js";
 import { MEMORY_STATE_IDS, MEMORY_TYPE_IDS } from "../brain/memory.js";
 const object = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const fail = (message) => {
@@ -365,6 +366,8 @@ export function validateState(input) {
       text(log.food, "Aliment", 300);
       numeric(log.grams, 0.1, 10000, "Quantité consommée", { optional: false });
     }
+    // Un plan de coach abîmé est recréé : il ne doit jamais bloquer les vraies données.
+    if (p.coachPlan != null && !validCoachPlan(p.coachPlan)) delete p.coachPlan;
     timer(p.timer);
     brain(p);
   }

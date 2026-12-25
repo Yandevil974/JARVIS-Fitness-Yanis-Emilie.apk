@@ -7,6 +7,7 @@ import "./styles.css";
 import "./training-jarvis.css";
 import "./photo-jarvis.css";
 import "./lisible.css";
+import "./coach.css";
 createRoot(document.getElementById("root")).render(
   <AppProvider>
     <App />

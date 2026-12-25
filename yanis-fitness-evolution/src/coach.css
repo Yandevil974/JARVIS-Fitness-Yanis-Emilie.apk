@@ -1,0 +1,93 @@
+/* Mon coach (1.35.0) : couleurs du profil, jour et sombre. */
+.coach-card-main { --c-bg: #211a14; --c-soft: #e4d6c6; --c-hot: #f2a24a; --c-rail: #5a4b3d; background: var(--c-bg); color: #fff; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+[data-profile="emilie"] .coach-card-main { --c-bg: #3a1429; --c-soft: #ebcbda; --c-hot: #f58bb8; --c-rail: #6b3a53; }
+[data-theme="dark"] .coach-card-main { border: 1px solid var(--line); }
+.coach-card-main h2 { margin: 0; color: #fff; font-size: 21px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.coach-card-main p { margin: 0; color: #fff; font-size: 16px; line-height: 1.45; }
+.coach-card-main small, .coach-card-main .coach-small, .coach-card-main dt { color: var(--c-soft); font-size: 14px; }
+.coach-card-main .btn { width: 100%; min-height: 50px; justify-content: center; background: var(--c-hot); color: #211a14; border: 0; font-size: 16px; }
+.coach-link { min-height: 44px; background: none; border: 0; color: #fff; text-decoration: underline; font: 600 15px var(--font); }
+.coach-bar { display: grid; gap: 4px; }
+.coach-bar i { height: 10px; border-radius: 3px; background: var(--c-rail); overflow: hidden; }
+.coach-bar b { display: block; height: 100%; background: var(--c-hot); }
+.coach-today { display: flex; flex-direction: column; gap: 8px; }
+.coach-today strong { font-size: 15px; }
+.coach-today > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.coach-today button { min-height: 48px; padding: 4px; border-radius: 10px; border: 1px solid var(--c-soft); background: transparent; color: #fff; font: 600 14px/1.2 var(--font); }
+.coach-today button.active { background: #fff; color: #211a14; border-color: #fff; }
+.coach-small { color: var(--muted); font-size: 14px; }
+.coach-page { max-width: 720px; }
+.coach-chips, .coach-weeks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.coach-chips button, .coach-weeks button { min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); font: 600 15px var(--font); }
+.coach-chips button.active, .coach-weeks button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.coach-trend { margin: 0; }
+.coach-trend svg { display: block; width: 100%; height: auto; }
+.coach-trend .axis { stroke: var(--c-rail); }
+.coach-trend .band { fill: var(--c-hot); opacity: .3; }
+.coach-trend .past { fill: none; stroke: var(--c-hot); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.coach-trend circle { fill: #fff; }
+.coach-trend figcaption { display: flex; justify-content: space-between; color: var(--c-soft); font-size: 13px; }
+.coach-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; }
+.coach-facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.coach-lines, .coach-test { margin-bottom: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+.coach-lines h2, .coach-test h2 { margin: 0; font-size: 18px; }
+.coach-lines p, .coach-test p { margin: 0; line-height: 1.5; color: var(--text); font-size: 16px; }
+.coach-lines .coach-small { color: var(--muted); font-size: 14px; }
+.coach-lines ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.coach-lines .btn { min-height: 48px; justify-content: center; }
+.coach-ask, .coach-test { background: var(--accent-soft); }
+.coach-test > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.coach-test span { background: var(--panel); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.coach-test small { font-size: 14px; color: var(--muted); }
+.coach-table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+.coach-table th, .coach-table td { text-align: left; padding: 11px 6px 11px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.coach-table th { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--text); font-weight: 600; background: none; }
+.coach-table + .coach-table { margin-top: 10px; }
+.coach-table thead th { border: 0; color: var(--muted); font-size: 13px; font-weight: 600; padding-top: 0; }
+.coach-table td small { display: block; color: var(--muted); font-size: 13px; }
+.coach-answers { display: grid; gap: 10px; }
+.coach-answers .btn { min-height: 52px; justify-content: center; font-size: 16px; }
+.coach-steps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.coach-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; }
+.coach-steps time { color: var(--muted); font-size: 14px; line-height: 1.35; padding-top: 13px; }
+.coach-steps li > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.coach-steps strong { font-size: 17px; }
+.coach-steps span { font-size: 15px; line-height: 1.4; }
+.coach-steps em { font-style: normal; font-size: 14px; font-weight: 700; margin-top: 4px; }
+.coach-steps .now > div { background: #211a14; border-color: #211a14; color: #fff; }
+[data-profile="emilie"] .coach-steps .now > div { background: #3a1429; border-color: #3a1429; }
+[data-theme="dark"] .coach-steps .now > div { border-color: var(--accent); }
+.coach-steps .goal > div { background: var(--accent-soft); }
+.coach-more { min-height: 44px; font-size: 15px; }
+.coach-weeks { margin: 0; }
+.coach-days { list-style: none; padding: 0 !important; }
+.coach-days li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.coach-days span { color: var(--muted); }
+.coach-days .skipped strong { text-decoration: line-through; color: var(--muted); }
+.coach-note { display: flex; gap: 10px; background: var(--accent-soft); border-radius: 12px; padding: 13px 15px; margin: 12px 0; font-size: 15px; line-height: 1.45; color: var(--text); }
+.coach-note svg { flex: none; margin-top: 2px; }
+.coach-note summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; }
+.coach-note ul { margin: 0; padding-left: 18px; }
+/* Ressenti de la série */
+.coach-feel { margin: 14px 0; }
+.coach-feel > strong { display: block; margin-bottom: 8px; font-size: 16px; }
+.coach-feel > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.coach-feel button { min-height: 62px; padding: 6px 4px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); font: 700 16px/1.25 var(--font); }
+.coach-feel button small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.coach-feel button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.coach-feel button.active small { color: inherit; }
+.coach-advice { background: var(--accent-soft); border-radius: 14px; padding: 15px 16px; margin: 12px 0; color: var(--text); }
+.coach-advice strong { display: block; font-size: 18px; line-height: 1.3; }
+.coach-advice p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--text); }
+.coach-advice .btn { margin-top: 12px; min-height: 46px; width: 100%; justify-content: center; }
+.coach-today-light { --c-soft: var(--line-strong); }
+.coach-today-light .coach-today { margin: 12px 0; }
+.coach-today-light .coach-today button { color: var(--text); background: var(--panel); }
+.coach-today-light .coach-today button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.coach-table th, .coach-table td { border-bottom: 0; }
+/* La page de séance est toujours sur fond nuit. */
+.training-command .coach-advice, .training-command .coach-note { background: #3a2a14; border: 1px solid #f3a549; color: #fff; }
+.training-command .coach-advice strong { color: #ffd9a6; }
+.training-command .coach-advice p, .training-command .coach-note * { color: #fff; }
+.training-command .coach-advice .btn { background: #101112; border: 1px solid #f3a549; color: #fff; }
+.training-command .coach-feel button.active, .training-command .coach-feel button.active small { background: #f7cf47; color: #101112; border-color: #f7cf47; }

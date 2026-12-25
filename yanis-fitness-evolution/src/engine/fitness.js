@@ -198,8 +198,11 @@ export function recommendLoad(p, target, date = today()) {
   const low = target.repsLow || 8,
     high = target.repsHigh || 12,
     increment = p.user.increment || 2.5;
-  const rec = recoveryScore(p, date);
-  const fatigue = p.checkIns[date]?.fatigue;
+  // Coach actif : le bilan du jour (sommeil compris) ne baisse plus les charges
+  // tout seul. La personne choisit « séance allégée » si elle le souhaite.
+  const asks = p.coachPlan?.status === "active";
+  const rec = asks ? { score: null } : recoveryScore(p, date);
+  const fatigue = asks ? null : p.checkIns[date]?.fatigue;
   const base = {
     decision: "unknown",
     label: "À calibrer",
