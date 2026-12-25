@@ -5,6 +5,7 @@ import {
 } from "../store/restoration.js";
 import { voiceAvailable } from "../platform/native.js";
 import WearablePanel from "../components/WearablePanel.jsx";
+import AutoBackupStatus from "../components/AutoBackupStatus.jsx";
 import {
   requestSystemNotifications,
   sendTestNotification,
@@ -527,12 +528,12 @@ function Equipment() {
           </label>
           <Switch
             checked={p.preferences.notifications}
-            label="Notifications système"
+            label="Rappels et notifications"
             description={
               systemNotificationsSupported()
                 ? systemNotificationPermission() === "denied"
                   ? "Refusées au niveau du système. Réautorisez-les dans les réglages, puis réactivez ici."
-                  : "Rappels de séance et de réévaluation, avec l’application ouverte. Un test est envoyé à l’activation."
+                  : "Séances (30 minutes avant), bilans et mesures, même application fermée. Un test est envoyé à l’activation."
                 : "Indisponible ici : ce système n’expose pas les notifications à l’application."
             }
             onChange={notifications}
@@ -545,19 +546,19 @@ function Equipment() {
                 <button
                   className="text-link"
                   onClick={() => {
+                    const sent = sendTestNotification();
                     notify(
-                      sendTestNotification()
-                        ? "Notification de test envoyée."
+                      sent
+                        ? "Notification de test envoyée : elle arrive dans quelques secondes."
                         : "L’envoi a échoué : vérifiez l’autorisation système.",
-                      sendTestNotification() ? "success" : "error",
+                      sent ? "success" : "error",
                     );
                   }}
                 >
                   Envoyer un test
                 </button>
-                . Les rappels ne sont pas garantis lorsque l’application est
-                fermée : cette version n’utilise pas de service permanent en
-                arrière-plan.
+                . Les rappels suivent votre calendrier et restent programmés
+                quand l’application est fermée.
               </p>
             </div>
           )}
@@ -1093,12 +1094,13 @@ function Data() {
           </strong>
           <p>
             {saving.ok
-              ? `Persistance locale : ${saving.mode}. Pensez à exporter régulièrement.`
+              ? `Enregistrée sur cet appareil : ${saving.mode}.`
               : saveProblem(saving)?.message}
           </p>
         </div>
         <Icon name="Database" size={27} />
       </div>
+      <AutoBackupStatus />
       {bundledBackup && (
         <Panel className="bundled-backup-card">
           <Icon name="DatabaseBackup" size={28} />

@@ -1,0 +1,76 @@
+/* Lisibilité (1.34) : cibles tactiles d'au moins 44 px et pages plus courtes.
+   Les tailles de texte sont relevées directement dans les autres feuilles. */
+.btn,
+.btn.small,
+.text-link,
+.page nav button,
+.page .tabs button,
+.page [role="tab"],
+.icon-button,
+.mic-button,
+.send-button,
+.page select,
+.page summary { min-height: 44px; }
+.icon-button,
+.mic-button,
+.send-button { min-width: 44px; }
+.text-link { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Séances et mouvements repliables */
+.fold > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; list-style: none; min-height: 52px; font-weight: 700; font-size: 16px;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary small { display: block; font-weight: 500; font-size: 13px; opacity: .8; margin-top: 2px; }
+.fold > summary::after { content: "+"; font-size: 24px; font-weight: 500; line-height: 1; }
+.fold[open] > summary::after { content: "–"; }
+.fold > summary:focus-visible { outline: 3px solid var(--accent, #c2410c); outline-offset: 3px; border-radius: 10px; }
+.source-session { padding: 6px 0 16px; }
+.source-session > .btn { margin-top: 10px; }
+.source-metcon-panel.fold { display: block; }
+.source-metcon-panel.fold[open] > summary { margin-bottom: 10px; }
+.source-metcon-panel.fold .btn { margin-top: 12px; }
+.force-demo > summary { display: inline-flex; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.force-demo > summary::-webkit-details-marker { display: none; }
+details.fold.panel { margin-bottom: 18px; }
+.brain-test-btn, .page .conversation-online input, .segmented button, .period-switch button { min-height: 44px; }
+
+@media (max-width: 600px) {
+  .page-heading .eyebrow,
+  .program-howto,
+  .source-banner.original-program-banner p,
+  .source-dose small,
+  .source-timing small { display: none; }
+  .mobile-nav > button > span { font-size: 11.5px; }
+  .metric-card header > span, .metric-label { overflow: hidden; text-overflow: ellipsis; }
+  .source-exercises > div { padding-block: 10px; }
+}
+.metric-top > span:not(.metric-icon) { min-width: 0; white-space: normal; line-height: 1.3; }
+.metric-top { align-items: flex-start; }
+.metric-top > svg { flex: none; }
+.force-form-row .force-demo { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  .source-exercises > div { display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; align-items: baseline; padding: 10px 0; }
+  .source-exercises > div > .source-exercise-name { grid-column: 1 / -1; width: 100%; }
+  .source-exercises > div > .source-dose,
+  .source-exercises > div > .source-timing { grid-column: auto; margin: 0; padding: 0 0 0 28px; display: flex; gap: 10px; align-items: baseline; }
+  .source-exercises > div > .source-timing { padding-left: 0; }
+  .source-exercises > div > .source-dose > small { display: none; }
+  .source-exercises > div > .source-exercise-note { grid-column: 1 / -1; padding-left: 28px; margin: 0; }
+  .force-form-row { grid-template-columns: 1fr 1fr; row-gap: 8px; }
+  .force-form-row .force-form-result { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+}
+.week-navigation { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) {
+  .program-picker { margin-top: 18px; }
+  .force-hero { margin-bottom: 16px; }
+  .force-hero .empty { padding-block: 22px; min-height: 0; }
+}
+.heart-chip { display: inline-flex; align-items: baseline; gap: 8px; margin: 8px auto; padding: 8px 14px; border-radius: 12px; background: hsl(8 75% 45% / 12%); font-size: 15px; }
+.heart-chip svg { align-self: center; color: hsl(8 75% 45%); }
+.heart-chip strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.auto-backup { margin-bottom: 18px; }
+.auto-backup h2 { display: flex; align-items: center; gap: 10px; }
+.auto-backup p { margin: 8px 0; }

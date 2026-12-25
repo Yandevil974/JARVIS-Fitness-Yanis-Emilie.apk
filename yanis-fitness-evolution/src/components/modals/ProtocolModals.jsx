@@ -32,6 +32,7 @@ import {
 import { warmup, recoveryScore } from "../../engine/fitness.js";
 import { advanceTimer, pauseTimer, skipTimer } from "../../engine/timer.js";
 import { useNow } from "../RestTimer.jsx";
+import HeartChip from "../HeartChip.jsx";
 import { durationLabel, today, norm, assetSrc } from "../../engine/utils.js";
 import { poolRecoveryGate } from "../../engine/source-schedule.js";
 import {
@@ -153,6 +154,7 @@ export function TimerModal() {
         <div className="timer-display">
           {durationLabel(t.done ? 0 : t.remaining)}
         </div>
+        <HeartChip />
         {!t.done &&
           (stepVideo ? (
             <button

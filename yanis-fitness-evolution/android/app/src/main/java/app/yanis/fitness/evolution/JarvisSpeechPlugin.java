@@ -50,6 +50,8 @@ public class JarvisSpeechPlugin extends Plugin {
     @PluginMethod public void speak(PluginCall call){
         final String text=call.getString("text","");
         final float rate=requestedRate(call);
+        // Écran éteint pendant un chrono : TimerService annonce déjà l'étape.
+        if(!MainActivity.visible&&TimerService.running()){call.resolve();return;}
         getActivity().runOnUiThread(()->{
             if(ready&&engine!=null){
                 engine.setSpeechRate(rate);

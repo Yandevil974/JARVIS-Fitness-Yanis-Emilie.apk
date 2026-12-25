@@ -2,20 +2,36 @@
 // uniquement si l’utilisateur l’a activée, jamais d’invention ni de doublon
 // (tag = clé de la notification applicative).
 import { isAndroid } from "../platform/native.js";
+import {
+  nativeReminderPermission,
+  requestReminderPermission,
+  testReminder,
+} from "../platform/reminders.js";
 export function systemNotificationsSupported() {
-  return typeof window < "u" && "Notification" in window;
+  return isAndroid() || (typeof window < "u" && "Notification" in window);
 }
 export function systemNotificationPermission() {
+  if (isAndroid()) return nativeReminderPermission();
   return systemNotificationsSupported() ? Notification.permission : "unsupported";
 }
 export async function requestSystemNotifications() {
+  if (isAndroid()) {
+    const ok = (await requestReminderPermission()) === "granted";
+    return ok
+      ? { ok, state: "granted", message: "Rappels activés." }
+      : {
+          ok,
+          state: "denied",
+          message:
+            "Rappels refusés par Android. Autorisez les notifications de Yanis Fitness dans les réglages du téléphone, puis réessayez.",
+        };
+  }
   if (!systemNotificationsSupported())
     return {
       ok: false,
       state: "unsupported",
-      message: isAndroid()
-        ? "Ce système Android ne fournit pas de notifications à l’application. Les alertes dans l’application restent actives."
-        : "Ce navigateur ne propose pas les notifications système. Les alertes dans l’application restent actives.",
+      message:
+        "Ce navigateur ne propose pas les notifications système. Les alertes dans l’application restent actives.",
     };
   if (Notification.permission === "granted")
     return { ok: true, state: "granted", message: "Notifications système activées." };
@@ -50,7 +66,8 @@ export function sendSystemNotification(
   body,
   { tag, enabled = true } = {},
 ) {
-  if (!enabled || !systemNotificationsSupported()) return false;
+  // Sur Android, les rappels sont programmés à l’avance (platform/reminders.js).
+  if (!enabled || isAndroid() || !systemNotificationsSupported()) return false;
   if (Notification.permission !== "granted") return false;
   try {
     const n = new Notification(title, {
@@ -72,6 +89,10 @@ export function sendSystemNotification(
   }
 }
 export function sendTestNotification() {
+  if (isAndroid()) {
+    testReminder();
+    return nativeReminderPermission() === "granted";
+  }
   return sendSystemNotification(
     "JARVIS · Test",
     "Les notifications système fonctionnent. Vous recevrez vos rappels de séance ici.",

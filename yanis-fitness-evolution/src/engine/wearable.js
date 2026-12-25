@@ -31,7 +31,7 @@ export function bluetoothAvailability() {
     : {
         ok: false,
         reason:
-          "Le Bluetooth web n’est pas exposé ici. Sur Android, l’application doit être ouverte dans Chrome ; la WebView embarquée ne le fournit pas. Vous pouvez importer un export de votre montre à la place.",
+          "Le Bluetooth n’est pas disponible dans ce navigateur. Utilisez l’application Android ou Chrome.",
       };
 }
 // Décodage Heart Rate Measurement (Bluetooth SIG) : bpm, contact, énergie,

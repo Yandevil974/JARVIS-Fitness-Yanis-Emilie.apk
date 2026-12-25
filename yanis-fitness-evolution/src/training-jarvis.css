@@ -65,13 +65,13 @@
 }
 .training-command .jarvis-command-core:hover { border-color: #72f8ff; background: #0d3a4b; }
 .training-command .jarvis-command-core > svg { margin-left: auto; flex: none; }
-.training-command .jarvis-command-core-title strong { display: block; color: #ecffff; font-size: 16px; line-height: 1; letter-spacing: .12em; text-shadow: 0 0 12px #38e8f6a0; }
-.training-command .jarvis-command-core-title small { display: block; margin-top: 5px; color: #83e9f0; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.training-command .jarvis-command-core-title strong { display: block; color: #ecffff; font-size: 16px; line-height: 1; letter-spacing: 0.08em; text-shadow: 0 0 12px #38e8f6a0; }
+.training-command .jarvis-command-core-title small { display: block; margin-top: 5px; color: #83e9f0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
 .training-command .command-eyebrow {
   color: #70edf5;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: .18em;
+  letter-spacing: 0.08em;
   margin-bottom: 12px;
 }
 .training-command .command-eyebrow span { color: #ffb36f; }
@@ -82,7 +82,7 @@
   margin-top: 9px;
   letter-spacing: -.035em;
 }
-.training-command .session-topbar > div > span:last-child { color: #a9c9d5; font-size: 12px; }
+.training-command .session-topbar > div > span:last-child { color: #a9c9d5; font-size: 13.5px; }
 .training-command .badge { border-color: #238395; background: #0a3746; color: #8bfbff; }
 .training-command .session-top-actions .btn,
 .training-command .session-top-actions .icon-button {
@@ -106,15 +106,15 @@
 .training-command .workout-set-entry .set-inputs > .field:last-child { grid-column: auto; }
 .training-command .workout-sequence { grid-column: 1 / -1; min-width: 0; display: flex; flex-direction: row; overflow-x: auto; margin: 0; padding: 4px 0 8px; }
 .training-command .sequence-item, .training-command .sequence-warmup { min-width: 135px; max-width: 180px; flex-shrink: 0; }
-.training-command .workout-sequence > .eyebrow { color: #8cdbe5; font-size: 9px; letter-spacing: .12em; }
+.training-command .workout-sequence > .eyebrow { color: #8cdbe5; font-size: 11.5px; letter-spacing: 0.08em; }
 .training-command .sequence-item {
   color: #b9d0d8;
   background: #071a29;
   border: 1px solid #1b4052;
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 13px;
 }
-.training-command .sequence-item small { color: #86aebd; font-size: 9px; }
+.training-command .sequence-item small { color: #86aebd; font-size: 12px; }
 .training-command .sequence-item > span,
 .training-command .sequence-warmup,
 .training-command .sequence-warmup small { color: #a9c9d5; }
@@ -137,14 +137,14 @@
   align-items: center;
   gap: 8px;
   color: #77e5ee;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: .12em;
+  letter-spacing: 0.08em;
   line-height: 1.35;
 }
 .training-command .command-section-label i { width: 20px; height: 2px; background: #ffad68; }
 .training-command .exercise-stage h2 { color: #f2fcff; font-size: clamp(23px, 2vw, 30px); line-height: 1.2; margin-top: 8px; }
-.training-command .exercise-stage-head p { color: #a4c7d1; font-size: 11px; }
+.training-command .exercise-stage-head p { color: #a4c7d1; font-size: 13px; }
 .training-command .exercise-stage-head .icon-button { border-color: #2c8191; color: #8ffaff; background: #092b39; }
 .training-command .exercise-stage .movement {
   border: 1px solid #39d7e7;
@@ -162,19 +162,19 @@
   border-radius: 6px;
 }
 .training-command .movement-live-metric small,
-.training-command .movement-live-progress-label { color: #d2e7ed; font-size: 10px; }
+.training-command .movement-live-progress-label { color: #d2e7ed; font-size: 12.5px; }
 .training-command .movement-live-metric strong { color: #fff; font-size: 18px; }
 .training-command .movement-live-progress-track { height: 5px; background: #385160; }
 .training-command .movement-live-progress-track > span { background: #53f5f5; box-shadow: 0 0 10px #49f6ff; }
 .training-command .movement-controls { background: #081d2b; border-color: #235165; }
-.training-command .movement-controls > button { color: #5cf6f7; font-size: 11px; min-height: 38px; }
-.training-command .movement-controls > span { color: #b3ccd6; font-size: 10px; }
+.training-command .movement-controls > button { color: #5cf6f7; font-size: 13px; min-height: 38px; }
+.training-command .movement-controls > span { color: #b3ccd6; font-size: 12.5px; }
 .training-command .movement-media-note,
 .training-command .movement-coaching-note {
   color: #c9e2e9;
   background: #0b2634;
   border-top: 1px solid #285467;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 .training-command .movement-coaching-note strong { color: #f6ffff; }
@@ -195,12 +195,12 @@
   color: #72edf5;
 }
 .training-command .technique-strip > svg { flex: none; width: 18px; }
-.training-command .technique-strip p { color: #d3e5e9; font-size: 12px; line-height: 1.6; margin: 9px 0 0; }
+.training-command .technique-strip p { color: #d3e5e9; font-size: 13.5px; line-height: 1.6; margin: 9px 0 0; }
 .training-command .set-entry .command-section-label { margin-bottom: 12px; }
 .training-command .set-entry .section-heading h2 { color: #f2fcff; font-size: 20px; }
 .training-command .set-entry .section-heading p { color: #b7d0d8; }
 .training-command .set-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.training-command .set-inputs .field > span { color: #bad5df; font-size: 10px; white-space: normal; }
+.training-command .set-inputs .field > span { color: #bad5df; font-size: 12.5px; white-space: normal; }
 .training-command .big-input,
 .training-command .static-value,
 .training-command .set-inputs select,
@@ -214,12 +214,12 @@
 .training-command .big-input > input { color: #f6ffff; font-size: 28px; }
 .training-command .big-input > input::placeholder { color: #b5ccd4; opacity: 1; }
 .training-command .big-input > span { color: #c5dbe2; }
-.training-command .set-inputs select { min-height: 64px; color: #fff2e4; border-color: #a66b45; font-size: 13px; }
-.training-command .set-details summary { color: #b6d2dc; font-size: 11px; }
+.training-command .set-inputs select { min-height: 64px; color: #fff2e4; border-color: #a66b45; font-size: 14.5px; }
+.training-command .set-details summary { color: #b6d2dc; font-size: 13px; }
 .training-command .set-details .field > span { color: #b6d2dc; }
 .training-command .validate-set { color: #03212a; background: linear-gradient(100deg, #40e9ea, #7af5df); border: 1px solid #8ffff1; min-height: 48px; }
 .training-command .validate-set > span,
-[data-theme="dark"] .training-command .validate-set > span { color: #17424a !important; font-size: 9px; }
+[data-theme="dark"] .training-command .validate-set > span { color: #17424a !important; font-size: 12px; }
 .training-command .logged-sets > div { border-color: #254959; }
 .training-command .logged-sets > .table-head,
 .training-command .logged-sets > div > span:first-child { color: #a1bfca; }
@@ -244,15 +244,15 @@
 .training-command .session-command-orb b { inset: 3%; border: 1px dashed #4ed9e482; animation: command-spin 25s linear infinite; }
 @keyframes command-spin { to { transform: rotate(360deg); } }
 .training-command .command-recovery { border-color: #2d94a4; }
-.training-command .rest-widget > .eyebrow { color: #a9e7ee; font-size: 10px; letter-spacing: .15em; }
+.training-command .rest-widget > .eyebrow { color: #a9e7ee; font-size: 12.5px; letter-spacing: 0.08em; }
 .training-command .rest-widget .ring { width: 190px !important; height: 190px !important; border: 1px solid #1c758b; border-radius: 50%; box-shadow: 0 0 0 8px #12bad00c, 0 0 26px #19dcef2b, inset 0 0 26px #25e8f01a; }
 .training-command .rest-widget .ring > svg { filter: drop-shadow(0 0 5px #3cf5faaa); }
 .training-command .rest-widget .ring strong { color: #fff; font-size: 38px; }
-.training-command .rest-widget .ring span { color: #bdd8df; font-size: 8px; }
-.training-command .rest-widget > p { color: #b2d1db; font-size: 11px; }
-.training-command .timer-actions > button { min-width: 43px; min-height: 43px; border: 1px solid #2f7285; background: #092637; color: #9efaff; font-size: 11px; }
+.training-command .rest-widget .ring span { color: #bdd8df; font-size: 12px; }
+.training-command .rest-widget > p { color: #b2d1db; font-size: 13px; }
+.training-command .timer-actions > button { min-width: 43px; min-height: 43px; border: 1px solid #2f7285; background: #092637; color: #9efaff; font-size: 13px; }
 .training-command .rest-next { border-color: #2c6071; }
-.training-command .rest-next > .eyebrow { color: #81eaf3; font-size: 10px; }
+.training-command .rest-next > .eyebrow { color: #81eaf3; font-size: 12.5px; }
 .training-command .rest-next-body strong { color: #f0fcff; }
 .training-command .rest-next-body small { color: #b5cfd8; }
 .training-command .rest-next-thumb { border: 1px solid #38c8da; }
@@ -296,8 +296,8 @@
   .training-command .session-top-actions { width: auto; grid-template-columns: auto auto; }
   .training-command .session-top-actions .btn { padding-inline: 10px; }
   .training-command .jarvis-command-core { gap: 6px; padding: 6px 7px; }
-  .training-command .jarvis-command-core-title strong { font-size: 13px; }
-  .training-command .jarvis-command-core-title small { font-size: 8px; }
+  .training-command .jarvis-command-core-title strong { font-size: 14.5px; }
+  .training-command .jarvis-command-core-title small { font-size: 12px; }
   .training-command .session-command-orb { width: 36px; height: 36px; }
   .training-command .immersive-layout { grid-template-columns: minmax(0, 1fr); }
   .training-command .workout-sequence, .training-command .exercise-stage,
@@ -314,7 +314,7 @@
 
 .training-command .recommendation-snapshot { color: #d7f5f7; border-top: 1px solid #285467; padding-top: 10px; }
 .training-command .recommendation-snapshot strong { color: #8afaff; }
-.training-command .force-reference { margin-top: 12px; color: #b5d2db; font-size: 11px; line-height: 1.5; }
+.training-command .force-reference { margin-top: 12px; color: #b5d2db; font-size: 13px; line-height: 1.5; }
 .training-command .force-reference summary { cursor: pointer; color: #91eef4; font-weight: 700; }
 .training-command .force-reference p { margin: 8px 0 0; }
 

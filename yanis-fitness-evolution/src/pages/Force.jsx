@@ -10,6 +10,7 @@ import {
   Input,
   Select,
   Empty,
+  Fold,
 } from "../components/ui.jsx";
 import Movement from "../components/Movement.jsx";
 import { EXERCISES, exerciseById } from "../data/library.js";
@@ -24,6 +25,20 @@ import {
 } from "../engine/force.js";
 import { dateLabel, numberLabel, num, today, uid } from "../engine/utils.js";
 const REP_OPTIONS = [1, 2, 3, 5, 8];
+// La vidéo n'est chargée que sur demande : la page reste courte et légère.
+function MoveDemo({ exercise }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <details className="force-demo" onToggle={(e) => setShown(e.currentTarget.open)}>
+      <summary>Voir le geste</summary>
+      {shown && (
+        <div className="force-form-demo">
+          <Movement exercise={exercise} small controls={false} />
+        </div>
+      )}
+    </details>
+  );
+}
 // Bilan de force maximale (1RM) — page portée de la 1.5.0 : protocole du
 // test, saisie charge × reps (Epley), tableau déclaré vs automatique,
 // réévaluation programmée et charges pré-calculées des prochaines séances.
@@ -101,6 +116,74 @@ export default function Force() {
       "success",
     );
   }
+  const essential = (t) => !!rows.find((r) => r.key === t.key)?.essentialHere,
+    essentials = tests.some(essential) ? tests.filter(essential) : tests,
+    extras = tests.filter((t) => !essentials.includes(t));
+  const testRow = (t) => {
+          const row = rows.find((r) => r.key === t.key),
+            ex = EXERCISES.find((x) => x.name === t.exerciseName);
+          return (
+            <div key={t.key} className="force-form-row">
+              <div className="force-form-name">
+                <span aria-hidden="true">{t.icon}</span>
+                <div>
+                  <strong>{t.name}</strong>
+                  <small>
+                    {row?.essentialHere ? "Essentiel" : "Complémentaire"}
+                    {t.additional && " · charge additionnelle uniquement"}
+                    {t.perHand && " · par bras"}
+                  </small>
+                </div>
+              </div>
+              {ex && <MoveDemo exercise={ex} />}
+              <label className="force-form-input">
+                <span>Charge (kg)</span>
+                <Input
+                  type="number"
+                  inputMode="decimal"
+                  step="0.5"
+                  min="0"
+                  max="500"
+                  value={form[t.key]?.weight ?? ""}
+                  placeholder={t.additional ? "0 si aucune" : "kg"}
+                  onChange={(e) =>
+                    setForm((v) => ({
+                      ...v,
+                      [t.key]: { ...v[t.key], weight: e.target.value },
+                    }))
+                  }
+                />
+              </label>
+              <label className="force-form-input">
+                <span>Répétitions max</span>
+                <Select
+                  value={form[t.key]?.reps ?? 1}
+                  onChange={(e) =>
+                    setForm((v) => ({
+                      ...v,
+                      [t.key]: {
+                        ...v[t.key],
+                        reps: Number(e.target.value),
+                      },
+                    }))
+                  }
+                >
+                  {REP_OPTIONS.map((r) => (
+                    <option key={r} value={r}>
+                      {r}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+              <div className="force-form-result">
+                <span>1RM estimé</span>
+                <strong>
+                  {estimates[t.key] != null ? `${estimates[t.key]} kg` : "—"}
+                </strong>
+              </div>
+            </div>
+          );
+        };
   return (
     <>
       <PageHeading
@@ -196,14 +279,15 @@ export default function Force() {
           <Empty
             icon="Gauge"
             title="Bilan non réalisé"
-            text="Cinq à huit minutes suffisent. Ce bilan pré-remplit la charge de chaque exercice du programme. Même sans test, vos séances enregistrées calculent déjà automatiquement vos charges — le bilan les rend simplement justes dès la première séance."
+            text="Cinq à huit minutes suffisent pour des charges justes dès la première séance. Sans test, vos séances enregistrées les calculent peu à peu."
           />
         )}
       </Panel>
-      <SectionHeading
+      <Fold
+        className="panel"
         title="Protocole du test"
         subtitle="Un 1RM valide se juge à la technique, pas au chiffre."
-      />
+      >
       <div className="force-protocol">
         {[
           [
@@ -229,6 +313,7 @@ export default function Force() {
           </Panel>
         ))}
       </div>
+      </Fold>
       <div className="safety-note">
         <Icon name="TriangleAlert" size={20} />
         <span>
@@ -243,75 +328,15 @@ export default function Force() {
         subtitle="Saisissez votre charge maximale. Si vous préférez un 3RM ou 5RM, indiquez la charge et le nombre de répétitions : le 1RM est estimé (formule d’Epley)."
       />
       <Panel className="force-form">
-        {tests.map((t) => {
-          const row = rows.find((r) => r.key === t.key),
-            ex = EXERCISES.find((x) => x.name === t.exerciseName);
-          return (
-            <div key={t.key} className="force-form-row">
-              <div className="force-form-name">
-                <span aria-hidden="true">{t.icon}</span>
-                <div>
-                  <strong>{t.name}</strong>
-                  <small>
-                    {row?.essentialHere ? "Essentiel" : "Complémentaire"}
-                    {t.additional && " · charge additionnelle uniquement"}
-                    {t.perHand && " · par bras"}
-                  </small>
-                </div>
-              </div>
-              {ex && (
-                <div className="force-form-demo">
-                  <Movement exercise={ex} small controls={false} />
-                </div>
-              )}
-              <label className="force-form-input">
-                <span>Charge (kg)</span>
-                <Input
-                  type="number"
-                  inputMode="decimal"
-                  step="0.5"
-                  min="0"
-                  max="500"
-                  value={form[t.key]?.weight ?? ""}
-                  placeholder={t.additional ? "0 si aucune" : "kg"}
-                  onChange={(e) =>
-                    setForm((v) => ({
-                      ...v,
-                      [t.key]: { ...v[t.key], weight: e.target.value },
-                    }))
-                  }
-                />
-              </label>
-              <label className="force-form-input">
-                <span>Répétitions max</span>
-                <Select
-                  value={form[t.key]?.reps ?? 1}
-                  onChange={(e) =>
-                    setForm((v) => ({
-                      ...v,
-                      [t.key]: {
-                        ...v[t.key],
-                        reps: Number(e.target.value),
-                      },
-                    }))
-                  }
-                >
-                  {REP_OPTIONS.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-              <div className="force-form-result">
-                <span>1RM estimé</span>
-                <strong>
-                  {estimates[t.key] != null ? `${estimates[t.key]} kg` : "—"}
-                </strong>
-              </div>
-            </div>
-          );
-        })}
+        {essentials.map(testRow)}
+        {extras.length > 0 && (
+          <Fold
+            title={`Mouvements complémentaires (${extras.length})`}
+            subtitle="Facultatifs : ils affinent vos charges."
+          >
+            {extras.map(testRow)}
+          </Fold>
+        )}
         {error && <p className="red-text">{error}</p>}
         <div className="force-form-actions">
           <Button variant="primary" icon="Save" onClick={submit}>

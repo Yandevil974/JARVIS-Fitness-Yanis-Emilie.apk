@@ -1,66 +1,52 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useApp } from "../store/AppContext.jsx";
 import { Panel, SectionHeading, Button, Badge, Icon } from "./ui.jsx";
 import {
   bluetoothAvailability,
-  connectWearable,
   heartRateZones,
   zoneForHeartRate,
 } from "../engine/wearable.js";
+import { connectHeart, disconnectHeart, freshBpm, useHeart } from "../engine/heart-live.js";
+import { nativeBluetooth } from "../platform/heart-ble.js";
 import { num } from "../engine/utils.js";
-// Montre & ceinture cardio — portée de la 1.5.0 : direct Web Bluetooth, zones
-// Tanaka, batterie, déconnexion surveillée. Affiche aussi la marche à suivre
-// pour les Galaxy Watch (qui ne diffusent pas nativement).
+// Ceinture cardio : Bluetooth natif dans l'APK, Web Bluetooth dans Chrome. La
+// connexion reste active quand on quitte cette page.
 export default function WearablePanel() {
   const { p, updateProfile, notify } = useApp();
-  const availability = bluetoothAvailability();
-  const [live, setLive] = useState(null),
-    [device, setDevice] = useState(null),
-    [connecting, setConnecting] = useState(false);
-  const handle = useRef(null);
+  const availability = nativeBluetooth() ? { ok: true } : bluetoothAvailability();
+  const heart = useHeart();
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    const i = setInterval(() => refresh((n) => n + 1), 2000);
+    return () => clearInterval(i);
+  }, []);
+  const connecting = heart.status === "connecting",
+    device = heart.name ? heart : null,
+    bpm = freshBpm(heart),
+    live = bpm ? { bpm, rr: heart.rr } : null;
   const age = num(p.user.age),
     zones = age ? heartRateZones(age) : null,
     zone = live && age ? zoneForHeartRate(live.bpm, age) : null;
-  useEffect(
-    () => () => {
-      handle.current?.stop?.();
-    },
-    [],
-  );
   async function pair() {
-    setConnecting(true);
     try {
-      const h = await connectWearable(
-        (s) => setLive({ ...s, at: Date.now() }),
-        () => {
-          setDevice(null);
-          setLive(null);
-          notify("Capteur déconnecté.", "info");
-        },
-      );
-      handle.current = h;
-      setDevice({ name: h.name, battery: h.battery });
+      const h = await connectHeart(() => notify("Capteur déconnecté.", "info"));
+      if (!h) return;
       updateProfile((q) => {
         q.preferences.wearable = { name: h.name, id: h.id };
       });
       notify(`${h.name} connecté. Fréquence cardiaque en direct.`);
     } catch (e) {
       notify(e.message || "Connexion impossible.", "error");
-    } finally {
-      setConnecting(false);
     }
   }
   function disconnect() {
-    handle.current?.stop?.();
-    handle.current = null;
-    setDevice(null);
-    setLive(null);
+    disconnectHeart();
     notify("Capteur déconnecté.");
   }
   return (
     <Panel className="wearable-panel">
       <SectionHeading
-        title="Montre & ceinture cardio"
+        title="Ceinture cardio"
         subtitle="Connexion directe en Bluetooth, sans compte ni serveur."
       />
       {availability.ok ? (
@@ -70,7 +56,7 @@ export default function WearablePanel() {
               <div>
                 <strong>{device.name}</strong>
                 <small>
-                  Connecté
+                  {connecting ? "Reconnexion…" : "Connecté"}
                   {device.battery != null ? ` · batterie ${device.battery} %` : ""}
                 </small>
               </div>
@@ -116,10 +102,9 @@ export default function WearablePanel() {
         ) : (
           <>
             <p className="wearable-intro">
-              JARVIS lit le service Bluetooth standard de fréquence cardiaque
-              (0x180D). Sont compatibles directement les ceintures Polar, Garmin,
-              Wahoo, Decathlon, et les montres de sport qui diffusent leur cardio
-              en direct.
+              Portez la ceinture, électrodes humides, puis touchez le bouton. Les
+              ceintures Bluetooth Polar, Garmin, Wahoo ou Decathlon conviennent.
+              Votre pouls s’affiche ensuite pendant les séances et les chronos.
             </p>
             <Button icon="Watch" onClick={pair} disabled={connecting}>
               {connecting ? "Recherche…" : "Connecter un capteur"}
@@ -157,11 +142,6 @@ export default function WearablePanel() {
               quoi la diffusion se coupe au bout d’une minute.
             </p>
           </details>
-          <p className="wearable-intro">
-            Pour appairer malgré tout : ouvrez cette même application dans Chrome
-            sur le téléphone. Le Bluetooth y est disponible, alors que la version
-            installée ne l’expose pas.
-          </p>
         </>
       )}
       <p className="wearable-note">

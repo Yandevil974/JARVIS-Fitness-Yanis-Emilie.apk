@@ -6,6 +6,7 @@ import { AppProvider } from "./store/AppContext.jsx";
 import "./styles.css";
 import "./training-jarvis.css";
 import "./photo-jarvis.css";
+import "./lisible.css";
 createRoot(document.getElementById("root")).render(
   <AppProvider>
     <App />

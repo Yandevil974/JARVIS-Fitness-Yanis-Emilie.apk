@@ -22,6 +22,7 @@ import { videoFor } from "../data/exercise-videos.js";
 import WorkoutLoadControl from "../components/WorkoutLoadControl.jsx";
 import Anatomy from "../components/Anatomy.jsx";
 import RestTimer, { useNow } from "../components/RestTimer.jsx";
+import HeartChip from "../components/HeartChip.jsx";
 import VoiceCoach from "../components/VoiceCoach.jsx";
 import { loadForExercise, forceSourceLabel } from "../engine/force.js";
 import {
@@ -363,6 +364,7 @@ function Workout() {
           <span>
             {allDone}/{total} séries réalisées · <Elapsed start={w.startedAt} />
           </span>
+          <HeartChip />
         </div>
         <div className="session-top-actions">
           <button

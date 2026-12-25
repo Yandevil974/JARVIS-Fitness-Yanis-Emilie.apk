@@ -61,6 +61,20 @@ export function SectionHeading({ title, subtitle, children }) {
     </div>
   );
 }
+/** Bloc repliable natif : accessible au clavier et au lecteur d'écran. */
+export function Fold({ title, subtitle, children, open = false, className = "", ...props }) {
+  return (
+    <details className={`fold ${className}`} open={open} {...props}>
+      <summary>
+        <span>
+          {title}
+          {subtitle && <small>{subtitle}</small>}
+        </span>
+      </summary>
+      {children}
+    </details>
+  );
+}
 export function Panel({ children, className = "", ...props }) {
   return (
     <section className={`panel ${className}`} {...props}>

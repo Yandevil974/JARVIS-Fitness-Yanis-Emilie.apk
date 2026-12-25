@@ -77,7 +77,7 @@ export function LineChart({
               y={padY + v * (height - padY * 2) + 3}
               fill="var(--dim)"
               textAnchor="end"
-              fontSize="9"
+              fontSize="12"
             >
               {numberLabel(hi - v * (hi - lo), 0)}
             </text>
@@ -120,7 +120,7 @@ export function LineChart({
                   y={Math.max(17, p.y - 26)}
                   textAnchor="middle"
                   fill="var(--text)"
-                  fontSize="10"
+                  fontSize="12"
                 >
                   {numberLabel(p.value)} {unit} · {dateLabel(p.date)}
                 </text>

@@ -18,6 +18,7 @@ import {
   Badge,
   Tabs,
   ProgressBar,
+  Fold,
 } from "../components/ui.jsx";
 import {
   DAYS,
@@ -520,6 +521,11 @@ function SourcePrograms() {
     p.id === "elite"
       ? "Transformation_Elite_V2.html"
       : "Emilie_transformation_V7.html";
+  // Une seule séance dépliée : la prochaine prévue, sinon la première.
+  function openSession(phase) {
+    const ids = Object.keys(phase.sessions);
+    return ids.find((id) => phase.sessions[id].nom === active?.name) || ids[0];
+  }
   function selectPhase(key) {
     setOpen(key);
     if (key)
@@ -678,14 +684,15 @@ function SourcePrograms() {
                   </Badge>
                   {phase.progression && <p>{phase.progression}</p>}
                 </div>
-                <div className="source-metcon-panel">
-                  <Icon name="Zap" size={24} />
+                <Fold
+                  className="source-metcon-panel"
+                  title={
+                    p.id === "elite"
+                      ? "METCON + exercices de piscine"
+                      : "Cardio et piscine du programme"
+                  }
+                >
                   <div>
-                    <h3>
-                      {p.id === "elite"
-                        ? "METCON + exercices de piscine"
-                        : "Cardio et piscine du programme"}
-                    </h3>
                     <p>{phase.metcon}</p>
                     <small>
                       {p.id === "elite"
@@ -699,7 +706,7 @@ function SourcePrograms() {
                   >
                     Voir dans ma semaine
                   </Button>
-                </div>
+                </Fold>
 
                 {phase.deload && (
                   <div className="source-deload-note">
@@ -715,18 +722,11 @@ function SourcePrograms() {
                     key={id}
                     data-source-session={id}
                   >
-                    <SectionHeading
+                    <Fold
                       title={`${id} · ${session.nom}`}
                       subtitle={`${session.exos.length} exercices · ordre du fichier d’origine`}
+                      open={id === openSession(phase)}
                     >
-                      <Button
-                        variant="primary small"
-                        icon="Play"
-                        onClick={() => launch(key, id)}
-                      >
-                        Démarrer {id}
-                      </Button>
-                    </SectionHeading>
                     <div className="source-exercises">
                       {session.exos.map((e, i) => (
                         <div key={i} data-source-exercise={e[0]}>
@@ -756,6 +756,14 @@ function SourcePrograms() {
                         </div>
                       ))}
                     </div>
+                    </Fold>
+                    <Button
+                      variant="primary"
+                      icon="Play"
+                      onClick={() => launch(key, id)}
+                    >
+                      Démarrer {id}
+                    </Button>
                   </div>
                 ))}
               </div>

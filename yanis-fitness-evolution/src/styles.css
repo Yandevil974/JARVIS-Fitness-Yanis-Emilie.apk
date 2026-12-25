@@ -133,7 +133,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   background-image:
@@ -256,11 +256,11 @@ h2 {
   letter-spacing: -0.5px;
 }
 h3 {
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: -0.2px;
 }
 small {
-  font-size: 11px;
+  font-size: 13px;
 }
 svg {
   flex-shrink: 0;
@@ -310,7 +310,7 @@ table {
   white-space: nowrap;
 }
 th {
-  font-size: 10px;
+  font-size: 12.5px;
   letter-spacing: 1px;
   color: var(--muted);
   text-transform: uppercase;
@@ -321,7 +321,7 @@ th {
 td {
   padding: 14px 12px;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 tr:last-child td {
   border-bottom: 0;
@@ -329,7 +329,7 @@ tr:last-child td {
 kbd {
   font-family: inherit;
   color: var(--dim);
-  font-size: 10px;
+  font-size: 12.5px;
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 1px 5px;
@@ -381,14 +381,14 @@ pre {
 .brand > span:last-child > strong {
   font-size: 23px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 1.2px;
   line-height: 1.1;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 .brand > span > strong > span {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.3px;
   padding: 2px 3px;
   align-self: flex-start;
@@ -399,8 +399,8 @@ pre {
 }
 .brand small {
   display: block;
-  font-size: 7.6px;
-  letter-spacing: 2.04px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #4d4f53;
   margin-top: 5px;
   font-weight: 600;
@@ -414,14 +414,14 @@ pre {
   border: 1px solid var(--line);
   border-radius: 8px;
   color: #46474a;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .workspace-icon {
   color: var(--mint);
 }
 .workspace-label .badge {
   margin-left: auto;
-  font-size: 8px;
+  font-size: 11.5px;
   padding: 2px 4px;
   color: var(--mint);
   background: hsl(
@@ -431,9 +431,9 @@ pre {
   );
 }
 .nav-section-label {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.2px;
   color: var(--dim);
   padding: 0 13px;
   margin: 0 0 11px;
@@ -453,7 +453,7 @@ pre {
   padding: 0 13px;
   color: #73777f;
   position: relative;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 550;
   white-space: nowrap;
 }
@@ -493,7 +493,7 @@ pre {
   margin-left: auto;
 }
 .main-nav button small {
-  font-size: 8px;
+  font-size: 12px;
   border: 1px solid
     hsl(calc(var(--h-surface) - 3.1), calc(var(--s-surface) * 0.2), 90.5%);
   border-radius: 3px;
@@ -555,17 +555,17 @@ pre {
   margin-bottom: 12px;
 }
 .sidebar-coach strong {
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.6;
 }
 .sidebar-coach p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   color: #636468;
   margin-top: 7px;
 }
 .sidebar-coach button {
-  font-size: 9px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -581,7 +581,7 @@ pre {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #70767e;
   padding: 13px 9px 20px;
 }
@@ -603,15 +603,15 @@ pre {
   gap: 4px;
 }
 .profile-switcher strong {
-  font-size: 11px;
+  font-size: 13px;
   max-width: 115px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .profile-switcher small {
-  font-size: 7px;
-  letter-spacing: 1.3px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: var(--muted);
 }
 .profile-switcher > button > svg {
@@ -656,7 +656,7 @@ pre {
   align-items: center;
   gap: 9px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .profile-options button.active {
   background: hsl(
@@ -671,7 +671,7 @@ pre {
 }
 .profile-options small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0;
   text-align: center;
   padding: 8px 0;
@@ -683,7 +683,7 @@ pre {
   margin: 0 -16px;
   padding: 12px 16px;
   border-top: 1px solid var(--line);
-  font-size: 6.8px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #717781;
 }
@@ -729,11 +729,11 @@ pre {
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 13px;
 }
 .topbar-system {
-  font-size: 8px;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #737680;
   font-weight: 650;
 }
@@ -741,7 +741,7 @@ pre {
   color: var(--text);
 }
 .topbar-title strong {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
 }
 .topbar .menu-trigger {
@@ -770,12 +770,12 @@ pre {
   min-width: 0;
   width: 100%;
   color: var(--text);
-  font-size: 10px;
+  font-size: 12.5px;
   box-shadow: none !important;
 }
 .global-search kbd {
   white-space: nowrap;
-  font-size: 8px;
+  font-size: 11.5px;
 }
 .topbar-actions {
   display: flex;
@@ -786,7 +786,7 @@ pre {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
   color: #616266;
 }
@@ -816,7 +816,7 @@ pre {
 .top-avatar {
   width: 29px;
   height: 29px;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .notification-button {
   position: relative;
@@ -845,8 +845,8 @@ pre {
   margin-bottom: 25px;
 }
 .eyebrow {
-  font-size: 8px;
-  letter-spacing: 1.8px;
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
   font-weight: 700;
   color: var(--mint);
   display: flex;
@@ -856,12 +856,12 @@ pre {
 .page-heading .eyebrow {
   margin-bottom: 9px;
   color: #707782;
-  font-size: 7.8px;
+  font-size: 11.5px;
 }
 .page-heading p {
   margin-top: 9px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .heading-actions {
@@ -877,7 +877,7 @@ pre {
   gap: 8px;
   white-space: nowrap;
   color: #4e4f53;
-  font-size: 10px;
+  font-size: 12.5px;
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 9px 12px;
@@ -927,19 +927,19 @@ pre {
 }
 .app-loading > strong {
   font-size: 34px;
-  letter-spacing: 8px;
+  letter-spacing: 1.2px;
   text-align: center;
 }
 .app-loading > strong span {
   display: block;
-  font-size: 8px;
-  letter-spacing: 3px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   margin-top: 8px;
   color: var(--muted);
 }
 .app-loading p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .persistent-warning {
   padding: 10px 25px;
@@ -948,7 +948,7 @@ pre {
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 11px;
+  font-size: 13px;
 }
 .persistent-warning > span {
   flex: 1;
@@ -975,12 +975,12 @@ pre {
   margin-top: 0;
 }
 .section-heading h2 {
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: -0.25px;
   line-height: 1.4;
 }
 .section-heading p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.6;
@@ -998,7 +998,7 @@ pre {
   white-space: nowrap;
   border-radius: 7px;
   border: 1px solid transparent;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.05px;
 }
@@ -1052,7 +1052,7 @@ pre {
   color: #75170f;
 }
 .btn.small {
-  font-size: 9px;
+  font-size: 12px;
   min-height: 32px;
   padding: 6px 11px;
 }
@@ -1087,7 +1087,7 @@ pre {
   align-items: center;
   gap: 7px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
   padding: 0;
   text-align: left;
@@ -1101,7 +1101,7 @@ pre {
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  font-size: 8px;
+  font-size: 11.5px;
   letter-spacing: 0.5px;
   border-radius: 5px;
   padding: 4px 7px;
@@ -1165,7 +1165,7 @@ pre {
   border-color: #5d273527;
 }
 .small-subtitle {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -1181,15 +1181,15 @@ pre {
   gap: 8px;
   margin-bottom: 16px;
   min-width: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: #494c52;
 }
 .field > span {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 550;
 }
 .field small {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--dim);
   line-height: 1.6;
@@ -1208,7 +1208,7 @@ pre {
     calc(var(--s-surface) * 0.2),
     97.2%
   );
-  font-size: 11px;
+  font-size: 13px;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -1256,7 +1256,7 @@ textarea.input {
   align-items: center;
   padding: 0 1px 15px;
   position: relative;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
@@ -1274,7 +1274,7 @@ textarea.input {
   background: var(--mint);
 }
 .tabs > button > span {
-  font-size: 8px;
+  font-size: 12px;
   background: hsl(
     calc(var(--h-surface) - 3.2),
     calc(var(--s-surface) * 0.2),
@@ -1336,8 +1336,8 @@ textarea.input {
   line-height: 1.1;
 }
 .ring span {
-  font-size: 7px;
-  letter-spacing: 1.3px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: var(--muted);
   margin-top: 9px;
 }
@@ -1369,7 +1369,7 @@ textarea.input {
   font-size: 15px;
 }
 .empty p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.8;
   max-width: 470px;
@@ -1384,10 +1384,10 @@ textarea.input {
   border-radius: 11px;
 }
 .empty.compact h3 {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .empty.compact p {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .info-line {
   display: flex;
@@ -1399,7 +1399,7 @@ textarea.input {
   padding: 13px;
   margin: 15px 0;
   color: #5e6064;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   background: hsl(
     calc(var(--h-surface) - 2.8),
@@ -1420,7 +1420,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 13px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   margin: 15px 0;
 }
@@ -1436,7 +1436,7 @@ textarea.input {
   flex: 1;
 }
 .warning-box p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .safety-note {
@@ -1444,7 +1444,7 @@ textarea.input {
   align-items: flex-start;
   gap: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   padding: 19px 3px;
 }
@@ -1477,7 +1477,7 @@ textarea.input {
   margin-bottom: 0;
 }
 .segmented > button {
-  font-size: 10px;
+  font-size: 12.5px;
   padding: 6px 12px;
   border-radius: 4px;
   white-space: nowrap;
@@ -1495,7 +1495,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin: 12px 0;
 }
@@ -1514,11 +1514,11 @@ textarea.input {
   flex: 1;
 }
 .switch-row strong {
-  font-size: 11px;
+  font-size: 13px;
 }
 .switch-row p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   margin-top: 5px;
 }
@@ -1579,11 +1579,11 @@ textarea.input {
   display: block;
 }
 .speech-rate-setting strong {
-  font-size: 11px;
+  font-size: 13px;
 }
 .speech-rate-setting small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   margin-top: 5px;
 }
@@ -1600,7 +1600,7 @@ textarea.input {
 .speech-rate-control output {
   min-width: 42px;
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -1636,7 +1636,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: 12px;
   color: #595a5e;
   white-space: nowrap;
 }
@@ -1667,14 +1667,14 @@ textarea.input {
   white-space: nowrap;
 }
 .metric-value small {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0;
   color: var(--dim);
   margin-left: 4px;
   font-weight: 500;
 }
 .metric p {
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.6;
   color: #71767f;
   margin-top: 8px;
@@ -1711,7 +1711,7 @@ textarea.input {
   z-index: 1;
 }
 .hero-topline > .badge {
-  font-size: 7px;
+  font-size: 11.5px;
   letter-spacing: 1px;
   padding: 6px 8px;
   background: hsl(
@@ -1721,8 +1721,8 @@ textarea.input {
   );
 }
 .hero-topline > span:last-child {
-  font-size: 6px;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -1734,7 +1734,7 @@ textarea.input {
   margin-top: 19px;
 }
 .hero-copy > p {
-  font-size: 9px;
+  font-size: 12px;
   color: #4d4f54;
   margin-bottom: 6px;
 }
@@ -1759,7 +1759,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8px;
+  font-size: 12px;
   color: #34373c;
 }
 .hero-facts svg {
@@ -1767,7 +1767,7 @@ textarea.input {
   width: 13px;
 }
 .hero-facts small {
-  font-size: 7px;
+  font-size: 12px;
   color: #707681;
   margin-left: -2px;
 }
@@ -1778,7 +1778,7 @@ textarea.input {
   margin-top: 21px;
 }
 .hero-cta .btn {
-  font-size: 10px;
+  font-size: 12.5px;
   min-height: 39px;
   padding: 10px 16px;
 }
@@ -1791,7 +1791,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 12px;
   color: #40434a;
 }
 .hero-foot {
@@ -1812,7 +1812,7 @@ textarea.input {
   backdrop-filter: blur(3px);
 }
 .hero-foot > span:first-child {
-  font-size: 7px;
+  font-size: 12px;
   color: #707682;
   display: flex;
   align-items: center;
@@ -1825,8 +1825,8 @@ textarea.input {
   background: var(--mint);
 }
 .hero-code {
-  font-size: 5.5px;
-  letter-spacing: 1.8px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #6f7683;
 }
 .week-panel {
@@ -1836,13 +1836,13 @@ textarea.input {
   margin-bottom: 16px;
 }
 .week-panel .section-heading h2 {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .week-panel .section-heading p {
-  font-size: 9px;
+  font-size: 12px;
 }
 .week-panel .text-link {
-  font-size: 8px;
+  font-size: 12px;
 }
 .week-strip {
   display: grid;
@@ -1868,7 +1868,7 @@ textarea.input {
   min-width: 0;
 }
 .week-day > span {
-  font-size: 8px;
+  font-size: 11.5px;
   text-transform: uppercase;
 }
 .week-day > strong {
@@ -1882,7 +1882,7 @@ textarea.input {
   color: #6f7784;
 }
 .week-day small {
-  font-size: 7px;
+  font-size: 12px;
 }
 .week-day > i {
   width: 3px;
@@ -1939,7 +1939,7 @@ textarea.input {
   margin-bottom: 12px;
 }
 .progress-panel .section-heading h2 {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .progress-total {
   display: flex;
@@ -1952,13 +1952,13 @@ textarea.input {
   font-weight: 600;
 }
 .progress-total > strong small {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--dim);
   letter-spacing: 0;
 }
 .progress-total > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #707782;
   display: flex;
   align-items: center;
@@ -1979,8 +1979,8 @@ textarea.input {
   padding: 17px 14px;
 }
 .consistency-panel .eyebrow {
-  font-size: 6.5px;
-  letter-spacing: 1.6px;
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
   color: #717681;
 }
 .consistency-icon {
@@ -2005,7 +2005,7 @@ textarea.input {
   color: #717682;
 }
 .consistency-panel > p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.7;
   color: #71777f;
   margin: 8px 0 20px;
@@ -2014,7 +2014,7 @@ textarea.input {
   width: 100%;
 }
 .subtle-note {
-  font-size: 7px;
+  font-size: 12px;
   color: #707680;
   margin-top: 14px;
 }
@@ -2036,7 +2036,7 @@ textarea.input {
   gap: 8px;
   border-radius: 8px;
   color: #5c6067;
-  font-size: 8px;
+  font-size: 12px;
 }
 .quick-actions button > span {
   color: #46494f;
@@ -2053,8 +2053,8 @@ textarea.input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 7px;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #4f5259;
 }
 .panel-kicker > span {
@@ -2104,15 +2104,15 @@ textarea.input {
   font-size: 35px;
 }
 .readiness-panel .ring span {
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 .readiness-panel h3 {
-  font-size: 12px;
+  font-size: 13.5px;
   margin-top: 21px;
 }
 .readiness-panel > p {
-  font-size: 9px;
+  font-size: 12px;
   color: #707781;
   line-height: 1.8;
   margin: 9px auto 16px;
@@ -2126,7 +2126,7 @@ textarea.input {
     calc(var(--s-surface) * 0.2),
     94.7%
   );
-  font-size: 9px;
+  font-size: 12px;
   min-height: 35px;
   border-color: hsl(
     calc(var(--h-surface) - 3.1),
@@ -2173,11 +2173,11 @@ textarea.input {
   flex-direction: column;
 }
 .coach-card-head strong {
-  font-size: 13px;
-  letter-spacing: 1.5px;
+  font-size: 14.5px;
+  letter-spacing: 1.2px;
 }
 .coach-card-head strong > span {
-  font-size: 7px;
+  font-size: 12px;
   color: var(--mint);
   background: #c7c9cb55;
   padding: 2px 3px;
@@ -2188,8 +2188,8 @@ textarea.input {
   margin-left: 4px;
 }
 .coach-card-head small {
-  font-size: 5.5px;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #6f7682;
   margin-top: 4px;
 }
@@ -2199,19 +2199,19 @@ textarea.input {
   height: 4px;
 }
 .coach-card > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.85;
   color: #3d4149;
   margin: 16px 0 18px;
 }
 .coach-card > .text-link {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mint);
   justify-content: space-between;
   width: 100%;
 }
 .local-model-label {
-  font-size: 6.5px;
+  font-size: 12px;
   margin-top: 16px;
   padding-top: 12px;
   border-top: 1px solid hsl(216 3.4% 68.2% / 15.3%);
@@ -2227,16 +2227,16 @@ textarea.input {
   margin-bottom: 4px;
 }
 .muscle-panel .section-heading h2 {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .muscle-panel > .small-subtitle {
-  font-size: 8px;
+  font-size: 12px;
 }
 .full-link {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  font-size: 8px;
+  font-size: 12px;
   padding-top: 13px;
   border-top: 1px solid var(--line);
   margin-top: 13px;
@@ -2256,16 +2256,16 @@ textarea.input {
   gap: 3px;
 }
 .level-strip strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 .level-strip small {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--dim);
 }
 .level-strip > span:last-child {
   margin-left: auto;
-  font-size: 8px;
+  font-size: 12px;
   color: #707782;
 }
 .dashboard-footer {
@@ -2281,15 +2281,15 @@ textarea.input {
       calc(var(--s-surface) * 0.2),
       94.1% / 31.4%
     );
-  font-size: 6px;
-  letter-spacing: 1.3px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #707782;
 }
 .dashboard-footer > span:first-child {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 5.5px;
+  font-size: 12px;
 }
 .dashboard-footer svg {
   width: 9px;
@@ -2451,7 +2451,7 @@ textarea.input {
   overflow: visible;
 }
 .anatomy-figures > div > span {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   color: #717783;
   margin-top: 3px;
@@ -2465,7 +2465,7 @@ textarea.input {
   max-width: 95px;
 }
 .anatomy.compact .anatomy-figures > div > span {
-  font-size: 5.7px;
+  font-size: 12px;
 }
 .anatomy-legend {
   display: flex;
@@ -2477,7 +2477,7 @@ textarea.input {
   display: flex;
   gap: 5px;
   align-items: center;
-  font-size: 7px;
+  font-size: 12px;
   color: #707781;
 }
 .anatomy-legend i {
@@ -2517,7 +2517,7 @@ textarea.input {
   justify-content: center;
   border: 1px solid hsl(220 6.2% 73.5%);
   border-radius: 6px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mint);
   background: hsl(
     calc(var(--h-surface) - 2.7),
@@ -2582,16 +2582,16 @@ textarea.input {
   padding: 15px;
 }
 .chart-empty-inner strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 500;
   color: #5b5d62;
 }
 .chart-empty-inner > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #707783;
 }
 .chart-empty-inner .text-link {
-  font-size: 8px;
+  font-size: 12px;
   margin-top: 4px;
 }
 .line-chart {
@@ -2610,7 +2610,7 @@ textarea.input {
 .chart-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 12px;
   color: var(--dim);
   margin-top: 7px;
   padding: 0 14px 0 40px;
@@ -2618,7 +2618,7 @@ textarea.input {
 .chart-footnote {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--dim);
   gap: 16px;
   margin-top: 17px;
@@ -2640,12 +2640,12 @@ textarea.input {
 .horizontal-bars > div > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   margin-bottom: 8px;
 }
 .horizontal-bars small {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
 }
 .bar-track {
@@ -2714,11 +2714,11 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mint);
 }
 .movement-controls > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #707682;
   letter-spacing: 0.5px;
 }
@@ -2771,7 +2771,7 @@ textarea.input {
 }
 .breathing-motion > span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.4px;
   position: relative;
 }
@@ -2812,15 +2812,15 @@ textarea.input {
   gap: 4px;
 }
 .chat-identity strong {
-  font-size: 14px;
-  letter-spacing: 2px;
+  font-size: 15px;
+  letter-spacing: 1.2px;
 }
 .chat-identity small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .ai-tag {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.5px;
   color: var(--mint);
   background: hsl(
@@ -2858,7 +2858,7 @@ textarea.input {
   line-height: 1.45;
 }
 .chat-welcome p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
   margin-top: 13px;
@@ -2885,7 +2885,7 @@ textarea.input {
     95.6%
   );
   text-align: left;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #3e424a;
   min-height: 63px;
 }
@@ -2926,7 +2926,7 @@ textarea.input {
 }
 .message-label {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 1px;
   font-weight: 700;
   margin: 5px 0 10px;
@@ -2935,13 +2935,13 @@ textarea.input {
   gap: 10px;
 }
 .message-label > span {
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #6f7683;
 }
 .message-content > p {
   white-space: pre-wrap;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.95;
   color: #34383e;
 }
@@ -2957,7 +2957,7 @@ textarea.input {
   max-width: 82%;
 }
 .message.user p {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 .message-content > .btn {
@@ -2985,7 +2985,7 @@ textarea.input {
     hsl(calc(var(--h-surface) - 3.1), calc(var(--s-surface) * 0.2), 90.5%);
   border-radius: 7px;
   padding: 10px;
-  font-size: 10px;
+  font-size: 12.5px;
   text-align: left;
   color: var(--muted);
 }
@@ -2994,12 +2994,12 @@ textarea.input {
   margin-left: auto;
 }
 .message-exercises button > span {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--mint);
 }
 .applied-state {
   margin-top: 13px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mint);
   display: flex;
   gap: 6px;
@@ -3017,7 +3017,7 @@ textarea.input {
     hsl(calc(var(--h-surface) - 2.9), calc(var(--s-surface) * 0.2), 91.5%);
   border-radius: 20px;
   white-space: nowrap;
-  font-size: 8px;
+  font-size: 12px;
   padding: 6px 11px;
   color: #62656a;
 }
@@ -3044,7 +3044,7 @@ textarea.input {
   width: 100%;
   min-width: 0;
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
   padding: 8px 0;
 }
 .mic-button {
@@ -3080,7 +3080,7 @@ textarea.input {
 .chat-disclaimer {
   text-align: center;
   color: #707782;
-  font-size: 7px;
+  font-size: 12px;
   line-height: 1.8;
   padding: 13px 20px;
 }
@@ -3102,7 +3102,7 @@ textarea.input {
   gap: 20px;
 }
 .chat-rail .eyebrow {
-  font-size: 7px;
+  font-size: 11.5px;
   color: #6f7682;
   margin-bottom: 12px;
 }
@@ -3129,7 +3129,7 @@ textarea.input {
   font-size: 18px;
 }
 .memory-stats span {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .adaptation-list > div {
@@ -3149,17 +3149,17 @@ textarea.input {
     hsl(calc(var(--h-accent) + 2.8), calc(var(--s-accent) * 0.5), 38.2% / 7.1%);
 }
 .adaptation-list strong {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .adaptation-list p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
   color: var(--muted);
   margin-top: 5px;
 }
 .adaptation-list small {
   color: var(--dim);
-  font-size: 8px;
+  font-size: 12px;
   margin-top: 5px;
   display: block;
 }
@@ -3193,7 +3193,7 @@ textarea.input {
   letter-spacing: -1px;
 }
 .workout-preview-head > p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -3217,11 +3217,11 @@ textarea.input {
 }
 .coach-state strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 .coach-state p {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.65;
   color: var(--muted);
 }
@@ -3230,7 +3230,7 @@ textarea.input {
   align-items: center;
   gap: 5px;
   margin-top: 8px;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--mint);
 }
@@ -3281,16 +3281,16 @@ textarea.input {
   min-width: 0;
 }
 .exercise-row-title h3 {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 .exercise-row-title p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
 }
 .exercise-row-title > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #707783;
   display: block;
   margin-top: 7px;
@@ -3302,12 +3302,12 @@ textarea.input {
   gap: 8px;
 }
 .exercise-row-load > strong {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
 }
 .exercise-row-load .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .warmup-preview {
   display: flex;
@@ -3332,10 +3332,10 @@ textarea.input {
   margin-bottom: 10px;
 }
 .warmup-preview h3 {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .warmup-preview p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 8px;
@@ -3368,7 +3368,7 @@ textarea.input {
   line-height: 1.55;
 }
 .coach-compact p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
   margin: 12px 0 19px;
@@ -3403,7 +3403,7 @@ textarea.input {
   color: var(--text);
   min-width: 0;
   width: 100%;
-  font-size: 11px;
+  font-size: 13px;
   box-shadow: none !important;
 }
 .search-input kbd {
@@ -3419,7 +3419,7 @@ textarea.input {
   margin: 20px 0;
 }
 .filter-chips > button {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #5f6267;
   padding: 7px 12px;
   border-radius: 20px;
@@ -3445,7 +3445,7 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--dim);
   margin: 21px 0;
 }
@@ -3498,7 +3498,7 @@ textarea.input {
 .library-video-warning {
   margin: 0;
   padding: 8px 12px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
   color: var(--text);
   background: rgba(239, 178, 67, 0.17);
@@ -3546,7 +3546,7 @@ textarea.input {
   position: absolute;
   right: 9px;
   bottom: 15px;
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 1.2px;
   color: #3d414a;
   padding: 4px;
@@ -3587,12 +3587,12 @@ textarea.input {
 }
 .exercise-card-content > span {
   color: #6e7788;
-  font-size: 8px;
+  font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 .exercise-card h3 {
-  font-size: 12px;
+  font-size: 13.5px;
   min-height: 33px;
   line-height: 1.55;
   margin-top: 8px;
@@ -3605,11 +3605,11 @@ textarea.input {
   margin-top: 16px;
 }
 .exercise-card-content small {
-  font-size: 8px;
+  font-size: 12px;
   color: #717682;
 }
 .exercise-card-content .badge {
-  font-size: 6px;
+  font-size: 11.5px;
   padding: 3px 5px;
 }
 .load-more {
@@ -3630,11 +3630,11 @@ textarea.input {
   flex: 1;
 }
 .history-heading h3 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .history-heading p {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   margin-top: 5px;
 }
 .activity-square {
@@ -3698,7 +3698,7 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   padding-top: 18px;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6f7785;
 }
 .history-exercises > div {
@@ -3707,13 +3707,13 @@ textarea.input {
 }
 .history-exercises > div > span {
   display: block;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #555960;
   margin-top: 7px;
   line-height: 1.7;
 }
 .history-exercises > div > .text-link {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .session-topbar {
@@ -3728,13 +3728,13 @@ textarea.input {
   margin-top: 11px;
 }
 .session-topbar > div > span:last-child {
-  font-size: 10px;
+  font-size: 12.5px;
   display: block;
   color: var(--muted);
   margin-top: 9px;
 }
 .session-topbar .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .session-top-actions {
   display: flex;
@@ -3757,7 +3757,7 @@ textarea.input {
 }
 .workout-sequence > .eyebrow {
   margin: 9px 9px 11px;
-  font-size: 7px;
+  font-size: 11.5px;
   color: #717783;
 }
 .sequence-item {
@@ -3775,7 +3775,7 @@ textarea.input {
     hsl(calc(var(--h-surface) - 3.5), calc(var(--s-surface) * 0.2), 92.6%);
   border-radius: 8px;
   color: #606369;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
 }
 .sequence-item > span {
@@ -3784,7 +3784,7 @@ textarea.input {
   min-width: 19px;
   min-height: 20px;
   color: #6e7784;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 .sequence-item > div {
@@ -3793,7 +3793,7 @@ textarea.input {
 .sequence-item small {
   display: block;
   color: #6f7683;
-  font-size: 8px;
+  font-size: 12px;
   margin-top: 6px;
 }
 .sequence-item.active {
@@ -3821,11 +3821,11 @@ textarea.input {
   gap: 8px;
   padding: 13px 6px;
   color: #6a6840;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .sequence-warmup small {
   display: block;
-  font-size: 7px;
+  font-size: 12px;
   color: #717781;
   margin-top: 5px;
 }
@@ -3851,8 +3851,8 @@ textarea.input {
   margin-bottom: 19px;
 }
 .exercise-stage-head .eyebrow {
-  font-size: 6.5px;
-  letter-spacing: 1.4px;
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
   color: #6f7783;
 }
 .exercise-stage h2 {
@@ -3861,7 +3861,7 @@ textarea.input {
   line-height: 1.45;
 }
 .exercise-stage p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -3881,7 +3881,7 @@ textarea.input {
 }
 .technique-strip p {
   margin: 0;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
 }
 .set-entry {
@@ -3901,7 +3901,7 @@ textarea.input {
   }
 }
 .set-inputs .field > span {
-  font-size: 8px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .big-input {
@@ -3933,13 +3933,13 @@ textarea.input {
   display: none;
 }
 .big-input > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #707785;
   white-space: nowrap;
 }
 .set-inputs select {
   height: 64px;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .static-value {
   height: 64px;
@@ -3953,7 +3953,7 @@ textarea.input {
   border-radius: 8px;
   display: grid;
   place-items: center;
-  font-size: 8px;
+  font-size: 12px;
   color: var(--mint);
   letter-spacing: 0.6px;
   text-align: center;
@@ -3964,7 +3964,7 @@ textarea.input {
 .set-details summary {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 12px;
   color: #707782;
 }
 .set-details .form-grid {
@@ -3981,7 +3981,7 @@ textarea.input {
   border: 1px solid
     hsl(calc(var(--h-accent) + 3), calc(var(--s-accent) * 0.8), 31.9%);
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 750;
 }
 .validate-set:hover {
@@ -3993,7 +3993,7 @@ textarea.input {
   color: #fff !important;
 }
 .validate-set > span {
-  font-size: 7px;
+  font-size: 12px;
   font-weight: 400;
   color: #707784;
   margin-left: auto;
@@ -4009,12 +4009,12 @@ textarea.input {
   grid-template-columns: 1fr 1.2fr 0.6fr 0.6fr 30px;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12.5px;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
 .logged-sets > .table-head {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #707684;
 }
@@ -4025,7 +4025,7 @@ textarea.input {
   color: var(--muted);
 }
 .logged-sets strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 550;
 }
 .exercise-finished {
@@ -4038,7 +4038,7 @@ textarea.input {
   color: var(--mint);
 }
 .exercise-finished p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .session-rail {
@@ -4054,7 +4054,7 @@ textarea.input {
 }
 .rest-widget > .eyebrow {
   color: #606268;
-  font-size: 7px;
+  font-size: 11.5px;
   justify-content: center;
   margin-bottom: 19px;
 }
@@ -4067,12 +4067,12 @@ textarea.input {
   font-variant-numeric: tabular-nums;
 }
 .rest-widget .ring span {
-  font-size: 6px;
+  font-size: 12px;
   letter-spacing: 0.8px;
   text-align: center;
 }
 .rest-widget > p {
-  font-size: 8px;
+  font-size: 12px;
   color: #707683;
   margin-top: 18px;
   line-height: 1.9;
@@ -4090,7 +4090,7 @@ textarea.input {
     hsl(calc(var(--h-surface) - 3.1), calc(var(--s-surface) * 0.2), 90.5%);
   border-radius: 6px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   padding: 4px 8px;
   background: hsl(
     calc(var(--h-surface) - 3.3),
@@ -4099,27 +4099,27 @@ textarea.input {
   );
 }
 .session-recommendation > .eyebrow {
-  font-size: 7px;
+  font-size: 11.5px;
   margin-bottom: 15px;
 }
 .session-recommendation .badge {
-  font-size: 8px;
+  font-size: 11.5px;
 }
 .session-recommendation > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.95;
   color: var(--muted);
   margin-top: 13px;
 }
 .session-recommendation > small {
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.7;
   color: #717784;
   display: block;
   margin-top: 12px;
 }
 .session-muscles > h3 {
-  font-size: 11px;
+  font-size: 13px;
 }
 .mini-stat {
   display: flex;
@@ -4131,14 +4131,14 @@ textarea.input {
   margin-top: 14px;
 }
 .mini-stat > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #707784;
 }
 .mini-stat strong {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .session-rail > .text-link {
-  font-size: 8px;
+  font-size: 12px;
 }
 .plan-overview {
   display: flex;
@@ -4167,13 +4167,13 @@ textarea.input {
 }
 .plan-overview .badge {
   align-self: flex-start;
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .plan-overview > div:first-child > strong {
   font-size: 19px;
 }
 .plan-overview > div:first-child > span:last-child {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #707684;
 }
 .plan-overview > div:not(:first-child) {
@@ -4183,11 +4183,11 @@ textarea.input {
   min-width: 125px;
 }
 .plan-overview > div:not(:first-child) > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #717683;
 }
 .plan-overview > div:not(:first-child) > strong {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .plan-cycle-progress {
   width: 160px;
@@ -4229,7 +4229,7 @@ textarea.input {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   padding: 12px 0;
-  font-size: 8px;
+  font-size: 11.5px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #707682;
@@ -4274,7 +4274,7 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  font-size: 9px;
+  font-size: 12px;
   color: #5a5d63;
   padding: 0 2px;
   margin-bottom: 8px;
@@ -4334,18 +4334,18 @@ textarea.input {
   display: flex;
   gap: 4px;
   align-items: center;
-  font-size: 6px;
+  font-size: 12px;
   color: #6f7784;
 }
 .calendar-event > strong {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.55;
   overflow: hidden;
   overflow-wrap: anywhere;
 }
 .calendar-event small {
-  font-size: 6px;
+  font-size: 12px;
   color: #61646a;
 }
 .calendar-event.swim,
@@ -4402,7 +4402,7 @@ textarea.input {
   opacity: 0.65;
 }
 .rest-day {
-  font-size: 6px;
+  font-size: 12px;
   color: #737681;
   text-align: center;
   padding-top: 17px;
@@ -4413,7 +4413,7 @@ textarea.input {
   gap: 13px;
   flex-wrap: wrap;
   padding: 18px 16px;
-  font-size: 7px;
+  font-size: 12px;
   color: #707681;
 }
 .calendar-legend > span {
@@ -4489,19 +4489,19 @@ textarea.input {
   color: var(--mint);
 }
 .upcoming-date > small {
-  font-size: 7px;
+  font-size: 12px;
   color: #6f7685;
 }
 .upcoming-list > button > div:nth-child(2) {
   flex: 1;
 }
 .upcoming-list > button > div:nth-child(2) > strong {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.6;
 }
 .upcoming-list > button > div:nth-child(2) > small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   color: #707782;
   margin-top: 4px;
 }
@@ -4533,13 +4533,13 @@ textarea.input {
   line-height: 1.5;
 }
 .calendar-advice p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #5e6166;
   margin: 13px 0;
 }
 .calendar-advice .small-subtitle {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .calendar-list {
@@ -4559,10 +4559,10 @@ textarea.input {
   flex: 1;
 }
 .calendar-list strong {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .calendar-list p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -4592,7 +4592,7 @@ textarea.input {
 }
 .cycle-block p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   margin: 12px 0 20px;
 }
@@ -4620,7 +4620,7 @@ textarea.input {
   color: var(--mint);
 }
 .cycle-weeks span {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .cycle-weeks i {
@@ -4648,7 +4648,7 @@ textarea.input {
   align-items: center;
   gap: 16px;
   margin-top: 24px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .cycle-footer .progress-bar {
@@ -4678,7 +4678,7 @@ textarea.input {
   font-size: 16px;
 }
 .source-banner p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 9px;
@@ -4694,17 +4694,17 @@ textarea.input {
   color: #6e7787;
 }
 .source-macros h3 {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.65;
   margin: 12px 0;
 }
 .source-macros p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.9;
   color: var(--muted);
 }
 .source-macros small {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--mint);
   display: block;
   margin-top: 17px;
@@ -4733,11 +4733,11 @@ textarea.input {
   flex: 1;
 }
 .source-phase-toggle h3 {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .source-phase-toggle p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -4748,7 +4748,7 @@ textarea.input {
   padding: 24px 0 0;
 }
 .source-phase-content > p {
-  font-size: 11px;
+  font-size: 13px;
   color: #484d55;
   line-height: 1.9;
 }
@@ -4756,7 +4756,7 @@ textarea.input {
   margin-top: 24px;
 }
 .source-session .section-heading h2 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .source-exercises > div {
   display: grid;
@@ -4767,17 +4767,17 @@ textarea.input {
   padding: 13px 0;
 }
 .source-exercises span {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .source-exercises small {
   grid-column: 1/-1;
-  font-size: 9px;
+  font-size: 12px;
   color: #707683;
   line-height: 1.8;
 }
 .source-exercises .text-link {
-  font-size: 11px;
+  font-size: 13px;
 }
 .analytics-toolbar,
 .force-heading {
@@ -4793,7 +4793,7 @@ textarea.input {
 }
 .analytics-toolbar p,
 .force-heading p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 7px;
 }
@@ -4811,7 +4811,7 @@ textarea.input {
   padding: 4px;
 }
 .range-filter > button {
-  font-size: 9px;
+  font-size: 12px;
   padding: 6px 10px;
   border-radius: 4px;
   color: #717781;
@@ -4855,7 +4855,7 @@ textarea.input {
   margin: 17px 0 13px;
 }
 .big-inline-metric > span {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   font-weight: 400;
   letter-spacing: 0;
@@ -4886,8 +4886,8 @@ textarea.input {
 }
 .force-values > div > span {
   display: block;
-  font-size: 8px;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #707682;
   margin-bottom: 11px;
 }
@@ -4900,7 +4900,7 @@ textarea.input {
   color: var(--mint);
 }
 .force-values small {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   letter-spacing: 0;
   margin-left: 7px;
@@ -4942,11 +4942,11 @@ textarea.input {
   margin-bottom: 17px;
 }
 .record-card h3 {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .record-card > p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
 }
@@ -4959,7 +4959,7 @@ textarea.input {
 }
 .record-value > small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0;
   color: #717784;
   font-weight: 400;
@@ -4975,7 +4975,7 @@ textarea.input {
 .record-meta > span {
   display: flex;
   justify-content: space-between;
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7681;
   gap: 10px;
 }
@@ -5017,7 +5017,7 @@ textarea.input {
   flex: 1;
 }
 .level-card .eyebrow {
-  font-size: 7px;
+  font-size: 11.5px;
   color: #5a5e66;
 }
 .level-card h2 {
@@ -5025,7 +5025,7 @@ textarea.input {
   margin-top: 8px;
 }
 .level-card p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6f7785;
   line-height: 1.8;
   margin: 11px 0 16px;
@@ -5040,7 +5040,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 8px;
+  font-size: 12px;
   color: #707784;
 }
 .level-steps i {
@@ -5075,18 +5075,18 @@ textarea.input {
   color: #6f7684;
 }
 .achievement h3 {
-  font-size: 10px;
+  font-size: 12.5px;
   margin-top: 15px;
   line-height: 1.6;
 }
 .achievement p {
-  font-size: 8px;
+  font-size: 12px;
   margin: 8px 0 14px;
   color: #707784;
   min-height: 26px;
 }
 .achievement .badge {
-  font-size: 6px;
+  font-size: 11.5px;
 }
 .achievement.unlocked {
   color: var(--mint);
@@ -5120,7 +5120,7 @@ textarea.input {
   font-size: 22px;
 }
 .balance-body > p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 9px;
 }
@@ -5136,22 +5136,22 @@ textarea.input {
   padding: 0 0 9px;
   text-align: left;
   width: 100%;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .balance-bars > div > button > span {
   flex: 1;
 }
 .balance-bars > div > button > strong {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .balance-bars small {
-  font-size: 7px;
+  font-size: 12px;
   color: #707682;
   font-weight: 400;
 }
 .balance-bars b {
-  font-size: 8px;
+  font-size: 12px;
   color: #6f7685;
   min-width: 32px;
   text-align: right;
@@ -5165,7 +5165,7 @@ textarea.input {
   justify-content: flex-end;
   gap: 6px;
   margin-top: 7px;
-  font-size: 7px;
+  font-size: 12px;
   color: #6f7685;
 }
 .balance-bars label input {
@@ -5180,7 +5180,7 @@ textarea.input {
   border: 1px solid
     hsl(calc(var(--h-surface) - 3.4), calc(var(--s-surface) * 0.2), 91.1%);
   border-radius: 4px;
-  font-size: 8px;
+  font-size: 12px;
 }
 .insight-banner {
   display: flex;
@@ -5204,13 +5204,13 @@ textarea.input {
   font-size: 15px;
 }
 .insight-banner p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
   margin: 8px 0;
 }
 .insight-banner small {
-  font-size: 9px;
+  font-size: 12px;
   color: #707783;
 }
 .body-metrics {
@@ -5239,7 +5239,7 @@ textarea.input {
   font-size: 22px;
 }
 .photo-intro p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   line-height: 1.8;
   margin-top: 8px;
@@ -5343,7 +5343,7 @@ textarea.input {
   color: var(--mint);
   border: 1px solid hsl(220 4.1% 68.2% / 40%);
   z-index: 4;
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 .comparison-label.before {
@@ -5374,11 +5374,11 @@ textarea.input {
   padding: 12px;
 }
 .photo-gallery strong {
-  font-size: 10px;
+  font-size: 12.5px;
   flex: 1;
 }
 .photo-gallery .badge {
-  font-size: 6px;
+  font-size: 11.5px;
 }
 .source-photo-archive {
   margin: 30px 0;
@@ -5395,14 +5395,14 @@ textarea.input {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #5f6268;
 }
 .source-photo-archive > summary > svg:last-child {
   margin-left: auto;
 }
 .source-photo-archive > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #707783;
   margin-bottom: 18px;
@@ -5426,7 +5426,7 @@ textarea.input {
   );
 }
 .source-photo-grid figcaption {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.7;
   margin-top: 8px;
@@ -5463,12 +5463,12 @@ textarea.input {
   margin-top: 9px;
 }
 .report-head p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 10px;
 }
 .report-head > .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .report-metrics {
   display: grid;
@@ -5478,8 +5478,8 @@ textarea.input {
   border-bottom: 1px solid var(--line);
 }
 .report-metrics > div > span {
-  font-size: 8px;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #717784;
 }
 .report-metrics strong {
@@ -5491,13 +5491,13 @@ textarea.input {
   font-weight: 600;
 }
 .report-metrics small {
-  font-size: 13px;
+  font-size: 14.5px;
   letter-spacing: 0;
   color: #717682;
   margin-left: 6px;
 }
 .report-metrics p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--dim);
   line-height: 1.8;
   margin-top: 7px;
@@ -5513,14 +5513,14 @@ textarea.input {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--muted);
 }
 .report-columns h3 > svg {
   color: #6e7787;
 }
 .report-columns p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 2;
   color: var(--muted);
   margin: 12px 0 24px;
@@ -5559,17 +5559,17 @@ textarea.input {
   margin-bottom: 11px;
 }
 .report-recommendations > div > span {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: #6e7785;
 }
 .report-recommendations p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .report-note {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.9;
   color: #6f7682;
   margin-top: 25px;
@@ -5590,15 +5590,15 @@ textarea.input {
   gap: 13px;
   align-items: center;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .archived-reports summary > span {
   margin-left: auto;
   color: #6f7684;
-  font-size: 9px;
+  font-size: 12px;
 }
 .archived-reports p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: var(--muted);
   padding: 5px 0;
@@ -5613,7 +5613,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7684;
 }
 .cardio-summary > span > svg {
@@ -5626,7 +5626,7 @@ textarea.input {
   color: var(--muted);
 }
 .cardio-summary small {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 400;
   color: #717782;
   letter-spacing: 0;
@@ -5667,7 +5667,7 @@ textarea.input {
   margin-top: 17px;
 }
 .cardio-feature p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #515762;
   margin-top: 14px;
@@ -5745,7 +5745,7 @@ textarea.input {
   );
   border-radius: 9px;
   color: #606369;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .modality-grid > button.active {
   background: hsl(
@@ -5771,7 +5771,7 @@ textarea.input {
     hsl(calc(var(--h-surface) - 2.7), calc(var(--s-surface) * 0.2), 90.9%);
   border-radius: 6px;
   padding: 7px 15px;
-  font-size: 9px;
+  font-size: 12px;
   color: #717783;
   background: hsl(
     calc(var(--h-surface) - 3.7),
@@ -5813,13 +5813,13 @@ textarea.input {
   margin-top: 10px;
 }
 .heart-max small {
-  font-size: 12px;
+  font-size: 13.5px;
   color: #8c6e79;
   letter-spacing: 0;
   margin-left: 7px;
 }
 .heart-max > span {
-  font-size: 8px;
+  font-size: 12px;
   color: #717781;
   margin-top: 3px;
 }
@@ -5836,7 +5836,7 @@ textarea.input {
   padding: 13px 0;
 }
 .heart-zones > div > span {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6e7785;
   font-weight: 600;
 }
@@ -5847,11 +5847,11 @@ textarea.input {
   flex: 1;
 }
 .heart-zones strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 500;
 }
 .heart-zones small {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
 }
 .heart-zones i {
@@ -5918,7 +5918,7 @@ textarea.input {
   line-height: 1.2;
 }
 .swim-feature p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 15px;
@@ -5927,8 +5927,8 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 7px;
-  letter-spacing: 1.4px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: var(--muted);
   margin-top: 26px;
 }
@@ -6001,12 +6001,12 @@ textarea.input {
   color: var(--muted);
 }
 .planned-distance small {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0;
   margin-left: 4px;
 }
 .planned-distance > span {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
 }
 .pool-preferences .day-picker {
@@ -6024,7 +6024,7 @@ textarea.input {
   border: 1px solid
     hsl(calc(var(--h-surface) - 3.1), calc(var(--s-surface) * 0.2), 90.5%);
   border-radius: 7px;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6e7784;
   background: hsl(
     calc(var(--h-surface) - 3.3),
@@ -6042,14 +6042,14 @@ textarea.input {
   border-color: #9da1a7;
 }
 .pool-preferences > p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: #565d67;
   margin: 18px 0;
 }
 .pool-preferences > .safety-note {
   padding-bottom: 0;
-  font-size: 9px;
+  font-size: 12px;
 }
 .pool-protocols {
   display: grid;
@@ -6119,14 +6119,14 @@ textarea.input {
   margin-top: 18px;
 }
 .protocol-card > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #707783;
   margin: 12px 0 16px;
   flex: 1;
 }
 .protocol-card > .small-subtitle {
-  font-size: 8px;
+  font-size: 12px;
   color: #436f70;
   margin-bottom: 19px;
 }
@@ -6136,7 +6136,7 @@ textarea.input {
   align-items: center;
 }
 .protocol-card .btn {
-  font-size: 9px;
+  font-size: 12px;
 }
 .hiit-layout {
   display: grid;
@@ -6152,7 +6152,7 @@ textarea.input {
   margin-top: 15px;
 }
 .hiit-builder > p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
   margin: 12px 0 22px;
@@ -6177,7 +6177,7 @@ textarea.input {
   border: 1px solid hsl(216 2.7% 79.5%);
   border-radius: 8px;
   color: #6f7785;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .environment-toggle > button.active {
   background: hsl(
@@ -6214,7 +6214,7 @@ textarea.input {
   font-weight: 600;
 }
 .interval-formats > button small {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 0;
   color: #707685;
   font-weight: 400;
@@ -6251,7 +6251,7 @@ textarea.input {
     var(--panel);
 }
 .hiit-visual > .badge {
-  font-size: 8px;
+  font-size: 11.5px;
   letter-spacing: 1px;
 }
 .interval-ring {
@@ -6287,8 +6287,8 @@ textarea.input {
   color: #6f7684;
 }
 .interval-ring small {
-  font-size: 8px;
-  letter-spacing: 1.6px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #6f7783;
   margin-top: 8px;
 }
@@ -6303,7 +6303,7 @@ textarea.input {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7681;
 }
 .interval-summary strong {
@@ -6329,7 +6329,7 @@ textarea.input {
   font-size: 17px;
 }
 .hiit-advice p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: #707783;
   margin-top: 12px;
@@ -6348,15 +6348,15 @@ textarea.input {
   flex: 1;
 }
 .activity-history h3 {
-  font-size: 14px;
+  font-size: 15px;
 }
 .activity-history p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 5px;
 }
 .activity-history small {
-  font-size: 9px;
+  font-size: 12px;
   color: #707683;
 }
 .activity-data {
@@ -6372,7 +6372,7 @@ textarea.input {
   gap: 5px;
 }
 .activity-data > strong > small {
-  font-size: 8px;
+  font-size: 12px;
   color: #717782;
 }
 .recovery-overview {
@@ -6407,7 +6407,7 @@ textarea.input {
   letter-spacing: -1px;
 }
 .recovery-score-card p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
   margin: 15px 0 20px;
@@ -6416,7 +6416,7 @@ textarea.input {
   font-size: 47px;
 }
 .recovery-score-card .ring span {
-  font-size: 7px;
+  font-size: 12px;
   text-align: center;
 }
 .recovery-input-summary > div:not(.section-heading) > p {
@@ -6425,7 +6425,7 @@ textarea.input {
   align-items: center;
   border-top: 1px solid var(--line);
   padding: 12px 0;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .recovery-input-summary p > svg {
   color: #6f7785;
@@ -6435,10 +6435,10 @@ textarea.input {
   flex: 1;
 }
 .recovery-input-summary strong {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .recovery-input-summary small {
-  font-size: 9px;
+  font-size: 12px;
   color: #6e7683;
   font-weight: 400;
 }
@@ -6471,7 +6471,7 @@ textarea.input {
 }
 .routine-card > .badge {
   align-self: flex-start;
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .routine-card h3 {
   font-size: 21px;
@@ -6479,7 +6479,7 @@ textarea.input {
   margin-top: 17px;
 }
 .routine-card > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.95;
   color: var(--muted);
   margin: 13px 0 21px;
@@ -6533,7 +6533,7 @@ textarea.input {
 }
 .recovery-method {
   margin-top: 24px;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .stretch-grid {
   display: grid;
@@ -6552,10 +6552,10 @@ textarea.input {
   color: var(--muted);
 }
 .stretch-icon > .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .stretch-grid > .panel > small {
-  font-size: 8px;
+  font-size: 11.5px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #6f7784;
@@ -6566,7 +6566,7 @@ textarea.input {
   line-height: 1.55;
 }
 .stretch-grid p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: var(--muted);
   margin: 12px 0 17px;
@@ -6578,7 +6578,7 @@ textarea.input {
   justify-content: space-between;
 }
 .stretch-instruction {
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.95;
   margin: 23px 0;
   color: var(--muted);
@@ -6615,7 +6615,7 @@ textarea.input {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: 12px;
   color: #4e525b;
   margin-bottom: 14px;
 }
@@ -6632,7 +6632,7 @@ textarea.input {
   white-space: nowrap;
 }
 .nutrition-macros strong small {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
   color: #707682;
   letter-spacing: 0;
@@ -6641,7 +6641,7 @@ textarea.input {
   height: 3px;
 }
 .nutrition-macros p {
-  font-size: 7px;
+  font-size: 12px;
   color: #707682;
   margin-top: 10px;
 }
@@ -6674,7 +6674,7 @@ textarea.input {
   font-size: 15px;
 }
 .meal-content .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .meal-foods {
   display: flex;
@@ -6692,11 +6692,11 @@ textarea.input {
       calc(var(--s-surface) * 0.2),
       91.2% / 33.3%
     );
-  font-size: 10px;
+  font-size: 12.5px;
   color: #4e525b;
 }
 .meal-foods strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 550;
   color: var(--muted);
   white-space: nowrap;
@@ -6709,14 +6709,14 @@ textarea.input {
   margin-top: 17px;
 }
 .meal-footer > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #6e7684;
 }
 .meal-footer .btn {
-  font-size: 8px;
+  font-size: 12px;
 }
 .nutrition-settings .btn {
-  font-size: 8px;
+  font-size: 12px;
   width: 100%;
 }
 .nutrition-settings > .section-heading h2 {
@@ -6732,11 +6732,11 @@ textarea.input {
   gap: 10px;
   border-top: 1px solid var(--line);
   padding: 12px 0;
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7684;
 }
 .nutrition-calculations strong {
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 550;
   color: var(--muted);
 }
@@ -6762,13 +6762,13 @@ textarea.input {
   line-height: 1.5;
 }
 .nutrition-tip p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #707785;
   margin: 13px 0;
 }
 .nutrition-tip small {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
   color: #707783;
 }
@@ -6781,26 +6781,26 @@ textarea.input {
   gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 13px;
 }
 .food-logs > div > span {
   flex: 1;
 }
 .food-logs small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   color: var(--dim);
   margin-top: 4px;
 }
 .food-logs strong {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .food-logs > div > svg {
   color: #6f7784;
 }
 .legacy-data {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: var(--muted);
   max-height: 300px;
@@ -6821,7 +6821,7 @@ textarea.input {
   font-size: 18px;
 }
 .profile-form > .section-heading p {
-  font-size: 11px;
+  font-size: 13px;
 }
 .identity-card {
   text-align: center;
@@ -6864,7 +6864,7 @@ textarea.input {
 }
 .identity-card > p {
   color: #707783;
-  font-size: 11px;
+  font-size: 13px;
 }
 .identity-stats {
   display: grid;
@@ -6880,7 +6880,7 @@ textarea.input {
   flex-direction: column;
   align-items: center;
   gap: 7px;
-  font-size: 8px;
+  font-size: 12px;
   color: #6f7783;
 }
 .identity-stats strong {
@@ -6889,7 +6889,7 @@ textarea.input {
   font-weight: 550;
 }
 .identity-card > .small-subtitle {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.9;
   color: #707683;
 }
@@ -6920,7 +6920,7 @@ textarea.input {
   );
   border-radius: 9px;
   padding: 22px 12px;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6f7682;
 }
 .equipment-grid > button > svg:last-child {
@@ -6950,15 +6950,15 @@ textarea.input {
   color: #6f7682;
 }
 .future-connections > div > span {
-  font-size: 10px;
+  font-size: 12.5px;
   flex: 1;
 }
 .future-connections .badge {
-  font-size: 6px;
+  font-size: 11.5px;
   flex: 0 !important;
 }
 .future-connections > p {
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7683;
   line-height: 1.9;
   margin-top: 17px;
@@ -6992,7 +6992,7 @@ textarea.input {
   margin-top: 8px;
 }
 .goal-banner p {
-  font-size: 11px;
+  font-size: 13px;
   color: #6f7683;
   margin-top: 8px;
 }
@@ -7009,7 +7009,7 @@ textarea.input {
 }
 .goal-banner > strong > small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0;
   font-weight: 400;
   color: #717683;
@@ -7051,12 +7051,12 @@ textarea.input {
 }
 .goals-list strong {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 550;
 }
 .goals-list small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   color: #6e7785;
   margin-top: 6px;
 }
@@ -7082,11 +7082,11 @@ textarea.input {
   flex: 1;
 }
 .storage-banner-card strong {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 .storage-banner-card p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #707684;
   margin-top: 5px;
 }
@@ -7122,7 +7122,7 @@ textarea.input {
   letter-spacing: -0.7px;
 }
 .data-grid p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.95;
   color: #6f7782;
   margin: 14px 0 21px;
@@ -7137,7 +7137,7 @@ textarea.input {
   line-height: 1.65;
 }
 .data-grid > .panel > small {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.9;
   color: #707785;
   display: block;
@@ -7158,7 +7158,7 @@ textarea.input {
   margin-top: 20px;
 }
 .import-preview p {
-  font-size: 10px;
+  font-size: 12.5px;
   margin: 12px 0;
 }
 .import-preview .text-link {
@@ -7175,13 +7175,13 @@ textarea.input {
   padding: 11px 0;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .diagnostic-results > div > span {
   flex: 1;
 }
 .diagnostic-results .badge {
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .data-danger {
   display: flex;
@@ -7197,11 +7197,11 @@ textarea.input {
   margin: 25px 0;
 }
 .data-danger h3 {
-  font-size: 14px;
+  font-size: 15px;
   color: #55312f;
 }
 .data-danger p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #8d6f71;
   line-height: 1.9;
   margin-top: 8px;
@@ -7266,7 +7266,7 @@ textarea.input {
   letter-spacing: -0.5px;
 }
 .modal-header p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #717684;
   line-height: 1.8;
   margin-top: 7px;
@@ -7284,10 +7284,10 @@ textarea.input {
     calc(var(--s-surface) * 0.2),
     96.6%
   );
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .modal-content .field > span {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .modal-actions {
   display: flex;
@@ -7298,7 +7298,7 @@ textarea.input {
   flex-wrap: wrap;
 }
 .modal-actions .btn {
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .calculation-preview {
   display: flex;
@@ -7321,7 +7321,7 @@ textarea.input {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 9px;
+  font-size: 12px;
   color: #6e7684;
   flex: 1;
 }
@@ -7332,7 +7332,7 @@ textarea.input {
   line-height: 1.5;
 }
 .calculation-preview > small {
-  font-size: 8px;
+  font-size: 12px;
   color: #6f7683;
   max-width: 155px;
   line-height: 1.8;
@@ -7359,8 +7359,8 @@ textarea.input {
   margin: 20px 0;
 }
 .force-result > span {
-  font-size: 8px;
-  letter-spacing: 1.7px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   color: #5f6269;
 }
 .force-result > strong {
@@ -7377,7 +7377,7 @@ textarea.input {
   letter-spacing: 0;
 }
 .force-result p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.8;
   color: #6f7685;
   margin-top: 8px;
@@ -7400,7 +7400,7 @@ textarea.input {
   margin: 15px 0 23px;
 }
 .exercise-detail-actions .btn {
-  font-size: 8px;
+  font-size: 12px;
 }
 .exercise-phases > div {
   display: flex;
@@ -7415,10 +7415,10 @@ textarea.input {
   padding-top: 2px;
 }
 .exercise-phases h3 {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .exercise-phases p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   color: var(--muted);
   margin-top: 6px;
@@ -7449,11 +7449,11 @@ textarea.input {
   margin-bottom: 9px;
 }
 .detail-info-grid h3 {
-  font-size: 11px;
+  font-size: 13px;
 }
 .detail-info-grid p,
 .detail-info-grid li {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #6f7684;
   margin-top: 8px;
@@ -7475,7 +7475,7 @@ textarea.input {
   padding: 13px;
   border-radius: 7px;
   color: #6f7786;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
 }
 .source-technique > svg {
@@ -7491,7 +7491,7 @@ textarea.input {
 .exercise-audio-cue h3 {
   margin: 0 0 6px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .exercise-audio-cue p {
   margin: 0 0 8px;
@@ -7516,7 +7516,7 @@ textarea.input {
   padding: 17px;
 }
 .detail-anatomy > h3 {
-  font-size: 11px;
+  font-size: 13px;
   text-align: center;
 }
 .detail-anatomy .anatomy-svg {
@@ -7531,24 +7531,24 @@ textarea.input {
   padding-top: 12px;
 }
 .muscle-detail-groups > div > span {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1px;
   color: #6d7685;
   display: block;
   margin-bottom: 5px;
 }
 .muscle-detail-groups strong {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--mint);
   font-weight: 550;
 }
 .muscle-detail-groups p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   line-height: 1.8;
 }
 .exercise-detail-layout > aside .section-heading h2 {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .alternative-item {
   display: flex;
@@ -7568,13 +7568,13 @@ textarea.input {
 .alternative-item > button:first-child {
   flex: 1;
   text-align: left;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   padding: 0;
 }
 .alternative-item small {
   display: block;
-  font-size: 8px;
+  font-size: 12px;
   color: #6f7684;
   margin-top: 4px;
 }
@@ -7586,7 +7586,7 @@ textarea.input {
   border-bottom: 1px solid var(--line);
   padding: 11px 0;
   width: 100%;
-  font-size: 9px;
+  font-size: 12px;
   text-align: left;
   line-height: 1.8;
   color: #6e7785;
@@ -7606,13 +7606,13 @@ textarea.input {
   gap: 18px;
   border-top: 1px solid var(--line);
   padding: 13px 0;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .planned-exercises > div > button {
   flex: 1;
   padding: 0;
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -7621,7 +7621,7 @@ textarea.input {
   align-items: center;
   gap: 7px;
   color: #6e7684;
-  font-size: 8px;
+  font-size: 12px;
 }
 .planned-exercises input {
   width: 42px;
@@ -7635,10 +7635,10 @@ textarea.input {
   );
   color: var(--muted);
   padding: 3px 5px;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .planned-exercises > div > span {
-  font-size: 9px;
+  font-size: 12px;
   color: #5b5f66;
   min-width: 65px;
 }
@@ -7660,7 +7660,7 @@ textarea.input {
   margin-top: 26px;
 }
 .planned-bottom .btn {
-  font-size: 8px;
+  font-size: 12px;
 }
 .warmup-detail {
   display: flex;
@@ -7690,17 +7690,17 @@ textarea.input {
   flex: 1;
 }
 .warmup-detail h3 {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 .warmup-detail p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: #60636a;
   margin-top: 6px;
 }
 .warmup-detail .badge {
-  font-size: 8px;
+  font-size: 11.5px;
 }
 .warmup-visual {
   display: grid;
@@ -7710,7 +7710,7 @@ textarea.input {
   margin-top: 24px;
 }
 .warmup-visual p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #62646a;
   margin-top: 10px;
@@ -7734,20 +7734,20 @@ textarea.input {
   cursor: pointer;
 }
 .protocol-step-index {
-  font-size: 11px;
+  font-size: 13px;
   color: #6f7784;
 }
 .protocol-steps strong {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 550;
   line-height: 1.6;
 }
 .protocol-steps > div > span {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #5f636b;
 }
 .protocol-steps details {
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7784;
 }
 .protocol-steps details[open] {
@@ -7772,7 +7772,7 @@ textarea.input {
   background: #36394022;
 }
 .pool-guide-content li {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 2;
 }
@@ -7816,7 +7816,7 @@ textarea.input {
   height: 125px;
 }
 .timer-stage > p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.9;
   color: #6f7782;
   max-width: 365px;
@@ -7830,7 +7830,7 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  font-size: 8px;
+  font-size: 12px;
   color: #6e7683;
   width: 100%;
   margin: 9px 0 23px;
@@ -7855,13 +7855,13 @@ textarea.input {
   padding: 12px 30px;
 }
 .timer-stage > .text-link {
-  font-size: 8px;
+  font-size: 12px;
   color: #6f7685;
   margin-top: 22px;
 }
 .timer-guide {
   width: 100%;
-  font-size: 10px;
+  font-size: 12.5px;
   color: #6f7684;
   margin-top: 24px;
   text-align: left;
@@ -7881,7 +7881,7 @@ textarea.input {
   object-fit: contain;
 }
 .timer-guide li {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 2;
 }
 .notification-list {
@@ -7903,12 +7903,12 @@ textarea.input {
   flex: 1;
 }
 .notification-list p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--muted);
 }
 .notification-list small {
-  font-size: 9px;
+  font-size: 12px;
   color: #6f7785;
 }
 .floating-timer {
@@ -7947,7 +7947,7 @@ textarea.input {
   font-weight: 600;
 }
 .floating-timer span {
-  font-size: 8px;
+  font-size: 12px;
   color: #5f636a;
   max-width: 200px;
   overflow: hidden;
@@ -7955,7 +7955,7 @@ textarea.input {
   text-overflow: ellipsis;
 }
 .floating-timer.finished strong {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .floating-timer > svg:last-child {
   width: 13px;
@@ -7985,7 +7985,7 @@ textarea.input {
   box-shadow: 0 15px 45px #56698f38;
   color: var(--muted);
   animation: toast-enter 0.25s ease;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .toast-icon {
@@ -7998,8 +7998,8 @@ textarea.input {
   flex-direction: column;
 }
 .toast strong {
-  font-size: 8px;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  letter-spacing: 1.2px;
   margin-bottom: 4px;
   color: #68581d;
 }
@@ -8047,13 +8047,13 @@ textarea.input {
   color: #5f4025;
 }
 .module-error p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--muted);
   max-width: 550px;
 }
 .module-error details {
-  font-size: 10px;
+  font-size: 12.5px;
   color: #857463;
 }
 @media (min-width: 1700px) {
@@ -8066,7 +8066,7 @@ textarea.input {
   }
   .main-nav > button {
     height: 48px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .main-nav > button.active:before {
     left: -20px;
@@ -8096,17 +8096,17 @@ textarea.input {
     font-size: 44px;
   }
   .hero-copy > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .hero-facts > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .hero-cta {
     margin-top: 24px;
   }
   .hero-cta .btn {
     min-height: 43px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .hero-foot {
     margin-left: -30px;
@@ -8114,19 +8114,19 @@ textarea.input {
     padding: 14px 30px;
   }
   .hero-foot > span:first-child {
-    font-size: 8px;
+    font-size: 12px;
   }
   .metric {
     padding: 19px 17px;
   }
   .metric-top {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .metric-value {
     font-size: 31px;
   }
   .metric p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .dashboard-lower {
     grid-template-columns: minmax(0, 1fr) 195px;
@@ -8139,20 +8139,20 @@ textarea.input {
     height: 145px !important;
   }
   .readiness-panel h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .readiness-panel > p {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 245px;
   }
   .readiness-panel .btn {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .coach-card {
     padding: 23px;
   }
   .coach-card > p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .coach-card-head strong {
     font-size: 16px;
@@ -8168,13 +8168,13 @@ textarea.input {
   }
   .week-day > span,
   .week-day small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .week-day > svg {
     width: 19px;
   }
   .quick-actions > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 16px 13px;
   }
   .immersive-layout {
@@ -8198,25 +8198,25 @@ textarea.input {
   }
   .brand > span:last-child > strong {
     font-size: 20px;
-    letter-spacing: 2px;
+    letter-spacing: 1.2px;
   }
   .brand small {
-    font-size: 6.8px;
-    letter-spacing: 1.5px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
   }
   .brand-mark {
     width: 31px;
     height: 36px;
   }
   .workspace-label {
-    font-size: 8px;
+    font-size: 12px;
     padding: 9px 6px;
   }
   .workspace-label .badge {
-    font-size: 6px;
+    font-size: 11.5px;
   }
   .main-nav > button {
-    font-size: 10px;
+    font-size: 12.5px;
     gap: 10px;
     padding: 0 10px;
   }
@@ -8227,27 +8227,27 @@ textarea.input {
     padding: 14px 12px;
   }
   .sidebar-coach strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .sidebar-coach p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .sidebar-coach button {
-    font-size: 7px;
+    font-size: 12px;
   }
   .system-status {
     margin-left: -12px;
     margin-right: -12px;
     padding: 11px 12px;
-    font-size: 6px;
+    font-size: 12px;
     gap: 4px;
   }
   .data-nav {
-    font-size: 9px;
+    font-size: 12px;
     padding-left: 5px;
   }
   .profile-switcher strong {
-    font-size: 10px;
+    font-size: 12.5px;
     max-width: 100px;
   }
   .page {
@@ -8265,7 +8265,7 @@ textarea.input {
     width: 235px;
   }
   .save-status {
-    font-size: 7px;
+    font-size: 12px;
   }
   .topbar-actions {
     gap: 11px;
@@ -8282,7 +8282,7 @@ textarea.input {
     padding: 12px 10px;
   }
   .metric-top {
-    font-size: 8px;
+    font-size: 12px;
     gap: 5px;
   }
   .metric-top > svg:last-child {
@@ -8295,7 +8295,7 @@ textarea.input {
     font-size: 23px;
   }
   .metric p {
-    font-size: 7px;
+    font-size: 12px;
   }
   .training-hero {
     height: 303px;
@@ -8306,20 +8306,20 @@ textarea.input {
     font-size: 34px;
   }
   .hero-copy > p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero-topline > span:last-child {
-    font-size: 5px;
+    font-size: 12px;
     letter-spacing: 0.9px;
   }
   .hero-topline > .badge {
-    font-size: 6px;
+    font-size: 11.5px;
   }
   .hero-facts {
     gap: 11px;
   }
   .hero-facts > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .hero-facts small {
     display: none;
@@ -8332,10 +8332,10 @@ textarea.input {
     margin-top: 22px;
   }
   .hero-cta .btn {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-detail {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero-foot {
     margin-left: -22px;
@@ -8343,7 +8343,7 @@ textarea.input {
     padding: 12px 22px;
   }
   .hero-foot > span:first-child {
-    font-size: 6px;
+    font-size: 12px;
   }
   .hero-code {
     display: none;
@@ -8355,19 +8355,19 @@ textarea.input {
     gap: 5px;
   }
   .week-day small {
-    font-size: 6px;
+    font-size: 12px;
   }
   .week-day > strong {
     font-size: 17px;
   }
   .week-panel .section-heading h2 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .week-panel .text-link {
-    font-size: 7px;
+    font-size: 12px;
   }
   .week-panel .section-heading p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .dashboard-lower {
     grid-template-columns: minmax(0, 1fr) 140px;
@@ -8377,36 +8377,36 @@ textarea.input {
     padding: 15px 13px;
   }
   .progress-panel .section-heading h2 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .progress-panel .section-heading p,
   .progress-panel .text-link {
-    font-size: 8px;
+    font-size: 12px;
   }
   .progress-total > strong {
     font-size: 24px;
   }
   .progress-total > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .chart-empty-inner strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .consistency-panel {
     padding: 14px 10px;
   }
   .consistency-panel .eyebrow {
-    font-size: 5.5px;
+    font-size: 11.5px;
     letter-spacing: 1px;
   }
   .consistency-panel p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .quick-actions {
     gap: 7px;
   }
   .quick-actions > button {
-    font-size: 7px;
+    font-size: 12px;
     padding: 12px 7px;
     gap: 5px;
   }
@@ -8417,11 +8417,11 @@ textarea.input {
     padding: 15px;
   }
   .readiness-panel h3 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .readiness-panel p,
   .readiness-panel .btn {
-    font-size: 8px;
+    font-size: 12px;
   }
   .coach-card {
     padding: 15px;
@@ -8430,32 +8430,32 @@ textarea.input {
     gap: 7px;
   }
   .coach-card-head strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .coach-card-head small {
-    font-size: 4.8px;
+    font-size: 12px;
     letter-spacing: 1.1px;
   }
   .coach-card p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .coach-card .text-link {
-    font-size: 8px;
+    font-size: 12px;
   }
   .local-model-label {
-    font-size: 5.5px;
+    font-size: 12px;
   }
   .muscle-panel {
     padding: 15px;
   }
   .muscle-panel .section-heading h2 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .anatomy.compact .anatomy-svg {
     height: 175px;
   }
   .dashboard-footer {
-    font-size: 5px;
+    font-size: 12px;
   }
   .exercise-library {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -8471,7 +8471,7 @@ textarea.input {
     gap: 13px;
   }
   .sequence-item {
-    font-size: 9px;
+    font-size: 12px;
     padding: 12px 7px;
     gap: 6px;
   }
@@ -8491,10 +8491,10 @@ textarea.input {
     gap: 8px;
   }
   .set-inputs .field > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .set-inputs select {
-    font-size: 9px;
+    font-size: 12px;
     padding: 6px;
   }
   .big-input {
@@ -8504,13 +8504,13 @@ textarea.input {
     font-size: 23px;
   }
   .big-input > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .validate-set {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .validate-set > span {
-    font-size: 6px;
+    font-size: 12px;
   }
   .session-rail > .panel {
     padding: 14px;
@@ -8523,7 +8523,7 @@ textarea.input {
     font-size: 31px;
   }
   .session-recommendation p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .session-muscles .anatomy.compact .anatomy-svg {
     height: 150px;
@@ -8537,21 +8537,21 @@ textarea.input {
     gap: 5px;
   }
   .calendar-toolbar > .btn {
-    font-size: 7px;
+    font-size: 12px;
     padding: 5px 8px;
   }
   .calendar-month {
     gap: 1px;
   }
   .calendar-month h2 {
-    font-size: 13px;
+    font-size: 14.5px;
     min-width: 104px;
   }
   .calendar-month .icon-button {
     width: 25px;
   }
   .calendar-toolbar .segmented > button {
-    font-size: 8px;
+    font-size: 12px;
     padding: 5px 7px;
   }
   .calendar-day {
@@ -8562,11 +8562,11 @@ textarea.input {
     padding: 5px 4px;
   }
   .calendar-event > strong {
-    font-size: 7px;
+    font-size: 12px;
   }
   .calendar-event > span,
   .calendar-event small {
-    font-size: 5px;
+    font-size: 12px;
   }
   .calendar-layout > aside .panel {
     padding: 16px;
@@ -8601,17 +8601,17 @@ textarea.input {
   }
   .nutrition-macros strong small,
   .nutrition-macros p {
-    font-size: 6px;
+    font-size: 12px;
   }
   .nutrition-macros > .panel > div:first-child {
-    font-size: 8px;
+    font-size: 12px;
   }
   .meal-card {
     padding: 17px;
     gap: 13px;
   }
   .meal-content h2 {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .profile-layout {
     grid-template-columns: minmax(0, 1fr) 235px;
@@ -8643,7 +8643,7 @@ textarea.input {
     font-size: 18px;
   }
   .routine-card > .badge {
-    font-size: 6px;
+    font-size: 11.5px;
   }
   .hiit-builder {
     padding: 24px;
@@ -8730,7 +8730,7 @@ textarea.input {
     padding: 0 23px;
   }
   .topbar-title strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .global-search {
     width: 235px;
@@ -8768,14 +8768,14 @@ textarea.input {
     max-width: 150px;
     flex-shrink: 0;
     padding: 10px 8px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .sequence-warmup {
     min-width: 110px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .sequence-item small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .sequence-warmup:last-child {
     display: none;
@@ -8787,19 +8787,19 @@ textarea.input {
     font-size: 20px;
   }
   .set-inputs .field > span {
-    font-size: 9px;
-  }
-  .validate-set {
     font-size: 12px;
   }
+  .validate-set {
+    font-size: 13.5px;
+  }
   .validate-set > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .exercise-stage h2 {
     font-size: 22px;
   }
   .set-inputs .input {
-    font-size: 11px;
+    font-size: 13px;
   }
   .big-input input {
     font-size: 27px;
@@ -8816,7 +8816,7 @@ textarea.input {
     padding: 18px;
   }
   .chat-rail h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .nutrition-layout,
   .profile-layout {
@@ -8831,10 +8831,10 @@ textarea.input {
     font-size: 26px;
   }
   .heading-actions .btn {
-    font-size: 9px;
+    font-size: 12px;
   }
   .page-heading .date-pill {
-    font-size: 8px;
+    font-size: 12px;
     padding: 8px;
   }
   .dashboard-layout {
@@ -8864,34 +8864,34 @@ textarea.input {
     height: 137px !important;
   }
   .readiness-panel h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .readiness-panel p {
-    font-size: 10px;
+    font-size: 12.5px;
     max-width: 260px;
     margin: 10px auto 20px;
   }
   .readiness-panel .btn {
     margin-top: auto;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .coach-card {
     padding: 21px;
   }
   .coach-card-head strong {
-    font-size: 14px;
+    font-size: 15px;
   }
   .coach-card-head small {
-    font-size: 6px;
+    font-size: 12px;
   }
   .coach-card > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .coach-card > .text-link {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .local-model-label {
-    font-size: 7px;
+    font-size: 12px;
   }
   .muscle-panel {
     grid-column: 1/-1;
@@ -8912,7 +8912,7 @@ textarea.input {
   }
   .muscle-panel > .small-subtitle {
     grid-column: 1;
-    font-size: 11px;
+    font-size: 13px;
     align-self: start;
   }
   .muscle-panel > .anatomy {
@@ -8923,7 +8923,7 @@ textarea.input {
     grid-column: 1;
     align-self: start;
     margin-top: 17px;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .muscle-panel .anatomy.compact .anatomy-svg {
     height: 166px;
@@ -8944,16 +8944,16 @@ textarea.input {
     font-size: 42px;
   }
   .hero-copy > p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .hero-topline > .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .hero-topline > span:last-child {
-    font-size: 6px;
+    font-size: 12px;
   }
   .hero-facts > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-facts > span:last-child {
     display: flex;
@@ -8962,12 +8962,12 @@ textarea.input {
     width: 15px;
   }
   .hero-cta .btn {
-    font-size: 11px;
+    font-size: 13px;
     padding: 10px 17px;
     min-height: 40px;
   }
   .hero-detail {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .hero-foot {
     margin-left: -27px;
@@ -8975,7 +8975,7 @@ textarea.input {
     padding: 12px 27px;
   }
   .hero-foot > span:first-child {
-    font-size: 8px;
+    font-size: 12px;
   }
   .metrics-grid {
     gap: 13px;
@@ -8984,13 +8984,13 @@ textarea.input {
     padding: 16px 14px;
   }
   .metric-top {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .metric-value {
     font-size: 28px;
   }
   .metric p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .week-panel {
     padding: 20px;
@@ -8999,10 +8999,10 @@ textarea.input {
     font-size: 15px;
   }
   .week-panel .section-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .week-panel .text-link {
-    font-size: 9px;
+    font-size: 12px;
   }
   .week-strip {
     gap: 9px;
@@ -9013,7 +9013,7 @@ textarea.input {
   }
   .week-day > span,
   .week-day small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .week-day > strong {
     font-size: 21px;
@@ -9028,23 +9028,23 @@ textarea.input {
     font-size: 15px;
   }
   .progress-panel .section-heading p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .chart-empty-inner strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .chart-empty-inner > span,
   .chart-empty-inner .text-link {
-    font-size: 9px;
+    font-size: 12px;
   }
   .consistency-panel .eyebrow {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .consistency-panel p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .quick-actions > button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 14px 10px;
     gap: 8px;
   }
@@ -9081,10 +9081,10 @@ textarea.input {
     padding: 14px 0;
   }
   .upcoming-list > button > div:nth-child(2) > strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .upcoming-list > button > div:nth-child(2) > small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .calendar-toolbar {
     padding: 19px 15px;
@@ -9097,25 +9097,25 @@ textarea.input {
     width: 30px;
   }
   .calendar-toolbar .segmented > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 7px 12px;
   }
   .calendar-toolbar > .btn {
-    font-size: 9px;
+    font-size: 12px;
   }
   .calendar-day {
     min-height: 122px;
     padding: 9px 6px;
   }
   .calendar-event > strong {
-    font-size: 8px;
+    font-size: 12px;
   }
   .calendar-event > span,
   .calendar-event small {
-    font-size: 7px;
+    font-size: 12px;
   }
   .calendar-legend {
-    font-size: 9px;
+    font-size: 12px;
     gap: 17px;
   }
   .cardio-generator-layout {
@@ -9133,16 +9133,16 @@ textarea.input {
     font-size: 27px;
   }
   .cardio-feature .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .cardio-feature p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .modality-grid {
     gap: 10px;
   }
   .modality-grid > button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 17px 8px;
   }
   .modality-grid > button > svg:first-child {
@@ -9173,7 +9173,7 @@ textarea.input {
     font-size: 27px;
   }
   .recovery-score-card p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .recovery-routines {
     gap: 14px;
@@ -9182,7 +9182,7 @@ textarea.input {
     font-size: 17px;
   }
   .routine-card .btn {
-    font-size: 8px;
+    font-size: 12px;
     padding: 8px 10px;
   }
   .stretch-grid {
@@ -9208,10 +9208,10 @@ textarea.input {
   }
   .nutrition-macros strong small,
   .nutrition-macros p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .nutrition-macros > .panel > div:first-child {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .nutrition-macros > .panel > div:first-child > svg {
     width: 20px;
@@ -9287,7 +9287,7 @@ textarea.input {
     font-size: 22px;
   }
   .report-head .eyebrow {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .report-head > .badge {
     display: none;
@@ -9308,7 +9308,7 @@ textarea.input {
     --sidebar-width: 0px;
   }
   body {
-    font-size: 14px;
+    font-size: 15px;
   }
   .app-main {
     margin-left: 0;
@@ -9347,28 +9347,28 @@ textarea.input {
   }
   .brand > span:last-child > strong {
     font-size: 24px;
-    letter-spacing: 3px;
+    letter-spacing: 1.2px;
   }
   .brand-mark {
     width: 37px;
     height: 43px;
   }
   .brand small {
-    font-size: 8px;
-    letter-spacing: 1.8px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
   }
   .workspace-label {
-    font-size: 10px;
+    font-size: 12.5px;
     margin: 27px 0;
   }
   .workspace-label .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .main-nav {
     gap: 8px;
   }
   .main-nav > button {
-    font-size: 12px;
+    font-size: 13.5px;
     height: 45px;
     gap: 13px;
     padding: 0 13px;
@@ -9381,7 +9381,7 @@ textarea.input {
     height: 21px;
   }
   .nav-section-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .sidebar-coach {
     margin-top: 24px;
@@ -9391,29 +9391,29 @@ textarea.input {
     font-size: 15px;
   }
   .sidebar-coach p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .sidebar-coach button {
-    font-size: 9px;
+    font-size: 12px;
   }
   .data-nav {
-    font-size: 11px;
+    font-size: 13px;
     padding: 15px 10px;
   }
   .profile-switcher > button {
     gap: 12px;
   }
   .profile-switcher strong {
-    font-size: 13px;
+    font-size: 14.5px;
     max-width: 132px;
   }
   .profile-switcher small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .system-status {
     margin: 0 -19px;
     padding: 13px 19px;
-    font-size: 7px;
+    font-size: 12px;
   }
   .topbar {
     height: 59px;
@@ -9429,7 +9429,7 @@ textarea.input {
     gap: 12px;
   }
   .topbar-title strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .topbar-actions {
     margin-left: auto;
@@ -9459,13 +9459,13 @@ textarea.input {
     letter-spacing: -0.9px;
   }
   .page-heading .eyebrow {
-    font-size: 6.5px;
+    font-size: 11.5px;
     line-height: 1.7;
     letter-spacing: 1.2px;
     margin-bottom: 9px;
   }
   .page-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
     margin-top: 8px;
   }
@@ -9474,13 +9474,13 @@ textarea.input {
     gap: 8px;
   }
   .heading-actions > .badge {
-    font-size: 6px;
+    font-size: 11.5px;
     padding: 5px;
     white-space: normal;
     line-height: 1.7;
   }
   .heading-actions .btn {
-    font-size: 8px;
+    font-size: 12px;
     padding: 8px 10px;
     white-space: normal;
     min-height: 35px;
@@ -9531,7 +9531,7 @@ textarea.input {
     min-width: 0;
   }
   .mobile-nav > button > span {
-    font-size: 8px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .mobile-nav > button > svg {
@@ -9564,17 +9564,17 @@ textarea.input {
     font-size: 15px;
   }
   .section-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.8;
   }
   .btn {
-    font-size: 11px;
+    font-size: 13px;
     min-height: 40px;
     padding: 10px 15px;
     border-radius: 8px;
   }
   .btn.small {
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 35px;
     padding: 8px 11px;
   }
@@ -9583,10 +9583,10 @@ textarea.input {
     height: 35px;
   }
   .text-link {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .input,
   .modal-content .input {
@@ -9596,10 +9596,10 @@ textarea.input {
   }
   .field > span,
   .modal-content .field > span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .field small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .form-grid {
     gap: 0 14px;
@@ -9614,12 +9614,12 @@ textarea.input {
     padding-right: 18px;
   }
   .tabs > button {
-    font-size: 11px;
+    font-size: 13px;
     padding-bottom: 14px;
     gap: 7px;
   }
   .tabs > button > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .empty {
     padding: 35px 15px;
@@ -9628,29 +9628,29 @@ textarea.input {
     font-size: 16px;
   }
   .empty p {
-    font-size: 11px;
-  }
-  .empty.compact h3 {
     font-size: 13px;
   }
+  .empty.compact h3 {
+    font-size: 14.5px;
+  }
   .empty.compact p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .small-subtitle {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .info-line {
-    font-size: 11px;
+    font-size: 13px;
     padding: 14px;
     gap: 11px;
   }
   .warning-box {
-    font-size: 11px;
+    font-size: 13px;
     flex-wrap: wrap;
   }
   .safety-note {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .two-columns {
@@ -9672,7 +9672,7 @@ textarea.input {
     padding: 16px;
   }
   .metric-top {
-    font-size: 10px;
+    font-size: 12.5px;
     gap: 8px;
   }
   .metric-icon svg {
@@ -9687,10 +9687,10 @@ textarea.input {
     margin-top: 13px;
   }
   .metric-value small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .metric p {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 7px;
   }
   .training-hero {
@@ -9703,7 +9703,7 @@ textarea.input {
     display: none;
   }
   .hero-topline > .badge {
-    font-size: 7px;
+    font-size: 11.5px;
     padding: 6px 9px;
   }
   .hero-copy {
@@ -9716,14 +9716,14 @@ textarea.input {
     max-width: 93%;
   }
   .hero-copy > p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-facts {
     gap: 14px;
     margin-top: 18px;
   }
   .hero-facts > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero-facts > span:last-child {
     display: none;
@@ -9737,13 +9737,13 @@ textarea.input {
     margin-top: 22px;
   }
   .hero-cta .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 41px;
     padding: 10px 13px;
     gap: 8px;
   }
   .hero-detail {
-    font-size: 9px;
+    font-size: 12px;
     gap: 4px;
     max-width: 100px;
     line-height: 1.7;
@@ -9757,7 +9757,7 @@ textarea.input {
     padding: 14px 21px;
   }
   .hero-foot > span:first-child {
-    font-size: 7px;
+    font-size: 12px;
   }
   .week-panel {
     padding: 18px 13px 16px;
@@ -9776,17 +9776,17 @@ textarea.input {
   .week-header-actions .btn {
     min-height: 32px;
     padding: 7px 9px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .week-panel .section-heading h2 {
-    font-size: 13px;
+    font-size: 14.5px;
     max-width: 180px;
   }
   .week-panel .section-heading p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .week-panel .text-link {
-    font-size: 8px;
+    font-size: 12px;
     white-space: nowrap;
     gap: 3px;
   }
@@ -9799,7 +9799,7 @@ textarea.input {
     min-height: 104px;
   }
   .week-day > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .week-day > strong {
     font-size: 20px;
@@ -9808,7 +9808,7 @@ textarea.input {
     width: 16px;
   }
   .week-day small {
-    font-size: 6px;
+    font-size: 12px;
     max-width: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
@@ -9826,25 +9826,25 @@ textarea.input {
     font-size: 15px;
   }
   .progress-panel .section-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .progress-panel .text-link {
-    font-size: 9px;
+    font-size: 12px;
   }
   .progress-total > strong {
     font-size: 30px;
   }
   .progress-total > span {
-    font-size: 9px;
-  }
-  .chart-empty-inner strong {
     font-size: 12px;
   }
+  .chart-empty-inner strong {
+    font-size: 13.5px;
+  }
   .chart-empty-inner > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .chart-empty-inner .text-link {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .consistency-panel {
     display: grid;
@@ -9857,8 +9857,8 @@ textarea.input {
   .consistency-panel > .eyebrow {
     grid-column: 2/4;
     grid-row: 1;
-    font-size: 7px;
-    letter-spacing: 1.3px;
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
     justify-content: flex-start;
   }
   .consistency-icon {
@@ -9876,7 +9876,7 @@ textarea.input {
   .consistency-panel > p {
     grid-column: 2;
     grid-row: 3;
-    font-size: 9px;
+    font-size: 12px;
     margin: 0;
   }
   .consistency-panel > p br {
@@ -9890,7 +9890,7 @@ textarea.input {
   .consistency-panel > .subtle-note {
     grid-column: 3;
     grid-row: 3;
-    font-size: 7px;
+    font-size: 12px;
     margin: 0;
     text-align: right;
   }
@@ -9899,7 +9899,7 @@ textarea.input {
     gap: 10px;
   }
   .quick-actions > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 16px 13px;
     gap: 9px;
     border-radius: 9px;
@@ -9916,9 +9916,9 @@ textarea.input {
     padding: 22px;
   }
   .panel-kicker {
-    font-size: 8px;
+    font-size: 12px;
     width: 100%;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
   }
   .readiness-panel .readiness-ring {
     margin: 23px auto 14px;
@@ -9932,14 +9932,14 @@ textarea.input {
     margin-top: 19px;
   }
   .readiness-panel > p {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 270px;
     margin: 10px 0 18px;
   }
   .readiness-panel > .btn {
     max-width: 320px;
     width: 100%;
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 40px;
   }
   .coach-card {
@@ -9949,23 +9949,23 @@ textarea.input {
     font-size: 17px;
   }
   .coach-card-head small {
-    font-size: 6.5px;
-    letter-spacing: 1.4px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
   }
   .coach-card-head .jarvis-orb.small {
     width: 40px;
     height: 40px;
   }
   .coach-card > p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
     margin: 19px 0 22px;
   }
   .coach-card > .text-link {
-    font-size: 11px;
+    font-size: 13px;
   }
   .local-model-label {
-    font-size: 8px;
+    font-size: 12px;
     margin-top: 18px;
   }
   .muscle-panel {
@@ -9982,10 +9982,10 @@ textarea.input {
     display: none;
   }
   .muscle-panel .small-subtitle {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .muscle-panel > .full-link {
-    font-size: 9px;
+    font-size: 12px;
     gap: 5px;
   }
   .muscle-panel .anatomy.compact .anatomy-svg {
@@ -9995,11 +9995,11 @@ textarea.input {
     gap: 9px;
   }
   .anatomy-legend > span {
-    font-size: 6px;
+    font-size: 12px;
     gap: 4px;
   }
   .anatomy.compact .anatomy-figures > div > span {
-    font-size: 5px;
+    font-size: 12px;
     letter-spacing: 0.5px;
   }
   .level-strip {
@@ -10008,13 +10008,13 @@ textarea.input {
     padding: 12px 5px;
   }
   .level-strip strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .level-strip small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .level-strip > span:last-child {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .dashboard-footer {
     display: none;
@@ -10034,7 +10034,7 @@ textarea.input {
     font-size: 28px;
   }
   .workout-preview-head > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .exercise-row {
     padding: 15px;
@@ -10046,14 +10046,14 @@ textarea.input {
     min-width: 19px;
   }
   .exercise-row-title h3 {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .exercise-row-title p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.8;
   }
   .exercise-row-title > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .exercise-row-load {
     margin-left: 30px;
@@ -10067,10 +10067,10 @@ textarea.input {
     padding-top: 3px;
   }
   .exercise-row-load > strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .exercise-row-load .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .exercise-row > .icon-button {
     width: 25px;
@@ -10085,7 +10085,7 @@ textarea.input {
     font-size: 15px;
   }
   .warmup-preview p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.95;
   }
   .warmup-preview .btn {
@@ -10095,13 +10095,13 @@ textarea.input {
     height: 260px;
   }
   .workout-guide > p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .coach-compact h3 {
     font-size: 18px;
   }
   .coach-compact p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .library-tools {
     flex-wrap: wrap;
@@ -10118,10 +10118,10 @@ textarea.input {
     flex: 1;
     min-width: 0;
     width: auto;
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .library-tools > .btn {
-    font-size: 11px;
+    font-size: 13px;
     min-height: 45px;
   }
   .filter-chips {
@@ -10129,11 +10129,11 @@ textarea.input {
     margin: 17px 0;
   }
   .filter-chips > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 8px 12px;
   }
   .list-summary {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.8;
   }
   .list-summary > span:last-child {
@@ -10159,10 +10159,10 @@ textarea.input {
     padding: 15px 12px;
   }
   .exercise-card-content > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .exercise-card h3 {
-    font-size: 12px;
+    font-size: 13.5px;
     min-height: 43px;
     line-height: 1.65;
   }
@@ -10172,13 +10172,13 @@ textarea.input {
     gap: 8px;
   }
   .exercise-card-content small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .exercise-card-content .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .visual-label {
-    font-size: 5px;
+    font-size: 12px;
     letter-spacing: 0.8px;
     right: 7px;
   }
@@ -10196,7 +10196,7 @@ textarea.input {
     font-size: 23px;
   }
   .session-topbar > div > span:last-child {
-    font-size: 11px;
+    font-size: 13px;
   }
   .session-top-actions {
     width: 100%;
@@ -10207,7 +10207,7 @@ textarea.input {
     margin-right: auto;
   }
   .session-top-actions .btn {
-    font-size: 11px;
+    font-size: 13px;
     min-height: 39px;
   }
   .immersive-layout {
@@ -10230,19 +10230,19 @@ textarea.input {
     min-width: 135px;
     max-width: 150px;
     flex-shrink: 0;
-    font-size: 10px;
+    font-size: 12.5px;
     gap: 8px;
     padding: 12px 9px;
   }
   .sequence-item small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .sequence-warmup {
-    font-size: 10px;
+    font-size: 12.5px;
     min-width: 120px;
   }
   .sequence-warmup small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .sequence-warmup:last-child {
     display: none;
@@ -10256,27 +10256,27 @@ textarea.input {
     letter-spacing: -0.7px;
   }
   .exercise-stage-head .eyebrow {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .exercise-stage p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .exercise-stage .movement-visual {
     height: 300px;
   }
   .technique-strip > p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .movement-controls {
     padding: 11px 13px;
   }
   .movement-controls > button {
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 25px;
   }
   .movement-controls > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .set-entry {
     padding: 19px;
@@ -10289,7 +10289,7 @@ textarea.input {
     gap: 0 12px;
   }
   .set-inputs .field > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .set-inputs > .field:last-child {
     grid-column: 1/-1;
@@ -10307,17 +10307,17 @@ textarea.input {
     font-size: 32px;
   }
   .big-input > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .static-value {
     height: 72px;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .set-details summary {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .validate-set {
-    font-size: 13px;
+    font-size: 14.5px;
     padding: 16px 14px;
     flex-wrap: wrap;
     gap: 8px;
@@ -10330,15 +10330,15 @@ textarea.input {
     width: 17px;
   }
   .logged-sets > div {
-    font-size: 11px;
+    font-size: 13px;
     padding: 10px 0;
     gap: 8px;
   }
   .logged-sets > .table-head {
-    font-size: 8px;
+    font-size: 12px;
   }
   .logged-sets strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .session-rail {
     display: grid;
@@ -10356,28 +10356,28 @@ textarea.input {
     font-size: 38px;
   }
   .rest-widget .ring span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .rest-widget > .eyebrow {
-    font-size: 9px;
+    font-size: 11.5px;
   }
   .rest-widget > p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .timer-actions > button {
     min-width: 44px;
     min-height: 35px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .session-recommendation .eyebrow {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .session-recommendation p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.95;
   }
   .session-recommendation small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .session-muscles > h3 {
     font-size: 16px;
@@ -10386,36 +10386,36 @@ textarea.input {
     height: 230px;
   }
   .mini-stat span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .mini-stat strong {
     font-size: 16px;
   }
   .session-rail > .text-link {
-    font-size: 11px;
+    font-size: 13px;
   }
   .history-heading {
     gap: 11px;
     flex-wrap: wrap;
   }
   .history-heading h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .history-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .history-heading > .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .history-list summary {
-    font-size: 11px;
+    font-size: 13px;
   }
   .history-exercises > div > span {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .history-exercises .text-link {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .plan-overview {
     flex-wrap: wrap;
@@ -10429,16 +10429,16 @@ textarea.input {
     font-size: 21px;
   }
   .plan-overview > div:first-child > span:last-child {
-    font-size: 11px;
+    font-size: 13px;
   }
   .plan-overview .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .plan-overview > div:not(:first-child) > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .plan-overview > div:not(:first-child) > strong {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .plan-cycle-progress {
     flex: 1;
@@ -10464,14 +10464,14 @@ textarea.input {
     flex: 1;
   }
   .calendar-month h2 {
-    font-size: 14px;
+    font-size: 15px;
     min-width: 122px;
   }
   .calendar-month .icon-button {
     width: 28px;
   }
   .calendar-toolbar > .btn {
-    font-size: 8px;
+    font-size: 12px;
     min-height: 30px;
     padding: 5px 7px;
   }
@@ -10479,7 +10479,7 @@ textarea.input {
     display: none;
   }
   .calendar-weekdays {
-    font-size: 7px;
+    font-size: 12px;
     padding: 11px 0;
   }
   .calendar-day {
@@ -10488,7 +10488,7 @@ textarea.input {
     overflow: hidden;
   }
   .day-number {
-    font-size: 9px;
+    font-size: 12px;
     padding: 0 2px;
     margin-bottom: 7px;
   }
@@ -10504,23 +10504,23 @@ textarea.input {
     border-radius: 3px;
   }
   .calendar-event > strong {
-    font-size: 6.5px;
+    font-size: 12px;
     line-height: 1.6;
     max-height: 43px;
     overflow: hidden;
   }
   .calendar-event > span {
-    font-size: 5.5px;
+    font-size: 12px;
   }
   .calendar-event small {
     display: none;
   }
   .rest-day {
-    font-size: 5px;
+    font-size: 12px;
     padding-top: 22px;
   }
   .calendar-legend {
-    font-size: 7px;
+    font-size: 12px;
     padding: 15px 12px;
     gap: 10px;
   }
@@ -10528,10 +10528,10 @@ textarea.input {
     font-size: 23px;
   }
   .calendar-advice p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .calendar-advice .small-subtitle {
-    font-size: 11px;
+    font-size: 13px;
   }
   .cycle-block {
     padding: 20px;
@@ -10545,11 +10545,11 @@ textarea.input {
     line-height: 1.5;
   }
   .cycle-block p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.95;
   }
   .cycle-block .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .cycle-weeks {
     grid-template-columns: 1fr 1fr;
@@ -10562,13 +10562,13 @@ textarea.input {
     font-size: 16px;
   }
   .cycle-weeks span {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.7;
   }
   .cycle-footer {
     gap: 12px;
     flex-wrap: wrap;
-    font-size: 9px;
+    font-size: 12px;
   }
   .cycle-footer .progress-bar {
     flex-basis: 35%;
@@ -10576,7 +10576,7 @@ textarea.input {
   }
   .cycle-footer .text-link {
     margin-left: 0;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .source-banner {
     padding: 21px;
@@ -10588,7 +10588,7 @@ textarea.input {
     line-height: 1.6;
   }
   .source-banner p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .source-banner > svg {
     width: 22px;
@@ -10602,15 +10602,15 @@ textarea.input {
     padding: 18px;
   }
   .source-macros h3 {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
   .source-macros p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
   .source-macros small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .source-phases > .panel {
     padding: 17px;
@@ -10627,45 +10627,45 @@ textarea.input {
     min-width: 70%;
   }
   .source-phase-toggle h3 {
-    font-size: 14px;
+    font-size: 15px;
   }
   .source-phase-toggle p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.8;
   }
   .source-phase-toggle > .badge {
-    font-size: 8px;
+    font-size: 11.5px;
     margin-left: 33px;
   }
   .source-phase-toggle > svg {
     margin-left: auto;
   }
   .source-phase-content > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .source-session .section-heading {
     flex-wrap: wrap;
   }
   .source-session .section-heading h2 {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .source-session .section-heading .btn {
-    font-size: 9px;
+    font-size: 12px;
   }
   .source-exercises > div {
     grid-template-columns: 1fr 80px;
     gap: 8px 12px;
   }
   .source-exercises > div > .text-link {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
   .source-exercises > div > span:nth-child(3) {
     grid-column: 2;
-    font-size: 8px;
+    font-size: 12px;
   }
   .source-exercises small {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
   .chat-panel {
@@ -10681,10 +10681,10 @@ textarea.input {
     gap: 9px;
   }
   .chat-identity strong {
-    font-size: 14px;
+    font-size: 15px;
   }
   .chat-identity small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .chat-messages {
     padding: 20px 16px;
@@ -10703,14 +10703,14 @@ textarea.input {
     line-height: 1.5;
   }
   .chat-welcome p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .suggestion-grid {
     gap: 9px;
     margin-top: 22px;
   }
   .suggestion-grid > button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 12px 9px;
     gap: 8px;
     min-height: 63px;
@@ -10731,10 +10731,10 @@ textarea.input {
     font-size: 16px;
   }
   .chat-composer > input::placeholder {
-    font-size: 11px;
+    font-size: 13px;
   }
   .chat-disclaimer {
-    font-size: 7px;
+    font-size: 12px;
     line-height: 1.9;
     padding: 12px 13px;
   }
@@ -10742,7 +10742,7 @@ textarea.input {
     padding: 0 15px 12px;
   }
   .chat-chips > button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 7px 11px;
   }
   .message {
@@ -10758,15 +10758,15 @@ textarea.input {
     width: 13px;
   }
   .message-label {
-    font-size: 8px;
+    font-size: 12px;
     gap: 8px;
   }
   .message-label > span {
-    font-size: 5px;
+    font-size: 12px;
   }
   .message-content > p,
   .message.user p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.95;
   }
   .message.user .message-content {
@@ -10774,17 +10774,17 @@ textarea.input {
     max-width: 88%;
   }
   .message-content > .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     white-space: normal;
   }
   .message-exercises > button {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
     gap: 9px;
     padding: 12px;
   }
   .applied-state {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
     align-items: flex-start;
   }
@@ -10801,30 +10801,30 @@ textarea.input {
     font-size: 18px;
   }
   .chat-rail .eyebrow {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .memory-stats > div {
     grid-template-columns: 22px 32px 1fr;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .memory-stats strong {
     font-size: 24px;
   }
   .memory-stats span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .chat-rail > .safety-note {
     grid-column: auto;
   }
   .adaptation-list strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .adaptation-list p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .adaptation-list small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .analytics-toolbar,
   .force-heading {
@@ -10838,7 +10838,7 @@ textarea.input {
   }
   .analytics-toolbar p,
   .force-heading p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .range-filter {
     justify-content: space-between;
@@ -10848,7 +10848,7 @@ textarea.input {
     padding: 5px;
   }
   .range-filter > button {
-    font-size: 11px;
+    font-size: 13px;
     padding: 7px 12px;
     flex: 1;
   }
@@ -10868,15 +10868,15 @@ textarea.input {
     font-size: 19px;
   }
   .analytics-chart .section-heading select {
-    font-size: 13px;
+    font-size: 14.5px;
     height: 42px;
     width: 100%;
   }
   .analytics-chart .section-heading p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .chart-footnote {
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.8;
     align-items: flex-start;
   }
@@ -10892,24 +10892,24 @@ textarea.input {
     aspect-ratio: 620/240;
   }
   .chart-labels {
-    font-size: 9px;
+    font-size: 12px;
   }
   .big-inline-metric {
     font-size: 38px;
   }
   .big-inline-metric > span {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
   .force-heading > .btn {
-    font-size: 11px;
+    font-size: 13px;
   }
   .force-select {
     flex-direction: column;
   }
   .force-select > select:last-child {
     width: 100%;
-    font-size: 14px;
+    font-size: 15px;
   }
   .force-values {
     grid-template-columns: 1fr 1fr;
@@ -10920,13 +10920,13 @@ textarea.input {
     border: 0;
   }
   .force-values > div > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .force-values strong {
     font-size: 35px;
   }
   .force-values small {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .record-grid {
     grid-template-columns: 1fr;
@@ -10936,16 +10936,16 @@ textarea.input {
     font-size: 17px;
   }
   .record-card p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .record-value {
     font-size: 36px;
   }
   .record-value small {
-    font-size: 11px;
+    font-size: 13px;
   }
   .record-meta > span {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
   .level-card {
@@ -10964,7 +10964,7 @@ textarea.input {
     font-size: 25px;
   }
   .level-card p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
   }
   .level-steps {
@@ -10975,7 +10975,7 @@ textarea.input {
     justify-content: space-between;
   }
   .level-steps > span {
-    font-size: 8px;
+    font-size: 12px;
     gap: 6px;
   }
   .achievement-grid {
@@ -10986,13 +10986,13 @@ textarea.input {
     padding: 23px 16px;
   }
   .achievement h3 {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .achievement p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .achievement .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .balance-layout {
     grid-template-columns: 1fr;
@@ -11010,30 +11010,30 @@ textarea.input {
     margin-top: 24px;
   }
   .balance-body > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .balance-bars {
     gap: 23px;
   }
   .balance-bars > div > button {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .balance-bars > div > button > strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .balance-bars b {
-    font-size: 11px;
+    font-size: 13px;
     min-width: 43px;
   }
   .balance-bars small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .balance-bars label {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 9px;
   }
   .balance-bars label > input {
-    font-size: 13px;
+    font-size: 14.5px;
     min-height: 30px;
     width: 48px;
   }
@@ -11045,10 +11045,10 @@ textarea.input {
     font-size: 18px;
   }
   .insight-banner p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .insight-banner small {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.8;
     display: block;
   }
@@ -11066,7 +11066,7 @@ textarea.input {
     font-size: 23px;
   }
   .photo-intro p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .photo-controls {
     gap: 10px;
@@ -11075,13 +11075,13 @@ textarea.input {
   .photo-controls > .input {
     flex: 1;
     width: auto;
-    font-size: 14px;
+    font-size: 15px;
     min-width: 110px;
     height: 42px;
   }
   .photo-controls > .btn {
     width: 100%;
-    font-size: 11px;
+    font-size: 13px;
   }
   .photo-comparison {
     padding: 21px 17px;
@@ -11090,7 +11090,7 @@ textarea.input {
     grid-template-columns: 1fr;
   }
   .photo-comparison select {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .comparison-stage {
     height: 400px;
@@ -11108,10 +11108,10 @@ textarea.input {
     gap: 6px;
   }
   .photo-gallery strong {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .photo-gallery .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .photo-gallery .icon-button {
     width: 28px;
@@ -11121,7 +11121,7 @@ textarea.input {
     padding: 20px;
   }
   .source-photo-archive summary {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
     align-items: flex-start;
   }
@@ -11129,7 +11129,7 @@ textarea.input {
     margin-top: 3px;
   }
   .source-photo-archive p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .source-photo-grid {
@@ -11140,7 +11140,7 @@ textarea.input {
     height: 190px;
   }
   .source-photo-grid figcaption {
-    font-size: 8px;
+    font-size: 12px;
   }
   .report-toolbar {
     flex-wrap: wrap;
@@ -11151,7 +11151,7 @@ textarea.input {
     flex-wrap: wrap;
   }
   .report-toolbar .btn {
-    font-size: 9px;
+    font-size: 12px;
     padding: 8px 11px;
     min-height: 35px;
   }
@@ -11160,7 +11160,7 @@ textarea.input {
   }
   .report-toolbar .segmented > button {
     flex: 1;
-    font-size: 12px;
+    font-size: 13.5px;
     min-height: 36px;
   }
   .report-card {
@@ -11179,11 +11179,11 @@ textarea.input {
     line-height: 1.5;
   }
   .report-head .eyebrow {
-    font-size: 6px;
+    font-size: 11.5px;
     letter-spacing: 1px;
   }
   .report-head p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
   .report-metrics {
@@ -11191,13 +11191,13 @@ textarea.input {
     gap: 24px;
   }
   .report-metrics > div > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .report-metrics strong {
     font-size: 33px;
   }
   .report-metrics p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .report-columns {
     grid-template-columns: 1fr;
@@ -11207,7 +11207,7 @@ textarea.input {
     font-size: 15px;
   }
   .report-columns p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
   }
   .report-recommendations > h3 {
@@ -11223,29 +11223,29 @@ textarea.input {
     gap: 12px;
   }
   .report-recommendations > div > span {
-    font-size: 14px;
+    font-size: 15px;
   }
   .report-recommendations p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .report-note {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .archived-reports summary {
-    font-size: 11px;
+    font-size: 13px;
     flex-wrap: wrap;
     gap: 9px;
   }
   .archived-reports summary > span {
-    font-size: 9px;
+    font-size: 12px;
     margin-left: 30px;
   }
   .archived-reports summary > svg:last-child {
     margin-left: auto;
   }
   .archived-reports p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .cardio-summary {
     gap: 15px;
@@ -11255,7 +11255,7 @@ textarea.input {
   }
   .cardio-summary > span {
     flex-wrap: wrap;
-    font-size: 8px;
+    font-size: 12px;
     gap: 7px;
     justify-content: center;
     text-align: center;
@@ -11267,7 +11267,7 @@ textarea.input {
     width: 16px;
   }
   .cardio-summary small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .cardio-generator-layout {
     grid-template-columns: 1fr;
@@ -11282,11 +11282,11 @@ textarea.input {
     line-height: 1.2;
   }
   .cardio-feature p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .cardio-feature .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .pulse-art {
     right: -45px;
@@ -11298,7 +11298,7 @@ textarea.input {
     gap: 10px;
   }
   .modality-grid > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 19px 8px;
   }
   .modality-grid > button > svg:first-child {
@@ -11309,7 +11309,7 @@ textarea.input {
     gap: 7px;
   }
   .duration-presets > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 8px 11px;
     flex: 1;
   }
@@ -11320,26 +11320,26 @@ textarea.input {
   }
   .generator-actions .btn {
     width: 100%;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .heart-max > strong {
     font-size: 45px;
   }
   .heart-max > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .heart-zones > div {
     padding: 15px 0;
   }
   .heart-zones > div > span {
-    font-size: 12px;
+    font-size: 13.5px;
     min-width: 22px;
   }
   .heart-zones strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .heart-zones small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .heart-zones i {
     width: 40px;
@@ -11353,7 +11353,7 @@ textarea.input {
     line-height: 1.25;
   }
   .swim-feature p {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 260px;
     line-height: 1.95;
   }
@@ -11365,30 +11365,30 @@ textarea.input {
     bottom: 0;
   }
   .swim-tags {
-    font-size: 6.5px;
+    font-size: 12px;
     letter-spacing: 0.8px;
     gap: 8px;
     margin-top: 25px;
   }
   .swim-feature .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .swim-builder .btn {
     width: 100%;
-    font-size: 11px;
+    font-size: 13px;
   }
   .planned-distance strong {
     font-size: 34px;
   }
   .planned-distance > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .pool-preferences p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.95;
   }
   .pool-preferences .btn {
-    font-size: 11px;
+    font-size: 13px;
     white-space: normal;
     line-height: 1.6;
     width: 100%;
@@ -11398,7 +11398,7 @@ textarea.input {
   }
   .day-picker > button {
     min-height: 43px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .pool-protocols {
     grid-template-columns: 1fr;
@@ -11411,14 +11411,14 @@ textarea.input {
     font-size: 24px;
   }
   .protocol-card > p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.95;
   }
   .protocol-card > .small-subtitle {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .protocol-card .btn {
-    font-size: 11px;
+    font-size: 13px;
   }
   .protocol-card .icon-button {
     width: 38px;
@@ -11442,13 +11442,13 @@ textarea.input {
     line-height: 1.4;
   }
   .hiit-builder > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .hiit-builder .eyebrow {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .environment-toggle > button {
-    font-size: 13px;
+    font-size: 14.5px;
     padding: 17px 12px;
   }
   .interval-formats {
@@ -11459,10 +11459,10 @@ textarea.input {
     padding: 14px 3px;
   }
   .interval-formats > button small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hiit-builder > .btn {
-    font-size: 12px;
+    font-size: 13.5px;
     min-height: 44px;
     white-space: normal;
   }
@@ -11478,13 +11478,13 @@ textarea.input {
     font-size: 26px;
   }
   .interval-summary span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .hiit-advice h3 {
     font-size: 19px;
   }
   .hiit-advice p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .activity-history > .panel {
     padding: 19px;
@@ -11501,7 +11501,7 @@ textarea.input {
   }
   .activity-history p,
   .activity-history small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .activity-data {
     order: 5;
@@ -11515,7 +11515,7 @@ textarea.input {
     font-size: 22px;
   }
   .activity-data > strong small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .recovery-score-card {
     flex-direction: column;
@@ -11528,10 +11528,10 @@ textarea.input {
     line-height: 1.45;
   }
   .recovery-score-card p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .recovery-score-card .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .recovery-score-card .ring {
     width: 170px !important;
@@ -11542,27 +11542,27 @@ textarea.input {
     font-size: 47px;
   }
   .recovery-score-card .ring span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .recovery-score-card .btn {
     width: 100%;
-    font-size: 11px;
+    font-size: 13px;
   }
   .recovery-input-summary > div:not(.section-heading) {
     grid-template-columns: 1fr 1fr;
     gap: 0 13px;
   }
   .recovery-input-summary > div:not(.section-heading) > p {
-    font-size: 10px;
+    font-size: 12.5px;
     gap: 7px;
     padding: 14px 0;
   }
   .recovery-input-summary strong {
-    font-size: 13px;
+    font-size: 14.5px;
     white-space: nowrap;
   }
   .recovery-input-summary small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .recovery-routines {
     grid-template-columns: 1fr;
@@ -11572,17 +11572,17 @@ textarea.input {
     padding: 23px;
   }
   .routine-card > .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .routine-card h3 {
     font-size: 25px;
   }
   .routine-card > p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
   }
   .routine-card .btn {
-    font-size: 12px;
+    font-size: 13.5px;
     min-height: 43px;
   }
   .routine-symbol,
@@ -11590,32 +11590,32 @@ textarea.input {
     height: 165px;
   }
   .recovery-method {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .stretch-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   .stretch-grid > .panel > small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .stretch-grid h3 {
     font-size: 19px;
     line-height: 1.6;
   }
   .stretch-grid p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
   }
   .stretch-grid .btn {
-    font-size: 11px;
+    font-size: 13px;
   }
   .nutrition-day {
     gap: 7px;
     margin-top: 0;
   }
   .nutrition-day h2 {
-    font-size: 14px;
+    font-size: 15px;
     min-width: 0;
     flex: 1;
     line-height: 1.6;
@@ -11637,13 +11637,13 @@ textarea.input {
     font-size: 24px;
   }
   .nutrition-macros strong small {
-    font-size: 8px;
+    font-size: 12px;
   }
   .nutrition-macros > .panel > div:first-child {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .nutrition-macros p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .nutrition-layout .section-heading {
     flex-wrap: wrap;
@@ -11663,15 +11663,15 @@ textarea.input {
     font-size: 17px;
   }
   .meal-content .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .meal-foods > div {
-    font-size: 11px;
+    font-size: 13px;
     gap: 8px;
     padding: 10px 0;
   }
   .meal-foods strong {
-    font-size: 11px;
+    font-size: 13px;
     white-space: nowrap;
   }
   .meal-footer {
@@ -11681,21 +11681,21 @@ textarea.input {
     margin-top: 20px;
   }
   .meal-footer > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .meal-footer .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     width: 100%;
   }
   .food-logs > div {
-    font-size: 11px;
+    font-size: 13px;
     gap: 8px;
   }
   .food-logs small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .food-logs strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .nutrition-layout > aside {
     grid-template-columns: 1fr;
@@ -11705,23 +11705,23 @@ textarea.input {
     font-size: 19px;
   }
   .nutrition-settings > .btn {
-    font-size: 11px;
+    font-size: 13px;
   }
   .nutrition-calculations > p {
-    font-size: 11px;
+    font-size: 13px;
     padding: 15px 0;
   }
   .nutrition-calculations strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .nutrition-tip h3 {
     font-size: 22px;
   }
   .nutrition-tip p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .nutrition-tip small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .profile-form {
     padding: 22px;
@@ -11739,7 +11739,7 @@ textarea.input {
   }
   .profile-form .btn {
     width: 100%;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .profile-layout > aside {
     grid-template-columns: 1fr;
@@ -11757,13 +11757,13 @@ textarea.input {
     font-size: 27px;
   }
   .identity-card > p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .identity-card > .small-subtitle {
-    font-size: 11px;
+    font-size: 13px;
   }
   .identity-stats > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .identity-stats strong {
     font-size: 27px;
@@ -11777,7 +11777,7 @@ textarea.input {
     gap: 11px;
   }
   .equipment-grid > button {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 23px 9px;
     min-height: 100px;
   }
@@ -11791,10 +11791,10 @@ textarea.input {
     padding: 20px 0;
   }
   .switch-row strong {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .switch-row p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .switch-track {
     width: 38px;
@@ -11808,13 +11808,13 @@ textarea.input {
     transform: translate(16px);
   }
   .future-connections > div > span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .future-connections .badge {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .future-connections > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .goal-banner {
     padding: 22px;
@@ -11831,10 +11831,10 @@ textarea.input {
     font-size: 24px;
   }
   .goal-banner p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .goal-banner .eyebrow {
-    font-size: 7px;
+    font-size: 11.5px;
   }
   .goal-banner > strong {
     margin-left: auto;
@@ -11844,7 +11844,7 @@ textarea.input {
     align-items: baseline;
   }
   .goal-banner > strong small {
-    font-size: 8px;
+    font-size: 12px;
     max-width: 88px;
   }
   .goal-form {
@@ -11862,11 +11862,11 @@ textarea.input {
     min-width: 104px;
   }
   .goals-list strong {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.8;
   }
   .goals-list small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .storage-banner-card {
     padding: 20px 18px;
@@ -11877,11 +11877,11 @@ textarea.input {
     width: 22px;
   }
   .storage-banner-card strong {
-    font-size: 13px;
+    font-size: 14.5px;
     line-height: 1.65;
   }
   .storage-banner-card p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
     margin-top: 8px;
   }
@@ -11900,19 +11900,19 @@ textarea.input {
     line-height: 1.5;
   }
   .data-grid p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
   }
   .data-grid > .panel > .btn {
-    font-size: 11px;
+    font-size: 13px;
     min-height: 45px;
   }
   .data-grid > .panel > small {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
   .import-preview p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .data-danger {
     flex-direction: column;
@@ -11923,16 +11923,16 @@ textarea.input {
     font-size: 17px;
   }
   .data-danger p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .data-danger > .btn {
-    font-size: 11px;
+    font-size: 13px;
   }
   .diagnostic-results > div {
-    font-size: 11px;
+    font-size: 13px;
   }
   .diagnostic-results .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .modal-backdrop {
     padding: 12px;
@@ -11954,7 +11954,7 @@ textarea.input {
     line-height: 1.5;
   }
   .modal-header p {
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.9;
   }
   .modal-header .icon-button {
@@ -11970,7 +11970,7 @@ textarea.input {
     flex-wrap: wrap;
   }
   .modal-actions .btn {
-    font-size: 11px;
+    font-size: 13px;
     white-space: normal;
     line-height: 1.7;
     flex: 1;
@@ -11982,7 +11982,7 @@ textarea.input {
   }
   .modal-content .segmented > button {
     flex: 1;
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 37px;
     padding: 7px;
   }
@@ -11992,13 +11992,13 @@ textarea.input {
     flex-wrap: wrap;
   }
   .calculation-preview > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .calculation-preview strong {
     font-size: 20px;
   }
   .calculation-preview > small {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.9;
     max-width: 100%;
     margin-left: 35px;
@@ -12007,7 +12007,7 @@ textarea.input {
     font-size: 54px;
   }
   .force-result p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .exercise-detail-layout {
     grid-template-columns: 1fr;
@@ -12020,7 +12020,7 @@ textarea.input {
     gap: 9px;
   }
   .exercise-detail-actions .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     flex: 1;
     white-space: normal;
     line-height: 1.7;
@@ -12037,11 +12037,11 @@ textarea.input {
     font-size: 15px;
   }
   .exercise-phases p {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.95;
   }
   .source-technique {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .detail-info-grid {
@@ -12052,11 +12052,11 @@ textarea.input {
     padding: 16px;
   }
   .detail-info-grid h3 {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .detail-info-grid p,
   .detail-info-grid li {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .detail-anatomy {
@@ -12069,13 +12069,13 @@ textarea.input {
     height: 300px;
   }
   .muscle-detail-groups > div > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .muscle-detail-groups strong {
     font-size: 16px;
   }
   .muscle-detail-groups p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .exercise-detail-layout > aside .section-heading h2 {
     font-size: 17px;
@@ -12085,14 +12085,14 @@ textarea.input {
     gap: 13px;
   }
   .alternative-item > button:first-child {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.9;
   }
   .alternative-item small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .variant-link {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.9;
     padding: 13px 0;
   }
@@ -12103,19 +12103,19 @@ textarea.input {
   }
   .planned-exercises > div > button {
     flex-basis: 100%;
-    font-size: 13px;
+    font-size: 14.5px;
     line-height: 1.8;
   }
   .planned-exercises label {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .planned-exercises input {
     height: 35px;
     width: 50px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .planned-exercises > div > span {
-    font-size: 10px;
+    font-size: 12.5px;
     min-width: 50px;
   }
   .planned-bottom {
@@ -12124,7 +12124,7 @@ textarea.input {
     gap: 12px;
   }
   .planned-bottom .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     white-space: normal;
     line-height: 1.8;
   }
@@ -12138,15 +12138,15 @@ textarea.input {
     margin-top: 3px;
   }
   .warmup-detail h3 {
-    font-size: 13px;
+    font-size: 14.5px;
     line-height: 1.7;
   }
   .warmup-detail p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.9;
   }
   .warmup-detail .badge {
-    font-size: 7px;
+    font-size: 11.5px;
     margin-top: 5px;
   }
   .warmup-visual {
@@ -12162,7 +12162,7 @@ textarea.input {
     font-size: 17px;
   }
   .warmup-visual p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 2;
   }
   .protocol-steps > div {
@@ -12178,19 +12178,19 @@ textarea.input {
     margin-top: 3px;
   }
   .protocol-step-index {
-    font-size: 10px;
+    font-size: 12.5px;
     min-width: 18px;
     margin-top: 2px;
   }
   .protocol-steps strong {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.8;
   }
   .protocol-steps > div > span {
-    font-size: 11px;
+    font-size: 13px;
   }
   .protocol-steps details {
-    font-size: 10px;
+    font-size: 12.5px;
     flex-basis: 100%;
   }
   .pool-guide-content {
@@ -12203,7 +12203,7 @@ textarea.input {
     height: 220px;
   }
   .pool-guide-content li {
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 2;
   }
   .timer-stage h2 {
@@ -12214,42 +12214,42 @@ textarea.input {
     font-size: 78px;
   }
   .timer-stage > .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .timer-stage p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.95;
   }
   .timer-progress-meta {
-    font-size: 9px;
+    font-size: 12px;
   }
   .main-timer-actions {
     gap: 18px;
   }
   .main-timer-actions .btn {
-    font-size: 13px;
+    font-size: 14.5px;
     padding: 12px 29px;
   }
   .timer-stage > .text-link {
-    font-size: 10px;
+    font-size: 12.5px;
     margin-top: 26px;
   }
   .timer-stage > .btn {
-    font-size: 12px;
+    font-size: 13.5px;
     width: 100%;
     min-height: 45px;
   }
   .timer-guide li {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .timer-guide summary {
-    font-size: 11px;
+    font-size: 13px;
   }
   .notification-list p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .notification-list small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .floating-timer {
     right: 16px;
@@ -12263,11 +12263,11 @@ textarea.input {
     font-size: 23px;
   }
   .floating-timer span {
-    font-size: 9px;
+    font-size: 12px;
     max-width: 175px;
   }
   .floating-timer.finished strong {
-    font-size: 14px;
+    font-size: 15px;
   }
   .toast {
     left: 50%;
@@ -12276,14 +12276,14 @@ textarea.input {
     min-width: min(330px, calc(100vw - 32px));
     padding: 16px 17px;
     gap: 10px;
-    font-size: 12px;
+    font-size: 13.5px;
     border-radius: 10px;
   }
   .toast.record {
     padding: 19px;
   }
   .toast strong {
-    font-size: 9px;
+    font-size: 12px;
   }
   .toast-icon > svg {
     width: 23px;
@@ -12292,7 +12292,7 @@ textarea.input {
     padding: 12px 17px;
     gap: 10px;
     align-items: flex-start;
-    font-size: 10px;
+    font-size: 12.5px;
     line-height: 1.8;
   }
   .persistent-warning > svg {
@@ -12300,11 +12300,11 @@ textarea.input {
     min-width: 15px;
   }
   .persistent-warning > button {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .skip-link {
     left: 15px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .module-error {
     padding: 40px 10px;
@@ -12313,7 +12313,7 @@ textarea.input {
     font-size: 23px;
   }
   .module-error p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 }
 @media (max-width: 370px) {
@@ -12324,20 +12324,20 @@ textarea.input {
     font-size: 23px;
   }
   .heading-actions .btn {
-    font-size: 7px;
+    font-size: 12px;
     padding: 7px 9px;
   }
   .metric {
     padding: 14px 12px;
   }
   .metric-top {
-    font-size: 9px;
+    font-size: 12px;
   }
   .metric-value {
     font-size: 26px;
   }
   .metric p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .training-hero {
     padding: 22px 18px 0;
@@ -12347,24 +12347,24 @@ textarea.input {
     font-size: 34px;
   }
   .hero-copy > p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero-cta {
     gap: 12px;
   }
   .hero-cta .btn {
-    font-size: 9px;
+    font-size: 12px;
     padding: 10px 11px;
   }
   .hero-detail {
-    font-size: 8px;
+    font-size: 12px;
   }
   .hero-foot {
     margin: auto -18px 0;
     padding: 13px 18px;
   }
   .hero-foot > span:first-child {
-    font-size: 6px;
+    font-size: 12px;
   }
   .week-strip {
     gap: 3px;
@@ -12376,14 +12376,14 @@ textarea.input {
     font-size: 18px;
   }
   .week-day small {
-    font-size: 5px;
+    font-size: 12px;
   }
   .week-panel .section-heading h2 {
-    font-size: 12px;
+    font-size: 13.5px;
     max-width: 145px;
   }
   .week-panel .text-link {
-    font-size: 7px;
+    font-size: 12px;
   }
   .muscle-panel {
     grid-template-columns: 1fr 144px;
@@ -12394,11 +12394,11 @@ textarea.input {
     font-size: 15px;
   }
   .quick-actions > button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 14px 10px;
   }
   .mobile-nav > button > span {
-    font-size: 7px;
+    font-size: 12px;
   }
   .mobile-nav > button > svg {
     width: 18px;
@@ -12407,13 +12407,13 @@ textarea.input {
     height: 145px;
   }
   .exercise-card h3 {
-    font-size: 11px;
+    font-size: 13px;
   }
   .exercise-card-content {
     padding: 13px 10px;
   }
   .exercise-card-content small {
-    font-size: 7px;
+    font-size: 12px;
   }
   .equipment-grid {
     grid-template-columns: 1fr 1fr;
@@ -12447,7 +12447,7 @@ textarea.input {
     display: none;
   }
   .calendar-event > strong {
-    font-size: 6px;
+    font-size: 12px;
   }
   .calendar-day {
     min-height: 104px;
@@ -12459,7 +12459,7 @@ textarea.input {
     font-size: 20px;
   }
   .interval-formats > button small {
-    font-size: 7px;
+    font-size: 12px;
   }
   .photo-controls > .input {
     min-width: 95px;
@@ -12622,7 +12622,7 @@ textarea.input {
   right: 0;
   bottom: 0;
   padding: 6px 10px;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   background: hsl(var(--h-surface) 20% 18% / 0.78);
@@ -12645,7 +12645,7 @@ textarea.input {
   body {
     background: #fff;
     color: var(--text);
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .sidebar,
   .topbar,
@@ -12725,10 +12725,10 @@ textarea.input {
     display: none !important;
   }
   .report-columns p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .report-note {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 .skip-link:not(:focus) {
@@ -12744,7 +12744,7 @@ textarea.input {
 }
 .missing-data {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0;
@@ -12772,11 +12772,11 @@ textarea.input {
   min-width: 0;
 }
 .reference-history strong {
-  font-size: 12px;
+  font-size: 13.5px;
   display: block;
 }
 .reference-history p {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -12791,7 +12791,7 @@ textarea.input {
   margin-left: auto;
 }
 .calendar-more {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--mint);
   padding: 4px;
 }
@@ -12809,7 +12809,7 @@ textarea.input {
 }
 .source-meal-archive li {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   margin: 8px 0;
 }
 .source-meal-archive h3 {
@@ -12827,24 +12827,24 @@ textarea.input {
     padding-right: 0;
   }
   .missing-data {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .metric-value:has(.missing-data) {
     min-height: 48px;
   }
   .readiness-ring .ring span,
   .calendar-event strong {
-    font-size: 8px;
+    font-size: 12px;
   }
   .reference-history > .panel {
     flex-wrap: wrap;
     padding: 16px;
   }
   .reference-history strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .reference-history p {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .history-set-line {
     flex-wrap: wrap;
@@ -12853,7 +12853,7 @@ textarea.input {
     margin-left: auto;
   }
   .calendar-more {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 :root:not([data-theme="dark"]) {
@@ -13098,7 +13098,7 @@ textarea.input {
 .movement-media-note {
   padding: 13px 14px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
 }
 .movement-coaching-note {
@@ -13158,7 +13158,7 @@ textarea.input {
   animation: breath-line 10s ease-in-out infinite;
 }
 .breath-cadence > p {
-  font-size: 9px !important;
+  font-size: 12px !important;
   margin: 7px 0 0 !important;
   color: var(--text);
 }
@@ -13182,7 +13182,7 @@ textarea.input {
   padding: 6px;
 }
 .human-movement.small .breath-cadence > p {
-  font-size: 8px !important;
+  font-size: 12px !important;
 }
 .exercise-card-visual:has(.library-anatomy-preview) {
   background: radial-gradient(
@@ -13210,7 +13210,7 @@ textarea.input {
     94.3%
   );
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .equipment-adjustments summary {
   display: flex;
@@ -13220,7 +13220,7 @@ textarea.input {
 .equipment-adjustments p {
   padding: 6px 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 @media (min-width: 600px) and (max-width: 740px) {
@@ -13268,7 +13268,7 @@ textarea.input {
     gap: 6px;
   }
   .session-top-actions .btn {
-    font-size: 10px;
+    font-size: 12.5px;
     min-height: 44px;
     padding: 10px 12px;
   }
@@ -13284,7 +13284,7 @@ textarea.input {
     line-height: 1.3;
   }
   .technique-strip > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .set-inputs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13294,15 +13294,15 @@ textarea.input {
     grid-column: 1/-1;
   }
   .set-inputs .field > span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .set-inputs select {
     min-height: 44px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .validate-set {
     min-height: 48px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .validate-set > span {
     display: none;
@@ -13314,11 +13314,11 @@ textarea.input {
     padding: 14px 12px;
   }
   .session-recommendation p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.7;
   }
   .session-recommendation small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .session-muscles .anatomy.compact .anatomy-svg {
     height: 151px;
@@ -13591,7 +13591,7 @@ html:not([data-theme="dark"]) .topbar {
   font-size: 18px;
 }
 .original-program-banner p {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -13599,7 +13599,7 @@ html:not([data-theme="dark"]) .topbar {
   display: block;
   margin-top: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   overflow-wrap: anywhere;
 }
 .original-program-banner > svg {
@@ -13611,7 +13611,7 @@ html:not([data-theme="dark"]) .topbar {
   margin: 20px 0;
   flex-wrap: wrap;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .program-howto > span {
   display: flex;
@@ -13645,7 +13645,7 @@ html:not([data-theme="dark"]) .topbar {
 }
 .program-picker > label > span {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   margin-bottom: 7px;
 }
@@ -13653,7 +13653,7 @@ html:not([data-theme="dark"]) .topbar {
   width: 100%;
   min-width: 0;
   min-height: 45px;
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .original-program-phases .source-session {
   margin-top: 24px;
@@ -13681,11 +13681,11 @@ html:not([data-theme="dark"]) .topbar {
   line-height: 1.65;
   color: var(--text);
   min-width: 0;
-  font-size: 12px;
+  font-size: 13.5px;
   text-align: left;
 }
 .source-exercise-name > i {
-  font-size: 10px;
+  font-size: 12.5px;
   font-style: normal;
   color: var(--muted);
   flex-shrink: 0;
@@ -13702,18 +13702,18 @@ html:not([data-theme="dark"]) .topbar {
 }
 .source-exercises span b {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
   font-weight: 700;
 }
 .source-exercises span small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
 }
 .source-exercises .source-exercise-note {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.85;
   color: var(--muted);
   padding-left: 25px;
@@ -13725,7 +13725,7 @@ html:not([data-theme="dark"]) .topbar {
   padding: 12px 14px;
   border-radius: 8px;
   background: #e4dfd230;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: #6f5816;
 }
@@ -13738,13 +13738,13 @@ html:not([data-theme="dark"]) .topbar {
   color: var(--text);
 }
 .source-year-overview > summary {
-  font-size: 12px;
+  font-size: 13.5px;
   cursor: pointer;
   padding: 16px 0;
 }
 .source-safety-note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   margin-top: 24px;
 }
@@ -13794,7 +13794,7 @@ html:not([data-theme="dark"]) .topbar {
     display: none;
   }
   .source-exercises .source-exercise-name {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 }
 @media (max-width: 740px) {
@@ -13817,7 +13817,7 @@ html:not([data-theme="dark"]) .topbar {
   }
   .program-howto {
     gap: 12px;
-    font-size: 11px;
+    font-size: 13px;
   }
   .source-session .section-heading {
     align-items: flex-start;
@@ -13838,7 +13838,7 @@ html:not([data-theme="dark"]) .topbar {
     gap: 14px;
   }
   .program-picker .input {
-    font-size: 14px;
+    font-size: 15px;
   }
   .original-program-banner {
     padding: 18px;
@@ -13850,7 +13850,7 @@ html:not([data-theme="dark"]) .topbar {
     margin-top: 2px;
   }
   .original-program-banner p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .original-program-phases .source-session .section-heading h2 {
     font-size: 15px;
@@ -13860,19 +13860,19 @@ html:not([data-theme="dark"]) .topbar {
   }
   .original-program-phases .source-session .btn {
     min-height: 40px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .source-exercises .source-exercise-name {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .source-exercises span b {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .source-exercises span small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .source-exercises .source-exercise-note {
-    font-size: 11px;
+    font-size: 13px;
   }
   .program-howto {
     display: grid;
@@ -13900,7 +13900,7 @@ html:not([data-theme="dark"]) .topbar {
     hsl(calc(var(--h-accent) - 11.2), calc(var(--s-accent) * 0.6), 47.6%);
   border-radius: 9px;
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
 }
 .original-session-label svg {
@@ -13914,7 +13914,7 @@ html:not([data-theme="dark"]) .topbar {
   border-radius: 9px;
   color: #76580f;
   line-height: 1.8;
-  font-size: 11px;
+  font-size: 13px;
 }
 .checkin-adaptation-option {
   display: flex;
@@ -13930,7 +13930,7 @@ html:not([data-theme="dark"]) .topbar {
   border: 1px solid
     hsl(calc(var(--h-accent) - 13.8), calc(var(--s-accent) * 0.5), 48%);
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.7;
 }
 .checkin-adaptation-option input {
@@ -13943,7 +13943,7 @@ html:not([data-theme="dark"]) .topbar {
 .checkin-adaptation-option small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 5px;
 }
 .original-program-phases > [data-phase] {
@@ -14142,14 +14142,14 @@ html:not([data-theme="dark"]) .brand-mark {
 .week-deferral-summary p {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.65;
 }
 .week-deferral-details {
   margin: 14px 0 0;
   padding-left: 20px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.75;
 }
 .week-deferral-details li + li {
@@ -14246,7 +14246,7 @@ html:not([data-theme="dark"]) .brand-mark {
   gap: 7px;
 }
 .full-week-strip .day-discipline {
-  font-size: 8px;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -14284,7 +14284,7 @@ html:not([data-theme="dark"]) .brand-mark {
   border: 1px solid hsl(41 70.2% 28.3% / 53.3%);
   border-radius: 9px;
   color: #7b600a;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .week-deload-note > svg {
@@ -14298,7 +14298,7 @@ html:not([data-theme="dark"]) .brand-mark {
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text);
   margin-top: 16px;
 }
@@ -14355,7 +14355,7 @@ html:not([data-theme="dark"]) .brand-mark {
   color: #904d09;
   padding: 2px 5px;
   border-radius: 4px;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
 }
 .calendar-combo-tags > b:last-child {
@@ -14363,7 +14363,7 @@ html:not([data-theme="dark"]) .brand-mark {
   color: var(--text);
 }
 .calendar-list .calendar-combo-tags > b {
-  font-size: 9px;
+  font-size: 12px;
 }
 .calendar-legend .metcon {
   background: var(--metcon);
@@ -14432,17 +14432,17 @@ html:not([data-theme="dark"]) .brand-mark {
   min-width: 0;
 }
 .source-metcon-panel h3 {
-  font-size: 14px;
+  font-size: 15px;
   color: #7b510a;
 }
 .source-metcon-panel p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--text);
 }
 .source-metcon-panel small {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -14465,10 +14465,10 @@ html:not([data-theme="dark"]) .brand-mark {
   flex: 1;
 }
 .restoration-banner strong {
-  font-size: 14px;
+  font-size: 15px;
 }
 .restoration-banner p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   margin: 5px 0;
 }
@@ -14485,7 +14485,7 @@ html:not([data-theme="dark"]) .brand-mark {
   font-size: 23px;
 }
 .restore-identity p {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
   margin: 6px 0;
 }
@@ -14512,12 +14512,12 @@ html:not([data-theme="dark"]) .brand-mark {
 }
 .restore-counts span {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   margin-top: 5px;
 }
 .restore-notes {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--text);
   line-height: 1.9;
   margin: 20px 0;
@@ -14537,7 +14537,7 @@ html:not([data-theme="dark"]) .brand-mark {
   flex: 1;
 }
 .bundled-backup-card p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -14572,7 +14572,7 @@ html:not([data-theme="dark"]) .brand-mark {
 }
 .day-event-card > small {
   grid-column: 1;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
 }
 .day-event-card > svg {
@@ -14603,7 +14603,7 @@ html:not([data-theme="dark"]) .brand-mark {
   font-size: 20px;
 }
 .rest-day-detail p {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -14614,13 +14614,13 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #e7dacf55;
 }
 .source-prescription p {
-  font-size: 13px;
+  font-size: 14.5px;
   color: #7b560a;
   line-height: 1.8;
   margin: 9px 0 0;
 }
 .source-extra-reason {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--text);
   margin: 17px 0;
@@ -14663,10 +14663,10 @@ html:not([data-theme="dark"]) .brand-mark {
   display: block;
   margin: 12px 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .source-combo-block p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: var(--text);
 }
@@ -14678,14 +14678,14 @@ html:not([data-theme="dark"]) .brand-mark {
   border-radius: 50%;
   border: 1px solid hsl(0 0% 8% / 46.7%);
   background: #14141422;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 800;
 }
 .source-combo-block details {
   margin-top: 18px;
 }
 .source-combo-block summary {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   color: #141414;
@@ -14695,7 +14695,7 @@ html:not([data-theme="dark"]) .brand-mark {
   margin: 13px 0 0;
 }
 .source-combo-block li {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   border-top: 1px solid
     hsl(calc(var(--h-accent) - 18.1), calc(var(--s-accent) * 1.2), 35.5% / 18%);
@@ -14714,7 +14714,7 @@ html:not([data-theme="dark"]) .brand-mark {
   gap: 10px;
   padding: 16px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .source-extra-total {
   display: flex;
@@ -14727,7 +14727,7 @@ html:not([data-theme="dark"]) .brand-mark {
   font-size: 16px;
 }
 .source-extra-total > span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -14750,7 +14750,7 @@ html:not([data-theme="dark"]) .brand-mark {
   font-size: 17px;
 }
 .source-result-block p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.9;
 }
@@ -14759,7 +14759,7 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #e9decd33;
   border: 1px solid hsl(38.6 85% 26% / 46.7%);
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 13.5px;
   color: #7b5b0a;
   line-height: 1.85;
   margin: 12px 0;
@@ -14772,7 +14772,7 @@ html:not([data-theme="dark"]) .brand-mark {
   margin: 18px 0;
 }
 .source-journal-status > span:last-child {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .source-journal-rows > div {
@@ -14781,7 +14781,7 @@ html:not([data-theme="dark"]) .brand-mark {
     hsl(calc(var(--h-accent) - 3.5), calc(var(--s-accent) * 0.7), 42.1% / 29%);
 }
 .source-journal-rows > div > strong {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--text);
 }
 .source-journal-rows > div > div {
@@ -14796,15 +14796,15 @@ html:not([data-theme="dark"]) .brand-mark {
   gap: 5px;
 }
 .source-journal-rows small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .source-journal-rows b {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 .source-journal-rows p {
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--muted);
   line-height: 1.8;
 }
@@ -14816,7 +14816,7 @@ html:not([data-theme="dark"]) .brand-mark {
   border: 1px solid hsl(270.8 49.8% 26% / 46.7%);
   background: #ded3e344;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.8;
   color: #310a7b;
 }
@@ -14868,13 +14868,13 @@ html:not([data-theme="dark"]) .brand-mark {
 }
 .team-advisor strong {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
   color: var(--text);
 }
 .team-advisor small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text);
   margin-top: 6px;
   line-height: 1.7;
@@ -14958,25 +14958,25 @@ html:not([data-theme="dark"]) .brand-mark {
   flex: 1;
 }
 .team-voice small {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--advisor);
 }
 .team-voice > p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.95;
   color: var(--text);
   margin: 19px 0;
 }
 .team-voice .badge {
-  font-size: 6px;
+  font-size: 11.5px;
 }
 .team-voice summary {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--advisor);
   cursor: pointer;
 }
 .team-voice details p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -14995,7 +14995,7 @@ html:not([data-theme="dark"]) .brand-mark {
     hsl(calc(var(--h-accent) + 29.1), calc(var(--s-accent) * 0.6), 39.9% / 40%);
   border-radius: 9px;
   background: #d9d3e33d;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: var(--text);
 }
@@ -15020,7 +15020,7 @@ html:not([data-theme="dark"]) .brand-mark {
   margin-top: 5px;
 }
 .saved-review-head > div > span {
-  font-size: 11px;
+  font-size: 13px;
   color: #370a7b;
 }
 .review-feelings {
@@ -15030,18 +15030,18 @@ html:not([data-theme="dark"]) .brand-mark {
   margin: 22px 0;
 }
 .review-feelings small {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .review-feelings p {
   margin: 5px 0 0;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--text);
   line-height: 1.8;
   white-space: pre-wrap;
 }
 .review-scores {
-  font-size: 10px;
+  font-size: 12.5px;
   color: var(--text);
   padding: 12px;
   background: hsl(
@@ -15069,13 +15069,13 @@ html:not([data-theme="dark"]) .brand-mark {
   border-radius: 8px;
 }
 .saved-advices p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.9;
   color: var(--text);
   margin-top: 10px;
 }
 .historical-advice-note {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: var(--muted);
   margin: 20px 0 0;
@@ -15103,7 +15103,7 @@ html:not([data-theme="dark"]) .brand-mark {
 }
 .dashboard-team-link p {
   color: var(--text);
-  font-size: 11px;
+  font-size: 13px;
   margin: 7px 0 0;
   line-height: 1.8;
 }
@@ -15112,7 +15112,7 @@ html:not([data-theme="dark"]) .brand-mark {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .team-advisor strong {
-    font-size: 13px;
+    font-size: 14.5px;
   }
 }
 @media (max-width: 880px) {
@@ -15161,7 +15161,7 @@ html:not([data-theme="dark"]) .brand-mark {
     gap: 8px;
   }
   .full-week-strip .week-day > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .full-week-strip .week-day > strong {
     font-size: 23px;
@@ -15173,7 +15173,7 @@ html:not([data-theme="dark"]) .brand-mark {
     gap: 5px;
   }
   .full-week-strip .day-discipline {
-    font-size: 10px;
+    font-size: 12.5px;
     padding: 5px 7px;
     line-height: 1.4;
     gap: 5px;
@@ -15183,18 +15183,18 @@ html:not([data-theme="dark"]) .brand-mark {
     height: 12px;
   }
   .week-deload-note {
-    font-size: 11px;
+    font-size: 13px;
     padding: 13px;
   }
   .week-key {
-    font-size: 8px;
+    font-size: 12px;
     gap: 12px;
   }
   .week-navigation {
     gap: 7px;
   }
   .week-navigation .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .restoration-banner {
     margin: 14px 15px 0;
@@ -15208,7 +15208,7 @@ html:not([data-theme="dark"]) .brand-mark {
     margin: 0;
   }
   .restoration-banner strong {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .source-combo-block {
     padding: 17px;
@@ -15217,23 +15217,23 @@ html:not([data-theme="dark"]) .brand-mark {
     font-size: 16px;
   }
   .source-combo-block li {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .source-metcon-panel {
     padding: 16px;
   }
   .source-metcon-panel p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .source-journal-rows > div > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
   }
   .source-journal-rows b {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .source-journal-rows small {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .team-grid {
     gap: 10px;
@@ -15248,46 +15248,46 @@ html:not([data-theme="dark"]) .brand-mark {
     margin-bottom: 9px;
   }
   .team-advisor strong {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .team-advisor small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .team-transparency {
-    font-size: 11px;
+    font-size: 13px;
     padding: 13px;
   }
   .team-voice > div > .badge {
     display: none;
   }
   .team-voice > p {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .saved-review-head {
     align-items: flex-start;
     flex-direction: column;
   }
   .saved-review-head .badge {
-    font-size: 8px;
+    font-size: 11.5px;
   }
   .review-scores {
     line-height: 2;
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .saved-advices > div {
     padding: 14px;
   }
   .saved-advices p {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .restore-counts > div {
     padding: 13px;
   }
   .restore-counts span {
-    font-size: 10px;
+    font-size: 12.5px;
   }
   .restore-notes {
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .bundled-backup-card {
     flex-direction: column;
@@ -15350,11 +15350,11 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #eddeca34;
 }
 .source-load-hint strong {
-  font-size: 12px;
+  font-size: 13.5px;
   color: #7b590a;
 }
 .source-load-hint p {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.8;
   color: var(--text);
   margin: 7px 0 12px;
@@ -15363,7 +15363,7 @@ html:not([data-theme="dark"]) .brand-mark {
   white-space: normal;
   line-height: 1.7;
   text-align: left;
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .imported-badges {
   margin: 24px 0;
@@ -15383,11 +15383,11 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #ecdeca30;
 }
 .imported-badges b {
-  font-size: 12px;
+  font-size: 13.5px;
   color: #7b550a;
 }
 .imported-badges small {
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
   color: var(--text);
 }
@@ -15400,7 +15400,7 @@ html:not([data-theme="dark"]) .brand-mark {
   flex-wrap: wrap;
 }
 .source-profile-metrics span {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text);
 }
 .source-profile-metrics b {
@@ -15417,7 +15417,7 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #eadecd33;
   border: 1px solid hsl(33.7 66.8% 26.4% / 53.3%);
   border-radius: 9px;
-  font-size: 11px;
+  font-size: 13px;
   color: #7b550a;
   line-height: 1.8;
 }
@@ -15434,7 +15434,7 @@ html:not([data-theme="dark"]) .brand-mark {
 .source-phase-prescriptions p {
   width: 100%;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.8;
 }
 .source-after-cardio {
@@ -15455,17 +15455,17 @@ html:not([data-theme="dark"]) .brand-mark {
   flex-shrink: 0;
 }
 .source-after-cardio b {
-  font-size: 12px;
+  font-size: 13.5px;
 }
 .source-after-cardio p {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.9;
   margin: 6px 0;
   color: var(--text);
 }
 .source-after-cardio small {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
 }
 @media (max-width: 599px) {
   .imported-badges > div:last-child {
@@ -15486,7 +15486,7 @@ html:not([data-theme="dark"]) .brand-mark {
   color: var(--text);
 }
 .review-version-history summary {
-  font-size: 12px;
+  font-size: 13.5px;
   cursor: pointer;
   color: #380a7b;
 }
@@ -15497,7 +15497,7 @@ html:not([data-theme="dark"]) .brand-mark {
   background: #dad4e32a;
 }
 .review-version-history p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -15522,7 +15522,7 @@ html:not([data-theme="dark"]) .brand-mark {
   padding: 10px 0 20px;
 }
 .move-family-summary p {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.8;
   padding: 10px 0;
   border-bottom: 1px solid
@@ -15531,7 +15531,7 @@ html:not([data-theme="dark"]) .brand-mark {
 .move-family-summary small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 5px;
 }
 :root {
@@ -15615,7 +15615,7 @@ button.primary {
 }
 .force-hero-top p {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   margin-top: 4px;
 }
 .force-table-wrap {
@@ -15626,7 +15626,7 @@ button.primary {
 .force-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 13.5px;
   min-width: 620px;
 }
 .force-table th {
@@ -15634,7 +15634,7 @@ button.primary {
   padding: 10px 12px;
   background: var(--panel-2);
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12.5px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   font-weight: 700;
@@ -15679,11 +15679,11 @@ button.primary {
   color: var(--accent);
 }
 .force-protocol strong {
-  font-size: 14px;
+  font-size: 15px;
 }
 .force-protocol p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.7;
 }
 .force-form {
@@ -15711,11 +15711,11 @@ button.primary {
 }
 .force-form-name strong {
   display: block;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .force-form-name small {
   color: var(--dim);
-  font-size: 11px;
+  font-size: 13px;
 }
 .force-form-demo .movement {
   width: 148px;
@@ -15734,7 +15734,7 @@ button.primary {
   gap: 5px;
 }
 .force-form-input > span {
-  font-size: 10.5px;
+  font-size: 12.5px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--muted);
@@ -15746,7 +15746,7 @@ button.primary {
   text-align: right;
 }
 .force-form-result span {
-  font-size: 10.5px;
+  font-size: 12.5px;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--muted);
@@ -15778,7 +15778,7 @@ button.primary {
 }
 .force-reeval p {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   margin-top: 8px;
   max-width: 62ch;
   line-height: 1.7;
@@ -15797,7 +15797,7 @@ button.primary {
   text-align: left;
 }
 .force-preview-card strong {
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.4;
 }
 .force-preview-load {
@@ -15808,7 +15808,7 @@ button.primary {
   letter-spacing: -1px;
 }
 .force-preview-load small {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
   margin-left: 5px;
@@ -15816,7 +15816,7 @@ button.primary {
 }
 .force-preview-card p {
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 @media (max-width: 900px) {
   .force-form-row {
@@ -15872,11 +15872,11 @@ button.primary {
   min-width: 0;
 }
 .voice-coach-toggle strong {
-  font-size: 13px;
+  font-size: 14.5px;
   letter-spacing: 0.01em;
 }
 .voice-coach-toggle small {
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
   color: hsl(var(--h-surface) 12% 66%);
 }
@@ -15885,7 +15885,7 @@ button.primary {
   align-items: center;
   gap: 6px;
   margin: 10px 2px 0;
-  font-size: 11.5px;
+  font-size: 13px;
   color: hsl(var(--h-surface) 12% 68%);
 }
 .voice-coach-tempo svg {
@@ -15907,7 +15907,7 @@ button.primary {
 .voice-coach-actions button {
   flex: 1;
   padding: 7px 8px;
-  font-size: 11.5px;
+  font-size: 13px;
   border-radius: 999px;
   border: 1px solid hsl(var(--h-surface) var(--s-surface) 28% / 0.55);
   background: transparent;
@@ -15921,7 +15921,7 @@ button.primary {
 .wearable-intro,
 .wearable-note,
 .wearable-rr {
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: hsl(var(--h-surface) 12% 64%);
 }
@@ -15929,7 +15929,7 @@ button.primary {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid hsl(var(--h-surface) var(--s-surface) 24% / 0.5);
-  font-size: 11.5px;
+  font-size: 13px;
 }
 .wearable-intro {
   margin-bottom: 12px;
@@ -15942,10 +15942,10 @@ button.primary {
 }
 .wearable-head strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
 }
 .wearable-head small {
-  font-size: 11.5px;
+  font-size: 13px;
   color: hsl(var(--h-surface) 12% 62%);
 }
 .wearable-bpm {
@@ -15962,7 +15962,7 @@ button.primary {
   color: hsl(var(--h-accent) var(--s-accent) 66%);
 }
 .bpm-unit {
-  font-size: 13px;
+  font-size: 14.5px;
   color: hsl(var(--h-surface) 12% 60%);
   margin-right: 6px;
 }
@@ -15979,7 +15979,7 @@ button.primary {
   justify-content: space-between;
   padding: 7px 10px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: 13.5px;
   background: hsl(var(--h-surface) var(--s-surface) 14% / 0.5);
   color: hsl(var(--h-surface) 12% 68%);
 }
@@ -16015,15 +16015,15 @@ button.primary {
 }
 .force-reminder-head strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 2px;
 }
 .force-reminder-head small {
-  font-size: 11.5px;
+  font-size: 13px;
   color: hsl(var(--h-surface) 12% 64%);
 }
 .force-reminder p {
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: hsl(var(--h-surface) 12% 70%);
   margin-bottom: 12px;
@@ -16043,7 +16043,7 @@ button.primary {
   color: hsl(var(--h-accent) var(--s-accent) 62%);
 }
 .info-line p {
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: hsl(var(--h-surface) 12% 66%);
   margin: 0;
@@ -16067,25 +16067,25 @@ button.primary {
   color: hsl(var(--h-accent) var(--s-accent) 70%);
 }
 .load-suggestion-value span {
-  font-size: 11.5px;
+  font-size: 13px;
   color: hsl(var(--h-surface) 12% 66%);
 }
 .load-suggestion p {
   margin: 7px 0 0;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: hsl(var(--h-surface) 12% 72%);
 }
 .load-suggestion small {
   display: block;
   margin-top: 5px;
-  font-size: 10.5px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: hsl(var(--h-surface) 12% 58%);
 }
 .load-suggestion .text-link {
   margin-top: 8px;
-  font-size: 11.5px;
+  font-size: 13px;
 }
 .wearable-samsung {
   margin: 10px 0 14px;
@@ -16099,7 +16099,7 @@ button.primary {
   gap: 7px;
   padding: 9px 11px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 650;
   color: var(--accent);
   list-style: none;
@@ -16113,7 +16113,7 @@ button.primary {
 .wearable-samsung p {
   margin: 0;
   padding: 9px 11px 0;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -16236,7 +16236,7 @@ button.primary {
 }
 .field-help {
   margin: 8px 0 4px;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -16257,7 +16257,7 @@ button.primary {
   position: absolute;
   top: 8px;
   right: 8px;
-  font-size: 7px;
+  font-size: 11.5px;
 }
 .warmup-step-img {
   width: 104px;
@@ -16443,17 +16443,17 @@ button.primary {
 }
 .coach-review-head strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
 }
 .coach-review-head small {
   display: block;
   color: var(--dim);
-  font-size: 11px;
+  font-size: 13px;
   margin-top: 2px;
 }
 .coach-review > p {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.65;
   margin: 10px 0 14px;
 }
@@ -16659,13 +16659,13 @@ html:not([data-theme="dark"]) .metric p {
   display: flex;
   flex-direction: column;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14.5px;
   flex: 1;
   min-width: 0;
 }
 .planned-protocol > button small {
   font-weight: 500;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .planned-protocol > button > svg:first-child {
@@ -16830,11 +16830,11 @@ html:not([data-theme="dark"]) .sequence-item.active {
   flex: 1;
   min-width: 0;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14.5px;
 }
 .cooldown-reminder small {
   font-weight: 500;
-  font-size: 11px;
+  font-size: 13px;
   color: #5b5148;
 }
 .cooldown-reminder > svg:first-child {
@@ -17248,7 +17248,7 @@ html:not([data-theme="dark"]) .sequence-item.active {
   border-top: 1px solid var(--line);
 }
 .rest-next > .eyebrow {
-  font-size: 8px;
+  font-size: 11.5px;
   color: var(--dim);
   letter-spacing: 1px;
 }
@@ -17289,13 +17289,13 @@ html:not([data-theme="dark"]) .sequence-item.active {
 }
 .rest-next-body strong {
   display: block;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 .rest-next-body small {
   display: block;
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 [data-theme="dark"] .activity-square.metcon,
@@ -17580,12 +17580,12 @@ html:not([data-theme="dark"]) .sequence-item.active {
 }
 .team-photo-read strong {
   display: block;
-  font-size: 13.5px;
+  font-size: 14.5px;
   margin-bottom: 5px;
 }
 .team-photo-read p {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.65;
 }
 html:not([data-theme="dark"]) .page-jarvis {
@@ -17880,12 +17880,12 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   flex-basis: 100%;
   margin: 0;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.6;
 }
 @media (max-width: 700px) {
   .pool-step-instruction {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 .pool-step-tips {
@@ -17898,13 +17898,13 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   display: list-item;
   border: 0;
   padding: 2px 0;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
 }
 @media (max-width: 700px) {
   .pool-step-tips {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
@@ -17915,7 +17915,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(250, 247, 242, 0.92); color: var(--ink, #31506e);
   border: 1px solid rgba(49, 80, 110, 0.18); border-radius: 999px;
-  padding: 5px 10px; font-size: 12px; cursor: pointer;
+  padding: 5px 10px; font-size: 13.5px; cursor: pointer;
 }
 .movement-zoom:hover { background: #fff; }
 .human-anim { width: 100%; height: auto; display: block; background: transparent; }
@@ -17986,12 +17986,12 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   text-transform: capitalize;
 }
 .metcon-week-date strong,
-.metcon-week-original strong { font-size: 12px; }
+.metcon-week-original strong { font-size: 13.5px; }
 .metcon-week-date small,
 .metcon-week-choice small,
 .metcon-week-original span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 .metcon-week-choice select { width: 100%; min-width: 0; }
@@ -18007,10 +18007,10 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   color: #563d1d;
 }
 .metcon-recovery-warning > svg { flex: 0 0 auto; color: #a96d24; }
-.metcon-recovery-warning strong { display: block; font-size: 13px; }
+.metcon-recovery-warning strong { display: block; font-size: 14.5px; }
 .metcon-recovery-warning p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 .metcon-modal-actions { flex-wrap: wrap; justify-content: flex-start; }
@@ -18076,7 +18076,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 }
 .brain-counts span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
 }
 .brain-status {
   display: flex;
@@ -18084,7 +18084,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   gap: 6px;
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .brain-status svg {
@@ -18105,7 +18105,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   border-radius: 12px;
   background: #fff8e8;
   color: #6d4a10;
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
   text-align: left;
   cursor: pointer;
@@ -18119,7 +18119,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   gap: 4px;
   margin-left: auto;
   white-space: nowrap;
-  font-size: 10.5px;
+  font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -18129,7 +18129,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   gap: 7px;
   margin-top: 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .brain-guard-note svg {
@@ -18153,7 +18153,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   margin: 14px 0 4px;
   padding-left: 20px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 .brain-steps strong {
@@ -18191,11 +18191,11 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 }
 .brain-memory-top small {
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 12.5px;
 }
 .brain-memory > p {
   margin: 9px 0 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.55;
 }
 .brain-memory-actions {
@@ -18224,7 +18224,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   border: 1px solid var(--line);
   border-radius: 11px;
   background: var(--panel-2);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 .brain-recall li svg {
@@ -18234,7 +18234,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 .brain-recall small {
   margin-left: auto;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 .brain-expired {
@@ -18255,7 +18255,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   align-items: flex-start;
   gap: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
 }
 .brain-rules li svg {
@@ -18292,22 +18292,22 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 
 /* --- Panneau plate-forme IA (ARENA//X) + streaming ---------------------- */
 .brain-panel h3 { margin: 6px 0 12px; font-size: 17px; }
-.brain-row { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px; }
+.brain-row { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 14.5px; }
 .brain-row > span:first-child { min-width: 74px; color: var(--muted, #8a8f98); }
 .brain-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #4ade80; }
 .brain-row select, .brain-row input[type="password"] {
   flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line-soft, rgba(255, 255, 255, 0.12));
-  border-radius: 9px; color: inherit; padding: 7px 9px; font: inherit; font-size: 13px;
+  border-radius: 9px; color: inherit; padding: 7px 9px; font: inherit; font-size: 14.5px;
 }
-.brain-panel small { display: block; margin-top: 10px; color: var(--faint, #6b7078); font-size: 11.5px; line-height: 1.55; }
+.brain-panel small { display: block; margin-top: 10px; color: var(--faint, #6b7078); font-size: 13px; line-height: 1.55; }
 .message-content.streaming p::after {
   content: "▍"; margin-left: 2px; color: #4ade80;
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
 .brain-test-btn {
-  margin: 4px 0 2px; padding: 8px 16px; font-size: 13px; font-weight: 700;
+  margin: 4px 0 2px; padding: 8px 16px; font-size: 14.5px; font-weight: 700;
   color: #0c0f12; background: linear-gradient(135deg, #4ade80, #22c55e);
   border: none; border-radius: 9px; cursor: pointer;
 }
@@ -18315,7 +18315,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 .brain-test-ok { color: #4ade80 !important; font-weight: 700; }
 .brain-test-err { color: #f87171 !important; }
 .brain-test-info { color: var(--faint, #6b7078); }
-.brain-ready { color: #4ade80 !important; font-weight: 700; letter-spacing: .4px; }
+.brain-ready { color: #4ade80 !important; font-weight: 700; letter-spacing: 0.4px; }
 /* ------------------------------------------------------------------ */
 /* Démonstrations vidéo 3D (projet vidéos anatomiques, lot pilote).    */
 /* Ajout non destructif : ne modifie aucune règle existante.          */
@@ -18396,7 +18396,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-size: 9px;
+  font-size: 12px;
   color: #fff;
   background: #251e18ad;
   border-radius: 6px;
@@ -18437,7 +18437,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 }
 .movement-live-metric small {
   color: rgba(255, 255, 255, 0.7);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.8px;
 }
 .movement-live-metric strong {
@@ -18455,7 +18455,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   background: rgba(18, 26, 31, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12.5px;
   backdrop-filter: blur(5px);
 }
 .movement-live-rest strong {
@@ -18475,7 +18475,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 5px;
-  font-size: 9px;
+  font-size: 12px;
 }
 .movement-live-progress-label strong {
   color: var(--mint);
@@ -18503,10 +18503,10 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
     padding: 6px 7px;
   }
   .movement-live-metric strong {
-    font-size: 13px;
+    font-size: 14.5px;
   }
   .movement-live-progress-label {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -18533,12 +18533,12 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 }
 .video-workout-load-copy > strong {
   color: var(--text);
-  font-size: 13px;
+  font-size: 14.5px;
   line-height: 1.35;
 }
 .video-workout-load-copy > span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
 }
 .video-workout-load-copy > .video-workout-load-auto {
@@ -18576,7 +18576,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 .video-workout-load-input span,
 .video-workout-load-timed {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -18593,7 +18593,7 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 }
 .rest-next-body .rest-next-video-note {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.35;
 }
 
@@ -18613,24 +18613,24 @@ html:not([data-theme="dark"]) .page[class*="page-"] .source-banner {
 /* Accès aux repas et propositions hebdomadaires. */
 .dashboard-food-link { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:16px 0; }
 .dashboard-food-link h2 { margin:0 0 4px; font-size:18px; }
-.dashboard-food-link p, .nutrition-week > p { margin:0; color:var(--muted); font-size:13px; }
+.dashboard-food-link p, .nutrition-week > p { margin:0; color:var(--muted); font-size:14.5px; }
 .dashboard-food-actions, .nutrition-menu-switch { display:flex; flex-wrap:wrap; gap:8px; }
 .nutrition-menu-switch { margin-bottom:16px; }
 .nutrition-week-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px),1fr)); gap:12px; margin-top:16px; }
 .nutrition-week-day h3 { text-transform:capitalize; margin:0 0 7px; }
-.nutrition-week-day ul { padding-left:18px; line-height:1.6; font-size:13px; }
+.nutrition-week-day ul { padding-left:18px; line-height:1.6; font-size:14.5px; }
 @media(max-width:600px) { .dashboard-food-link { align-items:flex-start; flex-direction:column; } }
 .photo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:16px 0; }
 .photo-pair figure { margin:0; min-width:0; text-align:center; }
 .photo-pair img { width:100%; height:clamp(180px,36vw,450px); object-fit:contain; background:#141e27; border-radius:9px; }
-.photo-pair figcaption { font-size:12px; margin-top:6px; color:var(--muted); }
+.photo-pair figcaption { font-size:13.5px; margin-top:6px; color:var(--muted); }
 .daily-brief { margin:0 0 16px; padding:16px; border:1px solid #3a738f; border-radius:12px; background:rgba(32,87,114,.16); }
-.daily-brief h3 { margin:0 0 8px; } .daily-brief p { line-height:1.5; font-size:13px; }
+.daily-brief h3 { margin:0 0 8px; } .daily-brief p { line-height:1.5; font-size:14.5px; }
 .daily-brief-reminder { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 0; border-top:1px solid rgba(130,170,190,.25); }
 .daily-brief-reminder small { display:block; margin-top:3px; }
 .daily-brief-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 .daily-brief-settings { display:grid; gap:10px; margin-top:14px; }
-.daily-brief-settings label { display:grid; grid-template-columns:minmax(150px,1fr) minmax(140px,1fr); gap:8px; align-items:center; font-size:13px; }
+.daily-brief-settings label { display:grid; grid-template-columns:minmax(150px,1fr) minmax(140px,1fr); gap:8px; align-items:center; font-size:14.5px; }
 
 /* Comparaison photo facultative : consentement explicite et résultat prudent. */
 .photo-ai-options { margin: 16px 0; }
@@ -18683,7 +18683,7 @@ button > .clip-upcoming,
   border-radius: 5px;
   background: rgba(20, 24, 30, 0.86);
   color: #fff !important;
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.2;
 }

@@ -5,6 +5,7 @@ import { useApp } from "./store/AppContext.jsx";
 import { Icon, IconButton, Badge, Button, Orb } from "./components/ui.jsx";
 import ModalRoot from "./components/ModalRoot.jsx";
 import { TimerObserver, useNow } from "./components/RestTimer.jsx";
+import NativeGuards from "./components/NativeGuards.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Jarvis from "./pages/Jarvis.jsx";
 import Training from "./pages/Training.jsx";
@@ -33,6 +34,8 @@ const THEME_TOGGLE = {
   light: { id: "dark", icon: "Moon", label: "Passer en sombre" },
   dark: { id: "light", icon: "Sun", label: "Passer en clair" },
 };
+// Libellés courts de la barre du bas : lisibles sans se chevaucher.
+const MOBILE_LABELS = { force: "1RM", training: "Séance" };
 const NAV = [
   ["dashboard", "LayoutDashboard", "Accueil"],
   ["jarvis", "Sparkles", "JARVIS"],
@@ -360,7 +363,7 @@ export default function App() {
               aria-label={label}
             >
               <Icon name={icon} size={20} />
-              <span>{label}</span>
+              <span>{MOBILE_LABELS[id] || label}</span>
             </button>
           ))}
           <button onClick={() => setMenu(true)} aria-label="Autres modules">
@@ -371,6 +374,7 @@ export default function App() {
       </div>
       <TimerObserver />
       <SmartNotifications />
+      <NativeGuards />
       {p.timer && <FloatingTimer />}
       <ModalRoot />
       {toast && (

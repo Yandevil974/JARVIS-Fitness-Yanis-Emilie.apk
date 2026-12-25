@@ -5,6 +5,7 @@ import { Haptics, NotificationType } from "@capacitor/haptics";
 import { App as AndroidApp } from "@capacitor/app";
 export const isAndroid = () => Capacitor.getPlatform() === "android";
 export const NativeSpeech = registerPlugin("JarvisSpeech");
+export const SessionGuard = registerPlugin("SessionGuard");
 export { AndroidApp };
 export const voiceAvailable = () => isAndroid() || !!globalThis.speechSynthesis;
 export async function nativeSnapshots() {

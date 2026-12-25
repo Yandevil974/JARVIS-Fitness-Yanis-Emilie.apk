@@ -1,0 +1,132 @@
+import { test, expect } from "@playwright/test";
+import { startSourceWorkout } from "./helpers.js";
+// Faux téléphone : Capacitor accepte une plate-forme fournie par la page.
+test.use({ viewport: { width: 390, height: 844 } });
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.calls = [];
+    window.files = {};
+    const log = (name, result) => async (o) => {
+      window.calls.push([name, o ? JSON.parse(JSON.stringify(o)) : null]);
+      return typeof result === "function" ? result(o) : result;
+    };
+    window.CapacitorCustomPlatform = { name: "android" };
+    const plugins = {
+        SessionGuard: { keepAwake: log("keepAwake"), startTimer: log("startTimer"), stopTimer: log("stopTimer") },
+        JarvisSpeech: { speak: log("speak"), stop: log("stop") },
+        JarvisBackup: { readBundled: log("bundled", {}) },
+        YanisBridge: { publish: log("publish") },
+        LocalNotifications: {
+          checkPermissions: log("check", () => ({ display: window.asked ? "granted" : "prompt" })),
+          requestPermissions: log("request", () => { window.asked = true; return { display: "granted" }; }),
+          createChannel: log("channel"), getPending: log("pending", { notifications: [{ id: 5 }] }),
+          cancel: log("cancel"), schedule: log("schedule", { notifications: [] }),
+        },
+        Filesystem: {
+          readFile: async ({ path }) => { if (!(path in window.files)) throw new Error("absent"); return { data: window.files[path] }; },
+          writeFile: log("write", (o) => { window.files[o.path] = o.data; return { uri: "file://" + o.path }; }),
+          stat: async ({ path }) => ({ size: (window.files[path] || "").length }),
+          readdir: async () => ({ files: Object.keys(window.files).filter((f) => f.startsWith("Yanis Fitness/")).map((f) => ({ name: f.slice(14) })) }),
+          deleteFile: log("delete"),
+        },
+        BluetoothLe: {
+          initialize: log("ble-init"), isEnabled: async () => ({ value: true }), isLocationEnabled: async () => ({ value: true }),
+          setDisplayStrings: async () => {}, requestDevice: log("ble-request", { deviceId: "AA", name: "Polar H10" }),
+          connect: log("ble-connect"), startNotifications: log("ble-start"), stopNotifications: async () => {}, disconnect: log("ble-disconnect"),
+          read: async () => ({ value: "55" }), addListener: null, removeListener: async () => {},
+        },
+        App: { addListener: async () => ({ remove() {} }) },
+        Haptics: { notification: log("haptic") }, Preferences: { get: async () => ({ value: null }), set: async () => {} },
+    };
+    // Même contrat que le vrai pont : méthodes annoncées, puis appelées par nom.
+    window.Capacitor = {
+      PluginHeaders: Object.entries(plugins).map(([name, methods]) => ({
+        name,
+        methods: Object.keys(methods).map((m) => ({ name: m, rtype: m === "addListener" ? "callback" : "promise" })),
+      })),
+      nativePromise: (name, method, options) => plugins[name][method](options),
+      nativeCallback: (name, method, options, callback) => {
+        if (options?.eventName) window.listeners = { ...window.listeners, [options.eventName]: callback };
+        return Promise.resolve("1");
+      },
+    };
+  });
+});
+const calls = (page, name) => page.evaluate((n) => window.calls.filter(([c]) => c === n).map(([, o]) => o), name);
+test("séance : écran allumé", async ({ page }) => {
+  await page.goto("/");
+  await startSourceWorkout(page);
+  await expect.poll(async () => (await calls(page, "keepAwake")).at(-1)).toEqual({ on: true });
+});
+test("cardio guidé : toutes les étapes sont programmées, la pause arrête le service", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".mobile-nav").getByRole("button", { name: "Autres modules" }).click();
+  await page.locator(".sidebar").getByRole("button", { name: "Cardio & piscine", exact: true }).click();
+  await page.locator(".modality-grid button", { hasText: "Course" }).click();
+  await page.getByRole("button", { name: "Lancer le cardio guidé" }).click();
+  await expect.poll(async () => (await calls(page, "startTimer")).length).toBeGreaterThan(0);
+  const first = (await calls(page, "startTimer"))[0];
+  expect(first.cues.length).toBeGreaterThan(1);
+  expect(first.cues.at(-1).text).toBe("Protocole terminé.");
+  for (let i = 1; i < first.cues.length; i += 1) expect(first.cues[i].at).toBeGreaterThan(first.cues[i - 1].at);
+  await page.getByRole("button", { name: /pause/i }).first().click();
+  await expect.poll(async () => (await calls(page, "stopTimer")).length).toBe(1);
+  await expect.poll(async () => (await calls(page, "keepAwake")).at(-1)).toEqual({ on: false });
+});
+test("rappels demandés une fois puis programmés depuis le planning", async ({ page }) => {
+  await page.goto("/");
+  await expect.poll(async () => (await calls(page, "schedule")).length, { timeout: 15000 }).toBeGreaterThan(0);
+  const [{ notifications }] = await calls(page, "schedule");
+  expect(notifications.length).toBeGreaterThan(0);
+  for (const n of notifications) {
+    expect(n.channelId).toBe("rappels");
+    expect(new Date(n.schedule.at).getTime()).toBeGreaterThan(Date.now());
+  }
+  expect(await calls(page, "cancel")).toEqual([{ notifications: [{ id: 5 }] }]);
+  await page.reload();
+  await page.waitForTimeout(4000);
+  expect(await calls(page, "request")).toEqual([]);
+});
+test("sauvegarde automatique écrite dans Documents, sans clé de service, affichée dans Profil", async ({ page }) => {
+  await page.addInitScript(() => { window.asked = true; });
+  await page.goto("/");
+  await expect(page.locator(".page")).toBeVisible();
+  await page.waitForTimeout(9500);
+  expect((await calls(page, "write")).filter((w) => w.directory === "DOCUMENTS")).toEqual([]);
+  await page.locator(".mobile-nav").getByRole("button", { name: "Autres modules" }).click();
+  await page.locator(".sidebar").getByRole("button", { name: "Données & paramètres" }).click();
+  await expect(page.getByRole("heading", { name: "Sauvegarde automatique" })).toBeVisible();
+  await page.getByRole("button", { name: "Sauvegarder maintenant" }).click();
+  await expect.poll(async () => (await calls(page, "write")).filter((w) => w.directory === "DOCUMENTS").length).toBe(1);
+  const [file] = (await calls(page, "write")).filter((w) => w.directory === "DOCUMENTS");
+  expect(file.path).toMatch(/^Yanis Fitness\/sauvegarde-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(JSON.parse(file.data).profiles.elite).toBeTruthy();
+  await expect(page.getByText(/Dernière copie/)).toBeVisible();
+  await page.screenshot({ path: "/tmp/sauvegarde.png", fullPage: true });
+});
+
+test("ceinture : connexion, pouls en direct pendant le chrono, reprise si le signal coupe", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".mobile-nav").getByRole("button", { name: "Autres modules" }).click();
+  await page.locator(".sidebar").getByRole("button", { name: "Mon profil", exact: true }).click();
+  await page.getByRole("tab", { name: "Matériel & préférences" }).click();
+  await page.getByRole("button", { name: "Connecter un capteur" }).click();
+  await expect(page.getByText("Polar H10").first()).toBeVisible();
+  expect((await calls(page, "ble-init"))[0]).toEqual({ androidNeverForLocation: true });
+  await page.evaluate(() => {
+    const key = Object.keys(window.listeners).find((k) => k.startsWith("notification|"));
+    window.beat = setInterval(() => window.listeners[key]({ value: "00 8a" }), 500);
+  });
+  await expect(page.locator(".bpm-value")).toHaveText("138");
+  await page.locator(".mobile-nav").getByRole("button", { name: "Autres modules" }).click();
+  await page.locator(".sidebar").getByRole("button", { name: "Cardio & piscine", exact: true }).click();
+  await page.getByRole("button", { name: "Lancer le cardio guidé" }).click();
+  await expect(page.locator(".heart-chip strong")).toHaveText("138");
+  await page.screenshot({ path: "/tmp/ceinture.png" });
+  await page.evaluate(() => {
+    clearInterval(window.beat);
+    window.listeners[Object.keys(window.listeners).find((k) => k.startsWith("disconnected|"))]({});
+  });
+  await expect(page.locator(".heart-chip strong")).toHaveText("—");
+  await expect.poll(async () => (await calls(page, "ble-connect")).length, { timeout: 15000 }).toBeGreaterThan(1);
+});
