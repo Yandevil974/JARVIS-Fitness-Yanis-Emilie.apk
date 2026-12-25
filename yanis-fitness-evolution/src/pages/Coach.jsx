@@ -59,7 +59,7 @@ function Muscles() {
         <Trend report={r} />
         {r.exercise ? (
           <dl className="coach-facts">
-            <div><dt>{r.exercise}</dt><dd>{r.now}</dd></div>
+            <div><dt>{r.exercise}{r.context ? `, ${r.context}` : ""}</dt><dd>{r.now}</dd></div>
             <div><dt>Dans 4 semaines</dt><dd>{group.own ? "Pas de prévision" : r.forecastLabel || "Encore trop tôt"}</dd></div>
           </dl>
         ) : <p>Note au moins quatre séances de ce muscle et je pourrai te dire où tu vas.</p>}
@@ -67,7 +67,7 @@ function Muscles() {
       <Panel className="coach-lines">
         <p><strong>Ce que je fais :</strong> {doing}</p>
         <p><strong>Cette semaine :</strong> {r.week ? `${r.week} séries prévues au programme.` : "aucune série prévue au programme."}</p>
-        {r.trend && <p><strong>Fiabilité :</strong> {r.trust}, {r.trend.count} mesure{r.trend.count > 1 ? "s" : ""} sur 8 semaines.</p>}
+        {r.trend && <p><strong>Fiabilité :</strong> {r.trust}, {r.trend.count} mesure{r.trend.count > 1 ? "s" : ""} sur 8 semaines. Je compare séparément les séries classiques et les enchaînements.</p>}
       </Panel>
       {test && test.phase !== "before" && (
         <Panel className="coach-test">

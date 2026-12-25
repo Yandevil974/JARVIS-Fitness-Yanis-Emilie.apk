@@ -40,6 +40,7 @@ export default function VoiceCoach() {
             { ...p, workout: null },
             exercise.id,
             row.unit || exercise.unit,
+            row.loadContext || null,
           ).at(-1)
         : null;
   useEffect(() => {

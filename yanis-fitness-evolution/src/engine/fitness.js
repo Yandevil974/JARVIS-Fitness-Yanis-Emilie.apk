@@ -1,3 +1,4 @@
+import { exerciseContext, isChained } from "./set-context.js";
 import {
   avg,
   round,
@@ -158,16 +159,22 @@ export function recoveryScore(p, date = today()) {
     load: measuredLoad || null,
   };
 }
-export function historyFor(p, exerciseId, unit) {
+/** `context` : ne garde que les séries faites dans les mêmes conditions. */
+export function historyFor(p, exerciseId, unit, context = null) {
   const result = [];
   for (const session of allSessions(p).filter(
     (s) => validDate(s.date) && s.date <= today() && s.status !== "missed",
   )) {
-    const targets = session.exercises.filter(
-      (e) => e.exerciseId === exerciseId,
-    );
+    const contexts = new Map();
+    const targets = session.exercises.filter((e, i) => {
+      if (e.exerciseId !== exerciseId) return false;
+      contexts.set(e, exerciseContext(session, i));
+      return !context || contexts.get(e) === context;
+    });
     const sets = targets.flatMap((e) =>
-      (e.sets || []).filter((s) => s.completed && (!unit || s.unit === unit)),
+      (e.sets || [])
+        .filter((s) => s.completed && (!unit || s.unit === unit))
+        .map((s) => ({ ...s, context: contexts.get(e) })),
     );
     if (!sets.length) continue;
     const intended = targets.reduce((n, e) => n + (e.targetSets || 0), 0);
@@ -189,10 +196,56 @@ export function historyFor(p, exerciseId, unit) {
   }
   return result.sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at);
 }
+/**
+ * Écart habituel entre deux conditions, mesuré sur les séances de la personne.
+ * Sans assez de mesures : 15 % de moins en enchaînement, départ prudent.
+ */
+export function contextRatio(p, from, to) {
+  if (isChained(from) === isChained(to)) return 1;
+  const best = new Map();
+  for (const s of allSessions(p))
+    for (const [i, e] of s.exercises.entries()) {
+      const ex = exerciseById(e.exerciseId);
+      if (!ex || ex.bodyweight || ex.timed) continue;
+      const context = exerciseContext(s, i);
+      if (!context) continue;
+      const v = Math.max(0, ...(e.sets || []).filter((x) => x.completed).map((x) => estimate1RM(x.weight, x.reps) || 0));
+      const row = best.get(`${ex.id}|${e.unit}`) || {};
+      const k = isChained(context) ? "chain" : "alone";
+      row[k] = Math.max(row[k] || 0, v);
+      best.set(`${ex.id}|${e.unit}`, row);
+    }
+  const ratios = [...best.values()].filter((r) => r.chain > 0 && r.alone > 0).map((r) => r.chain / r.alone).sort((a, b) => a - b);
+  const drop = ratios.length >= 3 ? Math.min(1, Math.max(0.6, ratios[Math.floor(ratios.length / 2)])) : 0.85;
+  // Dans l'autre sens, on ne monte jamais d'office : la personne le fera au ressenti.
+  return isChained(to) ? drop : 1;
+}
 export function recommendLoad(p, target, date = today()) {
+  const context = target.loadContext || null;
+  if (context) {
+    const ex = exerciseById(target.exerciseId), unit = target.unit || ex.unit;
+    const all = historyFor(p, ex.id, unit), same = historyFor(p, ex.id, unit, context);
+    const before = all.at(-1)?.sets.at(-1);
+    if (!same.length && !ex.bodyweight && !ex.timed && before?.context && isChained(before.context) !== isChained(context) && num(before.weight) > 0) {
+      const chained = isChained(context), step = p.user.increment || 2.5;
+      const rounded = roundLoad(before.weight * contextRatio(p, before.context, context), step, "down");
+      const weight = rounded > 0 ? rounded : num(before.weight);
+      return {
+        decision: "keep", color: "blue", unit, weight, reps: target.repsLow || 8, reference: all.at(-1).date,
+        label: chained ? "Premier passage en enchaînement" : "Premier passage en séries classiques",
+        reason: chained
+          ? `La dernière fois, tu faisais cet exercice seul, à ${before.weight} kg. En enchaînement, on porte moins : départ prudent, à ajuster au ressenti.`
+          : `La dernière fois, cet exercice était dans un enchaînement, à ${before.weight} kg. Seul, tu pourras sans doute monter : ajuste au ressenti.`,
+      };
+    }
+  }
+  return recommendFrom(p, target, date, context);
+}
+function recommendFrom(p, target, date, context) {
   const ex = exerciseById(target.exerciseId),
     unit = target.unit || ex.unit;
-  const hist = historyFor(p, ex.id, unit),
+  const same = context ? historyFor(p, ex.id, unit, context) : [];
+  const hist = same.length ? same : historyFor(p, ex.id, unit),
     last = hist.at(-1),
     sets = last?.sets.filter((s) => num(s.reps) != null) || [];
   const low = target.repsLow || 8,
@@ -443,7 +496,8 @@ export function workoutLoad(p, target) {
 
   const ex = exerciseById(target.exerciseId);
   const unit = target.unit || ex.unit;
-  const last = historyFor(p, ex.id, unit).at(-1);
+  const same = target.loadContext ? historyFor(p, ex.id, unit, target.loadContext) : [];
+  const last = (same.length ? same : historyFor(p, ex.id, unit)).at(-1);
   const previous = num(
     last?.sets.filter((set) => num(set.reps) != null).at(-1)?.weight,
   );
@@ -885,7 +939,9 @@ export function periodReport(p, period = "semaine", end = today()) {
     const [id, unit] = key.split("|"),
       ex = exerciseById(id);
     if (ex.bodyweight || ex.timed) continue;
-    const h = historyFor(p, id, unit).filter((h) => h.date <= end);
+    // Même exercice, mêmes conditions : un enchaînement ne se compare pas à des séries classiques.
+    const latest = historyFor(p, id, unit).filter((h) => h.date <= end).at(-1)?.sets.at(-1)?.context;
+    const h = historyFor(p, id, unit, latest || null).filter((h) => h.date <= end);
     const currentH = h.filter((h) => h.date >= current.start),
       previous = h.filter((h) => h.date < current.start).at(-1);
     if (!currentH.length || !previous) continue;

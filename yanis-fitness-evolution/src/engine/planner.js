@@ -29,6 +29,7 @@ import {
   num,
 } from "./utils.js";
 import { recommendLoad, recoveryScore, repRange, workoutLoad, historyFor } from "./fitness.js";
+import { exerciseContext } from "./set-context.js";
 import { coachActive, shapeSession, changeLabel, isOwnMuscle } from "./coach-plan.js";
 import { validDate, numeric } from "./validation.js";
 export const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -568,11 +569,13 @@ export function prepareWorkout(p, planned) {
         },
       ];
     })
+    .map((e, i, list) => ({ ...e, loadContext: exerciseContext({ exercises: list }, i) || null }))
     .map((e) => {
       const load = workoutLoad(p, e);
       if (asks) {
         const muscle = exerciseById(e.exerciseId)?.muscle;
-        const last = historyFor(p, e.exerciseId, e.unit).at(-1)?.sets.filter((x) => num(x.weight) != null).at(-1)?.weight;
+        const same = e.loadContext ? historyFor(p, e.exerciseId, e.unit, e.loadContext) : [];
+        const last = (same.length ? same : historyFor(p, e.exerciseId, e.unit)).at(-1)?.sets.filter((x) => num(x.weight) != null).at(-1)?.weight;
         // Zones gérées par la personne : sa dernière charge, sans hausse ni baisse.
         if (isOwnMuscle(p.id, muscle) && last != null) {
           load.targetLoad = last;

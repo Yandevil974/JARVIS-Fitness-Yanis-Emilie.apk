@@ -112,7 +112,14 @@ export default function WeekSchedule() {
                         }
                         size={12}
                       />
-                      {tag.label}
+                      {tag.label === "Musculation" ? (
+                        <span className="day-label" aria-label="Musculation">
+                          <span className="long">Musculation</span>
+                          <span className="short">Muscu</span>
+                        </span>
+                      ) : (
+                        <span className="day-label">{tag.label}</span>
+                      )}
                       {tag.status === "completed"
                         ? " ✓"
                         : tag.status === "missed"
