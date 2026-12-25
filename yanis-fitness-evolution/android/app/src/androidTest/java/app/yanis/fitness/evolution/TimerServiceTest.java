@@ -16,6 +16,8 @@ public class TimerServiceTest {
     private final Context app=InstrumentationRegistry.getInstrumentation().getTargetContext();
     private void shell(String command) throws Exception{
         try(FileInputStream in=new FileInputStream(InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command).getFileDescriptor())){while(in.read()!=-1){}}
+        // Lecture parfois interrompue par UiAutomation au démarrage : la commande est déjà partie.
+        catch(java.io.InterruptedIOException ignored){Thread.interrupted();SystemClock.sleep(500);}
     }
     private void main(Runnable action){InstrumentationRegistry.getInstrumentation().runOnMainSync(action);}
     private boolean shown(int id){

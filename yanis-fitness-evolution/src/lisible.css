@@ -94,3 +94,18 @@ html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item
   .training-command .video-workout-load { grid-template-columns: minmax(0, 1fr); }
 }
 .exercise-card-visual .visual-label { color: #fff; background: rgba(12, 20, 28, 0.72); padding: 3px 8px; border-radius: 6px; font-size: 11.5px; letter-spacing: 0.02em; }
+.metric .missing-data { white-space: normal; }
+/* Anciens moteurs sans « gap » flex (tablette Android 11 non mise à jour). */
+.no-flex-gap .btn > svg,
+.no-flex-gap .metric-icon,
+.no-flex-gap .eyebrow > svg,
+.no-flex-gap .info-line > svg,
+.no-flex-gap .nav-item > svg,
+.no-flex-gap .sidebar button > svg,
+.no-flex-gap .hero-facts svg { margin-right: 8px; }
+.no-flex-gap .text-link > svg:last-child { margin-left: 6px; }
+.no-flex-gap .mobile-nav > button > svg { margin-bottom: 5px; }
+.no-flex-gap .heading-actions > * + *,
+.no-flex-gap .hero-cta > * + *,
+.no-flex-gap .tabs button + button,
+.no-flex-gap .hero-facts > span + span { margin-left: 10px; }

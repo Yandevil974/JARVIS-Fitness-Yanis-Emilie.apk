@@ -90,3 +90,13 @@ if (typeof crypto !== "undefined")
     const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
   });
+
+// Chromium 83 ignore « gap » dans les blocs flex : lisible.css ajoute alors les marges.
+if (typeof document !== "undefined" && document.documentElement) {
+  const probe = document.createElement("div");
+  probe.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";
+  probe.append(document.createElement("i"), document.createElement("i"));
+  document.documentElement.appendChild(probe);
+  if (probe.scrollHeight !== 1) document.documentElement.classList.add("no-flex-gap");
+  probe.remove();
+}
