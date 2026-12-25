@@ -5,6 +5,7 @@ import {
   coachActive, coachBlocks, currentBlock, coachGroups, muscleReport, coachTest, buildReview, answerReview, dueReview, nextReview, undoLast,
   weekDays, shortenWeek, restoreWeek, sequelDue, continueProgram,
 } from "../engine/coach-plan.js";
+import { answerClaude } from "../engine/coach-voice.js";
 import { generatePlan } from "../engine/planner.js";
 import { today, dateLabel, numberLabel, addDays, monday, dayDiff } from "../engine/utils.js";
 
@@ -97,6 +98,30 @@ function Review() {
     updateProfile((q) => { undoLast(q); });
     notify("Le dernier changement est annulé.");
   };
+  const claude = coachActive(p) ? p.coachPlan.claude : null;
+  const replyClaude = (yes) => {
+    updateProfile((q) => { answerClaude(q, yes); });
+    notify(yes ? "C'est appliqué. Tu peux annuler ici quand tu veux." : "D'accord, rien ne change.");
+  };
+  if (claude)
+    return (
+      <>
+        <section className="coach-card-main">
+          <small>Proposition de Claude, vérifiée par l'appli</small>
+          <h2>{claude.title}</h2>
+          <p>{claude.why}</p>
+        </section>
+        <Panel className="coach-lines">
+          <h2>Ce qui change</h2>
+          {claude.lines.length ? <ul>{claude.lines.map((c) => <li key={c}>{c}</li>)}</ul> : <p>Rien. On continue pareil.</p>}
+          <p><strong>Ce qui ne change pas :</strong> tes grands exercices, tes charges et tes jours.</p>
+        </Panel>
+        <div className="coach-answers">
+          <Button variant="primary" onClick={() => replyClaude(true)}>{claude.changes.length ? "Oui, on y va" : "D'accord, on continue"}</Button>
+          {claude.changes.length > 0 && <Button variant="secondary" onClick={() => replyClaude(false)}>Non, ne change rien</Button>}
+        </div>
+      </>
+    );
   if (!coachActive(p) || !due)
     return (
       <>

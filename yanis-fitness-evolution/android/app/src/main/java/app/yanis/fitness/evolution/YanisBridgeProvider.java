@@ -12,7 +12,7 @@ import android.os.Build;
 import android.os.Bundle;
 import java.security.MessageDigest;
 /**
- * Lecture du résumé du jour réservée à YANIS : le paquet appelant (com.yanis.arc) ET son certificat
+ * Résumés et commandes du coach réservés à YANIS : le paquet appelant (com.yanis.arc) ET son certificat
  * de signature sont vérifiés. Aucune autre application n'obtient quoi que ce soit.
  */
 public class YanisBridgeProvider extends ContentProvider {
@@ -21,10 +21,18 @@ public class YanisBridgeProvider extends ContentProvider {
     @Override public boolean onCreate(){return true;}
     @Override public Bundle call(String method,String arg,Bundle extras){
         Bundle out=new Bundle();
-        if(!"summary".equals(method)){out.putBoolean("ok",false);out.putString("message","Méthode inconnue.");return out;}
+        boolean read="summary".equals(method)||"coach".equals(method)||"result".equals(method);
+        if(!read&&!"command".equals(method)){out.putBoolean("ok",false);out.putString("message","Méthode inconnue.");return out;}
         if(!callerIsYanis()){out.putBoolean("ok",false);out.putString("message","Appelant non autorisé.");return out;}
         Context ctx=getContext();
-        String json=ctx==null?null:ctx.getSharedPreferences(YanisBridgePlugin.PREFS,Context.MODE_PRIVATE).getString("summary",null);
+        if("command".equals(method)){
+            // Seulement les commandes du coach : l'appli vérifie ensuite chaque valeur.
+            if(ctx==null||arg==null||arg.length()>12000||!arg.startsWith("yanisfit://cmd/coach?")){out.putBoolean("ok",false);out.putString("message","Commande refusée.");return out;}
+            out.putBoolean("live",YanisBridgePlugin.deliver(ctx,arg));
+            out.putBoolean("ok",true);
+            return out;
+        }
+        String json=ctx==null?null:YanisBridgePlugin.prefs(ctx).getString(method,null);
         out.putBoolean("ok",true);
         out.putString("json",json==null?"{\"v\":1,\"ready\":false}":json);
         return out;

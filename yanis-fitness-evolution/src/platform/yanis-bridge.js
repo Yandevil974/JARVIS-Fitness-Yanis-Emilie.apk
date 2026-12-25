@@ -4,14 +4,15 @@ import { isAndroid, AndroidApp } from "./native.js";
 import { parseCommand } from "../engine/yanis-bridge.js";
 
 const Bridge = registerPlugin("YanisBridge");
-let lastPublished = "";
-export async function publishSummary(summary) {
+const lastPublished = {};
+/** kind : "summary" (résumé du jour), "coach" (compte rendu du coach) ou "result" (dernière commande). */
+export async function publishSummary(summary, kind = "summary") {
   if (!isAndroid()) return false;
   const stable = JSON.stringify({ ...summary, at: 0 });
-  if (stable === lastPublished) return true;
+  if (stable === lastPublished[kind]) return true;
   try {
-    await Bridge.publish({ json: JSON.stringify(summary) });
-    lastPublished = stable;
+    await Bridge.publish({ json: JSON.stringify(summary), kind });
+    lastPublished[kind] = stable;
     return true;
   } catch (e) {
     return false;
@@ -28,15 +29,31 @@ export async function watchYanisCommands(handler) {
     if (url === last.url && now - last.at < 3000) return;
     last = { url, at: now };
     const cmd = parseCommand(url);
-    if (cmd) handler(cmd);
+    if (!cmd) return;
+    // Une même commande peut arriver par deux chemins : elle n'est faite qu'une fois.
+    if (cmd.id) {
+      if (seen.has(cmd.id)) return;
+      seen.add(cmd.id);
+    }
+    handler(cmd);
   };
-  let handle;
+  const seen = new Set();
+  // Commandes gardées pendant que l'appli était fermée ou derrière une autre.
+  const drain = async () => {
+    try { for (const url of (await Bridge.takePending()).urls || []) take(url); } catch (e) {}
+  };
+  let handle, direct, resumed;
   try {
     handle = await AndroidApp.addListener("appUrlOpen", (e) => take(e?.url));
     const launch = await AndroidApp.getLaunchUrl();
     take(launch?.url);
   } catch (e) {}
+  try {
+    direct = await Bridge.addListener("yanisCommand", (e) => take(e?.url));
+    resumed = await AndroidApp.addListener("appStateChange", (e) => { if (e?.isActive) drain(); });
+    await drain();
+  } catch (e) {}
   return () => {
-    try { handle?.remove(); } catch (e) {}
+    for (const h of [handle, direct, resumed]) try { h?.remove(); } catch (e) {}
   };
 }

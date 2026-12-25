@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
         SessionGuard: { keepAwake: log("keepAwake"), startTimer: log("startTimer"), stopTimer: log("stopTimer") },
         JarvisSpeech: { speak: log("speak"), stop: log("stop") },
         JarvisBackup: { readBundled: log("bundled", {}) },
-        YanisBridge: { publish: log("publish") },
+        YanisBridge: { publish: log("publish"), takePending: log("takePending", () => { const urls = window.waiting || []; window.waiting = []; return { urls }; }), addListener: null },
         LocalNotifications: {
           checkPermissions: log("check", () => ({ display: window.asked ? "granted" : "prompt" })),
           requestPermissions: log("request", () => { window.asked = true; return { display: "granted" }; }),
@@ -129,4 +129,57 @@ test("ceinture : connexion, pouls en direct pendant le chrono, reprise si le sig
   });
   await expect(page.locator(".heart-chip strong")).toHaveText("—");
   await expect.poll(async () => (await calls(page, "ble-connect")).length, { timeout: 15000 }).toBeGreaterThan(1);
+});
+
+test("YANIS au coach : série notée, charge gardée, proposition de Claude acceptée puis annulée", async ({ page }) => {
+  await page.goto("/");
+  await startSourceWorkout(page);
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (query) => {
+    const id = `essai-${++n}`;
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => {
+      got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id);
+      return !!got;
+    }).toBe(true);
+    return got;
+  };
+  const spoken = (await calls(page, "speak")).length;
+  const set = await send("do=set&reps=10&kg=40&feel=easy");
+  expect(set.ok, set.text).toBe(true);
+  expect(set.text).toMatch(/Série 1 sur \d notée/);
+  expect((await calls(page, "speak")).length, "Fitness ne parle pas en même temps que YANIS").toBe(spoken);
+  await page.waitForTimeout(500);
+  expect((await send("do=set&kg=40")).ok).toBe(false);
+  expect((await send("do=light")).ok, "séance déjà commencée").toBe(false);
+  const json = encodeURIComponent(JSON.stringify({ title: "Deux semaines de maintien", why: "Tu en as besoin.", changes: [{ type: "phase", kind: "maintain", weeks: 2 }, { type: "muscle", key: "jambes", sets: 2 }] }));
+  const got = await send(`do=claude&json=${json}`);
+  expect(got.ok, got.text).toBe(true);
+  expect(got.text).toMatch(/Jambes : c'est toi qui gères/);
+  await expect(page.getByRole("heading", { name: "Deux semaines de maintien" })).toBeVisible();
+  await page.screenshot({ path: "/tmp/shots/claude.png", fullPage: true });
+  expect((await send("do=answer&target=claude&yes=1")).ok).toBe(true);
+  await expect(page.getByText("Dernier changement")).toBeVisible();
+  expect((await send("do=undo")).text).toMatch(/J'ai annulé : Deux semaines de maintien/);
+  let report;
+  await expect.poll(async () => {
+    report = (await calls(page, "publish")).filter((c) => c.kind === "coach").map((c) => JSON.parse(c.json)).at(-1);
+    return report?.workout?.exercise || "";
+  }).not.toBe("");
+  expect(report.muscles.length).toBeGreaterThan(5);
+});
+test("YANIS au coach : une proposition reçue appli fermée arrive à l'ouverture, une seule fois", async ({ page }) => {
+  await page.addInitScript(() => {
+    const json = encodeURIComponent(JSON.stringify({ title: "Plus d'épaules", why: "Elles stagnent.", changes: [{ type: "muscle", key: "epaules", sets: 2 }] }));
+    const url = `yanisfit://cmd/coach?id=attente-1&do=claude&json=${json}`;
+    window.waiting = [url, url];
+  });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Plus d'épaules" })).toBeVisible();
+  await page.waitForTimeout(800);
+  expect((await calls(page, "publish")).filter((c) => c.kind === "result").length).toBe(1);
+  await page.getByRole("button", { name: "Oui, on y va" }).click();
+  await expect(page.getByText("Dernier changement")).toBeVisible();
 });

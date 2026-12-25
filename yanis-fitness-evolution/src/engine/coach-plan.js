@@ -243,13 +243,15 @@ export function shapeSession(p, planned, choice = todayChoice(p)) {
   const set = (e, n) => {
     n = clamp(Math.round(n), 1, 8);
     if (n === e.targetSets) return;
-    changes.push({ name: e.sourceName || exerciseById(e.exerciseId)?.name, from: e.targetSets, to: n });
+    const old = changes.find((x) => x.target === e);
+    if (old) old.to = n;
+    else changes.push({ name: e.sourceName || exerciseById(e.exerciseId)?.name, from: e.targetSets, to: n, target: e });
     e.targetSets = n;
   };
   if (choice === "light") {
     for (const e of s.exercises) set(e, e.targetSets * 0.7);
     s.coachLight = true;
-    return { session: s, changes, why: "Allégée, comme tu l'as demandé." };
+    return { session: s, changes: changes.map(({ target, ...x }) => x), why: "Allégée, comme tu l'as demandé." };
   }
   const block = currentBlock(p, planned.date), kind = block?.applied;
   if (!kind || ["calib", "origin", "final"].includes(kind) || s.deload)
@@ -275,13 +277,21 @@ export function shapeSession(p, planned, choice = todayChoice(p)) {
         const list = s.exercises.filter((e) => g.muscles.includes(exerciseById(e.exerciseId)?.muscle) && canAdd(p, e));
         if (!list.length) continue;
         const small = g.key === "abs",
-          target = (kind === "focus" ? (small ? FOCUS_ABS : FOCUS) : small ? FLOOR_ABS : FLOOR) + (num(p.coachPlan.boosts?.[g.key]) || 0);
+          target = (kind === "focus" ? (small ? FOCUS_ABS : FOCUS) : small ? FLOOR_ABS : FLOOR) + Math.max(0, num(p.coachPlan.boosts?.[g.key]) || 0);
         const missing = target - weeklySets(p, planned.date, g);
         if (missing <= 0) continue;
         const days = weekSessions(p, planned.date).filter((w) => w.exercises.some((e) => g.muscles.includes(exerciseById(e.exerciseId)?.muscle))).length || 1;
         const add = Math.min(2, Math.ceil(missing / days), list.length);
         for (const e of list.slice(0, add)) set(e, e.targetSets + 1);
       }
+    // Moins de séries sur un muscle, seulement après un oui au bilan.
+    for (const g of coachGroups(p.id)) {
+      const less = -(num(p.coachPlan.boosts?.[g.key]) || 0);
+      if (g.own || less <= 0) continue;
+      const list = s.exercises.filter((e) => g.muscles.includes(exerciseById(e.exerciseId)?.muscle) && flexible(e) && e.targetSets >= 3);
+      const days = weekSessions(p, planned.date).filter((w) => w.exercises.some((e) => g.muscles.includes(exerciseById(e.exerciseId)?.muscle))).length || 1;
+      for (const e of list.slice(-Math.ceil(less / days))) set(e, e.targetSets - 1);
+    }
     for (const more of fillersFor(p, planned, kind)) {
       s.exercises.push(more);
       changes.push({ name: more.sourceName, from: 0, to: more.targetSets });
@@ -294,9 +304,10 @@ export function shapeSession(p, planned, choice = todayChoice(p)) {
       maintain: "Maintien : juste ce qu'il faut pour garder le résultat.",
     }[kind];
   }
-  if (!changes.length) return same;
+  const real = changes.filter((x) => x.from !== x.to).map(({ target, ...x }) => x);
+  if (!real.length) return same;
   s.coachShaped = kind;
-  return { session: s, changes, why };
+  return { session: s, changes: real, why };
 }
 export const todayChoice = (p, date = today()) => (p.coachPlan?.today?.date === date ? p.coachPlan.today.choice : null);
 export function changeLabel(c) {
@@ -577,6 +588,20 @@ export function answerReview(p, answer, date = today()) {
   c.snapshots = [...(c.snapshots || []), takeSnapshot(p, date)].slice(-30);
   return r;
 }
+/** Applique des changements déjà vérifiés (proposition de Claude acceptée). Annulable. */
+export function applyChange(p, label, changes, date = today()) {
+  const c = p.coachPlan, before = savable(c), from = addDays(monday(date), 7);
+  for (const x of changes) {
+    if (x.type === "muscle") c.boosts[x.key] = clamp((num(c.boosts[x.key]) || 0) + x.sets, -4, 4);
+    if (x.type === "phase") {
+      const to = addDays(from, x.weeks * WEEK - 1);
+      // Une nouvelle phase remplace ce qui avait été ajouté avant sur les mêmes dates.
+      c.extra = (c.extra || []).map((e) => (e.from < from && e.to >= from ? { ...e, to: addDays(from, -1) } : e)).filter((e) => e.to < from || e.from > to);
+      c.extra.push({ key: `${x.kind}-${from}`, kind: x.kind, from, to });
+    }
+  }
+  logChange(c, label, before);
+}
 export function undoLast(p) {
   const c = p.coachPlan, last = c?.log?.[0];
   if (!last) return null;
@@ -642,5 +667,6 @@ export function validCoachPlan(c) {
   const obj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   return obj(c) && validDate(c.start) && ["active", "proposed", "off"].includes(c.status) && obj(c.accepted) && obj(c.boosts) && obj(c.weeks) &&
     [c.extra, c.reviews, c.snapshots, c.log].every((a) => Array.isArray(a) && a.length <= 200) &&
-    c.extra.every((e) => obj(e) && validDate(e.from) && validDate(e.to) && ["cut", "maintain"].includes(e.kind));
+    (c.claude == null || (obj(c.claude) && Array.isArray(c.claude.lines) && Array.isArray(c.claude.changes))) &&
+    c.extra.every((e) => obj(e) && validDate(e.from) && validDate(e.to) && ["cut", "maintain", "build", "focus", "light"].includes(e.kind));
 }

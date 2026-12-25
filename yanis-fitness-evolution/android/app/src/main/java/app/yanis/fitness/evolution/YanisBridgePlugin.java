@@ -1,17 +1,66 @@
 package app.yanis.fitness.evolution;
 import android.content.Context;
+import android.content.SharedPreferences;
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
-/** Reçoit le résumé du jour (sans photo, poids ni repas) et le garde pour YANIS. */
+import java.lang.ref.WeakReference;
+import org.json.JSONArray;
+import org.json.JSONObject;
+/**
+ * Échanges avec YANIS. Vers YANIS : le résumé du jour (sans photo ni poids), le compte rendu du coach
+ * et le résultat de la dernière commande. Depuis YANIS : des commandes en liste fermée, vérifiées dans l'appli.
+ */
 @CapacitorPlugin(name="YanisBridge")
 public class YanisBridgePlugin extends Plugin {
     static final String PREFS="yanis_bridge";
+    private static final int MAX_WAITING=8;
+    private static final long FRESH_MS=120000L;
+    private static volatile WeakReference<YanisBridgePlugin> live=new WeakReference<>(null);
+    private volatile boolean listening=false;
+    @Override public void load(){live=new WeakReference<>(this);}
+    @Override protected void handleOnDestroy(){if(live.get()==this)live=new WeakReference<>(null);}
+    static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
     @PluginMethod public void publish(PluginCall call){
-        String json=call.getString("json");
+        String json=call.getString("json"),kind=call.getString("kind","summary");
+        if(!"summary".equals(kind)&&!"coach".equals(kind)&&!"result".equals(kind)){call.reject("Genre inconnu.");return;}
         if(json==null||json.length()>20000||!json.startsWith("{")){call.reject("Résumé invalide.");return;}
-        getContext().getSharedPreferences(PREFS,Context.MODE_PRIVATE).edit().putString("summary",json).putLong("at",System.currentTimeMillis()).apply();
+        prefs(getContext()).edit().putString(kind,json).putLong("at",System.currentTimeMillis()).commit();
         call.resolve();
+    }
+    /** Commandes reçues pendant que l'appli était fermée. Celles qui datent sont oubliées, sauf une proposition de Claude. */
+    @PluginMethod public void takePending(PluginCall call){
+        listening=true;
+        JSArray out=new JSArray();
+        synchronized(YanisBridgePlugin.class){
+            JSONArray all=waiting(getContext());
+            long now=System.currentTimeMillis();
+            for(int i=0;i<all.length();i++){
+                JSONObject o=all.optJSONObject(i);if(o==null)continue;
+                String url=o.optString("url");
+                if(url.contains("do=claude")||now-o.optLong("at")<FRESH_MS)out.put(url);
+            }
+            prefs(getContext()).edit().remove("waiting").commit();
+        }
+        call.resolve(new JSObject().put("urls",out));
+    }
+    private static JSONArray waiting(Context c){try{return new JSONArray(prefs(c).getString("waiting","[]"));}catch(Exception e){return new JSONArray();}}
+    /** Vrai si l'appli est à l'écran et a reçu la commande tout de suite ; sinon elle est gardée pour la prochaine ouverture. */
+    static boolean deliver(Context c,String url){
+        YanisBridgePlugin p=live.get();
+        if(p!=null&&p.listening&&MainActivity.visible){
+            p.notifyListeners("yanisCommand",new JSObject().put("url",url));
+            return true;
+        }
+        synchronized(YanisBridgePlugin.class){
+            JSONArray all=waiting(c),keep=new JSONArray();
+            for(int i=Math.max(0,all.length()-MAX_WAITING+1);i<all.length();i++)keep.put(all.opt(i));
+            try{keep.put(new JSONObject().put("url",url).put("at",System.currentTimeMillis()));}catch(Exception e){return false;}
+            prefs(c).edit().putString("waiting",keep.toString()).commit();
+        }
+        return false;
     }
 }

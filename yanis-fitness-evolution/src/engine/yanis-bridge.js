@@ -6,6 +6,7 @@ import { eventsForDay, nextTrainingEvent } from "./schedule-events.js";
 import { dailyBrief } from "./daily-brief.js";
 import { coachFindings } from "./coach.js";
 import { today } from "./utils.js";
+import { parseCoachCommand } from "./coach-voice.js";
 import { generateMeals } from "./nutrition.js";
 
 export const BRIDGE_VERSION = 1;
@@ -105,7 +106,7 @@ export function buildSummary(p, now = today(), at = Date.now()) {
   };
 }
 // Commandes acceptées depuis YANIS. Liste fermée : rien qui efface ou termine.
-export const PAGES = ["dashboard", "jarvis", "force", "training", "program", "progress", "cardio", "recovery", "team", "nutrition", "profile"];
+export const PAGES = ["dashboard", "jarvis", "force", "training", "program", "progress", "coach", "cardio", "recovery", "team", "nutrition", "profile"];
 export function parseCommand(url) {
   let u;
   try { u = new URL(String(url)); } catch (e) { return null; }
@@ -116,6 +117,7 @@ export function parseCommand(url) {
     const page = u.searchParams.get("page") || "dashboard";
     return PAGES.includes(page) ? { type: "open", page } : null;
   }
+  if (name === "coach") return parseCoachCommand(u.searchParams);
   if (name === "say") {
     const text = clean(u.searchParams.get("text"), 300);
     return text ? { type: "say", text } : null;

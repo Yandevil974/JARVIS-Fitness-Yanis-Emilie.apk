@@ -83,7 +83,9 @@ export default function CoachCard() {
       </p>
       {block && <p>{coachMessage(p)}</p>}
       <TodayChoice />
-      {due ? (
+      {c.claude ? (
+        <Button variant="primary" icon="ClipboardCheck" onClick={() => navigate("coach", "review")}>Claude a une proposition</Button>
+      ) : due ? (
         <Button variant="primary" icon="ClipboardCheck" onClick={() => navigate("coach", "review")}>Ton bilan est prêt</Button>
       ) : sequelDue(p) ? (
         <Button variant="primary" onClick={() => navigate("coach", "plan")}>Préparer la suite du programme</Button>

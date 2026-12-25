@@ -37,11 +37,12 @@ import { setBrainEnabled as applyBrainEnabled } from "../brain/policy.js";
 import { createTimer } from "../engine/timer.js";
 import { allSets, estimate1RM } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
+import { coachReport, runCoach, setSpoken } from "../engine/coach-voice.js";
 import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
-import { ensureCoachPlan, nextSetAdvice } from "../engine/coach-plan.js";
+import { ensureCoachPlan, nextSetAdvice, FEELS } from "../engine/coach-plan.js";
 import { completePlanned } from "../engine/plan-memory.js";
 import { DEFAULT_SPEECH_RATE, normalizeSpeechRate } from "../engine/speech.js";
 const Context = createContext(null);
@@ -62,8 +63,11 @@ export function stopSpeech() {
     globalThis.speechSynthesis?.cancel();
   } catch (e) {}
 }
+// YANIS parle : Fitness se tait quelques secondes pour ne pas parler en même temps.
+let yanisSpeaksUntil = 0;
+export const hushForYanis = (ms = 9000) => { yanisSpeaksUntil = Date.now() + ms; };
 export function speak(text, enabled = true, rate = activeSpeechRate) {
-  if (!enabled) return;
+  if (!enabled || Date.now() < yanisSpeaksUntil) return;
   const speechRate = normalizeSpeechRate(rate);
   if (isAndroid()) {
     NativeSpeech.speak({ text, rate: speechRate }).catch(() => {});
@@ -212,7 +216,9 @@ export function AppProvider({ children }) {
   useEffect(() => {
     setSpeechRate(p?.preferences?.speechRate);
   }, [p?.preferences?.speechRate]);
+  const lastNotice = useRef("");
   const notify = useCallback((message, type = "success") => {
+    lastNotice.current = message;
     clearTimeout(toastTimeout.current);
     setToast({ message, type, id: uid() });
     toastTimeout.current = setTimeout(
@@ -512,7 +518,22 @@ export function AppProvider({ children }) {
         : "Série enregistrée. Prenez votre récupération.",
       p.preferences.voice,
     );
-    return true;
+    const after = structuredClone(w);
+    after.exercises[exerciseIndex].sets.push({ completed: true });
+    const step = nextWorkoutStep(after, exerciseIndex),
+      following = after.exercises[step.index],
+      left = following && following.sets.filter((s) => s.completed).length < following.targetSets;
+    return {
+      name: ex.name,
+      count: count + 1,
+      total: target.targetSets,
+      reps: r,
+      kg: ex.timed ? null : kg,
+      timed: !!ex.timed,
+      advice,
+      next: left ? exerciseById(following.exerciseId)?.name : null,
+      rest: left && step.rest > 0 ? step.rest + (advice?.rest || 0) : 0,
+    };
   };
   const finishWorkout = (rpe, note, discard = false) => {
     if (!p.workout) return;
@@ -825,12 +846,51 @@ export function AppProvider({ children }) {
   const bridgeHandlers = useRef({}),
     bridgeQueue = useRef([]);
   bridgeHandlers.current = { startWorkout, sendCoach, navigate, p };
+  // Commande du coach reçue de YANIS : exécutée ici, puis le vrai résultat lui est rendu.
+  const runYanisCoach = (cmd) => {
+    const done = (r) => {
+      publishSummary({ id: cmd.id, ok: r.ok, text: r.text, at: Date.now() }, "result");
+      // La proposition de Claude s'affiche déjà en grand : pas de message par-dessus.
+      if (cmd.op !== "claude" || !r.ok) notify(r.text, r.ok ? "success" : "info");
+    };
+    hushForYanis();
+    try {
+      const now = latest.current.profiles[latest.current.activeProfile];
+      if (cmd.op === "set" || cmd.op === "keep") {
+        const w = now.workout;
+        if (!w) return done({ ok: false, text: "Aucune séance n'est en cours." });
+        if (cmd.op === "keep") {
+          const index = w.exercises.findIndex((e) => e.coachAdvice && e.coachAdvice.to !== e.coachAdvice.from);
+          if (index < 0) return done({ ok: false, text: "Il n'y a pas de changement de charge à annuler." });
+          const from = w.exercises[index].coachAdvice.from;
+          undoAdvice(index);
+          return done({ ok: true, text: `D'accord, on garde ${String(from).replace(".", ",")} kilos sur cet exercice.` });
+        }
+        const index = w.currentIndex || 0, target = w.exercises[index], feel = cmd.feel && FEELS[cmd.feel];
+        if (cmd.reps == null) return done({ ok: false, text: "Il me faut le nombre de répétitions." });
+        lastNotice.current = "";
+        const r = logSet({ exerciseIndex: index, weight: cmd.kg ?? target?.targetLoad, reps: cmd.reps, rpe: feel?.rpe ?? null, rir: feel?.rir ?? null });
+        return done(r ? { ok: true, text: setSpoken(r) } : { ok: false, text: `Série pas notée. ${lastNotice.current}`.trim() });
+      }
+      const run = (q) => { ensureCoachPlan(q); return runCoach(q, cmd); };
+      const result = run(structuredClone(now));
+      if (result.ok) {
+        updateProfile((q) => { run(q); });
+        if (cmd.op === "claude") navigate("coach", "review");
+      }
+      done(result);
+    } catch (e) {
+      done({ ok: false, text: "Fitness n'a pas pu faire ce changement." });
+    }
+  };
+  bridgeHandlers.current.runYanisCoach = runYanisCoach;
   const drainBridge = () => {
     if (!latest.current) return;
     while (bridgeQueue.current.length) {
       const cmd = bridgeQueue.current.shift(),
         h = bridgeHandlers.current;
-      if (cmd.type === "open") h.navigate(cmd.page);
+      if (cmd.type === "open") h.navigate(cmd.page, cmd.page === "coach" ? "review" : null);
+      else if (cmd.type === "coach") h.runYanisCoach(cmd);
       else if (cmd.type === "start") h.startWorkout();
       else if (cmd.type === "say") {
         h.navigate(h.p?.workout ? "training" : "jarvis", h.p?.workout ? "session" : null);
@@ -860,8 +920,12 @@ export function AppProvider({ children }) {
   useEffect(() => {
     if (!isAndroid() || !state) return undefined;
     const t = setTimeout(
-      () => publishSummary(buildSummary(state.profiles[state.activeProfile])),
-      1500,
+      () => {
+        const active = state.profiles[state.activeProfile];
+        publishSummary(buildSummary(active));
+        try { publishSummary(coachReport(active), "coach"); } catch (e) {}
+      },
+      900,
     );
     return () => clearTimeout(t);
   }, [state]);
