@@ -109,3 +109,7 @@ html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item
 .no-flex-gap .hero-cta > * + *,
 .no-flex-gap .tabs button + button,
 .no-flex-gap .hero-facts > span + span { margin-left: 10px; }
+/* Écrans étroits (Fold plié) : un libellé long passe à la ligne au lieu de déborder. */
+@media (max-width: 380px) {
+  .panel .btn { white-space: normal; max-width: 100%; }
+}

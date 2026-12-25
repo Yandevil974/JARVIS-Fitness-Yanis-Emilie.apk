@@ -72,6 +72,9 @@ jobs:
           target: ${{ matrix.target }}
           arch: x86_64
           disk-size: 6G
+          ram-size: 4096M
+          heap-size: 512M
+          cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: yanis-fitness-evolution
           script: bash scripts/essai-telephone.sh
