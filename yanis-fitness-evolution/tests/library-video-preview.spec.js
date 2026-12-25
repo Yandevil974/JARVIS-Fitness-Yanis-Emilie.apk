@@ -23,7 +23,7 @@ test("les cartes montrent les vidéos disponibles sans recadrer, et ouvrent la f
   await expect(video).toHaveAttribute("src", "/videos/squat-au-poids-du-corps.mp4");
   await expect(video).toHaveAttribute("poster", "/videos/posters/squat-au-poids-du-corps.jpg");
   await expect(button.locator("img")).toHaveCount(0);
-  await expect(button.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
+  await expect(button.locator(".visual-label")).toHaveText("DÉMONSTRATION");
   expect(await video.evaluate(v => v.muted && v.loop && v.playsInline)).toBe(true);
   await expect.poll(() => video.evaluate(v => v.currentTime), { timeout: 15000 }).toBeGreaterThan(0);
   for (const width of [1440, 390, 320]) {
@@ -74,7 +74,7 @@ test("les vidéos avec geste imparfait affichent leur réserve, et un échec vid
   // et on ne montre pas l'anatomie à la place du clip. La carte garde l'image
   // du clip, son poster, et reste annoncée comme filmée.
   await expect(failed.locator("img")).toHaveAttribute("src", "/videos/posters/squat-au-poids-du-corps.jpg");
-  await expect(failed.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
+  await expect(failed.locator(".visual-label")).toHaveText("DÉMONSTRATION");
 });
 
 
@@ -97,7 +97,7 @@ test("sur téléphone, une carte filmée montre l'image de son clip, jamais l'an
       continue;
     }
     filmed += 1;
-    await expect(visual.locator(".visual-label")).toHaveText("DÉMONSTRATION · AVEC CONSIGNE");
+    await expect(visual.locator(".visual-label")).toHaveText("DÉMONSTRATION");
     await expect(visual.locator("img")).toHaveCount(0);
     const poster = await visual.locator("video").getAttribute("poster");
     expect(poster).toMatch(/^\/videos\/posters\/.+\.jpg$/);

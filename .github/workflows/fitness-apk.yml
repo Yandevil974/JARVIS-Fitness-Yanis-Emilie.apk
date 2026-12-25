@@ -4,7 +4,7 @@ on:
   push:
     branches: ["claude/fitness-1.3[4-9]*"]
 permissions:
-  contents: read
+  contents: write # dépose le résultat dans une branche claude/essai-*, sans publier de version
 concurrency:
   group: fitness-${{ github.ref }}
   cancel-in-progress: true
@@ -37,6 +37,13 @@ jobs:
           grep -F "versionName='$(node -p "require('./package.json').version")'" /tmp/badging.txt
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: yanis-fitness-evolution/android/app/build/outputs/apk/release/app-release.apk, compression-level: 0, retention-days: 7 }
+      - name: Déposer la base Android (sans les vidéos)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          mkdir -p depot && cp android/app/build/outputs/apk/release/app-release.apk depot/base.apk && cp /tmp/badging.txt depot/
+          zip -q -d depot/base.apk 'assets/public/videos/*' 'assets/public/media/*' 'assets/public/assets/*' 'assets/public/*.js' 'assets/public/*.css' 'assets/public/*.jpg' 'assets/public/*.png' || true
+          bash scripts/deposer.sh depot claude/essai-apk
   telephone:
     needs: apk
     runs-on: ubuntu-latest
@@ -68,6 +75,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           working-directory: yanis-fitness-evolution
           script: bash scripts/essai-telephone.sh
-      - uses: actions/upload-artifact@v4
+      - name: Déposer le résultat
         if: always()
-        with: { name: "essai-${{ matrix.api }}", path: yanis-fitness-evolution/essai, retention-days: 7 }
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash scripts/deposer.sh essai claude/essai-${{ matrix.api }}

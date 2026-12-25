@@ -74,3 +74,23 @@ details.fold.panel { margin-bottom: 18px; }
 .auto-backup { margin-bottom: 18px; }
 .auto-backup h2 { display: flex; align-items: center; gap: 10px; }
 .auto-backup p { margin: 8px 0; }
+/* Exercice en cours dans le parcours : texte foncé sur fond clair. */
+html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item.active,
+html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item.active span,
+html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item.active div,
+html:not([data-theme="dark"]) .training-command .workout-sequence .sequence-item.active small { color: #5a1d08; }
+[data-theme="dark"] .page-cardio .page-heading h1 { background: none; -webkit-text-fill-color: currentColor; }
+.ring span { max-width: 74%; white-space: normal; text-align: center; line-height: 1.25; letter-spacing: 0.02em; }
+.page-jarvis .chat-messages { max-height: none; height: auto; }
+
+@media (max-width: 600px) {
+  .training-command .session-topbar { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .training-command .session-topbar .command-eyebrow { display: none; }
+  .training-command .session-top-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .training-command .jarvis-command-core { flex: 1 1 100%; }
+  .training-command .session-top-actions .btn { flex: 1; }
+}
+@media (max-width: 380px) {
+  .training-command .video-workout-load { grid-template-columns: minmax(0, 1fr); }
+}
+.exercise-card-visual .visual-label { color: #fff; background: rgba(12, 20, 28, 0.72); padding: 3px 8px; border-radius: 6px; font-size: 11.5px; letter-spacing: 0.02em; }

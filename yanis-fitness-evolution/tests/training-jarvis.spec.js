@@ -26,7 +26,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     expect(Math.abs(exerciseBox.x - layoutBox.x)).toBeLessThanOrEqual(1);
     expect(Math.abs(exerciseBox.width - layoutBox.width)).toBeLessThanOrEqual(1);
     expect(Math.abs(assistantBox.x + assistantBox.width - topbarBox.x - topbarBox.width)).toBeLessThanOrEqual(1);
-    expect(assistantBox.y - topbarBox.y).toBeLessThanOrEqual(1);
+    // Sur téléphone, le titre garde toute la largeur et les commandes passent dessous.
+    if (viewport.width >= 600) expect(assistantBox.y - topbarBox.y).toBeLessThanOrEqual(1);
     const visualBox = await exercise.locator(".movement-visual").boundingBox();
     expect(setBox.y).toBeGreaterThanOrEqual(visualBox.y + visualBox.height - 1);
     expect(setBox.y + setBox.height).toBeLessThanOrEqual(exerciseBox.y + exerciseBox.height + 1);

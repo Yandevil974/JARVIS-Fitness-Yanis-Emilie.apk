@@ -125,7 +125,7 @@ export default function LibraryExerciseVisual({ exercise, onOpen, reducedMotion 
       )}
       <span className="play-circle"><Icon name="Play" size={16} /></span>
       <span className="visual-label">
-        {video ? "DÉMONSTRATION · AVEC CONSIGNE" : gif ? "GUIDE HUMAIN · SANS CLIP" : "ANATOMIE RÉALISTE"}
+        {video ? "DÉMONSTRATION" : gif ? "GUIDE HUMAIN · SANS CLIP" : "ANATOMIE RÉALISTE"}
       </span>
     </button>
   );
