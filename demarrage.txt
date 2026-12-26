@@ -1,0 +1,7 @@
+Starting: Intent { cmp=app.yanis.fitness.evolution/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.yanis.fitness.evolution/.MainActivity
+TotalTime: 936
+WaitTime: 942
+Complete
