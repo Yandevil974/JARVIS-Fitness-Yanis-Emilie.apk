@@ -21,13 +21,13 @@ public class YanisBridgeProvider extends ContentProvider {
     @Override public boolean onCreate(){return true;}
     @Override public Bundle call(String method,String arg,Bundle extras){
         Bundle out=new Bundle();
-        boolean read="summary".equals(method)||"coach".equals(method)||"result".equals(method);
+        boolean read="summary".equals(method)||"coach".equals(method)||"result".equals(method)||"program".equals(method);
         if(!read&&!"command".equals(method)){out.putBoolean("ok",false);out.putString("message","Méthode inconnue.");return out;}
         if(!callerIsYanis()){out.putBoolean("ok",false);out.putString("message","Appelant non autorisé.");return out;}
         Context ctx=getContext();
         if("command".equals(method)){
             // Seulement les commandes du coach : l'appli vérifie ensuite chaque valeur.
-            if(ctx==null||arg==null||arg.length()>12000||!arg.startsWith("yanisfit://cmd/coach?")){out.putBoolean("ok",false);out.putString("message","Commande refusée.");return out;}
+            if(ctx==null||arg==null||arg.length()>120000||!arg.startsWith("yanisfit://cmd/coach?")){out.putBoolean("ok",false);out.putString("message","Commande refusée.");return out;}
             out.putBoolean("live",YanisBridgePlugin.deliver(ctx,arg));
             out.putBoolean("ok",true);
             return out;

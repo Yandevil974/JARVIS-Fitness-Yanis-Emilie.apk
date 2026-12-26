@@ -1,5 +1,6 @@
 package app.yanis.fitness.evolution;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -26,10 +27,19 @@ public class YanisBridgePlugin extends Plugin {
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
     @PluginMethod public void publish(PluginCall call){
         String json=call.getString("json"),kind=call.getString("kind","summary");
-        if(!"summary".equals(kind)&&!"coach".equals(kind)&&!"result".equals(kind)){call.reject("Genre inconnu.");return;}
-        if(json==null||json.length()>20000||!json.startsWith("{")){call.reject("Résumé invalide.");return;}
+        if(!"summary".equals(kind)&&!"coach".equals(kind)&&!"result".equals(kind)&&!"program".equals(kind)){call.reject("Genre inconnu.");return;}
+        if(json==null||json.length()>60000||!json.startsWith("{")){call.reject("Résumé invalide.");return;}
         prefs(getContext()).edit().putString(kind,json).putLong("at",System.currentTimeMillis()).commit();
         call.resolve();
+    }
+    /** Ouvre YANIS sur « Parler » : la demande reste dite à la voix, rien n'est envoyé d'ici. */
+    @PluginMethod public void openYanis(PluginCall call){
+        boolean ok=false;
+        try{
+            Intent i=getContext().getPackageManager().getLaunchIntentForPackage(YanisBridgeProvider.YANIS_PKG);
+            if(i!=null){getContext().startActivity(i.putExtra("yanis_voice",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));ok=true;}
+        }catch(Exception e){ok=false;}
+        call.resolve(new JSObject().put("ok",ok));
     }
     /** Commandes reçues pendant que l'appli était fermée. Celles qui datent sont oubliées, sauf une proposition de Claude. */
     @PluginMethod public void takePending(PluginCall call){
@@ -41,7 +51,7 @@ public class YanisBridgePlugin extends Plugin {
             for(int i=0;i<all.length();i++){
                 JSONObject o=all.optJSONObject(i);if(o==null)continue;
                 String url=o.optString("url");
-                if(url.contains("do=claude")||now-o.optLong("at")<FRESH_MS)out.put(url);
+                if(url.contains("do=claude")||url.contains("do=program")||now-o.optLong("at")<FRESH_MS)out.put(url);
             }
             prefs(getContext()).edit().remove("waiting").commit();
         }

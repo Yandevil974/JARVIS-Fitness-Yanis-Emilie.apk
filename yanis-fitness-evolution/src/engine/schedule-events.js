@@ -35,7 +35,7 @@ export function modalForEvent(s) {
       : { type: "history-session", sessionId: s.actualId }
     : s.type === "strength"
       ? { type: "planned", sessionId: s.id }
-      : s.source === "legacy"
+      : ["legacy", "claude"].includes(s.source)
         ? { type: "source-extra", event: s }
         : { type: "planned", sessionId: s.id };
 }

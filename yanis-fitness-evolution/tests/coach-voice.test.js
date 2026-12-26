@@ -28,21 +28,20 @@ test("compte rendu : complet, court, sans photo ni journal", () => {
   const json = JSON.stringify(coachReport(p));
   assert.ok(json.length < 15000, String(json.length));
   assert.ok(!json.includes("base64") && !json.includes("pizza-journal"));
-  assert.ok(JSON.parse(json).muscles.find((m) => m.key === "jambes").own);
+  assert.ok(!JSON.parse(json).muscles.find((m) => m.key === "jambes").own);
   assert.equal(coachReport(newProfile("elite")).ready, false);
   assert.equal(coachReport({ ...profile("emilie"), coachPlan: { ...defaultCoachPlan("emilie") } }).active, false);
 });
 test("Claude : seulement ce qui est permis, dans les limites", () => {
   const p = profile();
   const ok = checkClaudeProposal(p, JSON.stringify({ title: "Épaules <b>", why: "Ça stagne.", changes: [
-    { type: "muscle", key: "epaules", sets: 9 }, { type: "muscle", key: "jambes", sets: 2 }, { type: "muscle", key: "inconnu", sets: 2 }, { type: "effacer" }, { type: "phase", kind: "cut", weeks: 30 },
+    { type: "muscle", key: "epaules", sets: 9 }, { type: "muscle", key: "inconnu", sets: 2 }, { type: "effacer" }, { type: "phase", kind: "cut", weeks: 30 },
   ] }));
   assert.ok(ok.ok);
   assert.deepEqual(ok.proposal.changes, [{ type: "muscle", key: "epaules", sets: 2 }, { type: "phase", kind: "cut", weeks: 8 }]);
-  assert.ok(ok.refused.some((t) => /Jambes/.test(t)));
   assert.ok(!ok.proposal.title.includes("<"));
   assert.equal(checkClaudeProposal(p, "pas du json").ok, false);
-  assert.equal(checkClaudeProposal(p, { changes: [{ type: "muscle", key: "jambes", sets: 2 }] }).ok, false);
+  assert.equal(checkClaudeProposal(profile("emilie"), { changes: [{ type: "muscle", key: "cuisses", sets: 2 }] }).ok, false);
   assert.equal(checkClaudeProposal(p, { profile: "emilie", changes: [] }).ok, false);
   assert.equal(checkClaudeProposal(profile("emilie"), { changes: [{ type: "phase", kind: "cut", weeks: 6 }] }).ok, false);
   assert.equal(checkClaudeProposal(p, { title: "Rien", changes: [] }).ok, true);

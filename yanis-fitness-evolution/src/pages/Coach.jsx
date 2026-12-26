@@ -2,23 +2,26 @@ import React, { useState } from "react";
 import { useApp } from "../store/AppContext.jsx";
 import { Button, PageHeading, Panel, Tabs, Icon } from "../components/ui.jsx";
 import {
-  coachActive, coachTimeline, currentBlock, coachGroups, muscleReport, coachTest, buildReview, answerReview, dueReview, nextReview, undoLast,
+  coachActive, coachTimeline, currentBlock, coachGroups, muscleReport, coachTest, buildReview, answerReview, dueReview, nextReview,
   weekDays, shortenWeek, restoreWeek, sequelDue, continueProgram,
 } from "../engine/coach-plan.js";
 import { answerClaude } from "../engine/coach-voice.js";
 import { generatePlan } from "../engine/planner.js";
+import { undoCoach } from "../engine/claude-program.js";
+import { programActive } from "../engine/program-phase.js";
+import ClaudeProgram from "../components/ClaudeProgram.jsx";
 import { today, dateLabel, numberLabel, addDays, monday, dayDiff } from "../engine/utils.js";
 
 const long = { day: "numeric", month: "long" }, short = { day: "numeric", month: "short" };
 export default function Coach() {
   const { p, tab, setTab } = useApp();
   if (!p.coachPlan) return null;
-  const value = ["muscles", "review", "plan"].includes(tab) ? tab : "muscles";
+  const value = ["program", "muscles", "review", "plan"].includes(tab) ? tab : p.coachPlan.draft ? "program" : "muscles";
   return (
     <div className="coach-page">
-      <PageHeading eyebrow="MON COACH" title={value === "plan" ? "Le plan, phase par phase." : value === "review" ? "Le bilan." : "Un plan pour chaque muscle."} description={p.id === "emilie" ? "Fessiers et ventre plus fermes, sans régime." : "Construire du muscle, puis le dessiner."} />
-      <Tabs value={value} onChange={setTab} items={[["muscles", "Mes muscles"], ["review", "Bilan"], ["plan", "Plan"]]} />
-      {value === "muscles" ? <Muscles /> : value === "review" ? <Review /> : <Plan />}
+      <PageHeading eyebrow="MON COACH" title={value === "program" ? "Claude fait ton programme, YANIS le gère avec toi." : value === "plan" ? "Le plan, phase par phase." : value === "review" ? "Le bilan." : "Un plan pour chaque muscle."} description={p.id === "emilie" ? "Fessiers et ventre plus fermes, sans régime." : "Construire du muscle, puis le dessiner."} />
+      <Tabs value={value} onChange={setTab} items={[["program", "Programme"], ["muscles", "Mes muscles"], ["review", "Bilan"], ["plan", "Plan"]]} />
+      {value === "program" ? <ClaudeProgram /> : value === "muscles" ? <Muscles /> : value === "review" ? <Review /> : <Plan />}
     </div>
   );
 }
@@ -95,7 +98,7 @@ function Review() {
     notify(a === "yes" ? (kind === "keep" ? "C'est noté, on continue." : "C'est noté. Tu peux annuler ici quand tu veux.") : "D'accord, rien ne change.");
   };
   const undo = () => {
-    updateProfile((q) => { undoLast(q); });
+    updateProfile((q) => { undoCoach(q); });
     notify("Le dernier changement est annulé.");
   };
   const claude = coachActive(p) ? p.coachPlan.claude : null;
@@ -184,7 +187,7 @@ function Review() {
   );
 }
 function Plan() {
-  const { p, updateProfile, notify } = useApp();
+  const { p, updateProfile, notify, setTab } = useApp();
   const blocks = coachTimeline(p), last = blocks.findIndex((b) => b.kind === "final"), [more, setMore] = useState(false);
   const nowIndex = Math.max(0, blocks.findIndex((b) => b.to >= today())), active = coachActive(p);
   const first = nowIndex <= last ? 0 : nowIndex, shown = blocks.slice(first, more ? undefined : nowIndex <= last ? last + 1 : first + 4);
@@ -216,8 +219,8 @@ function Plan() {
       {active && sequelDue(p) && (
         <Panel className="coach-lines coach-ask">
           <h2>Ton programme arrive au bout</h2>
-          <p>Je peux préparer un nouveau cycle d'un an après ta dernière séance. L'ancien est archivé, tes séances faites restent là.</p>
-          <Button variant="primary" onClick={() => { updateProfile((q) => { continueProgram(q, generatePlan); }); notify("La suite est prête. Ton historique est gardé."); }}>Préparer la suite</Button>
+          <p>{programActive(p) ? "Claude peut préparer la suite à partir de tes vrais résultats. Tes séances faites restent là." : "Je peux préparer un nouveau cycle d'un an après ta dernière séance. L'ancien est archivé, tes séances faites restent là."}</p>
+          {programActive(p) ? <Button variant="primary" onClick={() => setTab("program")}>Préparer la suite avec Claude</Button> : <Button variant="primary" onClick={() => { updateProfile((q) => { continueProgram(q, generatePlan); }); notify("La suite est prête. Ton historique est gardé."); }}>Préparer la suite</Button>}
         </Panel>
       )}
       {active && (

@@ -10,6 +10,7 @@ import {
 } from "./ui.jsx";
 import { today, monday, addDays, dateLabel } from "../engine/utils.js";
 import { sourcePosition } from "../engine/source-schedule.js";
+import { programActive, phaseAt } from "../engine/program-phase.js";
 import { eventsForDay, eventTags } from "../engine/schedule-events.js";
 export default function WeekSchedule() {
   const { p, setModal, navigate } = useApp(),
@@ -20,6 +21,7 @@ export default function WeekSchedule() {
     p,
     start < p.user.startDate ? p.user.startDate : start,
   );
+  const claude = programActive(p), phase = claude ? phaseAt(p, start < p.user.startDate ? p.user.startDate : start) : null;
   const manualMetcon = dates.some((date) =>
     eventsForDay(p, date).some(
       (e) => e.type === "metcon" && e.scheduleModified,
@@ -68,13 +70,15 @@ export default function WeekSchedule() {
             onClick={() => setOffset((n) => n + 1)}
           />
         </div>
-        <Badge color={position.paused || position.deload ? "amber" : "blue"}>
+        <Badge color={position.paused || (position.deload && !claude) ? "amber" : "blue"}>
           S{position.weekGlobal + 1} ·{" "}
           {position.paused
             ? "Repos · programme décalé"
-            : position.deload
-              ? "Allégée (HTML)"
-              : "Programme source"}
+            : claude
+              ? phase?.name || "Programme de Claude"
+              : position.deload
+                ? "Allégée (HTML)"
+                : "Programme source"}
         </Badge>
       </div>
       <div className="week-strip full-week-strip">
@@ -148,7 +152,7 @@ export default function WeekSchedule() {
             leurs résultats ne bougent pas.
           </span>
         </div>
-      ) : position.deload ? (
+      ) : position.deload && !claude ? (
         <div className="week-deload-note">
           <Icon name="Info" size={16} />
           <span>

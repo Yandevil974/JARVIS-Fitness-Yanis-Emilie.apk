@@ -37,6 +37,7 @@ import { setBrainEnabled as applyBrainEnabled } from "../brain/policy.js";
 import { createTimer } from "../engine/timer.js";
 import { allSets, estimate1RM } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
+import { programRequest } from "../engine/claude-program.js";
 import { coachReport, runCoach, setSpoken } from "../engine/coach-voice.js";
 import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
@@ -851,7 +852,7 @@ export function AppProvider({ children }) {
     const done = (r) => {
       publishSummary({ id: cmd.id, ok: r.ok, text: r.text, at: Date.now() }, "result");
       // La proposition de Claude s'affiche déjà en grand : pas de message par-dessus.
-      if (cmd.op !== "claude" || !r.ok) notify(r.text, r.ok ? "success" : "info");
+      if (!["claude", "program"].includes(cmd.op) || !r.ok) notify(r.text, r.ok ? "success" : "info");
     };
     hushForYanis();
     try {
@@ -877,6 +878,7 @@ export function AppProvider({ children }) {
       if (result.ok) {
         updateProfile((q) => { run(q); });
         if (cmd.op === "claude") navigate("coach", "review");
+        if (cmd.op === "program") navigate("coach", "program");
       }
       done(result);
     } catch (e) {
@@ -924,6 +926,7 @@ export function AppProvider({ children }) {
         const active = state.profiles[state.activeProfile];
         publishSummary(buildSummary(active));
         try { publishSummary(coachReport(active), "coach"); } catch (e) {}
+        try { if (active.coachPlan?.status === "active") publishSummary(programRequest(active), "program"); } catch (e) {}
       },
       900,
     );

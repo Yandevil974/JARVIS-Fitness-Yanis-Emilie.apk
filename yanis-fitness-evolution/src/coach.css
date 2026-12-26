@@ -114,3 +114,24 @@
     .full-week-strip .day-discipline > svg { flex: none; width: 13px; }
   }
 }
+
+/* Programme de Claude */
+.cp-list { list-style: none; margin: 0 !important; padding: 0 !important; }
+.cp-list > li { padding: 12px 0; border-top: 1px solid var(--line); }
+.cp-list > li:first-child { border-top: 0; padding-top: 0; }
+.cp-phase { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+.cp-phase time { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.cp-phase strong, .cp-phase span { display: block; }
+.cp-phase span { font-size: 15px; }
+.cp-day summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+.cp-day summary::-webkit-details-marker { display: none; }
+.cp-day summary strong, .cp-day summary span { display: block; }
+.cp-day summary > b { color: var(--accent-strong, var(--accent)); white-space: nowrap; font-size: 15px; }
+.cp-rows { display: grid; gap: 8px; padding: 8px 0 4px; }
+.cp-rows p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; font-size: 15px !important; }
+.cp-kept { display: grid; gap: 10px; }
+.nutrition-shopping { padding: 14px 18px; margin: 0 0 18px; }
+.nutrition-shopping summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.nutrition-shopping h3 { margin: 12px 0 4px; font-size: 16px; }
+.nutrition-shopping ul { margin: 0; padding-left: 20px; line-height: 1.6; }
+.cp-intro { margin: 0 0 18px; line-height: 1.5; }

@@ -154,7 +154,9 @@ export default function Dashboard() {
               <span>
                 {p.plan?.source === "legacy"
                   ? `PROGRAMME SOURCE · ${p.user.name}`
-                  : "PROGRAMME ADAPTATIF"}{" "}
+                  : p.plan?.source === "claude"
+                    ? "PROGRAMME DE CLAUDE"
+                    : "PROGRAMME ADAPTATIF"}{" "}
                 <Icon name="Sparkles" size={12} />
               </span>
             </div>
@@ -186,7 +188,9 @@ export default function Dashboard() {
                   <Icon name="Layers3" size={15} />
                   {next.source === "legacy"
                     ? "Programme d’origine"
-                    : next.deload
+                    : next.source === "claude"
+                      ? next.phase
+                      : next.deload
                       ? "Deload"
                       : "Hypertrophie & technique"}
                 </span>

@@ -1,13 +1,16 @@
 import { today } from "./utils.js";
 /** Immutable historical schedules, without silently evicting older cycles. */
-export function archivePlan(p) {
+/** `from` : à partir de cette date, les séances prévues sont mises de côté et peuvent être reprises. */
+export function archivePlan(p, { from = null, shelf = null } = {}) {
   if (!p.plan) return;
   const old = structuredClone(p.plan);
   old.archivedAt = Date.now();
   old.archivedDate = today();
+  if (shelf) old.shelf = shelf;
+  else delete old.shelf;
   old.sessions = old.sessions.map((s) =>
     s.status === "planned" && s.date >= today()
-      ? { ...s, status: "superseded" }
+      ? { ...s, status: "superseded", ...(from && s.date >= from ? { shelved: true } : {}) }
       : s,
   );
   p.archivedPlans = [

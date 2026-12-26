@@ -1,3 +1,4 @@
+import { FOODS_EXTRA } from "./foods-extra.js";
 import legacy from "./legacy.json" with { type: "json" };
 import { norm, slug, textOnly } from "../engine/utils.js";
 import {
@@ -523,7 +524,7 @@ export const POOL_GUIDES = legacy.emilie.POOL_GUIDES.map((g) => ({
     null,
   h: g.h.map(textOnly),
 }));
-export const FOOD = legacy.elite.ALIMENTS;
+export const FOOD = { ...legacy.elite.ALIMENTS, ...FOODS_EXTRA };
 export const MEASURES = [
   ...new Map(
     [...legacy.elite.MENS_FIELDS, ...legacy.emilie.MENS_FIELDS].map((v) => [

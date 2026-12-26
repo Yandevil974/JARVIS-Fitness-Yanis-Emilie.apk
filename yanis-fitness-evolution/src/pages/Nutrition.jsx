@@ -18,6 +18,7 @@ import {
   nutritionTargets,
   generateMeals,
   foodTotal,
+  shoppingList,
 } from "../engine/nutrition.js";
 import {
   today,
@@ -33,7 +34,7 @@ export default function Nutrition() {
     [calorieDraft, setCalorieDraft] = useState(
       p.nutrition.manualCalories ?? "",
     );
-  const targets = nutritionTargets(p);
+  const targets = nutritionTargets(p, date);
   const plan = generateMeals(p, date, p.nutrition.variant || 0);
   const logs = p.nutrition.logs.filter((l) => l.date === date),
     total = foodTotal(logs);
@@ -100,6 +101,14 @@ export default function Nutrition() {
           Aujourd’hui
         </Button>
       </div>
+      {targets?.phaseName && (
+        <div className="source-formula-note">
+          <Icon name="Sparkles" size={17} />
+          <span>
+            Repas du programme de Claude, phase « {targets.phaseName} ». {targets.lifting ? "Jour de musculation : plus de féculents." : "Jour sans musculation : un peu moins de féculents."} Les quantités suivent ton dernier poids noté.
+          </span>
+        </div>
+      )}
       {targets?.sourceFormula && (
         <div className="source-formula-note">
           <Icon name="FileCheck" size={17} />
@@ -383,6 +392,11 @@ function WeeklyMenu({ p, date, setDate, openDay }) {
       <Button variant="secondary small" onClick={() => setDate(today())}>Cette semaine</Button>
     </div>
     <p>Menus proposés, pas des repas enregistrés. Les calories sont des estimations ; ouvrez un jour pour voir les portions et confirmer ce que vous avez réellement mangé.</p>
+    <details className="panel nutrition-shopping">
+      <summary>Liste de courses de la semaine</summary>
+      {shoppingList(p, date).map((g) => <div key={g.name}><h3>{g.name}</h3><ul>{g.items.map(([food, grams]) => <li key={food}>{food} : {grams >= 1000 ? `${numberLabel(grams / 1000, 1)} kg` : `${grams} g`}</li>)}</ul></div>)}
+      <p className="small-subtitle">Les aliments « cuits » sont pesés cuits.</p>
+    </details>
     <div className="nutrition-week-grid">
       {days.map(day => {
         const menu = generateMeals(p, day, p.nutrition.variant || 0);

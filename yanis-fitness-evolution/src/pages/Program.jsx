@@ -59,9 +59,12 @@ const TYPE_LABEL = {
   recovery: "Récupération",
   rest: "Repos",
 };
+import { programActive } from "../engine/program-phase.js";
+import { ClaudePhases, MyPrograms } from "../components/ClaudeProgram.jsx";
 export default function Program() {
   const { p, tab, setTab, setModal } = useApp();
-  const value = tab || "source",
+  const claude = programActive(p);
+  const value = tab || (claude ? "week" : "source"),
     cycleStart = p.plan?.startDate || p.user.startDate || today(),
     cycle = programSchedulePosition(p, cycleStart, today()),
     cycleWeeks = p.plan?.weeks || 1,
@@ -69,9 +72,9 @@ export default function Program() {
   return (
     <>
       <PageHeading
-        eyebrow="VOTRE PROGRAMME D’ORIGINE, AU PREMIER PLAN"
+        eyebrow={claude ? "PROGRAMME DE CLAUDE" : "VOTRE PROGRAMME D’ORIGINE, AU PREMIER PLAN"}
         title={`Le programme de ${p.user.name}.`}
-        description="Vos séances et exercices du fichier HTML, avec leurs prescriptions d’origine."
+        description={claude ? "Fait pour ton objectif, ajusté avec toi. Ton ancien programme est gardé dans Mes programmes." : "Vos séances et exercices du fichier HTML, avec leurs prescriptions d’origine."}
       >
         <Button
           variant="secondary"
@@ -90,7 +93,9 @@ export default function Program() {
             <strong>
               {p.plan?.source === "legacy"
                 ? "Cycle source préservé"
-                : "Adaptatif JARVIS"}
+                : claude
+                  ? "Programme de Claude"
+                  : "Adaptatif JARVIS"}
             </strong>
             <span>
               {p.plan?.weeks || 0} semaines · {p.plan?.frequency || 0} séances /
@@ -121,7 +126,8 @@ export default function Program() {
         value={value}
         onChange={setTab}
         items={[
-          ["source", "Mon programme"],
+          ["source", claude ? "Programme d’origine" : "Mon programme"],
+          ["plans", "Mes programmes"],
           ["week", "Cette semaine"],
           ["calendar", "Calendrier"],
           ["cycle", "Vue du cycle"],
@@ -131,6 +137,8 @@ export default function Program() {
         <WeekSchedule />
       ) : value === "source" ? (
         <SourcePrograms />
+      ) : value === "plans" ? (
+        <MyPrograms />
       ) : value === "cycle" ? (
         <Cycle />
       ) : (
@@ -411,6 +419,7 @@ function Calendar() {
 }
 function Cycle() {
   const { p, setModal } = useApp();
+  if (programActive(p)) return <ClaudePhases />;
   return (
     <div className="cycle-blocks">
       {Array.from(

@@ -154,10 +154,9 @@ test("YANIS au coach : série notée, charge gardée, proposition de Claude acce
   await page.waitForTimeout(500);
   expect((await send("do=set&kg=40")).ok).toBe(false);
   expect((await send("do=light")).ok, "séance déjà commencée").toBe(false);
-  const json = encodeURIComponent(JSON.stringify({ title: "Deux semaines de maintien", why: "Tu en as besoin.", changes: [{ type: "phase", kind: "maintain", weeks: 2 }, { type: "muscle", key: "jambes", sets: 2 }] }));
+  const json = encodeURIComponent(JSON.stringify({ title: "Deux semaines de maintien", why: "Tu en as besoin.", changes: [{ type: "phase", kind: "maintain", weeks: 2 }, { type: "effacer" }] }));
   const got = await send(`do=claude&json=${json}`);
   expect(got.ok, got.text).toBe(true);
-  expect(got.text).toMatch(/Jambes : c'est toi qui gères/);
   await expect(page.getByRole("heading", { name: "Deux semaines de maintien" })).toBeVisible();
   await page.screenshot({ path: "/tmp/shots/claude.png", fullPage: true });
   expect((await send("do=answer&target=claude&yes=1")).ok).toBe(true);
@@ -182,6 +181,43 @@ test("YANIS au coach : une proposition reçue appli fermée arrive à l'ouvertur
   expect((await calls(page, "publish")).filter((c) => c.kind === "result").length).toBe(1);
   await page.getByRole("button", { name: "Oui, on y va" }).click();
   await expect(page.getByText("Dernier changement")).toBeVisible();
+});
+
+test("YANIS au coach : le programme de Claude s'affiche, s'installe après un oui, l'ancien se reprend", async ({ page }) => {
+  const { answer } = await import("./fixtures-claude-program.mjs");
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  const send = async (id, q) => {
+    await page.evaluate(([i, x]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${x}` }), [id, q]);
+    let got;
+    await expect.poll(async () => { got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id); return !!got; }).toBe(true);
+    return got;
+  };
+  expect((await send("prog-1", "do=rm&lift=bench&kg=100")).ok).toBe(true);
+  expect((await send("prog-2", "do=wish&days=5&avoid=rien")).ok).toBe(true);
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/open?page=coach" }));
+  await page.locator(".coach-page").getByText("Programme", { exact: true }).first().click();
+  await expect(page.getByRole("heading", { name: "Il me manque" })).toBeVisible();
+  await page.screenshot({ path: "/tmp/shots/prog-preparer.png", fullPage: true });
+  await expect.poll(async () => (await calls(page, "publish")).some((c) => c.kind === "program" && c.json.length < 60000 && c.json.includes("GB Performance"))).toBe(true);
+  const got = await send("prog-3", `do=program&json=${encodeURIComponent(JSON.stringify(answer()))}`);
+  expect(got.ok, got.text).toBe(true);
+  await expect(page.getByRole("heading", { name: "Ma semaine type" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mes repas" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "/tmp/shots/prog-claude.png", fullPage: true });
+  await page.getByRole("button", { name: /Oui, je commence/ }).click();
+  await expect(page.getByRole("heading", { name: "Mon programme d'origine" })).toBeVisible();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: "/tmp/shots/prog-mes.png", fullPage: true });
+  await page.getByText("Vue du cycle", { exact: true }).first().click();
+  await expect(page.getByText("Sèche douce")).toBeVisible();
+  await page.getByText("Mes programmes", { exact: true }).first().click();
+  await page.getByRole("button", { name: "Reprendre où j'en étais" }).click();
+  await page.getByRole("button", { name: "Oui, je change" }).click();
+  await expect(page.locator(".coach-card-main h2")).toHaveText("Mon programme d'origine");
+  expect((await send("prog-4", "do=switch&which=claude")).ok).toBe(true);
 });
 
 test("YANIS au coach : la construction commence tout de suite, le plan affiché suit", async ({ page }) => {

@@ -18,6 +18,11 @@ export async function publishSummary(summary, kind = "summary") {
     return false;
   }
 }
+/** Ouvre YANIS prêt à écouter. Faux si YANIS n'est pas sur cet appareil. */
+export async function openYanis() {
+  if (!isAndroid()) return false;
+  try { return !!(await Bridge.openYanis()).ok; } catch (e) { return false; }
+}
 // Appelle handler(commande) pour chaque lien yanisfit://cmd/... reçu, au lancement
 // comme quand l'application est déjà ouverte. Renvoie une fonction d'arrêt.
 export async function watchYanisCommands(handler) {

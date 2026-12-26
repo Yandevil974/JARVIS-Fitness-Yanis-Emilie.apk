@@ -3,15 +3,20 @@
 // est refusée ou retirée, et rien ne s'applique sans un oui.
 import { exerciseById } from "../data/library.js";
 import {
-  coachActive, coachGroups, muscleReport, currentBlock, blockWeek, buildReview, dueReview, nextReview, answerReview, undoLast,
+  coachActive, coachGroups, muscleReport, currentBlock, blockWeek, buildReview, dueReview, nextReview, answerReview,
   shortenWeek, restoreWeek, coachTest, phaseText, todayChoice, applyChange, coachBlocks,
   coachTimeline, reviewDates, startBuild, shapeSession, weekDays,
 } from "./coach-plan.js";
 import { nextSession } from "./planner.js";
+import {
+  addForceTest, checkProgram, installProgram, keptPlans, missingFor, nextStart, programSpoken, recentTests, setWishes, switchPlan, undoCoach, wishesOf,
+} from "./claude-program.js";
+import { programActive } from "./program-phase.js";
+import { FORCE_TESTS } from "./force.js";
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -25,8 +30,11 @@ export function parseCoachCommand(params) {
     reps: n("reps"), kg: n("kg"), feel: ["easy", "right", "hard"].includes(params.get("feel")) ? params.get("feel") : null,
     week: params.get("week") === "next" ? "next" : "this",
     weight: n("weight"), waist: n("waist"), arm: n("arm"), hips: n("hips"),
-    yes: params.get("yes") === "1", target: params.get("target") === "claude" ? "claude" : "review",
-    json: op === "claude" ? String(params.get("json") || "").slice(0, 4000) : null,
+    yes: params.get("yes") === "1", target: ["claude", "program"].includes(params.get("target")) ? params.get("target") : "review",
+    json: op === "claude" ? String(params.get("json") || "").slice(0, 4000) : op === "program" ? String(params.get("json") || "").slice(0, 60000) : null,
+    ...(op === "rm" ? { lift: FORCE_TESTS.some((t) => t.key === params.get("lift")) ? params.get("lift") : null } : {}),
+    ...(op === "switch" ? { which: params.get("which") === "claude" ? "claude" : "old", restart: params.get("restart") === "1" } : {}),
+    ...(op === "wish" ? { days: n("days"), minutes: n("minutes"), light: params.get("light") == null ? null : params.get("light") === "1", avoid: params.get("avoid"), note: params.get("note") } : {}),
   };
 }
 
@@ -48,6 +56,11 @@ export function coachReport(p, date = today(), at = Date.now()) {
     program: programReport(p, date),
     upcoming: coachTimeline(p, addDays(date, 120)).filter((b) => b.from > date).slice(0, 3).map((b) => ({ name: b.name, from: b.from, weeks: b.weeks, needsYes: b.waiting })),
     due, nextReview: next,
+    planName: programActive(p) ? "Programme de Claude" : "Programme d'origine",
+    keptPlans: keptPlans(p).slice(0, 4).map((x) => ({ name: x.name, claude: x.source === "claude", week: x.week, weeks: x.weeks })),
+    draft: p.coachPlan.draft ? { title: p.coachPlan.draft.spec.title, text: programSpoken(p, p.coachPlan.draft.spec, nextStart(date)), notes: p.coachPlan.draft.notes || [] } : null,
+    missing: missingFor(p, date), wishes: wishesOf(p),
+    strength: recentTests(p, date).map((t) => ({ lift: FORCE_TESTS.find((f) => f.key === t.baseKey)?.name, kg: num(t.estimate), date: t.date })),
     muscles: coachGroups(p.id).map((g) => {
       const r = muscleReport(p, g, date), now = review.muscles.find((x) => x.key === g.key);
       return {
@@ -194,6 +207,37 @@ export function runCoach(p, c, date = today()) {
     const said = [c.weight != null && `${numberLabel(c.weight)} kilos`, c.waist != null && `${numberLabel(c.waist)} centimètres de tour de taille`, c.arm != null && `${numberLabel(c.arm)} de tour de bras`, c.hips != null && `${numberLabel(c.hips)} de tour de ${p.id === "emilie" ? "fessiers" : "hanches"}`].filter(Boolean);
     return yes(`C'est noté : ${said.join(", ")}.`);
   }
+  if (c.op === "program") {
+    const r = checkProgram(p, c.json, date);
+    if (!r.ok) return no(r.reason);
+    p.coachPlan.draft = { id: uid(), date, spec: r.spec, notes: r.notes };
+    return yes([`Le programme est prêt et vérifié. ${programSpoken(p, r.spec, nextStart(date))}`, ...r.notes, "Rien n'est encore changé : il attend ton oui."].join(" "));
+  }
+  if (c.op === "wish") {
+    const said = setWishes(p, c);
+    return said ? yes(`C'est noté pour ton programme : ${said.join(", ")}.${p.coachPlan.draft || programActive(p) ? " Demande à Claude de refaire le programme pour en tenir compte." : ""}`) : no("Je n'ai pas compris la demande, ou elle est hors limites.");
+  }
+  if (c.op === "rm") {
+    const r = c.lift ? addForceTest(p, { lift: c.lift, kg: c.kg, reps: c.reps ?? 1 }, date) : null;
+    if (!r) return no("1RM pas noté : il me faut le mouvement, la charge, et 30 répétitions au plus.");
+    const left = Math.max(0, 3 - recentTests(p, date).length);
+    return yes(`C'est noté, ${r.name} : ${numberLabel(r.kg)} kilos${r.reps > 1 ? `, ${r.reps} fois, soit un 1RM estimé à ${numberLabel(r.estimate)} kilos` : ""}.${left ? ` Encore ${left} mouvement${left > 1 ? "s" : ""} et je peux demander ton programme.` : " J'ai assez de 1RM pour ton programme."}`);
+  }
+  if (c.op === "switch") {
+    if (p.workout) return no("Termine ou arrête d'abord ta séance en cours.");
+    const x = keptPlans(p).find((k) => (c.which === "claude") === (k.source === "claude"));
+    if (!x) return no(c.which === "claude" ? "Je n'ai pas de programme de Claude gardé." : programActive(p) ? "Je ne trouve pas ton ancien programme." : "Tu es déjà sur ton programme d'origine.");
+    const r = switchPlan(p, x.id, c.restart ? "restart" : "resume", date);
+    return r ? yes(`C'est fait : ${r.name.replace(/^Mon /, "ton ")} ${c.restart ? "recommence au début" : "reprend où tu t'étais arrêté"}, ${dateLabel(r.from, long)}. L'autre est gardé.`) : no("Je n'ai pas pu changer de programme. Regarde dans Fitness, page Programme, Mes programmes.");
+  }
+  if (c.op === "answer" && c.target === "program") {
+    const x = p.coachPlan.draft;
+    if (!x) return no("Il n'y a pas de programme en attente.");
+    if (!c.yes) { p.coachPlan.draft = null; return yes("D'accord, tu gardes ton programme actuel."); }
+    if (p.workout) return no("Termine ou arrête d'abord ta séance en cours, puis redis oui.");
+    const r = installProgram(p, x.spec, date);
+    return r ? yes(`C'est en place, dès ${dateLabel(r.from, long)}, avec les repas. Ton ancien programme est gardé dans Mes programmes.`) : no("Je n'ai pas pu mettre le programme en place.");
+  }
   if (c.op === "answer") {
     if (c.target === "claude") {
       const x = answerClaude(p, c.yes, date);
@@ -212,7 +256,7 @@ export function runCoach(p, c, date = today()) {
     return yes(`C'est fait : la construction ${from <= date ? "commence maintenant" : `commence ${dateLabel(from, long)}`}, pour ${b.weeks} semaines, jusqu'au ${dateLabel(b.to, long)}.${light ? ` Cette première semaine est déjà légère dans ton programme, je n'y ajoute rien.${adds ? ` Les premiers ajouts arrivent la semaine du ${dateLabel(adds.from, { day: "numeric", month: "long" })}.` : ""}` : ""} Tu peux annuler quand tu veux.`);
   }
   if (c.op === "undo") {
-    const label = undoLast(p);
+    const label = undoCoach(p, date);
     return label ? yes(`J'ai annulé : ${label}.`) : no("Il n'y a aucun changement du coach à annuler.");
   }
   if (c.op === "claude") {

@@ -123,23 +123,25 @@ test("entre deux séries : monte, garde ou descend, jamais plus de 10 % en hauss
     assert.ok(down.to <= kg && down.to >= kg * 0.8 - 1e-9);
   }
 });
-test("entre deux séries : rien sans ressenti, sur la dernière série, après un « annuler » ou sur les jambes", () => {
+test("entre deux séries : rien sans ressenti, sur la dernière série, après un « annuler » ; jambes suivies pour Yanis, gérées par la personne pour Émilie", () => {
   const p = profile();
   const t = { exerciseId: "developpe-couche-barre", unit: "kg total", repsLow: 8, repsHigh: 10 };
   assert.equal(nextSetAdvice(p, t, { weight: 80, reps: 10 }, 2), null);
   assert.equal(nextSetAdvice(p, t, { weight: 80, reps: 10, rpe: 6 }, 0), null);
   assert.equal(nextSetAdvice(p, { ...t, coachHold: true }, { weight: 80, reps: 10, rpe: 6 }, 2), null);
-  assert.equal(nextSetAdvice(p, { ...t, exerciseId: "back-squat" }, { weight: 80, reps: 10, rpe: 6 }, 2), null);
+  assert.ok(nextSetAdvice(p, { ...t, exerciseId: "back-squat" }, { weight: 80, reps: 10, rpe: 6 }, 2).to > 80);
+  assert.equal(nextSetAdvice(profile("emilie"), { ...t, exerciseId: "back-squat" }, { weight: 40, reps: 10, rpe: 6 }, 2), null);
   assert.equal(feelFrom(null, 0), "hard");
 });
-test("jambes de Yanis : sa dernière charge est reprise, sans hausse automatique", () => {
+test("jambes de Yanis : suivies comme le reste, à sa demande", () => {
   const p = profile();
   const s = strength(p).find((x) => x.exercises.some((e) => e.exerciseId === "leg-press"));
   const e = s.exercises.find((x) => x.exerciseId === "leg-press");
   log(p, addDays(T, -5), "leg-press", 100, e.repsHigh, 7, e.targetSets);
   const w = prepareWorkout(p, s).exercises.find((x) => x.exerciseId === "leg-press");
-  assert.equal(w.targetLoad, 100);
-  assert.equal(w.autoIncrease, null);
+  assert.ok(w.targetLoad >= 80 && w.targetLoad <= 110, String(w.targetLoad));
+  assert.ok(!coachGroups("elite").some((g) => g.own));
+  assert.ok(coachGroups("emilie").find((g) => g.key === "cuisses").own);
 });
 test("prévision : pas de chiffre sans données, une fourchette prudente ensuite", () => {
   const p = profile(), pec = coachGroups("elite").find((g) => g.key === "pec");

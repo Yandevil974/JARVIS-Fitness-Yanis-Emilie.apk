@@ -165,7 +165,7 @@ export function SourceExtraModal({ event }) {
   return (
     <Modal
       title={resolved.name}
-      subtitle={`${dateLabel(event.date || today())} · séance complémentaire du HTML`}
+      subtitle={`${dateLabel(event.date || today())} · ${event.source === "claude" ? "programme de Claude" : "séance complémentaire du HTML"}`}
       onClose={closeModal}
       wide
     >
