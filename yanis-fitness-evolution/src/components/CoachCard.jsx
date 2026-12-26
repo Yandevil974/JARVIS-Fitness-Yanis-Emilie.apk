@@ -2,7 +2,7 @@ import React from "react";
 import { useApp } from "../store/AppContext.jsx";
 import { Icon, Button } from "./ui.jsx";
 import {
-  coachActive, coachBlocks, currentBlock, blockWeek, coachGroups, muscleReport, dueReview, nextReview, sequelDue, todayChoice, phaseText,
+  coachActive, coachTimeline, currentBlock, blockWeek, coachGroups, muscleReport, dueReview, nextReview, sequelDue, todayChoice, phaseText,
 } from "../engine/coach-plan.js";
 import { nextSession } from "../engine/planner.js";
 import { today, dateLabel, dayDiff } from "../engine/utils.js";
@@ -67,7 +67,7 @@ export default function CoachCard() {
       </section>
     );
   const block = currentBlock(p), due = dueReview(p), next = nextReview(p);
-  const all = coachBlocks(p), last = all.findIndex((b) => b.kind === "final"), shown = all.slice(0, last + 1);
+  const all = coachTimeline(p), last = all.findIndex((b) => b.kind === "final"), shown = all.slice(0, last + 1);
   const end = all[last]?.to, before = end && today() <= end;
   const applied = block && block.applied !== block.kind;
   const weeks = before ? Math.max(0, Math.ceil(dayDiff(end, today()) / 7)) : 0;

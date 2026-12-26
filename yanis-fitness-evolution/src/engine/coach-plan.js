@@ -104,6 +104,10 @@ export function coachBlocks(p, until = addDays(today(), 370)) {
   let from = plan.start;
   // Démarré plus tard que prévu : Yanis garde fin juin, on raccourcit la construction.
   const first = FIRST[id].map((x) => [...x]);
+  // « Commence la construction maintenant » : les semaines de réglage passent à la construction.
+  const calib = clamp(num(plan.calib) ?? first[0][1], 0, first[0][1]);
+  first[1][1] += first[0][1] - calib;
+  first[0][1] = calib;
   let late = plan.goal ? Math.max(0, first.reduce((n, x) => n + x[1], 0) - Math.round((dayDiff(plan.goal, plan.start) + 1) / WEEK)) : 0;
   if (late)
     for (const [i, min] of [[1, 4], [4, 4], [3, 2]]) {
@@ -115,7 +119,7 @@ export function coachBlocks(p, until = addDays(today(), 370)) {
     out.push({ key: `${kind}-${from}`, kind, from, to, weeks });
     from = addDays(to, 1);
   };
-  for (const [k, w] of first) push(k, w);
+  for (const [k, w] of first) if (w > 0) push(k, w);
   for (let i = 0; from <= until && i < 80; i++) push(...LOOP[id][i % LOOP[id].length]);
   // Phases ajoutées par un bilan accepté (ex. : sèche plus tôt). Elles recouvrent la suite prévue.
   for (const x of plan.extra || [])
@@ -142,6 +146,33 @@ export function currentBlock(p, date = today()) {
     return { ...x, name, what, applied: x.kind, waiting: false, weeks: Math.round((dayDiff(x.to, x.from) + 1) / WEEK) };
   }
   return coachBlocks(p, date).find((b) => date >= b.from && date <= b.to) || null;
+}
+/** Les phases telles qu'elles seront vraiment appliquées, phases ajoutées comprises. */
+export function coachTimeline(p, until = addDays(today(), 370)) {
+  const id = p.id === "emilie" ? "emilie" : "elite", extra = p.coachPlan?.extra || [], out = [];
+  for (const b of coachBlocks(p, until))
+    for (let d = b.from; d <= b.to; d = addDays(d, WEEK)) {
+      const x = extra.find((e) => d >= e.from && d <= e.to), last = out.at(-1);
+      const s = x ? { kind: x.kind, applied: x.kind, waiting: false, name: phaseText(id, x.kind)[0], what: phaseText(id, x.kind)[1] } : { kind: b.kind, applied: b.applied, waiting: b.waiting, name: b.name, what: b.what };
+      const key = x ? x.key : b.key;
+      if (last && (last.source === key || (last.kind === s.kind && last.applied === s.applied && s.kind === "build"))) ((last.to = addDays(d, WEEK - 1)), last.weeks++, (last.source = key));
+      else out.push({ ...s, key: `${key}@${d}`, source: key, from: d, to: addDays(d, WEEK - 1), weeks: 1 });
+    }
+  return out;
+}
+/** Passe directement à la construction. Rend la date de départ, ou null s'il n'y a plus de réglage à sauter. */
+export function startBuild(p, week = "this", date = today()) {
+  const c = p.coachPlan, calib = coachBlocks(p, c.start).find((b) => b.kind === "calib");
+  if (!calib || date > calib.to) return null;
+  const from = date < c.start ? c.start : week === "next" ? addDays(monday(date), WEEK) : monday(date);
+  const weeks = Math.round(dayDiff(from, c.start) / WEEK);
+  if (weeks >= calib.weeks) return null;
+  const before = savable(c);
+  c.calib = weeks;
+  // Une construction ajoutée plus tôt par Claude sur les mêmes dates ferait double emploi.
+  c.extra = (c.extra || []).filter((e) => e.kind !== "build" || e.from > calib.to);
+  logChange(c, "Construction commencée plus tôt", before);
+  return from;
 }
 export const blockWeek = (b, date = today()) => Math.floor(dayDiff(date, b.from) / WEEK) + 1;
 
@@ -562,7 +593,7 @@ function proposal(p, date, muscles, { waist, loss }) {
     return { type: "boost", boosts, title: `Plus de travail : ${list(muscles.filter((m) => boosts[m.key]).map((m) => m.name)) || "biceps"}`, why: Object.values(boosts).some((v) => v !== true) ? "Ça n'avance plus depuis quelques semaines, alors que tu fais le travail." : "Ton test a parlé.", changes, keep: "Tout le reste du programme." };
   return { type: "keep", title: "On continue pareil", why: flat.length ? "Le test des biceps est en cours. J'attends son verdict avant de changer quoi que ce soit." : muscles.some((m) => m.trend?.enough) ? "Tes chiffres avancent. Changer maintenant ne servirait à rien." : "Je n'ai pas encore assez de séries notées pour proposer un vrai changement.", changes: [], keep: "Tout le programme." };
 }
-const savable = (c) => structuredClone({ accepted: c.accepted, boosts: c.boosts, extra: c.extra });
+const savable = (c) => structuredClone({ accepted: c.accepted, boosts: c.boosts, extra: c.extra, calib: c.calib ?? null });
 function logChange(c, label, before) {
   c.log = [{ id: uid(), date: today(), label, before }, ...(c.log || [])].slice(0, 20);
 }
@@ -667,6 +698,7 @@ export function validCoachPlan(c) {
   const obj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   return obj(c) && validDate(c.start) && ["active", "proposed", "off"].includes(c.status) && obj(c.accepted) && obj(c.boosts) && obj(c.weeks) &&
     [c.extra, c.reviews, c.snapshots, c.log].every((a) => Array.isArray(a) && a.length <= 200) &&
+    (c.calib == null || (Number.isInteger(c.calib) && c.calib >= 0 && c.calib <= 2)) &&
     (c.claude == null || (obj(c.claude) && Array.isArray(c.claude.lines) && Array.isArray(c.claude.changes))) &&
     c.extra.every((e) => obj(e) && validDate(e.from) && validDate(e.to) && ["cut", "maintain", "build", "focus", "light"].includes(e.kind));
 }

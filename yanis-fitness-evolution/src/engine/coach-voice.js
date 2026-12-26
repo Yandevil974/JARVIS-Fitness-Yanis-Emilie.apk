@@ -5,12 +5,13 @@ import { exerciseById } from "../data/library.js";
 import {
   coachActive, coachGroups, muscleReport, currentBlock, blockWeek, buildReview, dueReview, nextReview, answerReview, undoLast,
   shortenWeek, restoreWeek, coachTest, phaseText, todayChoice, applyChange, coachBlocks,
+  coachTimeline, reviewDates, startBuild, shapeSession, weekDays,
 } from "./coach-plan.js";
 import { nextSession } from "./planner.js";
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -40,11 +41,12 @@ export function coachReport(p, date = today(), at = Date.now()) {
   const row = w?.exercises?.[w.currentIndex || 0], ex = row ? exerciseById(row.exerciseId) : null;
   return {
     ...base,
-    goal: p.id === "emilie" ? "Fessiers et ventre plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, avec des changements visibles fin juin 2027.",
+    goal: p.id === "emilie" ? "Fessiers et ventre plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.",
     phase: block
       ? { kind: block.applied, name: block.applied === "origin" ? "Programme d'origine" : phaseText(p.id, block.applied)[0], week: blockWeek(block, date), weeks: block.weeks, until: block.to }
       : { kind: "before", name: "Pas encore commencé", starts: p.coachPlan.start },
-    upcoming: coachBlocks(p, addDays(date, 120)).filter((b) => b.from > date).slice(0, 3).map((b) => ({ name: b.name, from: b.from, weeks: b.weeks, needsYes: b.waiting })),
+    program: programReport(p, date),
+    upcoming: coachTimeline(p, addDays(date, 120)).filter((b) => b.from > date).slice(0, 3).map((b) => ({ name: b.name, from: b.from, weeks: b.weeks, needsYes: b.waiting })),
     due, nextReview: next,
     muscles: coachGroups(p.id).map((g) => {
       const r = muscleReport(p, g, date), now = review.muscles.find((x) => x.key === g.key);
@@ -71,6 +73,47 @@ export function coachReport(p, date = today(), at = Date.now()) {
   };
 }
 const muscleOwner = (p, ex) => coachGroups(p.id).find((g) => g.own && g.muscles.includes(ex.muscle));
+
+// ————— Le programme complet, jusqu'à la date visée —————
+/** Séries par muscle d'une semaine : ce que prévoit le programme, puis avec le coach. */
+function weekAdds(p, from) {
+  const days = weekDays(p, from).flatMap((d) => d.sessions).filter((s) => s.type === "strength" && !s.deload);
+  if (!days.length) return null;
+  const count = (list) => {
+    const out = {};
+    for (const s of list) for (const e of s.exercises) {
+      const g = coachGroups(p.id).find((x) => x.muscles.includes(exerciseById(e.exerciseId)?.muscle));
+      if (g && !g.own) out[g.key] = (out[g.key] || 0) + e.targetSets;
+    }
+    return out;
+  };
+  const shaped = days.map((s) => shapeSession(p, s, null)), a = count(days), b = count(shaped.map((x) => x.session));
+  const added = shaped.flatMap((x) => x.changes).filter((c) => !c.from).map((c) => c.name);
+  return {
+    from, muscles: coachGroups(p.id).filter((g) => (a[g.key] || 0) !== (b[g.key] || 0)).map((g) => ({ name: g.name, before: a[g.key] || 0, after: b[g.key] || 0 })),
+    exercises: [...new Set(added)],
+  };
+}
+export function programReport(p, date = today()) {
+  const goal = p.coachPlan.goal && p.coachPlan.goal >= date ? p.coachPlan.goal : null, end = goal || addDays(date, 182), first = monday(date);
+  const steps = coachTimeline(p, end).filter((b) => b.to >= date && b.from <= end);
+  const week = (from) => {
+    const days = weekDays(p, from).filter((d) => d.sessions.length && d.date >= date);
+    return { from, light: days.some((d) => d.sessions.some((s) => s.deload)), days: days.map((d) => ({ date: d.date, name: text(d.sessions.map((s) => s.name).join(" puis "), 90) })) };
+  };
+  // La première semaine où le coach change vraiment quelque chose.
+  let adds = null;
+  for (let i = 0; i < 6 && !adds; i++) {
+    const w = weekAdds(p, addDays(first, i * 7));
+    if (w?.muscles.length) adds = w;
+  }
+  return {
+    goalDate: goal, weeksLeft: goal ? Math.ceil(dayDiff(goal, date) / 7) : null,
+    steps: steps.slice(0, 12).map((b) => ({ name: b.name, what: b.what, from: b.from, to: b.to, weeks: b.weeks, needsYes: b.waiting, refused: b.applied === "origin" })),
+    reviews: reviewDates(p, end).filter((d) => d > date).slice(0, 12),
+    weeks: [week(first), week(addDays(first, 7))].filter((w) => w.days.length), adds,
+  };
+}
 
 // ————— Proposition de Claude —————
 const WEEKS = { cut: [4, 8], maintain: [1, 4], build: [3, 10], focus: [2, 6], light: [1, 1] };
@@ -160,6 +203,13 @@ export function runCoach(p, c, date = today()) {
     if (!dueReview(p, date)) return no("Il n'y a pas de bilan en attente.");
     const x = answerReview(p, c.yes ? "yes" : "no", date).proposal;
     return yes(c.yes ? (x.type === "keep" ? "C'est noté, on continue pareil." : `C'est appliqué : ${x.title}. Tu peux annuler quand tu veux.`) : "D'accord, je garde ce qui était prévu.");
+  }
+  if (c.op === "build") {
+    const from = startBuild(p, c.week, date);
+    if (!from) return no(date < p.coachPlan.start || currentBlock(p, date)?.applied === "calib" ? "C'est déjà prévu : la construction commence lundi prochain." : "La phase de réglage est déjà passée, il n'y a rien à avancer.");
+    const b = coachTimeline(p, addDays(from, 7)).find((x) => x.kind === "build" && x.to >= from), light = weekDays(p, from).some((d) => d.sessions.some((s) => s.deload));
+    const adds = programReport(p, from).adds;
+    return yes(`C'est fait : la construction ${from <= date ? "commence maintenant" : `commence ${dateLabel(from, long)}`}, pour ${b.weeks} semaines, jusqu'au ${dateLabel(b.to, long)}.${light ? ` Cette première semaine est déjà légère dans ton programme, je n'y ajoute rien.${adds ? ` Les premiers ajouts arrivent la semaine du ${dateLabel(adds.from, { day: "numeric", month: "long" })}.` : ""}` : ""} Tu peux annuler quand tu veux.`);
   }
   if (c.op === "undo") {
     const label = undoLast(p);

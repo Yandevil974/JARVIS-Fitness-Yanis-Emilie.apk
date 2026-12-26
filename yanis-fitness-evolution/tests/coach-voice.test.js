@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { newProfile } from "../src/store/model.js";
 import { addDays, today, monday, uid } from "../src/engine/utils.js";
-import { defaultCoachPlan, validCoachPlan, currentBlock, dueReview, shapeSession } from "../src/engine/coach-plan.js";
+import { defaultCoachPlan, validCoachPlan, currentBlock, dueReview, shapeSession, coachTimeline } from "../src/engine/coach-plan.js";
 import { parseCommand } from "../src/engine/yanis-bridge.js";
 import { coachReport, checkClaudeProposal, runCoach, setSpoken } from "../src/engine/coach-voice.js";
 
@@ -116,4 +116,58 @@ test("phrase après une série", () => {
     "Série 2 sur 4 notée, Curl : 10 fois à 42,5 kilos. Je monte à 45 kg. Repos 1 minute 30.",
   );
   assert.match(setSpoken({ name: "Curl", count: 4, total: 4, reps: 10, kg: 0, next: null, rest: 0 }), /Tous les exercices sont faits/);
+});
+test("commencer la construction tout de suite : semaines de réglage reprises, fin juin gardée, annulable", () => {
+  const p = profile();
+  p.coachPlan = { ...defaultCoachPlan("elite", "2026-12-25") };
+  p.coachPlan.extra = [{ key: "build-2026-12-28", kind: "build", from: "2026-12-28", to: "2027-01-17" }];
+  const r = runCoach(p, cmd("do=build"), "2026-12-26");
+  assert.ok(r.ok, r.text);
+  assert.match(r.text, /lundi 28 décembre, pour 12 semaines, jusqu'au dimanche 21 mars/);
+  assert.equal(p.coachPlan.extra.length, 0);
+  assert.equal(currentBlock(p, "2026-12-29").applied, "build");
+  const steps = coachTimeline(p);
+  assert.deepEqual(steps.slice(0, 2).map((b) => [b.kind, b.from, b.weeks]), [["build", "2026-12-28", 12], ["light", "2027-03-22", 1]]);
+  assert.equal(steps.find((b) => b.kind === "final").to, "2027-06-27");
+  assert.ok(validCoachPlan(p.coachPlan));
+  assert.equal(runCoach(p, cmd("do=build"), "2026-12-26").ok, false);
+  assert.ok(runCoach(p, cmd("do=undo"), "2026-12-26").ok);
+  assert.equal(currentBlock(p, "2026-12-29").applied, "build"); // la phase déjà ajoutée par Claude revient
+  assert.equal(p.coachPlan.extra.length, 1);
+});
+test("construction en cours de réglage : cette semaine ou lundi prochain, jamais après", () => {
+  const make = () => { const p = profile(); p.coachPlan = defaultCoachPlan("elite", "2026-12-25"); return p; };
+  let p = make();
+  assert.match(runCoach(p, cmd("do=build&week=next"), "2026-12-30").text, /lundi 4 janvier, pour 11 semaines/);
+  assert.equal(currentBlock(p, "2026-12-30").applied, "calib");
+  p = make();
+  assert.match(runCoach(p, cmd("do=build"), "2026-12-30").text, /commence maintenant, pour 12 semaines/);
+  p = make();
+  assert.equal(runCoach(p, cmd("do=build&week=next"), "2027-01-05").ok, false);
+  assert.equal(runCoach(p, cmd("do=build"), "2027-02-01").ok, false);
+});
+test("programme complet : but, phases sans trou jusqu'à fin juin, échéances, jambes jamais citées", () => {
+  const p = profile();
+  p.coachPlan = defaultCoachPlan("elite", "2026-12-25");
+  runCoach(p, cmd("do=build"), "2026-12-26");
+  const r = coachReport(p, "2026-12-26"), x = r.program;
+  assert.match(r.goal, /abdos et biceps/);
+  assert.equal(x.goalDate, "2027-06-27");
+  assert.equal(x.weeksLeft, 27);
+  assert.equal(x.steps.at(-1).to, "2027-06-27");
+  x.steps.forEach((s, i) => i && assert.equal(s.from, addDays(x.steps[i - 1].to, 1)));
+  assert.ok(x.steps.find((s) => s.name === "Sèche douce").needsYes);
+  assert.ok(x.reviews.length >= 4 && x.reviews.every((d) => d > "2026-12-26" && d <= "2027-06-27"));
+  assert.ok(!JSON.stringify(x.adds).includes("Jambes"));
+  assert.ok(JSON.stringify(r).length < 16000, String(JSON.stringify(r).length));
+  const e = profile("emilie");
+  assert.equal(coachReport(e).program.goalDate, null);
+  assert.ok(!JSON.stringify(coachReport(e).program).includes("Sèche"));
+});
+test("la frise montre la phase vraiment appliquée, même sur une partie seulement d'une autre", () => {
+  const p = profile();
+  p.coachPlan = defaultCoachPlan("elite", "2026-12-25");
+  p.coachPlan.extra = [{ key: "maintain-2027-02-01", kind: "maintain", from: "2027-02-01", to: "2027-02-14" }];
+  for (const b of coachTimeline(p, "2027-06-27"))
+    for (let d = b.from; d <= b.to; d = addDays(d, 7)) assert.equal(currentBlock(p, d).applied, b.applied);
 });

@@ -183,3 +183,20 @@ test("YANIS au coach : une proposition reçue appli fermée arrive à l'ouvertur
   await page.getByRole("button", { name: "Oui, on y va" }).click();
   await expect(page.getByText("Dernier changement")).toBeVisible();
 });
+
+test("YANIS au coach : la construction commence tout de suite, le plan affiché suit", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-26T11:00:00+04:00") });
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?id=depart-1&do=build" }));
+  await expect.poll(async () => (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === "depart-1")?.text || "").toMatch(/lundi 28 décembre, pour 12 semaines/);
+  await page.clock.runFor(3000);
+  await expect.poll(async () => (await calls(page, "publish")).filter((c) => c.kind === "coach").map((c) => JSON.parse(c.json)).at(-1)?.program?.steps?.[0]?.weeks).toBe(12);
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/open?page=coach" }));
+  await page.clock.runFor(1000);
+  await page.getByRole("tab", { name: "Plan" }).or(page.getByRole("button", { name: "Plan", exact: true })).first().click();
+  const steps = page.locator(".coach-steps li");
+  await expect(steps.first()).toContainText("Construction");
+  await expect(page.locator(".coach-steps")).not.toContainText("Réglage");
+  await page.screenshot({ path: "/tmp/shots/plan.png" });
+});

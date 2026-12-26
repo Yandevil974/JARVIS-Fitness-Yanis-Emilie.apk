@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useApp } from "../store/AppContext.jsx";
 import { Button, PageHeading, Panel, Tabs, Icon } from "../components/ui.jsx";
 import {
-  coachActive, coachBlocks, currentBlock, coachGroups, muscleReport, coachTest, buildReview, answerReview, dueReview, nextReview, undoLast,
+  coachActive, coachTimeline, currentBlock, coachGroups, muscleReport, coachTest, buildReview, answerReview, dueReview, nextReview, undoLast,
   weekDays, shortenWeek, restoreWeek, sequelDue, continueProgram,
 } from "../engine/coach-plan.js";
 import { answerClaude } from "../engine/coach-voice.js";
@@ -185,7 +185,7 @@ function Review() {
 }
 function Plan() {
   const { p, updateProfile, notify } = useApp();
-  const blocks = coachBlocks(p), last = blocks.findIndex((b) => b.kind === "final"), [more, setMore] = useState(false);
+  const blocks = coachTimeline(p), last = blocks.findIndex((b) => b.kind === "final"), [more, setMore] = useState(false);
   const nowIndex = Math.max(0, blocks.findIndex((b) => b.to >= today())), active = coachActive(p);
   const first = nowIndex <= last ? 0 : nowIndex, shown = blocks.slice(first, more ? undefined : nowIndex <= last ? last + 1 : first + 4);
   const [week, setWeek] = useState(monday()), days = weekDays(p, week), skipped = days.some((d) => d.skipped.length);
@@ -205,8 +205,7 @@ function Plan() {
               <div>
                 <strong>{b.name}</strong>
                 <span>{b.what}</span>
-                {b.overlaid && <em>Remplacé par : {b.overlaid === "cut" ? "sèche douce" : "maintien"}</em>}
-                {!b.overlaid && active && (b.applied === "origin" ? <em>Tu as gardé le programme d'origine</em> : b.waiting ? <em>Attend ton oui au bilan</em> : null)}
+                {active && (b.applied === "origin" ? <em>Tu as gardé le programme d'origine</em> : b.waiting ? <em>Attend ton oui au bilan</em> : null)}
               </div>
             </li>
           );
