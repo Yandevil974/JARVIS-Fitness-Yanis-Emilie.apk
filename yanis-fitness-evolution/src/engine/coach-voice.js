@@ -35,7 +35,7 @@ export function parseCoachCommand(params) {
     week: params.get("week") === "next" ? "next" : "this",
     weight: n("weight"), waist: n("waist"), arm: n("arm"), hips: n("hips"),
     yes: params.get("yes") === "1", target: ["claude", "program"].includes(params.get("target")) ? params.get("target") : "review",
-    json: op === "claude" ? String(params.get("json") || "").slice(0, 4000) : op === "program" ? String(params.get("json") || "").slice(0, 60000) : null,
+    json: op === "claude" ? String(params.get("json") || "").slice(0, 30000) : op === "program" ? String(params.get("json") || "").slice(0, 60000) : null,
     failed: params.get("failed") === "1",
     ...(op === "edit" ? { edits: readEdits(String(params.get("json") || "").slice(0, 30000)), dry: params.get("dry") === "1" } : {}),
     ...(op === "start" ? { date: params.get("date"), name: params.get("name") } : {}),

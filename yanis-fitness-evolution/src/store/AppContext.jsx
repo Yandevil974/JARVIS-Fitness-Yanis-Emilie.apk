@@ -969,6 +969,7 @@ export function AppProvider({ children }) {
         updateProfile((q) => { run(q); });
         if (cmd.op === "claude") navigate("coach", "review");
         if (cmd.op === "program") navigate("coach", "program");
+        if (cmd.op === "answer" && cmd.target === "program" && cmd.yes) navigate("program", "cycle");
         // Il voit tout de suite ce qui vient d'être écrit.
         if (cmd.op === "edit" && !now.workout) {
           const kinds = cmd.edits.map((e) => e.do);
@@ -987,7 +988,13 @@ export function AppProvider({ children }) {
     while (bridgeQueue.current.length) {
       const cmd = bridgeQueue.current.shift(),
         h = bridgeHandlers.current;
-      if (cmd.type === "open") h.navigate(cmd.page, cmd.page === "coach" ? "review" : null);
+      if (cmd.type === "open") {
+        // « Mon programme » : si celui de Claude attend un oui, c'est lui qu'on montre, pas l'ancien.
+        const draft = cmd.page === "program" && h.p?.coachPlan?.draft,
+          // Accepté mais pas encore commencé : le cycle entier, car la semaine en cours est encore celle d'avant.
+          soon = cmd.page === "program" && h.p?.plan?.source === "claude" && !h.p.plan.sessions.some((s) => s.source === "claude" && s.date <= today());
+        h.navigate(draft ? "coach" : cmd.page, draft ? "program" : soon ? "cycle" : cmd.page === "coach" ? "review" : null);
+      }
       else if (cmd.type === "coach") h.runYanisCoach(cmd);
       else if (cmd.type === "start") h.startWorkout();
       else if (cmd.type === "say") {

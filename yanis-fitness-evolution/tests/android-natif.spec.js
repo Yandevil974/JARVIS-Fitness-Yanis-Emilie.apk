@@ -207,6 +207,10 @@ test("YANIS au coach : le programme de Claude s'affiche, s'installe après un ou
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await page.waitForTimeout(400);
   await page.screenshot({ path: "/tmp/shots/prog-claude.png", fullPage: true });
+  // « Mon programme » montre celui qui attend un oui, jamais l'ancien.
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/open?page=dashboard" }));
+  await expect(page.getByRole("button", { name: /Oui, je commence/ })).toHaveCount(0);
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/open?page=program" }));
   await page.getByRole("button", { name: /Oui, je commence/ }).click();
   await expect(page.getByRole("heading", { name: "Mon programme d'origine" })).toBeVisible();
   await page.waitForTimeout(400);

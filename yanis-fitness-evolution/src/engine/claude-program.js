@@ -194,6 +194,46 @@ export function weekSets(p, week) {
 const MIN_SETS = { elite: { bras: 8, abs: 6, tri: 6, epaules: 4, pec: 6, dos: 6, jambes: 8 }, emilie: { fessiers: 8, abs: 4, arriere: 3, haut: 6, cuisses: 3 } };
 const isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 
+const maxSets = (key) => (["jambes", "haut", "fessiers"].includes(key) ? 42 : 26);
+const daySets = (d) => d.ex.reduce((n, e) => n + e.sets, 0);
+/** Trop de jours : les plus légers disparaissent, leurs exercices rejoignent les autres séances. */
+function fitDays(week, max) {
+  if (week.length <= max) return week;
+  const by = [...structuredClone(week)].sort((a, b) => daySets(b) - daySets(a)), kept = by.slice(0, max);
+  for (const d of by.slice(max)) {
+    for (const e of d.ex) { const to = [...kept].sort((a, b) => daySets(a) - daySets(b)).find((k) => !k.ex.some((x) => x.id === e.id)); if (to && daySets(to) < 26) to.ex.push(e); }
+    const free = d.cardio && kept.find((k) => !k.cardio); if (free) free.cardio = d.cardio;
+  }
+  return kept.sort((a, b) => a.day - b.day);
+}
+/** Un muscle presque oublié : une série de plus sur ses exercices, sinon un exercice permis en plus. Rend les zones complétées. */
+function fillShort(p, week, need, allowed) {
+  const out = [];
+  for (const g of coachGroups(p.id)) {
+    const count = () => weekSets(p, week)[g.key] || 0, floor = need[g.key] || 1;
+    if (count() >= floor) continue;
+    for (let guard = 0; count() < floor && guard < 40; guard++) {
+      const mine = week.flatMap((d) => d.ex).filter((e) => groupOf(p.id, exerciseById(e.id)?.muscle)?.key === g.key && !e.reps.includes(",") && e.sets < 4).sort((a, b) => a.sets - b.sets)[0];
+      if (mine) { mine.sets++; continue; }
+      const here = new Set(week.flatMap((d) => d.ex.map((e) => e.id))), day = [...week].filter((d) => d.ex.length && d.ex.length < 12).sort((a, b) => daySets(a) - daySets(b))[0];
+      const add = [...allowed.values()].find((e) => !here.has(e.id) && groupOf(p.id, e.muscle)?.key === g.key);
+      if (!day || !add) break;
+      day.ex.push({ id: add.id, sets: Math.min(3, floor - count()), reps: add.timed ? "30-45" : "10-12", rest: 75, note: "" });
+    }
+    if (count() >= floor) out.push(g.name.toLowerCase());
+  }
+  return out;
+}
+function trimHeavy(p, week) {
+  let done = false;
+  for (const g of coachGroups(p.id)) for (let guard = 0; (weekSets(p, week)[g.key] || 0) > maxSets(g.key) && guard < 60; guard++) {
+    const e = week.flatMap((d) => d.ex).filter((x) => groupOf(p.id, exerciseById(x.id)?.muscle)?.key === g.key && x.sets > 2 && !x.reps.includes(",")).sort((a, b) => b.sets - a.sets)[0];
+    if (!e) break;
+    e.sets--; done = true;
+  }
+  return done;
+}
+
 /** Rend { ok, spec, notes } ou { ok:false, reason } : la raison est aussi renvoyée à Claude pour qu'il corrige. */
 export function checkProgram(p, raw, date = today()) {
   let j = raw;
@@ -220,10 +260,11 @@ export function checkProgram(p, raw, date = today()) {
     // Une phase sans jours reprend la semaine de la phase d'avant.
     const own = week.length ? week : phases.at(-1)?.week;
     if (!own) return { ok: false, reason: "La première phase n'a pas de semaine type." };
-    if (own.length > w.days) return { ok: false, reason: `La phase « ${text(x.name, 40)} » a ${own.length} jours d'entraînement, il en faut ${w.days} au plus.` };
+    const kept = fitDays(own, w.days);
+    if (kept.length < own.length) notes.push(`J'ai regroupé les séances sur ${w.days} jours.`);
     const cap = kind === "cut" ? 0 : 12, floor = p.id === "emilie" ? -8 : -20;
     phases.push({
-      name: text(x.name, 40) || "Phase", what: text(x.what, 110), kind, weeks, week: own,
+      name: text(x.name, 40) || "Phase", what: text(x.what, 110), kind, weeks, week: structuredClone(kept),
       kcal: Math.max(floor, Math.min(cap, Math.round(num(x.kcal) || 0))),
       protein: Math.max(1.6, Math.min(2.4, num(x.protein) ?? 2)), fat: Math.max(0.7, Math.min(1.3, num(x.fat) ?? 0.9)),
     });
@@ -232,9 +273,12 @@ export function checkProgram(p, raw, date = today()) {
   const need = MIN_SETS[p.id] || MIN_SETS.elite;
   for (const x of phases) {
     if (["light", "final"].includes(x.kind)) continue;
+    const filled = fillShort(p, x.week, need, allowed);
+    if (filled.length) notes.push(`J'ai complété ${filled.join(", ")} : il n'y en avait pas assez.`);
+    if (trimHeavy(p, x.week)) notes.push("J'ai retiré quelques séries en trop.");
     const n = weekSets(p, x.week), short = coachGroups(p.id).filter((g) => (n[g.key] || 0) < (need[g.key] || 1));
     if (short.length) return { ok: false, reason: `Phase « ${x.name} » : trop peu de travail pour ${short.map((g) => `${g.name.toLowerCase()} (${n[g.key] || 0} séries, il en faut au moins ${need[g.key] || 1})`).join(", ")}.` };
-    const heavy = coachGroups(p.id).find((g) => n[g.key] > (["jambes", "haut", "fessiers"].includes(g.key) ? 42 : 26));
+    const heavy = coachGroups(p.id).find((g) => n[g.key] > maxSets(g.key));
     if (heavy) return { ok: false, reason: `Phase « ${x.name} » : trop de séries pour ${heavy.name.toLowerCase()} (${n[heavy.key]} par semaine).` };
   }
   // Les durées tombent juste sur la date visée.

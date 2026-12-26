@@ -71,12 +71,17 @@ test("programme accepté : dates justes, sans semaine légère, toutes les zones
   const st = initialState(); st.profiles.elite = structuredClone(p);
   assert.ok(validateState(st).profiles.elite.coachPlan.program);
 });
-test("refus clairs : zone oubliée, repas absents, trop de jours, illisible", () => {
+test("réparé ou refusé clairement : zone oubliée, trop de jours, repas absents, illisible", () => {
   const p = profile();
   const bad = (f) => { const a = answer(); f(a); return checkProgram(p, a, D); };
-  assert.match(bad((a) => { a.phases[0].days = a.phases[0].days.filter((d) => d.day !== 1); }).reason, /jambes \(0 séries/);
+  // Ce qui se répare est réparé, et dit ; le programme n'est plus perdu pour un détail.
+  const legs = bad((a) => { a.phases[0].days = a.phases[0].days.filter((d) => d.day !== 1); });
+  assert.ok(legs.ok, legs.reason); assert.ok(legs.notes.some((n) => /complété.*jambes/.test(n)), legs.notes.join());
   assert.match(bad((a) => { delete a.menus; }).reason, /repas/);
-  assert.match(bad((a) => { a.phases[0].days.push({ day: 6, name: "Plus", ex: [["dips", 3, "8-10", 60, ""]] }); }).reason, /5 au plus/);
+  const six = bad((a) => { a.phases[0].days.push({ day: 6, name: "Plus", ex: [["dips", 3, "8-10", 60, ""]] }); });
+  assert.ok(six.ok, six.reason); assert.ok(six.spec.phases.every((x) => x.week.length <= 5));
+  const much = bad((a) => { for (const d of a.phases[0].days) for (const e of d.ex) if (!String(e[2]).includes(",")) e[1] = 6; });
+  assert.ok(much.ok, much.reason);
   assert.equal(checkProgram(p, "{coupé", D).ok, false);
   assert.match(checkProgram(p, answer({ profile: "emilie" }), D).reason, /autre profil/);
   const odd = bad((a) => { a.phases[0].days[0].ex.push(["exercice-invente", 4, "8-10", 60, ""]); a.phases[3].kcal = -60; });
