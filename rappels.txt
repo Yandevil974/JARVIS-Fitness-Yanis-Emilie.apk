@@ -1,0 +1,40 @@
+    RTC_WAKEUP #0: Alarm{b3e3b64 type 0 when 1798306200000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+3h36m53s230ms expectedMaxWhenElapsed=+3h36m53s230ms whenElapsed=+3h36m53s230ms maxWhenElapsed=+3h36m53s230ms when=2026-12-26 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{2eff1cd: PendingIntentRecord{d649a82 app.yanis.fitness.evolution broadcastIntent}}
+Batch{d759593 num=1 start=14440968 end=14440968 flgs=0x1}:
+    ELAPSED_WAKEUP #0: Alarm{155a9d0 type 2 when 14440968 com.google.android.gms}
+      tag=*walarm*:CONTEXT_MANAGER_ALARM_WAKEUP
+--
+    RTC_WAKEUP #0: Alarm{e505ad8 type 0 when 1798479000000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+2d3h36m53s230ms expectedMaxWhenElapsed=+2d3h36m53s230ms whenElapsed=+2d3h36m53s230ms maxWhenElapsed=+2d3h36m53s230ms when=2026-12-28 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{ef4ae31: PendingIntentRecord{6274916 app.yanis.fitness.evolution broadcastIntent}}
+Batch{4030297 num=1 start=272369520 end=272369520 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{7dc4c84 type 0 when 1798565400000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+3d3h36m53s230ms expectedMaxWhenElapsed=+3d3h36m53s230ms whenElapsed=+3d3h36m53s230ms maxWhenElapsed=+3d3h36m53s230ms when=2026-12-29 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{a34fc6d: PendingIntentRecord{6c6e0a2 app.yanis.fitness.evolution broadcastIntent}}
+Batch{a6b3133 num=1 start=358769520 end=358769520 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{913acf0 type 0 when 1798651800000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+4d3h36m53s230ms expectedMaxWhenElapsed=+4d3h36m53s230ms whenElapsed=+4d3h36m53s230ms maxWhenElapsed=+4d3h36m53s230ms when=2026-12-30 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{db1f269: PendingIntentRecord{2d664ee app.yanis.fitness.evolution broadcastIntent}}
+Batch{61dad8f num=1 start=445169520 end=445169520 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{11ea81c type 0 when 1798738200000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+5d3h36m53s230ms expectedMaxWhenElapsed=+5d3h36m53s230ms whenElapsed=+5d3h36m53s230ms maxWhenElapsed=+5d3h36m53s230ms when=2026-12-31 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{2ee4c25: PendingIntentRecord{447e1fa app.yanis.fitness.evolution broadcastIntent}}
+Batch{ad193ab num=1 start=617969520 end=617969520 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{77c2a08 type 0 when 1798911000000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+7d3h36m53s230ms expectedMaxWhenElapsed=+7d3h36m53s230ms whenElapsed=+7d3h36m53s230ms maxWhenElapsed=+7d3h36m53s230ms when=2027-01-02 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{edc85a1: PendingIntentRecord{2223c6 app.yanis.fitness.evolution broadcastIntent}}
+Batch{693bf87 num=1 start=790769520 end=790769520 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{aaddeb4 type 0 when 1799083800000 app.yanis.fitness.evolution}
