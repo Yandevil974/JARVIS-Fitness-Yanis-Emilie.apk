@@ -1,0 +1,40 @@
+    RTC_WAKEUP #15: Alarm{d083422 type 0 origWhen 1798306200000 whenElapsed 13166525 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-26 17:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+3h37m0s188ms app_standby=-8s659ms device_idle=-- battery_saver=-8s659ms
+      whenElapsed=+3h37m0s188ms maxWhenElapsed=+3h37m0s188ms
+      operation=PendingIntent{acbeb3: PendingIntentRecord{d19ec70 app.yanis.fitness.evolution broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED #16: Alarm{8b3fbe9 type 3 origWhen 14433586 whenElapsed 14433586 android}
+      tag=*alarm*:PowerStats
+--
+    RTC_WAKEUP #40: Alarm{fc0e4c4 type 0 origWhen 1798479000000 whenElapsed 185966526 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-28 17:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+2d3h37m0s189ms app_standby=-8s657ms device_idle=-- battery_saver=-8s657ms
+      whenElapsed=+2d3h37m0s189ms maxWhenElapsed=+2d3h37m0s189ms
+      operation=PendingIntent{e6d4fad: PendingIntentRecord{f9fd2e2 app.yanis.fitness.evolution broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    ELAPSED_WAKEUP #41: Alarm{619d673 type 2 origWhen 259236468 whenElapsed 259236468 android}
+      tag=*walarm*:com.android.server.notification.TimeToLiveHelper
+--
+    RTC_WAKEUP #42: Alarm{6ec3b2e type 0 origWhen 1798565400000 whenElapsed 272366526 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-29 17:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+3d3h37m0s189ms app_standby=-8s655ms device_idle=-- battery_saver=-8s655ms
+      whenElapsed=+3d3h37m0s189ms maxWhenElapsed=+3d3h37m0s189ms
+      operation=PendingIntent{3166cf: PendingIntentRecord{576085c app.yanis.fitness.evolution broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #43: Alarm{cf5c765 type 0 origWhen 1798651800000 whenElapsed 358766526 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-30 17:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+4d3h37m0s189ms app_standby=-8s654ms device_idle=-- battery_saver=-8s654ms
+      whenElapsed=+4d3h37m0s189ms maxWhenElapsed=+4d3h37m0s189ms
+      operation=PendingIntent{484dc3a: PendingIntentRecord{687a0eb app.yanis.fitness.evolution broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #44: Alarm{b894e48 type 0 origWhen 1798738200000 whenElapsed 445166525 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-31 17:30:00.000 window=0 exactAllowReason=policy_permission repeatInterval=0 count=0 flags=0x5
+      policyWhenElapsed: requester=+5d3h37m0s188ms app_standby=-8s654ms device_idle=-- battery_saver=-8s654ms
+      whenElapsed=+5d3h37m0s188ms maxWhenElapsed=+5d3h37m0s188ms
+      operation=PendingIntent{30074e1: PendingIntentRecord{1d48206 app.yanis.fitness.evolution broadcastIntent}}
