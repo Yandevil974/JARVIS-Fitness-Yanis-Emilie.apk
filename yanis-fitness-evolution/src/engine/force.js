@@ -138,6 +138,7 @@ export function recentWorkingSets(p) {
           date: s.date,
           at: s.finishedAt || s.startedAt || set.createdAt || 0,
           exerciseId: row.exerciseId,
+          rm: !!row.rm,
           unit: set.unit,
           weight: w,
           reps: r,
@@ -176,7 +177,7 @@ export function maxDerivedBaseOneRM(p, baseKey, unit) {
 }
 export function lastTopSet(p, exerciseId, unit) {
   const rows = recentWorkingSets(p).filter(
-    (s) => s.exerciseId === exerciseId && (!unit || !s.unit || s.unit === unit),
+    (s) => s.exerciseId === exerciseId && !s.rm && (!unit || !s.unit || s.unit === unit),
   );
   return rows.length ? rows.at(-1) : null;
 }

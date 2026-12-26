@@ -12,6 +12,7 @@ import { sourcePool } from "./source-schedule.js";
 import { archivePlan } from "./plan-memory.js";
 import { coachGroups, groupOf, muscleReport, savable, logChange, undoLast, latestMeasure, weeklyLoss } from "./coach-plan.js";
 import { programActive, programPhases } from "./program-phase.js";
+import { agenda, revertEdit } from "./coach-write.js";
 import { MEALS, DEFAULT_MENUS, avoidedFood, nutritionTargets, generateMeals } from "./nutrition.js";
 
 const long = { weekday: "long", day: "numeric", month: "long" }, dm = { day: "numeric", month: "long" };
@@ -22,7 +23,7 @@ const RECENT_RM = 56;
 
 // ————— Les demandes de la personne —————
 export const defaultWishes = (id) => ({
-  days: id === "emilie" ? 4 : 5, minutes: 75, light: id === "emilie", direct: id !== "emilie", legs: true,
+  days: id === "emilie" ? 4 : 5, minutes: 75, tone: "motivant", light: id === "emilie", direct: id !== "emilie", legs: true,
   // null : la question n'a pas encore été posée. "" : rien à éviter.
   avoid: null, note: "",
 });
@@ -88,7 +89,7 @@ export function programWeeks(p, start) {
   const n = goal && goal > start ? Math.ceil((dayDiff(goal, start) + 1) / 7) : 0;
   return n >= 4 && n <= 52 ? n : p.id === "emilie" ? 20 : 26;
 }
-const goalText = (p) => (p.id === "emilie" ? "Ventre et fessiers plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.");
+const goalText = (p) => p.coachPlan?.wishes?.goal || (p.id === "emilie" ? "Ventre et fessiers plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.");
 const POOL_IDS = ["endurance", "interval", "sprint", "aquahiit", "aquatabata", "recovery"];
 const BIKE = { hiit: "HIIT elliptique", inter: "Intervalles elliptique", endu: "Endurance elliptique", recup: "Récupération active" };
 export function programRequest(p, date = today()) {
@@ -110,6 +111,7 @@ export function programRequest(p, date = today()) {
     cardio: [...(pool ? POOL_IDS : []), ...(bike ? Object.keys(BIKE) : [])],
     meals: MEALS.map((x) => x.name), foods,
     originalProgram: { name: "GB Performance, 52 semaines", methods: Object.values(legacy[p.id].PROGRAM).map((x) => `${x.titre} : ${x.methode}, ${x.schema}, ${x.intensite}`) },
+    notebook: (p.coachPlan?.notebook || []).slice(0, 30).map((n) => n.text), agenda: agenda(p, date),
     current: programActive(p) ? compact(p.coachPlan.program.spec) : null,
     draft: p.coachPlan?.draft ? compact(p.coachPlan.draft.spec) : null,
   };
@@ -366,6 +368,7 @@ export function switchPlan(p, id, mode = "resume", date = today()) {
 /** Annule le dernier changement du coach, y compris un changement de programme. */
 export function undoCoach(p, date = today()) {
   const last = p.coachPlan?.log?.[0];
+  if (last?.edit) return revertEdit(p, last) ? last.label : null;
   if (!last?.planId) return undoLast(p);
   const label = last.label;
   if (!switchPlan(p, last.planId, "resume", date)) return null;

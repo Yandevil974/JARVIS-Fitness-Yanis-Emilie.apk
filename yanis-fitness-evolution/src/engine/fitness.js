@@ -167,7 +167,8 @@ export function historyFor(p, exerciseId, unit, context = null) {
   )) {
     const contexts = new Map();
     const targets = session.exercises.filter((e, i) => {
-      if (e.exerciseId !== exerciseId) return false;
+      // Les essais d'un bilan 1RM ne servent pas à calculer une charge d'entraînement.
+      if (e.exerciseId !== exerciseId || e.rm) return false;
       contexts.set(e, exerciseContext(session, i));
       return !context || contexts.get(e) === context;
     });

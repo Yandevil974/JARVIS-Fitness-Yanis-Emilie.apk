@@ -272,6 +272,7 @@ function fillersFor(p, session, kind) {
  */
 export function shapeSession(p, planned, choice = todayChoice(p)) {
   const same = { session: planned, changes: [], why: "" };
+  if (planned?.rmTest || planned?.coachMade) return same;
   if (!coachActive(p) || !planned || planned.type !== "strength" || planned.standalone) return same;
   if (!(p.plan?.sessions || []).some((s) => s.id === planned.id)) return same;
   if (choice === "origin") return { ...same, why: "Séance d'origine, à ta demande." };
@@ -658,7 +659,7 @@ export function applyChange(p, label, changes, date = today()) {
 }
 export function undoLast(p) {
   const c = p.coachPlan, last = c?.log?.[0];
-  if (!last || last.planId) return null;
+  if (!last || last.planId || last.edit || last.old) return null;
   Object.assign(c, structuredClone(last.before));
   c.log = c.log.slice(1);
   return last.label;
@@ -722,7 +723,7 @@ export function validCoachPlan(c) {
   return obj(c) && validDate(c.start) && ["active", "proposed", "off"].includes(c.status) && obj(c.accepted) && obj(c.boosts) && obj(c.weeks) &&
     [c.extra, c.reviews, c.snapshots, c.log].every((a) => Array.isArray(a) && a.length <= 200) &&
     (c.calib == null || (Number.isInteger(c.calib) && c.calib >= 0 && c.calib <= 2)) &&
-    (c.wishes == null || obj(c.wishes)) &&
+    (c.wishes == null || obj(c.wishes)) && (c.notebook == null || (Array.isArray(c.notebook) && c.notebook.length <= 200)) &&
     (c.program == null || (obj(c.program) && validDate(c.program.start) && Array.isArray(c.program.spec?.phases))) &&
     (c.draft == null || (obj(c.draft) && Array.isArray(c.draft.spec?.phases))) &&
     (c.claude == null || (obj(c.claude) && Array.isArray(c.claude.lines) && Array.isArray(c.claude.changes))) &&

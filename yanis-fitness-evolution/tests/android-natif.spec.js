@@ -220,6 +220,52 @@ test("YANIS au coach : le programme de Claude s'affiche, s'installe après un ou
   expect((await send("prog-4", "do=switch&which=claude")).ok).toBe(true);
 });
 
+test("YANIS coach complet : il écrit le bilan 1RM, le guide, l'enregistre, puis annule et corrige", async ({ page }) => {
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (q) => {
+    const id = `total-${++n}`;
+    await page.evaluate(([i, x]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${x}` }), [id, q]);
+    let got;
+    await expect.poll(async () => { got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id); return !!got; }).toBe(true);
+    await page.waitForTimeout(450);
+    return got;
+  };
+  const j = (e) => encodeURIComponent(JSON.stringify(e)), ask = j([{ do: "rm_session", date: "aujourd'hui", replace: true, lifts: ["bench", "curl"] }]);
+  const dry = await send(`do=edit&dry=1&json=${ask}`);
+  expect(dry.ok, dry.text).toBe(true); expect(dry.text).toContain("bilan 1RM");
+  expect((await send(`do=edit&json=${ask}`)).ok).toBe(true);
+  await expect(page.locator(".page").getByText("Votre semaine complète")).toBeVisible();
+  const go = await send("do=start&name=bilan%201rm");
+  expect(go.ok, go.text).toBe(true); expect(go.text).toMatch(/C'est parti : Bilan 1RM.*Échauffement 1/);
+  await expect(page.getByText("MODE SÉANCE")).toBeVisible();
+  expect((await send("do=set&reps=8&kg=40&feel=easy")).text).toMatch(/Échauffement suivant/);
+  await page.screenshot({ path: "/tmp/shots/rm.png", fullPage: true });
+  expect((await send("do=go&to=skip_rest")).ok).toBe(true);
+  await send("do=set&reps=4&kg=60&feel=easy");
+  expect((await send("do=set&reps=2&kg=75&feel=right")).text).toMatch(/Premier essai/);
+  expect((await send("do=set&reps=3&kg=85&feel=right")).text).toMatch(/Essai suivant/);
+  const stop = await send("do=set&reps=2&kg=90&feel=hard");
+  expect(stop.text).toMatch(/On s'arrête là.*1RM noté : 96 kilos.*Curl barre/);
+  expect((await send("do=fix&reps=3")).text).toMatch(/C'est corrigé.*3 fois à 90/);
+  await send("do=set&reps=8&kg=20&feel=right"); await send("do=set&reps=4&kg=30&feel=right"); await send("do=set&reps=2&kg=35&feel=right");
+  expect((await send("do=set&failed=1")).text).toMatch(/Pas de 1RM noté/);
+  let live;
+  await expect.poll(async () => { live = (await calls(page, "publish")).filter((c) => c.kind === "coach").map((c) => JSON.parse(c.json)).at(-1)?.live; return live?.finished; }).toBe(true);
+  // Un signe de présence ne publie rien : il ne doit pas écraser la réponse à une vraie commande.
+  const before = (await calls(page, "publish")).filter((c) => c.kind === "result").length;
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?do=presence&id=p1&on=1" }));
+  await page.waitForTimeout(300);
+  expect((await calls(page, "publish")).filter((c) => c.kind === "result").length).toBe(before);
+  const end = await send("do=finish&rpe=8");
+  expect(end.text).toMatch(/Séance enregistrée.*Développé couché barre, 99 kilos/);
+  expect((await send(`do=edit&json=${j([{ do: "note", text: "Préfère le soir" }])}`)).ok).toBe(true);
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/open?page=coach" }));
+  await expect(page.getByText("Préfère le soir", { exact: true })).toBeVisible();
+  expect((await send("do=undo")).text).toMatch(/J'ai annulé : Je note dans ton carnet/);
+});
+
 test("YANIS au coach : la construction commence tout de suite, le plan affiché suit", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-26T11:00:00+04:00") });
   await page.goto("/");

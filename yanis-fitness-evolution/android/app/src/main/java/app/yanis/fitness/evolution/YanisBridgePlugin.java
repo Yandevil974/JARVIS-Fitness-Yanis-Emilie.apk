@@ -65,6 +65,8 @@ public class YanisBridgePlugin extends Plugin {
             p.notifyListeners("yanisCommand",new JSObject().put("url",url));
             return true;
         }
+        // Un simple signe de présence n'a de sens qu'à l'écran : il ne prend pas la place d'une vraie commande.
+        if(url.startsWith("yanisfit://cmd/coach?do=presence&"))return false;
         synchronized(YanisBridgePlugin.class){
             JSONArray all=waiting(c),keep=new JSONArray();
             for(int i=Math.max(0,all.length()-MAX_WAITING+1);i<all.length();i++)keep.put(all.opt(i));

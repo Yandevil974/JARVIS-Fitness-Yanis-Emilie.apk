@@ -34,11 +34,12 @@ import {
   setMemoryValidity,
 } from "../brain/memory.js";
 import { setBrainEnabled as applyBrainEnabled } from "../brain/policy.js";
-import { createTimer } from "../engine/timer.js";
+import { createTimer, skipTimer, extendTimer } from "../engine/timer.js";
 import { allSets, estimate1RM } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
 import { programRequest } from "../engine/claude-program.js";
-import { coachReport, runCoach, setSpoken } from "../engine/coach-voice.js";
+import { isRm, rmAdvice, rmSummary, saveRm } from "../engine/rm-session.js";
+import { coachReport, exerciseIndex, liveWorkout, runCoach, sessionToStart, setCue, setSpoken } from "../engine/coach-voice.js";
 import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
@@ -366,6 +367,16 @@ export function AppProvider({ children }) {
     setModal({ type: "timer" });
     speak(steps[0]?.name || "Minuteur lancé.", p.preferences.voice);
   };
+  // Bilan 1RM : le nombre d'essais suit ce que la personne vient de réussir.
+  const applyRm = (t, advice) => {
+    if (!isRm(t)) return;
+    if (advice.stop) t.targetSets = t.sets.length;
+    else {
+      if (advice.extra) { t.rm.sets.push({ kind: "try", reps: advice.reps, kg: advice.to }); t.targetSets = t.rm.sets.length; t.repTargets = t.rm.sets.map((s) => s.reps); }
+      const next = t.rm.sets[t.sets.length];
+      if (next) next.kg = advice.to;
+    }
+  };
   const logSet = ({
     exerciseIndex,
     weight,
@@ -458,7 +469,7 @@ export function AppProvider({ children }) {
     );
     const est = ex.bodyweight || ex.timed ? null : estimate1RM(kg, r);
     const record = best > 0 && est != null && est > best;
-    const advice = nextSetAdvice(
+    const advice = isRm(target) ? rmAdvice(p, { ...target, unit: unit || target.unit }, { weight: kg, reps: r, rpe: effort, rir: remaining }, count + 1) : nextSetAdvice(
       p,
       { ...target, unit: unit || target.unit },
       { weight: ex.timed ? null : kg, reps: r, rpe: effort, rir: remaining },
@@ -482,7 +493,9 @@ export function AppProvider({ children }) {
       if (advice) {
         t.coachAdvice = { ...advice, setId: t.sets.at(-1).id };
         if (advice.to != null) t.targetLoad = advice.to;
+        applyRm(t, advice);
       } else delete t.coachAdvice;
+      saveRm(q, q.workout, t);
       const flow = nextWorkoutStep(q.workout, exerciseIndex);
       if (advice?.rest && flow.rest > 0) flow.rest += advice.rest;
       q.workout.currentIndex = flow.index;
@@ -521,6 +534,8 @@ export function AppProvider({ children }) {
     );
     const after = structuredClone(w);
     after.exercises[exerciseIndex].sets.push({ completed: true });
+    if (advice) applyRm(after.exercises[exerciseIndex], advice);
+    const trial = structuredClone(after), rm = advice?.stop && isRm(target) ? saveRm({ forceTests: [] }, trial, { ...trial.exercises[exerciseIndex], sets: [...target.sets, { completed: true, weight: kg, reps: r }] }) : null;
     const step = nextWorkoutStep(after, exerciseIndex),
       following = after.exercises[step.index],
       left = following && following.sets.filter((s) => s.completed).length < following.targetSets;
@@ -532,6 +547,7 @@ export function AppProvider({ children }) {
       kg: ex.timed ? null : kg,
       timed: !!ex.timed,
       advice,
+      rm,
       next: left ? exerciseById(following.exerciseId)?.name : null,
       rest: left && step.rest > 0 ? step.rest + (advice?.rest || 0) : 0,
     };
@@ -575,7 +591,7 @@ export function AppProvider({ children }) {
         w.note = note || "";
         q.sessions.push(w);
         if (w.planId) completePlanned(q, w.planId, w.status, w.date);
-      }
+      } else q.forceTests = q.forceTests.filter((t) => t.sessionId !== w.id);
       if (q.timer?.meta.workoutId === w.id || q.timer?.meta.type === "rest")
         q.timer = null;
       q.workout = null;
@@ -849,14 +865,88 @@ export function AppProvider({ children }) {
   bridgeHandlers.current = { startWorkout, sendCoach, navigate, p };
   // Commande du coach reçue de YANIS : exécutée ici, puis le vrai résultat lui est rendu.
   const runYanisCoach = (cmd) => {
-    const done = (r) => {
+    const done = (r, silent = false) => {
       publishSummary({ id: cmd.id, ok: r.ok, text: r.text, at: Date.now() }, "result");
       // La proposition de Claude s'affiche déjà en grand : pas de message par-dessus.
-      if (!["claude", "program"].includes(cmd.op) || !r.ok) notify(r.text, r.ok ? "success" : "info");
+      if (!silent && !(cmd.op === "edit" && cmd.dry) && (!["claude", "program"].includes(cmd.op) || !r.ok)) notify(r.text, r.ok ? "success" : "info");
     };
     hushForYanis();
     try {
       const now = latest.current.profiles[latest.current.activeProfile];
+      if (cmd.op === "presence") {
+        // YANIS accompagne la séance : Fitness se tait et lui laisse la voix.
+        // Rien n'est publié : la réponse à une vraie commande ne doit pas être écrasée.
+        hushForYanis(cmd.on ? 50000 : 0);
+        return;
+      }
+      if (cmd.op === "start") {
+        if (now.workout) { navigate("training", "session"); return done({ ok: true, text: `La séance est déjà en cours. ${setCue(liveWorkout(now))}` }); }
+        const r = sessionToStart(now, cmd);
+        if (r.error) return done({ ok: false, text: r.error });
+        lastNotice.current = "";
+        startWorkout(r.session);
+        const w = prepareWorkout(now, r.session), blocked = now.checkIns[today()]?.painReported || (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) || !w.exercises.length;
+        return done(blocked ? { ok: false, text: `La séance n'est pas lancée. ${lastNotice.current}`.trim() } : { ok: true, text: `C'est parti : ${r.session.name}. ${setCue(liveWorkout({ ...now, workout: w }))}` });
+      }
+      if (["finish", "go", "fix"].includes(cmd.op) || (cmd.op === "set" && cmd.failed)) {
+        const w = now.workout;
+        if (!w) return done({ ok: false, text: "Aucune séance n'est en cours." });
+        if (cmd.op === "finish") {
+          const made = w.exercises.reduce((n, e) => n + e.sets.filter((s) => s.completed).length, 0), all = w.exercises.reduce((n, e) => n + e.targetSets, 0);
+          if (!made && !cmd.discard) return done({ ok: false, text: "Aucune série n'est faite. Veux-tu quitter sans rien enregistrer ?" });
+          if (cmd.rpe != null && (cmd.rpe < 1 || cmd.rpe > 10)) return done({ ok: false, text: "L'effort se note de 1 à 10." });
+          const rms = rmSummary(now, w.id);
+          finishWorkout(cmd.rpe, cmd.note, cmd.discard);
+          return done({ ok: true, text: cmd.discard ? "Séance quittée, rien n'est enregistré." : `Séance enregistrée : ${made} séries sur ${all}.${rms.length ? ` Tes 1RM : ${rms.join(" ; ")}.` : ""}` });
+        }
+        if (cmd.op === "go") {
+          if (cmd.to === "skip_rest" || cmd.to === "more_rest") {
+            if (now.timer?.meta?.type !== "rest") return done({ ok: false, text: "Il n'y a pas de repos en cours." });
+            const sec = Math.max(5, Math.min(300, Math.trunc(cmd.seconds || 30)));
+            updateProfile((q) => { q.timer = cmd.to === "skip_rest" ? skipTimer(q.timer) : extendTimer(q.timer, sec); });
+            return done({ ok: true, text: cmd.to === "skip_rest" ? `Repos terminé. ${setCue(liveWorkout({ ...now, timer: null }))}` : `${sec} secondes de repos en plus.` });
+          }
+          const cur = w.currentIndex || 0, left = (e) => e.sets.filter((s) => s.completed).length < e.targetSets;
+          let i = cmd.to === "exercise" ? exerciseIndex(w, cmd.name || "") : cmd.to === "previous" ? cur - 1 : w.exercises.findIndex((e, k) => k > cur && left(e));
+          if (cmd.to === "next" && i < 0) i = w.exercises.findIndex((e, k) => k !== cur && left(e));
+          if (i < 0 || i >= w.exercises.length) return done({ ok: false, text: cmd.to === "exercise" ? "Cet exercice n'est pas dans la séance." : "Il n'y a pas d'autre exercice." });
+          updateProfile((q) => { q.workout.currentIndex = i; });
+          navigate("training", "session");
+          return done({ ok: true, text: setCue(liveWorkout({ ...now, workout: { ...w, currentIndex: i }, timer: null })) });
+        }
+        if (cmd.op === "fix") {
+          const all = w.exercises.flatMap((e, k) => e.sets.map((s, n) => ({ k, n, s }))).sort((a, b) => (a.s.createdAt || 0) - (b.s.createdAt || 0)), last = all.at(-1);
+          if (!last) return done({ ok: false, text: "Aucune série à corriger." });
+          if ((cmd.kg != null && (cmd.kg < 0 || cmd.kg > 1000)) || (cmd.reps != null && (!Number.isInteger(cmd.reps) || cmd.reps < 1 || cmd.reps > 100))) return done({ ok: false, text: "Cette correction n'est pas possible." });
+          const f = cmd.feel && FEELS[cmd.feel];
+          if (cmd.kg == null && cmd.reps == null && !f) return done({ ok: false, text: "Que faut-il corriger : la charge, les répétitions ou le ressenti ?" });
+          updateProfile((q) => {
+            const e = q.workout.exercises[last.k], s = e.sets[last.n];
+            if (cmd.kg != null) s.weight = cmd.kg;
+            if (cmd.reps != null) s.reps = cmd.reps;
+            if (f) { s.rpe = f.rpe; s.rir = f.rir; }
+            saveRm(q, q.workout, e);
+          });
+          const kg = cmd.kg ?? last.s.weight;
+          return done({ ok: true, text: `C'est corrigé, ${exerciseById(w.exercises[last.k].exerciseId).name} : ${cmd.reps ?? last.s.reps} fois${kg > 0 ? ` à ${numberLabel(kg)} kilos` : ""}.` });
+        }
+        const k = w.currentIndex || 0, t = w.exercises[k];
+        if (!isRm(t)) return done({ ok: false, text: "Pas notée. Dis-moi combien de répétitions tu as réussies, je note ça comme dur." });
+        const made = structuredClone(w);
+        made.exercises[k].targetSets = made.exercises[k].sets.length;
+        const step = nextWorkoutStep(made, k);
+        updateProfile((q) => {
+          const e = q.workout.exercises[k];
+          e.targetSets = e.sets.length;
+          delete e.coachAdvice;
+          q.workout.currentIndex = step.index;
+          saveRm(q, q.workout, e);
+          q.timer = createTimer([{ name: "Récupération prescrite", seconds: 180, pattern: "breathe", kind: "rest" }], { type: "rest", name: exerciseById(e.exerciseId).name, workoutId: q.workout.id });
+        });
+        const trial = structuredClone(now), rm = saveRm(trial, trial.workout, trial.workout.exercises[k]);
+        made.currentIndex = step.index;
+        return done({ ok: true, text: `D'accord, on s'arrête là pour ce mouvement.${rm ? ` ${rm.name} : 1RM à ${numberLabel(rm.estimate)} kilos, noté.` : " Pas de 1RM noté, aucun essai n'est passé."} ${setCue(liveWorkout({ ...now, workout: made, timer: null }))}` });
+      }
       if (cmd.op === "set" || cmd.op === "keep") {
         const w = now.workout;
         if (!w) return done({ ok: false, text: "Aucune séance n'est en cours." });
@@ -875,10 +965,16 @@ export function AppProvider({ children }) {
       }
       const run = (q) => { ensureCoachPlan(q); return runCoach(q, cmd); };
       const result = run(structuredClone(now));
-      if (result.ok) {
+      if (result.ok && !cmd.dry) {
         updateProfile((q) => { run(q); });
         if (cmd.op === "claude") navigate("coach", "review");
         if (cmd.op === "program") navigate("coach", "program");
+        // Il voit tout de suite ce qui vient d'être écrit.
+        if (cmd.op === "edit" && !now.workout) {
+          const kinds = cmd.edits.map((e) => e.do);
+          if (kinds.some((k) => ["meal", "food_swap", "ate"].includes(k))) navigate("nutrition", "today");
+          else if (kinds.some((k) => ["delete", "restore", "move", "copy", "session", "rm_session", "add_ex", "remove_ex", "replace_ex", "set_ex", "planb"].includes(k))) navigate("program", "week");
+        }
       }
       done(result);
     } catch (e) {

@@ -44,6 +44,12 @@ function programTargets(p, date, phase, strengthDays = null) {
   return { bmr: Math.round(bmr), tdee, calories, protein, fat, carbs: round(Math.max(60, (calories - protein * 4 - fat * 9) / 4)), weight: w, mean: Math.round(mean), adjustment: calories - tdee, lifting, phaseName: phase.name };
 }
 // Des portions qu'on peut vraiment mettre dans une assiette.
+/** Les aliments d'un repas, après les choix de la personne (repas changé, aliment remplacé). */
+function chosenFoods(p, date, mealName, foods) {
+  const own = p.nutrition.mealEdits?.[date]?.[mealName], list = own?.length ? own : foods;
+  const swaps = (p.nutrition.swaps || []).filter((s) => FOOD[s.to] && (!s.date || s.date === date));
+  return [...new Set(own?.length ? list : list.map((f) => (swaps.find((s) => s.from === f && s.date) || swaps.find((s) => s.from === f))?.to || f))].filter((f) => FOOD[f]);
+}
 const LIMITS = { prot: [40, 220], glu: [30, 350], lip: [5, 30], leg: [150, 150], fruit: [120, 240] };
 const PORTIONS = {
   "Whey protéine": [20, 40], "Œufs entiers": [60, 240], "Blancs d'œufs": [60, 250], "Fromage blanc 0 %": [100, 300], "Yaourt grec nature": [100, 300], "Skyr nature": [100, 300], "Cottage cheese": [80, 250],
@@ -55,7 +61,7 @@ function programMeals(p, date, targets, spec, avoid) {
   const day = dayDiff(date, monday(date)), menu = spec.menus[(day + (p.nutrition.variant || 0)) % 7];
   const meals = MEALS.map((m, i) => {
     const rows = [], want = { p: targets.protein * m.p, g: targets.carbs * m.g, f: targets.fat * m.f };
-    const foods = menu[i].filter((x) => FOOD[x] && !avoidedFood(x, avoid));
+    const foods = chosenFoods(p, date, m.name, menu[i]).filter((x) => !avoidedFood(x, avoid));
     const order = ["leg", "fruit", "prot", "glu", "lip"], byCat = (c) => foods.filter((x) => FOOD[x].cat === c);
     for (const c of order) {
       const same = byCat(c);
@@ -210,7 +216,7 @@ export function generateMeals(p, date = today(), variant = 0, preview = null) {
   if (!targets) return null;
   const pattern = (Math.floor(parseDate(date).getTime() / 864e5) + variant) % 3;
   const meals = legacy[p.id].REPAS_CREUX.map((m, i) => {
-    const list = legacy[p.id].REPAS_JOURS[m.nom][pattern];
+    const base = legacy[p.id].REPAS_JOURS[m.nom][pattern], list = chosenFoods(p, date, m.nom.replace(/^\S+\s*/, ""), base.map(([f]) => f)).map((f) => [f, base.find(([x]) => x === f)?.[1] || FOOD[f].cat]);
     const rows = [];
     const target = {
       p: targets.protein * m.pP,

@@ -342,6 +342,8 @@ function Workout() {
   useEffect(() => {
     if (target.repTargets?.length)
       setReps(target.repTargets[done % target.repTargets.length]);
+    // Bilan 1RM : chaque série a sa charge.
+    if (target.rm && target.targetLoad != null) setWeight(target.targetLoad);
   }, [done, ex.id]);
   const submit = (e) => {
     e.preventDefault();
@@ -583,7 +585,7 @@ function Workout() {
                     <div className="coach-advice" role="status">
                       <strong>{advice.msg}</strong>
                       <p>{advice.why}</p>
-                      {advice.to !== advice.from && (
+                      {advice.to != null && advice.to !== advice.from && (
                         <Button variant="secondary" onClick={() => undoAdvice(index)}>
                           Annuler, je garde {numberLabel(advice.from)} kg
                         </Button>

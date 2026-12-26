@@ -13,10 +13,14 @@ import {
 } from "./claude-program.js";
 import { programActive } from "./program-phase.js";
 import { FORCE_TESTS } from "./force.js";
+import { agenda, applyEdits, parseDay, previewEdits, readEdits, findByWords } from "./coach-write.js";
+import { shoppingList } from "./nutrition.js";
+import { coachInsights, liveWorkout, weekPoint } from "./coach-insights.js";
+export { liveWorkout };
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -32,6 +36,12 @@ export function parseCoachCommand(params) {
     weight: n("weight"), waist: n("waist"), arm: n("arm"), hips: n("hips"),
     yes: params.get("yes") === "1", target: ["claude", "program"].includes(params.get("target")) ? params.get("target") : "review",
     json: op === "claude" ? String(params.get("json") || "").slice(0, 4000) : op === "program" ? String(params.get("json") || "").slice(0, 60000) : null,
+    failed: params.get("failed") === "1",
+    ...(op === "edit" ? { edits: readEdits(String(params.get("json") || "").slice(0, 30000)), dry: params.get("dry") === "1" } : {}),
+    ...(op === "start" ? { date: params.get("date"), name: params.get("name") } : {}),
+    ...(op === "finish" ? { rpe: n("rpe"), note: text(params.get("note"), 300), discard: params.get("discard") === "1" } : {}),
+    ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
+    ...(op === "presence" ? { on: params.get("on") !== "0" } : {}),
     ...(op === "rm" ? { lift: FORCE_TESTS.some((t) => t.key === params.get("lift")) ? params.get("lift") : null } : {}),
     ...(op === "switch" ? { which: params.get("which") === "claude" ? "claude" : "old", restart: params.get("restart") === "1" } : {}),
     ...(op === "wish" ? { days: n("days"), minutes: n("minutes"), light: params.get("light") == null ? null : params.get("light") === "1", avoid: params.get("avoid"), note: params.get("note") } : {}),
@@ -76,6 +86,10 @@ export function coachReport(p, date = today(), at = Date.now()) {
     test: test && test.phase !== "before" ? { running: ["a", "b"].includes(test.phase), verdict: test.verdict || null, until: test.end } : null,
     lastChange: p.coachPlan.log?.[0] ? { label: p.coachPlan.log[0].label, date: p.coachPlan.log[0].date } : null,
     pastReviews: (p.coachPlan.reviews || []).slice(-4).map((r) => ({ date: r.date, title: r.title, answer: r.answer })),
+    agenda: agenda(p, date, 8), insights: coachInsights(p, date), weekPoint: weekPoint(p, date),
+    shopping: shoppingList(p, date).map((g) => ({ name: g.name, items: g.items.map(([food, grams]) => `${food} ${grams >= 1000 ? `${numberLabel(grams / 1000, 1)} kg` : `${grams} g`}`) })),
+    notebook: (p.coachPlan.notebook || []).slice(0, 20).map((n) => n.text), tone: wishesOf(p).tone || "motivant",
+    canUndo: p.coachPlan.log?.[0]?.label || null, live: liveWorkout(p, at),
     today: { choice: todayChoice(p, date) || "planned", session: planned?.date === date ? text(planned.name, 80) : null },
     workout: w && ex
       ? {
@@ -134,7 +148,8 @@ const WEEKS = { cut: [4, 8], maintain: [1, 4], build: [3, 10], focus: [2, 6], li
 export function checkClaudeProposal(p, raw, date = today()) {
   let j = raw;
   if (typeof raw === "string") try { j = JSON.parse(raw); } catch (e) { return { ok: false, reason: "La réponse de Claude est illisible." }; }
-  if (!j || typeof j !== "object" || !Array.isArray(j.changes)) return { ok: false, reason: "La réponse de Claude est incomplète." };
+  if (!j || typeof j !== "object" || (!Array.isArray(j.changes) && !Array.isArray(j.edits))) return { ok: false, reason: "La réponse de Claude est incomplète." };
+  j = { ...j, changes: Array.isArray(j.changes) ? j.changes : [] };
   if (!coachActive(p)) return { ok: false, reason: "Le coach n'est pas activé pour ce profil." };
   if (j.profile && j.profile !== p.id) return { ok: false, reason: "Cette proposition est pour l'autre profil. Change de profil dans Fitness, puis redemande." };
   const changes = [], lines = [], refused = [], seen = new Set(), test = coachTest(p, date);
@@ -158,10 +173,16 @@ export function checkClaudeProposal(p, raw, date = today()) {
       lines.push(`${phaseText(p.id, c.kind)[0]} pendant ${weeks} semaine${weeks > 1 ? "s" : ""}, dès ${dateLabel(addDays(monday(date), 7), long)}.`);
     }
   }
-  if (!changes.length && j.changes.length) return { ok: false, reason: `Rien d'applicable dans la proposition de Claude. ${refused.join(" ")}`.trim() };
+  // Claude peut aussi écrire directement : séances, exercices, repas. Essayé sur une copie avant d'être proposé.
+  let edits = null;
+  if (Array.isArray(j.edits) && j.edits.length) {
+    const r = previewEdits(p, j.edits, date);
+    if (r.ok) { edits = j.edits; lines.push(...r.lines); } else refused.push(r.reason);
+  }
+  if (!changes.length && !edits && (j.changes.length || refused.length)) return { ok: false, reason: `Rien d'applicable dans la proposition de Claude. ${refused.join(" ")}`.trim() };
   return {
     ok: true, refused,
-    proposal: { id: uid(), date, title: text(j.title, 90) || (changes.length ? "Proposition de Claude" : "On continue pareil"), why: text(j.why, 500), changes, lines },
+    proposal: { id: uid(), date, title: text(j.title, 90) || (changes.length || edits ? "Proposition de Claude" : "On continue pareil"), why: text(j.why, 500), changes, lines, ...(edits ? { edits } : {}) },
   };
 }
 function recentCut(p, date) {
@@ -172,6 +193,7 @@ export function answerClaude(p, yes, date = today()) {
   const x = p.coachPlan?.claude;
   if (!x) return null;
   if (yes && x.changes.length) applyChange(p, x.title, x.changes, date);
+  if (yes && x.edits?.length) { const r = applyEdits(p, x.edits, date, x.title); if (!r.ok) { x.failed = r.reason; return x; } }
   p.coachPlan.reviews = [...(p.coachPlan.reviews || []), { id: uid(), date, due: dueReview(p, date) || `claude-${date}`, title: `Claude : ${x.title}`, answer: yes ? "yes" : "no" }].slice(-60);
   p.coachPlan.claude = null;
   return x;
@@ -206,6 +228,11 @@ export function runCoach(p, c, date = today()) {
     else p.measurements.push(m);
     const said = [c.weight != null && `${numberLabel(c.weight)} kilos`, c.waist != null && `${numberLabel(c.waist)} centimètres de tour de taille`, c.arm != null && `${numberLabel(c.arm)} de tour de bras`, c.hips != null && `${numberLabel(c.hips)} de tour de ${p.id === "emilie" ? "fessiers" : "hanches"}`].filter(Boolean);
     return yes(`C'est noté : ${said.join(", ")}.`);
+  }
+  if (c.op === "edit") {
+    if (!c.edits) return no("Je n'ai pas compris la modification.");
+    const r = c.dry ? previewEdits(p, c.edits, date) : applyEdits(p, c.edits, date);
+    return r.ok ? yes(r.lines.join(" ")) : no(r.reason);
   }
   if (c.op === "program") {
     const r = checkProgram(p, c.json, date);
@@ -242,7 +269,8 @@ export function runCoach(p, c, date = today()) {
     if (c.target === "claude") {
       const x = answerClaude(p, c.yes, date);
       if (!x) return no("Il n'y a pas de proposition de Claude en attente.");
-      return yes(c.yes ? (x.changes.length ? `C'est appliqué : ${x.lines.join(" ")} Tu peux annuler quand tu veux.` : "C'est noté, on continue pareil.") : "D'accord, je ne change rien.");
+      if (x.failed) return no(`Je n'ai pas pu appliquer la proposition : ${x.failed}`);
+      return yes(c.yes ? (x.lines.length ? `C'est appliqué : ${x.lines.join(" ")} Tu peux annuler quand tu veux.` : "C'est noté, on continue pareil.") : "D'accord, je ne change rien.");
     }
     if (!dueReview(p, date)) return no("Il n'y a pas de bilan en attente.");
     const x = answerReview(p, c.yes ? "yes" : "no", date).proposal;
@@ -269,12 +297,28 @@ export function runCoach(p, c, date = today()) {
   return no("Commande inconnue.");
 }
 /** Phrase dite après une série notée à la voix. */
-export function setSpoken({ name, count, total, reps, kg, timed, advice, next, rest }) {
+export function setSpoken({ name, count, total, reps, kg, timed, advice, next, rest, rm = null }) {
   const what = timed ? `${reps} secondes` : `${reps} fois${kg > 0 ? ` à ${numberLabel(kg)} kilos` : ""}`;
   const parts = [`Série ${count} sur ${total} notée, ${name} : ${what}.`];
   if (advice) parts.push(advice.msg);
+  if (rm) parts.push(`1RM noté : ${numberLabel(rm.estimate)} kilos.`);
   if (next && next !== name) parts.push(`Ensuite : ${next}.`);
   else if (!next) parts.push("Tous les exercices sont faits.");
   if (rest > 0) parts.push(`Repos ${rest >= 60 ? `${Math.floor(rest / 60)} minute${rest >= 120 ? "s" : ""}${rest % 60 ? ` ${rest % 60}` : ""}` : `${rest} secondes`}.`);
   return parts.join(" ");
+}
+/** La séance dite avec ses mots, pour la lancer : celle du jour par défaut. */
+export function sessionToStart(p, c, now = today()) {
+  let date; try { date = parseDay(c.date, now); } catch (e) { return { error: e.message }; }
+  const rows = (p.plan?.sessions || []).filter((s) => s.date === date && s.status === "planned" && s.type === "strength"), w = text(c.name, 80).toLowerCase();
+  if (!rows.length) return { error: `Aucune séance de musculation prévue ${date === now ? "aujourd'hui" : dateLabel(date, long)}.` };
+  const hit = /1 ?rm|bilan|test|max/.test(w) ? rows.find((s) => s.rmTest) : w ? rows.find((s) => s.name.toLowerCase().split(/[^a-zà-ÿ0-9]+/).some((x) => x.length > 3 && w.includes(x))) : rows.find((s) => s.rmTest) || rows[0];
+  return hit ? { session: hit } : rows.length === 1 && !/1 ?rm/.test(w) ? { session: rows[0] } : { error: `Je ne trouve pas cette séance. Il y a : ${rows.map((s) => s.name).join(", ")}.` };
+}
+export const exerciseIndex = (w, name) => { const p = { equipment: [], plan: null }, ex = findByWords(p, name, w.exercises.map((e) => e.exerciseId)); return ex ? w.exercises.findIndex((e) => e.exerciseId === ex.id) : -1; };
+/** Annonce d'une série : exercice, charge, répétitions. */
+export function setCue(live) {
+  if (!live) return "";
+  if (live.finished) return "Toutes les séries sont faites.";
+  return `${live.exercise}, ${live.cue || `série ${live.set} sur ${live.sets}`} : ${live.seconds ? `${live.seconds} secondes` : `${live.kg ? `${numberLabel(live.kg)} kilos${live.unit ? ` ${live.unit}` : ""}, ` : ""}${live.reps} répétitions`}.`;
 }

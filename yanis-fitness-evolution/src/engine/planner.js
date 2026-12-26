@@ -586,6 +586,7 @@ export function prepareWorkout(p, planned) {
           load.autoIncrease = null;
         }
       }
+      if (e.rm || e.coachLoad != null) { load.targetLoad = e.rm ? e.rm.sets[0].kg : e.coachLoad; load.autoIncrease = null; }
       return {
         ...e,
         sets: [],

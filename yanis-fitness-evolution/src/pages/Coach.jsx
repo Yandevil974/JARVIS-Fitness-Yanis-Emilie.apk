@@ -133,6 +133,7 @@ function Review() {
           <p>{coachActive(p) ? (next ? `Le prochain est le ${dateLabel(next, long)}. Prends ton tour de taille et ton poids la veille ou le matin même.` : "Le prochain sera indiqué dans le plan.") : "Active d'abord ton coach depuis l'accueil."}</p>
         </Panel>
         {last && <Panel className="coach-lines"><p><strong>Dernier changement :</strong> {last.label}, le {dateLabel(last.date, long)}.</p><Button variant="secondary" onClick={undo}>Annuler ce changement</Button></Panel>}
+        <Notebook />
         {past.length > 0 && <Panel className="coach-lines"><h2>Bilans passés</h2>{past.slice(0, 8).map((r) => <p key={r.id}><strong>{dateLabel(r.date, long)} :</strong> {r.title}. {r.answer === "yes" ? "Accepté." : r.answer === "no" ? "Refusé." : "Remis à plus tard."}</p>)}</Panel>}
       </>
     );
@@ -184,6 +185,16 @@ function Review() {
         )}
       </div>
     </>
+  );
+}
+function Notebook() {
+  const { p, updateProfile, notify } = useApp(), rows = p.coachPlan.notebook || [];
+  return (
+    <Panel className="coach-lines">
+      <h2>Mon carnet de coach</h2>
+      <p className="coach-small">Ce que YANIS et Claude savent de toi. Dis « retiens que je préfère m'entraîner le soir », ou efface une ligne ici.</p>
+      {rows.length > 0 && <ul className="cp-list">{rows.map((n) => <li key={n.id} className="cp-note"><span>{n.text}</span><Button variant="secondary small" onClick={() => { updateProfile((q) => { q.coachPlan.notebook = (q.coachPlan.notebook || []).filter((x) => x.id !== n.id); }); notify("Effacé du carnet."); }}>Effacer</Button></li>)}</ul>}
+    </Panel>
   );
 }
 function Plan() {
