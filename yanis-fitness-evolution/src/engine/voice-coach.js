@@ -43,29 +43,20 @@ export function tempoCueSentence(value) {
     ].filter(Boolean);
   return parts.length ? parts.join(", ") + "." : null;
 }
-const COUNTDOWNS = [60, 30, 15, 10, 5, 3, 2, 1];
-export function restCountdownCue(secondsRemaining, stepSeconds) {
-  const n = Math.round(secondsRemaining);
-  if (n <= 0) return null;
-  for (const v of COUNTDOWNS)
-    if (n === v)
-      // Une étape courte ne mérite pas les jalons longs : uniquement si le
-      // seuil est à portée de main (<= seuil + 10 s au-dessus).
-      return v >= 30 && stepSeconds < v + 10
-        ? null
-        : v <= 3
-          ? { key: `rest-${v}`, text: String(v), priority: 2 }
-          : v === 5
-            ? { key: "rest-5", text: "Cinq secondes. En place.", priority: 2 }
-            : v === 10
-              ? { key: "rest-10", text: "Dix secondes.", priority: 1 }
-              : {
-                  key: `rest-${v}`,
-                  text: `${v} secondes de récupération.`,
-                  priority: 1,
-                };
-  return null;
-}
+// Le chrono parle comme une horloge : 1 minute, 30, 15, puis 5, 4, 3, 2, 1, et le départ.
+export const CLOCK_MARKS = [
+  [60, "Une minute."],
+  [30, "Trente secondes."],
+  [15, "Quinze secondes."],
+  [5, "5"],
+  [4, "4"],
+  [3, "3"],
+  [2, "2"],
+  [1, "1"],
+];
+/** Annonces utiles pour une étape de cette durée : pas de « une minute » au tout début d'une minute. */
+export const clockMarks = (stepSeconds) =>
+  CLOCK_MARKS.filter(([s]) => (s > 5 ? stepSeconds >= s + 5 : stepSeconds > s + 2));
 /**
  * Repère vocal factuel : seules les séries réellement enregistrées, avec une
  * unité déjà filtrée par l'appelant, sont citées. Les agrégats importés ne
@@ -166,9 +157,7 @@ export function techniqueCue(exercise, rowTempo) {
     text = [coaching?.spoken, reminder?.text].filter(Boolean).join(" ");
   return text ? { key: `technique-${exercise?.id}`, text, priority: 3 } : null;
 }
-// Annonce des minuteurs de protocole (repos inclus) : fin par type, passage
-// d'étape, compte à rebours 5-3-2-1. Le mémo rend chaque phrase unique.
-const STEP_COUNTDOWN = [5, 3, 2, 1];
+// Annonce de tous les minuteurs. Le mémo rend chaque phrase unique.
 export const newTimerMemo = () => ({ spoken: {}, index: null, done: false });
 export function timerStepAnnouncement(t, memo = newTimerMemo()) {
   const m = { spoken: { ...memo.spoken }, index: memo.index, done: memo.done };
@@ -181,12 +170,12 @@ export function timerStepAnnouncement(t, memo = newTimerMemo()) {
     return {
       text:
         type === "rest"
-          ? "Récupération terminée. On reprend."
+          ? "C'est reparti."
           : /tirements/i.test(name)
             ? "Étirements terminés. Bonne récupération."
             : type === "warmup"
-              ? "Échauffement terminé. Vous pouvez commencer."
-              : "Séance terminée. Bravo.",
+              ? "Échauffement terminé. Tu peux commencer."
+              : "Terminé. Bravo.",
       memo: m,
     };
   }
@@ -209,12 +198,12 @@ export function timerStepAnnouncement(t, memo = newTimerMemo()) {
         memo: m,
       };
     }
-    return { text: null, memo: m };
   }
-  const secs = Math.ceil(t.remaining ?? 0);
-  return STEP_COUNTDOWN.includes(secs) && !m.spoken[secs]
-    ? ((m.spoken[secs] = true), { text: String(secs), memo: m })
-    : { text: null, memo: m };
+  const secs = Math.ceil(t.remaining ?? 0),
+    mark = clockMarks(t.steps?.[index]?.seconds ?? Infinity).find(([s]) => s === secs);
+  if (!mark || m.spoken[secs]) return { text: null, memo: m };
+  m.spoken[secs] = true;
+  return { text: mark[1], memo: m };
 }
 // File d'annonce : chaque clé n'est parlée qu'une fois ; les annonces de
 // priorité < 3 sont limitées à une toutes les 1,2 s (anti-brouhaha).

@@ -64,8 +64,9 @@ test("commandes de YANIS : liste fermée", () => {
   assert.deepEqual(parseCommand("yanisfit://cmd/start"), { type: "start" });
   assert.deepEqual(parseCommand("yanisfit://cmd/open?page=progress"), { type: "open", page: "progress" });
   assert.equal(parseCommand("yanisfit://cmd/open?page=../etc"), null);
-  assert.deepEqual(parseCommand("yanisfit://cmd/say?text=12%20r%C3%A9p%C3%A9titions%20%C3%A0%2040"), { type: "say", text: "12 répétitions à 40" });
-  assert.equal(parseCommand("yanisfit://cmd/say?text="), null);
+  // L'ancienne discussion est partie avec JARVIS : une phrase libre n'est plus une commande.
+  assert.equal(parseCommand("yanisfit://cmd/say?text=12%20r%C3%A9p%C3%A9titions"), null);
+  assert.equal(parseCommand("yanisfit://cmd/open?page=jarvis"), null);
   assert.equal(parseCommand("yanisfit://cmd/delete"), null);
   assert.equal(parseCommand("https://cmd/start"), null);
   assert.equal(parseCommand("n importe quoi"), null);

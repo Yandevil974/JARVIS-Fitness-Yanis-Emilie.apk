@@ -1,6 +1,3 @@
-import { startupVoiceEnabled, startupVoiceMessage, startupVoiceLifecycle } from "../engine/startup-voice.js";
-import { useConversationalModel } from "../engine/conversation-routing.js";
-import { isStopWorkoutCommand } from "../engine/stop-workout-command.js";
 import { preserveUncertainSessionDuration } from "./session-duration.js";
 import { bundledProfileBackup } from "../platform/native.js";
 import { restoreProfile, personalDataPresent } from "./restoration.js";
@@ -21,19 +18,8 @@ import React, {
 } from "react";
 import { loadState, saveState, saveOnExit } from "./storage.js";
 import { prepareWorkout, nextSession } from "../engine/planner.js";
-import { applyCoachAction } from "../engine/coach.js";
-import { brainAnswer, applyBrainTurn } from "../brain/conversation.js";
-import { brainConfig, brainReady, askArena } from "../engine/remote-brain.js";
-import {
-  confirmMemory,
-  expireMemories,
-  findMemory,
-  forgetMemory,
-  isExpired,
-  rejectMemory,
-  setMemoryValidity,
-} from "../brain/memory.js";
-import { setBrainEnabled as applyBrainEnabled } from "../brain/policy.js";
+import { expireMemories } from "../brain/memory.js";
+import { activeIndex, advance, answerFeel, clearFeel, feelNames, offerLoads, offerText, previewSet } from "../engine/set-flow.js";
 import { createTimer, skipTimer, extendTimer } from "../engine/timer.js";
 import { allSets, estimate1RM } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
@@ -68,8 +54,9 @@ export function stopSpeech() {
 // YANIS parle : Fitness se tait quelques secondes pour ne pas parler en même temps.
 let yanisSpeaksUntil = 0;
 export const hushForYanis = (ms = 9000) => { yanisSpeaksUntil = Date.now() + ms; };
-export function speak(text, enabled = true, rate = activeSpeechRate) {
-  if (!enabled || Date.now() < yanisSpeaksUntil) return;
+export function speak(text, enabled = true, rate = activeSpeechRate, { clock = false } = {}) {
+  // Le chrono passe toujours : c'est YANIS qui se tait pendant ses annonces.
+  if (!enabled || (!clock && Date.now() < yanisSpeaksUntil)) return;
   const speechRate = normalizeSpeechRate(rate);
   if (isAndroid()) {
     NativeSpeech.speak({ text, rate: speechRate }).catch(() => {});
@@ -106,31 +93,6 @@ export function AppProvider({ children }) {
     latest = useRef(),
     lastLog = useRef(0);
   latest.current = state;
-  const startupVoice = useRef(null);
-  if (!startupVoice.current) {
-    startupVoice.current = startupVoiceLifecycle(() => {
-      const current = latest.current;
-      const profile = current?.profiles?.[current.activeProfile];
-      if (startupVoiceEnabled(profile))
-        speak(startupVoiceMessage(profile), true, profile.preferences.speechRate);
-    }, typeof document === "undefined" || !document.hidden);
-  }
-  useEffect(() => {
-    if (state) startupVoice.current.start();
-  }, [state]);
-  useEffect(() => {
-    const lifecycle = startupVoice.current;
-    if (isAndroid()) {
-      let listener, disposed = false;
-      AndroidApp.addListener("appStateChange", ({ isActive }) => lifecycle.setActive(isActive))
-        .then((handle) => { if (disposed) handle.remove(); else listener = handle; })
-        .catch(() => {});
-      return () => { disposed = true; listener?.remove(); };
-    }
-    const change = () => lifecycle.setActive(!document.hidden);
-    document.addEventListener("visibilitychange", change);
-    return () => document.removeEventListener("visibilitychange", change);
-  }, []);
   useEffect(() => {
     loadState().then(async ({ data, warning, blocked }) => {
       const backup =
@@ -311,31 +273,13 @@ export function AppProvider({ children }) {
       );
       return;
     }
-    const increases = workout.exercises.filter((e) => e.autoIncrease);
-    const detail = increases.map((e) => {
-      const change = e.autoIncrease;
-      return `${exerciseById(e.exerciseId).name} : ${numberLabel(change.from)} → ${numberLabel(change.to)} kg${change.unit === "kg/main" ? " par haltère" : ""}`;
-    });
-    const adaptation = increases.length ? {
-      id: uid(),
-      date: today(),
-      at: Date.now(),
-      label: "Hausses automatiques au démarrage",
-      detail: `${detail.join(" ; ")}. Charges initiales ajustables ; séries et planning conservés.`,
-    } : null;
+    // Aucune charge ne change toute seule : la hausse ou la baisse est proposée, exercice par exercice.
+    offerLoads(p, workout);
     updateProfile((q) => {
       q.workout = workout;
-      if (adaptation) q.adaptations.unshift(adaptation);
     });
     setModal(null);
     navigate("training", "session");
-    if (increases.length) {
-      const summary = `${detail.slice(0, 2).join(" ; ")}${detail.length > 2 ? ` ; et ${detail.length - 2} autre(s)` : ""}`;
-      notify(`Hausse automatique appliquée : ${summary}. Charges ajustables.`, "info");
-      speak(`Séance prête. Hausse automatique : ${summary}. Vous pouvez ajuster les charges.`, p.preferences.voice);
-    } else {
-      speak("Séance prête. Prenez le temps de vous échauffer.", p.preferences.voice);
-    }
   };
   const setTimer = (steps, meta) => {
     if (p.checkIns[today()]?.painReported) {
@@ -365,7 +309,6 @@ export function AppProvider({ children }) {
       q.timer = createTimer(steps, meta);
     });
     setModal({ type: "timer" });
-    speak(steps[0]?.name || "Minuteur lancé.", p.preferences.voice);
   };
   // Bilan 1RM : le nombre d'essais suit ce que la personne vient de réussir.
   const applyRm = (t, advice) => {
@@ -376,6 +319,10 @@ export function AppProvider({ children }) {
       const next = t.rm.sets[t.sets.length];
       if (next) next.kg = advice.to;
     }
+  };
+  /** Il note déjà la suite : la question du ressenti est abandonnée, pas la série. */
+  const clearFeelIfNext = (w, index) => {
+    if (w.feelNext != null && index === w.feelNext && !(w.feelAsk || []).includes(index)) clearFeel(w);
   };
   const logSet = ({
     exerciseIndex,
@@ -469,6 +416,7 @@ export function AppProvider({ children }) {
     );
     const est = ex.bodyweight || ex.timed ? null : estimate1RM(kg, r);
     const record = best > 0 && est != null && est > best;
+    // Une charge proposée en cours d'exercice attendrait un oui : seul le bilan 1RM fait avancer les essais.
     const advice = isRm(target) ? rmAdvice(p, { ...target, unit: unit || target.unit }, { weight: kg, reps: r, rpe: effort, rir: remaining }, count + 1) : nextSetAdvice(
       p,
       { ...target, unit: unit || target.unit },
@@ -496,9 +444,9 @@ export function AppProvider({ children }) {
         applyRm(t, advice);
       } else delete t.coachAdvice;
       saveRm(q, q.workout, t);
-      const flow = nextWorkoutStep(q.workout, exerciseIndex);
+      clearFeelIfNext(q.workout, exerciseIndex);
+      const flow = { ...advance(q.workout, exerciseIndex, effort != null || remaining != null) };
       if (advice?.rest && flow.rest > 0) flow.rest += advice.rest;
-      q.workout.currentIndex = flow.index;
       if (record)
         q.notifications.unshift({
           id: uid(),
@@ -526,15 +474,11 @@ export function AppProvider({ children }) {
         : `Série ${count + 1} enregistrée${est ? " · 1RM estimé " + est + " kg" : ""}`,
       record ? "record" : "success",
     );
-    speak(
-      advice
-        ? `Série enregistrée. ${advice.msg}`
-        : "Série enregistrée. Prenez votre récupération.",
-      p.preferences.voice,
-    );
     const after = structuredClone(w);
     after.exercises[exerciseIndex].sets.push({ completed: true });
     if (advice) applyRm(after.exercises[exerciseIndex], advice);
+    clearFeelIfNext(after, exerciseIndex);
+    advance(after, exerciseIndex, effort != null || remaining != null);
     const trial = structuredClone(after), rm = advice?.stop && isRm(target) ? saveRm({ forceTests: [] }, trial, { ...trial.exercises[exerciseIndex], sets: [...target.sets, { completed: true, weight: kg, reps: r }] }) : null;
     const step = nextWorkoutStep(after, exerciseIndex),
       following = after.exercises[step.index],
@@ -549,6 +493,8 @@ export function AppProvider({ children }) {
       advice,
       rm,
       next: left ? exerciseById(following.exerciseId)?.name : null,
+      ask: feelNames(after),
+      offer: left && step.index !== exerciseIndex ? offerText(following) : "",
       rest: left && step.rest > 0 ? step.rest + (advice?.rest || 0) : 0,
     };
   };
@@ -577,6 +523,7 @@ export function AppProvider({ children }) {
       ) && !p.workout.safetyStop;
     updateProfile((q) => {
       const w = q.workout;
+      clearFeel(w);
       if (!discard) {
         w.status = full ? "completed" : "partial";
         w.finishedAt = Date.now();
@@ -605,250 +552,6 @@ export function AppProvider({ children }) {
           ? "Séance clôturée. Vérifiez l’indicateur de sauvegarde."
           : "Séance partielle clôturée. Vérifiez l’indicateur de sauvegarde.",
     );
-    speak(
-      discard
-        ? "Séance quittée sans résultat ajouté."
-        : "Séance clôturée. Vérifiez l’indicateur de sauvegarde.",
-      p.preferences.voice,
-    );
-  };
-  // Le Fitness Brain local est consulté d'abord : soit il répond (mémoire
-  // contrôlée, rappel en lecture seule — jamais d'action sportive), soit il
-  // délègue au coach déterministe historique, strictement inchangé.
-  const sendCoach = (text) => {
-    if (!String(text).trim()) return;
-    text = String(text).slice(0, 1500);
-    if (isStopWorkoutCommand(text)) {
-      // Ne jamais supprimer une séance vide automatiquement. Le dialogue
-      // existant laisse le choix à l'utilisateur. Une séance avec des séries
-      // est clôturée par le même chemin que le bouton de la page entraînement.
-      if (p.workout) {
-        const completed = p.workout.exercises.some((e) => e.sets.some((set) => set.completed));
-        if (completed) finishWorkout(null, "");
-        else {
-          setModal({ type: "finish-workout" });
-          notify("Aucune série terminée : choisissez comment quitter, sans suppression automatique.", "info");
-        }
-      } else {
-        const answer = p.timer
-          ? "Aucune séance de musculation en cours. Un minuteur est actif : ouvrez-le pour le terminer ou l’arrêter sans perdre vos données."
-          : "Aucune séance de musculation en cours à clôturer.";
-        updateProfile((q) => {
-          q.messages = [...q.messages,
-            { id: uid(), role: "user", text, createdAt: Date.now() },
-            { id: uid(), role: "assistant", text: answer, createdAt: Date.now() },
-          ].slice(-100);
-        });
-        speak(answer, p.preferences.voice);
-      }
-      return;
-    }
-    const answer = brainAnswer(p, text);
-    const turn = answer.turn || null;
-    const arenaCfg = brainConfig(p);
-    if (brainReady(arenaCfg) && useConversationalModel(text, answer)) {
-      const aId = uid();
-      const userMsg = { id: uid(), role: "user", text, createdAt: Date.now() };
-      updateProfile((q) => {
-        q.messages = [
-          ...q.messages,
-          userMsg,
-          {
-            id: aId,
-            role: "assistant",
-            text: "",
-            brain:
-              arenaCfg.provider +
-              (arenaCfg.style === "collab" ? "//collab" : "//solo"),
-            streaming: true,
-            createdAt: Date.now(),
-          },
-        ].slice(-100);
-      });
-      let last = 0;
-      let timer = null;
-      const paint = (full, final) => {
-        const write = () => {
-          timer = null;
-          updateProfile((q) => {
-            const m = q.messages.find((x) => x.id === aId);
-            if (m) {
-              m.text = full;
-              m.streaming = !final;
-            }
-          });
-        };
-        if (final) {
-          if (timer) clearTimeout(timer);
-          write();
-          return;
-        }
-        const now = Date.now();
-        if (now - last > 120) {
-          last = now;
-          write();
-        } else if (!timer) {
-          timer = setTimeout(write, 140);
-        }
-      };
-      askArena(arenaCfg, p.messages, text, {
-        onDelta: (full) => paint(full, false),
-      })
-        .then((finalText) => {
-          paint(finalText, true);
-          speak(finalText, p.preferences.voice);
-        })
-        .catch((e) => {
-          paint(answer.text, true);
-          updateProfile((q) => {
-            const m = q.messages.find((x) => x.id === aId);
-            if (m) {
-              m.brain = null;
-              m.fallback = true;
-            }
-          });
-          notify(
-            "Plate-forme IA injoignable (" +
-              (e && e.message ? e.message : "erreur") +
-              "). Cerveau local en secours.",
-            "info",
-          );
-          speak(answer.text, p.preferences.voice);
-        });
-      return;
-    }
-    let newProfile = p;
-    if (answer.automatic && answer.action)
-      newProfile = applyCoachAction(p, answer.action).profile;
-    const a = {
-      id: uid(),
-      role: "assistant",
-      text: answer.text,
-      action: answer.action,
-      choices: answer.choices,
-      exerciseIds: answer.exerciseIds,
-      navigate: answer.navigate,
-      tab: answer.tab,
-      brain: answer.brain,
-      applied: !!answer.automatic,
-      createdAt: Date.now(),
-    };
-    updateProfile((q) => {
-      const profile = newProfile === p ? q : newProfile;
-      // Crée l'éventuelle proposition mémoire sur le clone du profil : la
-      // mémoire reste distante de toute action sportive.
-      if (turn) applyBrainTurn(profile, turn);
-      return {
-        ...profile,
-        messages: [
-          ...q.messages,
-          {
-            id: uid(),
-            role: "user",
-            text: String(text).slice(0, 1500),
-            createdAt: Date.now(),
-          },
-          a,
-        ].slice(-100),
-      };
-    });
-    speak(answer.text, p.preferences.voice);
-  };
-  // ————— Mémoire contrôlée : confirmation strictement manuelle —————
-  // Ces actions ne peuvent être appelées que depuis l'interface (le chat ne
-  // confirme jamais) : ce sont elles qui portent `via: "interface"`.
-  const brainConfirm = (id) => {
-    try {
-      const memory = findMemory(p, id);
-      if (!memory) throw new Error("Proposition mémoire introuvable.");
-      if (memory.state === "rejected")
-        throw new Error("Cette proposition a été refusée.");
-      if (memory.state === "confirmed") return;
-      if (isExpired(memory))
-        throw new Error(
-          "Cette proposition a expiré : elle n’est plus confirmable.",
-        );
-      updateProfile((q) => {
-        confirmMemory(q, id, { via: "interface" });
-      });
-      notify(
-        "Mémoire confirmée. Elle pourra être rappelée ; aucune action sportive n’a été déclenchée.",
-      );
-    } catch (e) {
-      notify(e.message, "error");
-    }
-  };
-  const brainReject = (id) => {
-    try {
-      const memory = findMemory(p, id);
-      if (!memory) throw new Error("Proposition mémoire introuvable.");
-      if (memory.state === "confirmed")
-        throw new Error("Une mémoire confirmée se supprime avec « Oublier ».");
-      updateProfile((q) => {
-        rejectMemory(q, id, { via: "interface" });
-      });
-      notify("Proposition refusée : elle ne sera ni rappelée ni reprise.");
-    } catch (e) {
-      notify(e.message, "error");
-    }
-  };
-  const brainForget = (id) => {
-    try {
-      if (!findMemory(p, id)) throw new Error("Mémoire introuvable.");
-      updateProfile((q) => {
-        forgetMemory(q, id);
-      });
-      notify("Mémoire supprimée.");
-    } catch (e) {
-      notify(e.message, "error");
-    }
-  };
-  const brainValidity = (id, days) => {
-    try {
-      if (!findMemory(p, id)) throw new Error("Mémoire introuvable.");
-      updateProfile((q) => {
-        setMemoryValidity(q, id, days);
-      });
-      notify(
-        days
-          ? `Validité mise à jour : ${days} jours.`
-          : "Validité mise à jour : permanente.",
-      );
-    } catch (e) {
-      notify(e.message, "error");
-    }
-  };
-  const brainToggle = (enabled) => {
-    updateProfile((q) => {
-      applyBrainEnabled(q, enabled);
-    });
-    notify(
-      enabled
-        ? "Fitness Brain activé : mémoire contrôlée locale, aucune donnée envoyée."
-        : "Fitness Brain désactivé : le coach déterministe reste pleinement utilisable.",
-    );
-  };
-  const applyMessage = (message, extra = {}) => {
-    try {
-      const saved = p.messages.find((m) => m.id === message.id);
-      if (!saved || saved.applied)
-        throw new Error(
-          "Cette demande est déjà appliquée ou n’est plus disponible.",
-        );
-      if (message.action?.type === "log") {
-        setModal({ type: "log", data: message.action, messageId: message.id });
-        return;
-      }
-      const { profile, detail } = applyCoachAction(p, message.action, extra);
-      profile.messages = profile.messages.map((m) =>
-        m.id === message.id ? { ...m, applied: true, result: detail } : m,
-      );
-      updateProfile(() => profile);
-      notify(detail);
-      speak(detail, p.preferences.voice);
-    } catch (e) {
-      notify(e.message, "error");
-    }
   };
   useEffect(() => {
     const handler = (e) => notify(e.detail || "Export annulé.", "error");
@@ -856,21 +559,40 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener("jarvis-export-error", handler);
   }, [notify]);
   const openExercise = (id) => setModal({ type: "exercise", exerciseId: id });
+  /** Son ressenti, une fois par exercice, puis l'exercice suivant. */
+  const giveFeel = (feel) => {
+    updateProfile((q) => { answerFeel(q.workout, feel); });
+  };
+  /** Charge proposée pour l'exercice en cours : prise ou refusée, jamais appliquée d'office. */
+  const answerOffer = (index, take) => {
+    updateProfile((q) => {
+      const t = q.workout.exercises[index];
+      if (take && t.loadOffer) t.targetLoad = t.loadOffer.to;
+      delete t.loadOffer;
+    });
+  };
   // ————— Pont avec YANIS —————
   // Résumé du jour (sans valeurs personnelles) publié pour YANIS ; commandes
-  // reçues par lien yanisfit://cmd/… : ouvrir une page, lancer la séance du
-  // jour ou transmettre une phrase au coach, comme si elle était saisie ici.
+  // reçues par lien yanisfit://cmd/… : ouvrir une page, lancer une séance, écrire dans l'appli.
   const bridgeHandlers = useRef({}),
     bridgeQueue = useRef([]);
-  bridgeHandlers.current = { startWorkout, sendCoach, navigate, p };
+  bridgeHandlers.current = { startWorkout, navigate, p };
+  // La série que YANIS vient de relire et qui attend un oui : affichée en grand, pas encore notée.
+  const [yanisAsk, setYanisAsk] = useState(null);
+  useEffect(() => {
+    if (!yanisAsk) return undefined;
+    const t = setTimeout(() => setYanisAsk(null), 90000);
+    return () => clearTimeout(t);
+  }, [yanisAsk]);
   // Commande du coach reçue de YANIS : exécutée ici, puis le vrai résultat lui est rendu.
   const runYanisCoach = (cmd) => {
     const done = (r, silent = false) => {
       publishSummary({ id: cmd.id, ok: r.ok, text: r.text, at: Date.now() }, "result");
       // La proposition de Claude s'affiche déjà en grand : pas de message par-dessus.
-      if (!silent && !(cmd.op === "edit" && cmd.dry) && (!["claude", "program"].includes(cmd.op) || !r.ok)) notify(r.text, r.ok ? "success" : "info");
+      if (!silent && !cmd.dry && (!["claude", "program"].includes(cmd.op) || !r.ok)) notify(r.text, r.ok ? "success" : "info");
     };
     hushForYanis();
+    if (cmd.op !== "presence" || cmd.clear) setYanisAsk(null);
     try {
       const now = latest.current.profiles[latest.current.activeProfile];
       if (cmd.op === "presence") {
@@ -879,13 +601,39 @@ export function AppProvider({ children }) {
         hushForYanis(cmd.on ? 50000 : 0);
         return;
       }
+      if (cmd.dry && cmd.op === "set") {
+        const r = previewSet(now, cmd);
+        if (r.ok) setYanisAsk({ text: r.short, id: cmd.id });
+        if (now.workout) navigate("training", "session");
+        return done(r);
+      }
+      if (cmd.op === "feel" || cmd.op === "load") {
+        const w = now.workout;
+        if (!w) return done({ ok: false, text: "Aucune séance n'est en cours." });
+        if (cmd.op === "feel") {
+          const names = feelNames(w);
+          if (!names) return done({ ok: false, text: "Aucun ressenti n'est attendu pour l'instant." });
+          giveFeel(cmd.feel);
+          const after = structuredClone(now);
+          answerFeel(after.workout, cmd.feel);
+          const live = liveWorkout(after), word = { easy: "Facile, la prochaine fois je te proposerai un peu plus.", right: "Juste, on continue comme ça.", hard: "Dur, la prochaine fois je te proposerai de garder ou de baisser un peu." }[cmd.feel] || "D'accord, on passe.";
+          return done({ ok: true, text: `${word} ${live.finished ? "Toutes les séries sont faites." : `Ensuite : ${setCue(live)}`}` });
+        }
+        const i = activeIndex(w), t = w.exercises[i], to = cmd.kg ?? t.loadOffer?.to;
+        if (cmd.yes === false) { answerOffer(i, false); return done({ ok: true, text: `D'accord, on garde${t.targetLoad > 0 ? ` ${numberLabel(t.targetLoad)} kilos` : " la même charge"}.` }); }
+        if (to == null || to < 0 || to > 1000) return done({ ok: false, text: "Il me faut la nouvelle charge." });
+        const name = exerciseById(t.exerciseId).name;
+        if (cmd.dry) return done({ ok: true, text: `${name} : passer à ${numberLabel(to)} kilos${t.unit === "kg/main" ? " par haltère" : ""}` });
+        updateProfile((q) => { const e = q.workout.exercises[i]; e.targetLoad = to; if (e.rm?.sets[e.sets.length]) e.rm.sets[e.sets.length].kg = to; delete e.loadOffer; });
+        return done({ ok: true, text: `C'est réglé, ${name} à ${numberLabel(to)} kilos.` });
+      }
       if (cmd.op === "start") {
         if (now.workout) { navigate("training", "session"); return done({ ok: true, text: `La séance est déjà en cours. ${setCue(liveWorkout(now))}` }); }
         const r = sessionToStart(now, cmd);
         if (r.error) return done({ ok: false, text: r.error });
         lastNotice.current = "";
         startWorkout(r.session);
-        const w = prepareWorkout(now, r.session), blocked = now.checkIns[today()]?.painReported || (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) || !w.exercises.length;
+        const w = offerLoads(now, prepareWorkout(now, r.session)), blocked = now.checkIns[today()]?.painReported || (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) || !w.exercises.length;
         return done(blocked ? { ok: false, text: `La séance n'est pas lancée. ${lastNotice.current}`.trim() } : { ok: true, text: `C'est parti : ${r.session.name}. ${setCue(liveWorkout({ ...now, workout: w }))}` });
       }
       if (["finish", "go", "fix"].includes(cmd.op) || (cmd.op === "set" && cmd.failed)) {
@@ -906,13 +654,13 @@ export function AppProvider({ children }) {
             updateProfile((q) => { q.timer = cmd.to === "skip_rest" ? skipTimer(q.timer) : extendTimer(q.timer, sec); });
             return done({ ok: true, text: cmd.to === "skip_rest" ? `Repos terminé. ${setCue(liveWorkout({ ...now, timer: null }))}` : `${sec} secondes de repos en plus.` });
           }
-          const cur = w.currentIndex || 0, left = (e) => e.sets.filter((s) => s.completed).length < e.targetSets;
+          const cur = activeIndex(w), left = (e) => e.sets.filter((s) => s.completed).length < e.targetSets;
           let i = cmd.to === "exercise" ? exerciseIndex(w, cmd.name || "") : cmd.to === "previous" ? cur - 1 : w.exercises.findIndex((e, k) => k > cur && left(e));
           if (cmd.to === "next" && i < 0) i = w.exercises.findIndex((e, k) => k !== cur && left(e));
           if (i < 0 || i >= w.exercises.length) return done({ ok: false, text: cmd.to === "exercise" ? "Cet exercice n'est pas dans la séance." : "Il n'y a pas d'autre exercice." });
-          updateProfile((q) => { q.workout.currentIndex = i; });
+          updateProfile((q) => { clearFeel(q.workout); q.workout.currentIndex = i; });
           navigate("training", "session");
-          return done({ ok: true, text: setCue(liveWorkout({ ...now, workout: { ...w, currentIndex: i }, timer: null })) });
+          return done({ ok: true, text: setCue(liveWorkout({ ...now, workout: { ...w, feelAsk: undefined, feelNext: undefined, currentIndex: i }, timer: null })) });
         }
         if (cmd.op === "fix") {
           const all = w.exercises.flatMap((e, k) => e.sets.map((s, n) => ({ k, n, s }))).sort((a, b) => (a.s.createdAt || 0) - (b.s.createdAt || 0)), last = all.at(-1);
@@ -930,7 +678,7 @@ export function AppProvider({ children }) {
           const kg = cmd.kg ?? last.s.weight;
           return done({ ok: true, text: `C'est corrigé, ${exerciseById(w.exercises[last.k].exerciseId).name} : ${cmd.reps ?? last.s.reps} fois${kg > 0 ? ` à ${numberLabel(kg)} kilos` : ""}.` });
         }
-        const k = w.currentIndex || 0, t = w.exercises[k];
+        const k = activeIndex(w), t = w.exercises[k];
         if (!isRm(t)) return done({ ok: false, text: "Pas notée. Dis-moi combien de répétitions tu as réussies, je note ça comme dur." });
         const made = structuredClone(w);
         made.exercises[k].targetSets = made.exercises[k].sets.length;
@@ -957,7 +705,8 @@ export function AppProvider({ children }) {
           undoAdvice(index);
           return done({ ok: true, text: `D'accord, on garde ${String(from).replace(".", ",")} kilos sur cet exercice.` });
         }
-        const index = w.currentIndex || 0, target = w.exercises[index], feel = cmd.feel && FEELS[cmd.feel];
+        // Le ressenti ne compte qu'à la dernière série, sauf pour les essais du bilan 1RM.
+        const index = activeIndex(w), target = w.exercises[index], last = target.sets.filter((s) => s.completed).length + 1 >= target.targetSets, feel = (last || isRm(target)) && cmd.feel && FEELS[cmd.feel];
         if (cmd.reps == null) return done({ ok: false, text: "Il me faut le nombre de répétitions." });
         lastNotice.current = "";
         const r = logSet({ exerciseIndex: index, weight: cmd.kg ?? target?.targetLoad, reps: cmd.reps, rpe: feel?.rpe ?? null, rir: feel?.rir ?? null });
@@ -997,10 +746,6 @@ export function AppProvider({ children }) {
       }
       else if (cmd.type === "coach") h.runYanisCoach(cmd);
       else if (cmd.type === "start") h.startWorkout();
-      else if (cmd.type === "say") {
-        h.navigate(h.p?.workout ? "training" : "jarvis", h.p?.workout ? "session" : null);
-        h.sendCoach(cmd.text);
-      }
     }
   };
   useEffect(() => {
@@ -1062,14 +807,10 @@ export function AppProvider({ children }) {
     logSet,
     undoAdvice,
     finishWorkout,
-    sendCoach,
-    applyMessage,
     openExercise,
-    brainConfirm,
-    brainReject,
-    brainForget,
-    brainValidity,
-    brainToggle,
+    giveFeel,
+    answerOffer,
+    yanisAsk,
   };
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

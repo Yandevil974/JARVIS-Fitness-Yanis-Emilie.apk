@@ -148,7 +148,7 @@ export default function Recovery() {
                   )
                 }
               >
-                Respirer avec JARVIS
+                Respirer
               </Button>
             </Panel>
             <Panel className="routine-card">

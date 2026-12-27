@@ -1,6 +1,6 @@
 import SourceJournal from "../components/SourceJournal.jsx";
-import React, { useState, useEffect } from "react";
-import { useApp, speak } from "../store/AppContext.jsx";
+import React, { useState, useEffect, useRef } from "react";
+import { useApp } from "../store/AppContext.jsx";
 import {
   Icon,
   IconButton,
@@ -53,6 +53,7 @@ import {
   today,
 } from "../engine/utils.js";
 import { CoachChanges, TodayChoice } from "../components/CoachCard.jsx";
+import { clearFeel, feelNames, offerText } from "../engine/set-flow.js";
 import { shapeSession, changeLabel, coachActive, FEELS, feelFrom, isOwnMuscle } from "../engine/coach-plan.js";
 import { weeklyCoachState } from "../engine/coach-state.js";
 import { advanceTimer } from "../engine/timer.js";
@@ -100,6 +101,7 @@ export default function Training() {
     </>
   );
 }
+const FEEL_HINTS = { easy: "j’en avais encore", right: "bien dosé", hard: "très dur à finir" };
 function Preview() {
   const { p, startWorkout, openExercise, setModal, navigate } = useApp();
   const planned = nextSession(p) || suggestSession(p);
@@ -196,7 +198,7 @@ function Preview() {
                           : "À calibrer"}
                   </strong>
                   <Badge color={rec.color}>
-                    {load.autoIncrease ? "Hausse auto au lancement" : rec.label}
+                    {load.autoIncrease ? "Hausse proposée" : rec.label}
                   </Badge>
                   {load.autoIncrease && (
                     <small>De {numberLabel(load.autoIncrease.from)} à {numberLabel(load.autoIncrease.to)} kg{load.autoIncrease.unit === "kg/main" ? " / main" : ""}</small>
@@ -247,19 +249,16 @@ function Preview() {
           <Icon name="Sparkles" size={23} />
           <h3>Votre séance peut s’adapter.</h3>
           <p>
-            Une machine occupée ? Moins de temps ? Dites-le à JARVIS avant de
+            Une machine occupée ? Moins de temps ? Dis-le à YANIS avant de
             commencer.
           </p>
-          <Button variant="secondary" onClick={() => navigate("jarvis")}>
-            Adapter avec JARVIS
-          </Button>
         </Panel>
       </aside>
     </div>
   );
 }
 function Workout() {
-  const { p, updateProfile, logSet, undoAdvice, openExercise, setModal, navigate } =
+  const { p, updateProfile, logSet, undoAdvice, openExercise, setModal, giveFeel, answerOffer, yanisAsk } =
     useApp();
   const w = p.workout,
     index = w.currentIndex || 0,
@@ -333,6 +332,12 @@ function Workout() {
     setRir("");
     setNote("");
   }, [ex.id, index]);
+  // Une charge acceptée à la voix ou à l'écran s'affiche tout de suite.
+  const agreed = useRef(target.targetLoad);
+  useEffect(() => {
+    if (agreed.current !== target.targetLoad && target.targetLoad != null) setWeight(target.targetLoad);
+    agreed.current = target.targetLoad;
+  }, [target.targetLoad]);
   // Le coach vient de proposer une autre charge (ou elle vient d'être annulée).
   const advice = target.coachAdvice;
   useEffect(() => {
@@ -365,13 +370,15 @@ function Workout() {
   };
   const select = (i) =>
     updateProfile((q) => {
+      clearFeel(q.workout);
       q.workout.currentIndex = i;
     });
+  const asking = feelNames(w);
   return (
     <div className={`training-command ${p.preferences.reducedMotion ? "training-command-reduced" : ""}`}>
       <div className="session-topbar">
         <div>
-          <div className="command-eyebrow">JARVIS <span>//</span> CENTRE D’ENTRAÎNEMENT</div>
+          <div className="command-eyebrow">YANIS <span>//</span> CENTRE D’ENTRAÎNEMENT</div>
           <Badge color="mint" dot>
             MODE SÉANCE
           </Badge>
@@ -382,22 +389,12 @@ function Workout() {
           <HeartChip />
         </div>
         <div className="session-top-actions">
-          <button
-            type="button"
-            className="jarvis-command-core"
-            aria-label="Adapter la séance avec JARVIS"
-            onClick={() => navigate("jarvis")}
-          >
-            <span className="session-command-orb" aria-hidden="true"><i /><i /><i /><b /></span>
-            <span className="jarvis-command-core-title"><strong>JARVIS</strong><small>ADAPTER LA SÉANCE</small></span>
-            <Icon name="ArrowUpRight" size={16} />
-          </button>
           <IconButton
-            icon={p.preferences.voice ? "Volume2" : "VolumeX"}
-            label="Activer ou désactiver le coach vocal"
+            icon={p.preferences.clockVoice !== false ? "Volume2" : "VolumeX"}
+            label={p.preferences.clockVoice !== false ? "Couper la voix du chrono" : "Remettre la voix du chrono"}
             onClick={() =>
               updateProfile((q) => {
-                q.preferences.voice = !q.preferences.voice;
+                q.preferences.clockVoice = q.preferences.clockVoice === false;
               })
             }
           />
@@ -432,7 +429,7 @@ function Workout() {
           <Icon name="Info" size={16} />
           <span>
             {w.sourcePeriodNote} C’est une règle du HTML, pas une modification
-            de JARVIS. Les séries réellement saisies restent intactes.
+            de l’appli. Les séries réellement saisies restent intactes.
           </span>
         </div>
       )}
@@ -552,6 +549,27 @@ function Workout() {
               exercise={ex}
               belowVisual={
                 <section className="set-entry workout-set-entry" aria-label="Saisie de la série">
+                  {yanisAsk && (
+                    <div className="yanis-ask" role="status">
+                      <small>YANIS attend ton oui</small>
+                      <b>{yanisAsk.text}</b>
+                      <p>Dis « oui » pour enregistrer, « non » pour corriger. Rien n’est noté avant.</p>
+                    </div>
+                  )}
+                  {asking && (
+                    <div className="coach-feel feel-ask" role="group" aria-label="Ressenti de l’exercice">
+                      <strong>{asking}, c'était comment ?</strong>
+                      <div>
+                        {Object.entries(FEELS).map(([key, f]) => (
+                          <button key={key} type="button" onClick={() => giveFeel(key)}>
+                            {f.label}
+                            <small>{FEEL_HINTS[key]}</small>
+                          </button>
+                        ))}
+                      </div>
+                      <button type="button" className="text-link" onClick={() => giveFeel(null)}>Passer sans répondre</button>
+                    </div>
+                  )}
                   <div className="command-section-label">RÉSULTATS DE SÉRIE <i /> SAISIE RÉELLE</div>
                   <SectionHeading
                     title={
@@ -592,6 +610,14 @@ function Workout() {
                       )}
                     </div>
                   )}
+                  {target.loadOffer && done === 0 && !w.safetyStop && (
+                    <div className="coach-advice" role="status">
+                      <strong>{offerText(target)}</strong>
+                      <p>Rien ne change sans ton accord.</p>
+                      <Button variant="secondary" onClick={() => answerOffer(index, true)}>Prendre {numberLabel(target.loadOffer.to)} kg</Button>{" "}
+                      <Button variant="secondary" onClick={() => answerOffer(index, false)}>Garder {numberLabel(target.loadOffer.from)} kg</Button>
+                    </div>
+                  )}
                   {done < target.targetSets && !w.safetyStop ? (
                     <form onSubmit={submit}>
                       <WorkoutLoadControl
@@ -623,25 +649,10 @@ function Workout() {
                             <span>{ex.timed ? "sec" : "reps"}</span>
                           </div>
                         </Field>
-                        <Field label="RPE · effort /10">
-                          <Select
-                            aria-label="RPE de la série"
-                            value={rpe}
-                            onChange={(e) => {
-                              if (feelFrom(e.target.value) !== feelFrom(rpe, rir)) setRir("");
-                              setRpe(e.target.value);
-                            }}
-                          >
-                            <option value="">À renseigner</option>
-                            {[5, 6, 7, 7.5, 8, 8.5, 9, 9.5, 10].map((v) => (
-                              <option key={v}>{v}</option>
-                            ))}
-                          </Select>
-                        </Field>
                       </div>
-                      {coachActive(p) && !ex.timed && (
-                        <div className="coach-feel" role="group" aria-label="Ressenti de la série">
-                          <strong>Cette série, c'était comment ?</strong>
+                      {done === target.targetSets - 1 && !target.rm && (
+                        <div className="coach-feel" role="group" aria-label="Ressenti de l’exercice">
+                          <strong>Cet exercice, c'était comment ?</strong>
                           <div>
                             {Object.entries(FEELS).map(([key, f]) => (
                               <button
@@ -655,7 +666,7 @@ function Workout() {
                                 }}
                               >
                                 {f.label}
-                                <small>{f.hint}</small>
+                                <small>{FEEL_HINTS[key]}</small>
                               </button>
                             ))}
                           </div>
@@ -664,20 +675,9 @@ function Workout() {
                       )}
                       <details className="set-details">
                         <summary>
-                          RIR et note de série <Icon name="ChevronDown" size={13} />
+                          Note de série <Icon name="ChevronDown" size={13} />
                         </summary>
                         <div className="form-grid">
-                          <Field label="Répétitions en réserve">
-                            <Input
-                              type="number"
-                              min="0"
-                              max="10"
-                              step="1"
-                              placeholder="Optionnel"
-                              value={rir}
-                              onChange={(e) => setRir(e.target.value)}
-                            />
-                          </Field>
                           <Field label="Note">
                             <Input
                               value={note}
@@ -707,7 +707,7 @@ function Workout() {
                           ? "Exercice suspendu."
                           : "Toutes les séries prévues sont sauvegardées."}
                       </p>
-                      {index < w.exercises.length - 1 && !w.safetyStop && (
+                      {index < w.exercises.length - 1 && !w.safetyStop && !asking && (
                         <Button
                           variant="primary"
                           icon="ArrowRight"
@@ -724,7 +724,7 @@ function Workout() {
                         <span>SÉRIE</span>
                         <span>CHARGE</span>
                         <span>{ex.timed ? "SECONDES" : "REPS"}</span>
-                        <span>RPE</span>
+                        <span>RESSENTI</span>
                         <span />
                       </div>
                       {target.sets.map((s, i) => (
@@ -735,7 +735,7 @@ function Workout() {
                           </span>
                           <strong>{s.weight != null ? `${s.weight} kg` : "—"}</strong>
                           <strong>{s.reps}</strong>
-                          <span>{s.rpe ?? "—"}</span>
+                          <span>{FEELS[feelFrom(s.rpe, s.rir)]?.label ?? "—"}</span>
                           <IconButton
                             icon="Pencil"
                             label={`Corriger la série ${i + 1}`}
@@ -767,7 +767,7 @@ function Workout() {
             <div className="technique-strip">
               <Icon name="Focus" size={18} />
               <div>
-                <span className="command-section-label">COACHING JARVIS <i /> CONSIGNE TECHNIQUE</span>
+                <span className="command-section-label">CONSIGNE TECHNIQUE</span>
                 <p>
                   {target.sourceNote ||
                     ex.tip ||
@@ -787,7 +787,7 @@ function Workout() {
           </Panel>
           <Panel className="session-recommendation">
             <span className="eyebrow">
-              <Icon name="Sparkles" size={13} /> DÉCISION JARVIS
+              <Icon name="Sparkles" size={13} /> DÉCISION DU COACH
             </span>
             <Badge color={target.recommendation?.color}>
               {target.recommendation?.label || "À calibrer"}
@@ -821,18 +821,6 @@ function Workout() {
               </strong>
             </div>
           </Panel>
-          <button
-            className="text-link"
-            onClick={() => {
-              speak(
-                "Encore deux répétitions, si votre technique et votre confort le permettent.",
-                p.preferences.voice,
-              );
-            }}
-          >
-            {" "}
-            <Icon name="Volume2" size={14} /> Encouragement vocal
-          </button>
         </aside>
       </div>
     </div>
@@ -921,7 +909,7 @@ function Library() {
       <div className="list-summary">
         <span>
           {list.length} exercices · guides issus de vos deux programmes et
-          compléments JARVIS
+          compléments de l’appli
         </span>
         <span>Technique avant intensité</span>
       </div>
@@ -1087,7 +1075,7 @@ function History() {
                             : `S${j + 1} · `}
                           {set.weight != null ? set.weight + " kg × " : ""}
                           {set.reps} {set.unit === "secondes" ? "s" : "reps"} ·
-                          RPE {set.rpe ?? "—"} · {set.unit}
+                          {FEELS[feelFrom(set.rpe, set.rir)]?.label ?? "Sans ressenti"} · {set.unit}
                           {set.note ? " · " + set.note : ""}
                           <IconButton
                             icon="Pencil"

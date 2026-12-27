@@ -70,7 +70,7 @@ export function CheckinModal({ date: initial }) {
         : date === today() && preview.score != null && preview.score < 60
           ? allowAdaptation
             ? "Bilan enregistré. Adaptation appliquée avec votre accord."
-            : "Bilan enregistré. Votre programme reste inchangé ; JARVIS peut vous proposer un allégement."
+            : "Bilan enregistré. Votre programme reste inchangé ; le coach peut vous proposer un allégement."
           : "Bilan de récupération enregistré.",
     );
     closeModal();

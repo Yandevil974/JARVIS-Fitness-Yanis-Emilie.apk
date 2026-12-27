@@ -31,8 +31,9 @@ import java.util.Locale;
  */
 public class TimerService extends Service {
     static final class Cue {
-        final long at; final String text;
-        Cue(long at, String text){this.at=at;this.text=text;}
+        final long at; final String text; final boolean soft;
+        /** soft : rappel du chrono, dit seulement (une minute, trente, quinze, décompte). */
+        Cue(long at, String text, boolean soft){this.at=at;this.text=text;this.soft=soft;}
     }
     static final class Plan {
         final List<Cue> cues=new ArrayList<>();
@@ -104,7 +105,7 @@ public class TimerService extends Service {
         long now=System.currentTimeMillis();
         if(plan!=null&&plan!=wanted)for(int i=0;i<plan.cues.size();i++){
             Cue cue=plan.cues.get(i);
-            if(cue.at<=now&&now-cue.at<3000)signal(cue,i==plan.cues.size()-1);
+            if(!cue.soft&&cue.at<=now&&now-cue.at<3000)signal(cue,i==plan.cues.size()-1);
         }
         handler.removeCallbacks(ending);
         plan=wanted;
@@ -128,9 +129,11 @@ public class TimerService extends Service {
         if(plan==null)return;
         long now=System.currentTimeMillis();
         Cue due=null;
-        while(!plan.cues.isEmpty()&&plan.cues.get(0).at<=now)due=plan.cues.remove(0);
+        // En cas de retard, une vraie étape passe avant un simple rappel.
+        while(!plan.cues.isEmpty()&&plan.cues.get(0).at<=now){Cue c=plan.cues.remove(0);if(due==null||!c.soft||due.soft)due=c;}
         if(due==null){schedule();return;}
         boolean last=plan.cues.isEmpty();
+        if(due.soft){if(now-due.at<900)say(due.text,plan.rate,0);schedule();return;}
         plan.current=due.text;
         signal(due,last);
         if(last){
@@ -154,10 +157,15 @@ public class TimerService extends Service {
             handler.postDelayed(tone::release,1200);
         }catch(RuntimeException ignored){}
         if(!MainActivity.visible&&plan.voice&&ttsReady&&!cue.text.isEmpty()){
-            final String text=cue.text;final float rate=plan.rate;
-            handler.postDelayed(()->{if(tts!=null){tts.setSpeechRate(rate);tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"chrono");}},last?750:400);
+            say(cue.text,plan.rate,last?750:400);
         }
         if(last&&!MainActivity.visible)notifyEnded(cue.text);
+    }
+
+    private void say(String text,float rate,long delay){
+        if(MainActivity.visible||!plan.voice||!ttsReady)return;
+        duck();
+        handler.postDelayed(()->{if(tts!=null){tts.setSpeechRate(rate);tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"chrono");}},delay);
     }
 
     private void prepareVoice(){
@@ -191,7 +199,8 @@ public class TimerService extends Service {
             .setSmallIcon(R.drawable.ic_stat_chrono).setContentTitle(plan.title).setContentText(plan.current)
             .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open())
             .setCategory(Notification.CATEGORY_STOPWATCH).setVisibility(Notification.VISIBILITY_PUBLIC);
-        if(!plan.cues.isEmpty())builder.setWhen(plan.cues.get(0).at).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
+        Cue step=null;for(Cue cue:plan.cues)if(!cue.soft){step=cue;break;}
+        if(step!=null)builder.setWhen(step.at).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         if(Build.VERSION.SDK_INT>=31)builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         if(Build.VERSION.SDK_INT>=34)startForeground(RUNNING_ID,builder.build(),ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
         else startForeground(RUNNING_ID,builder.build());

@@ -273,6 +273,8 @@ export function validateState(input) {
     if (!object(p.preferences.muscleTargets))
       fail("Repères musculaires invalides.");
     array(p.preferences.poolDays, "Jours piscine", 7);
+    // Groq et sa clé ont quitté l'appli (1.40.0) : la clé ne reste pas dans les données.
+    delete p.preferences.brain;
     p.preferences.speechRate = numeric(
       p.preferences.speechRate ?? 1,
       0.5,

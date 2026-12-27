@@ -189,7 +189,7 @@ export default function Force() {
       <PageHeading
         eyebrow="LE POINT DE DÉPART DU PROGRAMME"
         title="Bilan de force maximale (1RM)"
-        description="Une fois ce bilan réalisé, JARVIS calcule seul la charge de chaque exercice, séance après séance."
+        description="Une fois ce bilan réalisé, l’appli calcule la charge de chaque exercice, séance après séance."
       >
         <Badge color={done ? (status.due ? "amber" : "mint") : "amber"} dot>
           {done
@@ -383,7 +383,7 @@ export default function Force() {
     </>
   );
 }
-// Aperçu : charges que JARVIS a déjà calculées pour les trois prochaines
+// Aperçu : charges que l’appli a déjà calculées pour les trois prochaines
 // séances planifiées (uniquement ce qui est réellement déductible).
 function ForceNextLoads() {
   const { p, openExercise } = useApp();

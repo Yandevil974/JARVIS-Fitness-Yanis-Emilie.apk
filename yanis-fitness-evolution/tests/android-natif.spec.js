@@ -259,7 +259,7 @@ test("YANIS coach complet : il écrit le bilan 1RM, le guide, l'enregistre, puis
   await expect.poll(async () => { live = (await calls(page, "publish")).filter((c) => c.kind === "coach").map((c) => JSON.parse(c.json)).at(-1)?.live; return live?.finished; }).toBe(true);
   // Un signe de présence ne publie rien : il ne doit pas écraser la réponse à une vraie commande.
   const before = (await calls(page, "publish")).filter((c) => c.kind === "result").length;
-  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?do=presence&id=p1&on=1" }));
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?do=presence&id=presence1&on=1" }));
   await page.waitForTimeout(300);
   expect((await calls(page, "publish")).filter((c) => c.kind === "result").length).toBe(before);
   const end = await send("do=finish&rpe=8");
@@ -285,4 +285,62 @@ test("YANIS au coach : la construction commence tout de suite, le plan affiché 
   await expect(steps.first()).toContainText("Construction");
   await expect(page.locator(".coach-steps")).not.toContainText("Réglage");
   await page.screenshot({ path: "/tmp/shots/plan.png" });
+});
+
+test("série avec YANIS : relue, notée après le oui, ressenti une fois par exercice, chrono parlé", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("JARVIS", { exact: false })).toHaveCount(0);
+  await expect(page.locator(".mobile-nav").getByRole("button", { name: "Mon coach" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (query) => {
+    const id = `serie-${++n}`;
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => {
+      got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id);
+      return !!got;
+    }).toBe(true);
+    return got;
+  };
+  // Une séance simple : quatre séries puis l'exercice suivant.
+  const made = await send(`do=edit&json=${encodeURIComponent(JSON.stringify([{ do: "session", date: "aujourd'hui", name: "Essai", ex: [["curl marteau", 4, "8-10", 60, ""], ["élévations latérales assises", 3, "12-15", 60, ""]], replace: true }]))}`);
+  expect(made.ok, made.text).toBe(true);
+  const go = await send("do=start&name=Essai");
+  expect(go.ok, go.text).toBe(true);
+  await expect(page.getByText("Série 1 sur 4").first()).toBeVisible();
+  await expect(page.getByText(/RPE|RIR/)).toHaveCount(0);
+  await expect(page.getByText("Cet exercice, c'était comment ?")).toHaveCount(0);
+  // Relue, affichée en grand, pas notée.
+  const seen = await send("do=set&reps=10&kg=14&dry=1");
+  expect(seen.text).toMatch(/série 1 sur 4 : 10 répétitions à 14 kilos/i);
+  await expect(page.locator(".yanis-ask")).toContainText("10 répétitions à 14 kilos");
+  await page.screenshot({ path: "/tmp/shots/oui.png", fullPage: true });
+  await expect(page.locator(".logged-sets")).toHaveCount(0);
+  // Non : l'écran se vide, rien n'est noté.
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?id=presence1&do=presence&on=1&clear=1" }));
+  await expect(page.locator(".yanis-ask")).toHaveCount(0);
+  for (let i = 1; i <= 4; i++) {
+    await send("do=set&reps=10&kg=14&dry=1");
+    const r = await send("do=set&reps=10&kg=14&feel=easy".replace(i < 4 ? "" : "&feel=easy", ""));
+    expect(r.text).toMatch(new RegExp(`Série ${i} sur 4 notée`));
+    if (i < 4) expect(r.text).not.toMatch(/comment/); else expect(r.text).toMatch(/c'était comment \? Facile, juste ou dur/);
+    await expect(page.locator(".yanis-ask")).toHaveCount(0);
+    await page.waitForTimeout(450);
+  }
+  await expect(page.locator(".feel-ask")).toContainText("c'était comment ?");
+  await page.screenshot({ path: "/tmp/shots/ressenti.png", fullPage: true });
+  // Le chrono parle même quand YANIS accompagne, mais Fitness ne dit rien d'autre.
+  await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?id=presence2&do=presence&on=1" }));
+  const before = (await calls(page, "speak")).map((c) => c.text);
+  expect(before.filter((t) => !/minute|secondes|^[1-5]$|reparti/.test(t))).toEqual([]);
+  const feel = await send("do=feel&feel=right");
+  expect(feel.text).toMatch(/^Juste.*Ensuite : /);
+  await expect(page.locator(".feel-ask")).toHaveCount(0);
+  await expect(page.locator(".exercise-stage-head h2")).not.toContainText("Curl marteau");
+  expect((await send("do=feel&feel=right")).ok).toBe(false);
+  expect((await send("do=load&kg=16&dry=1")).text).toMatch(/passer à 16 kilos/);
+  await send("do=load&kg=16");
+  await expect(page.getByLabel("Charge réalisée")).toHaveValue("16");
+  await expect.poll(async () => (await calls(page, "speak")).some((c) => /secondes|minute|reparti/.test(c.text)), { timeout: 40000 }).toBe(true);
 });

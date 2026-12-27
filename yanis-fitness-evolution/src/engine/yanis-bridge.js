@@ -106,7 +106,7 @@ export function buildSummary(p, now = today(), at = Date.now()) {
   };
 }
 // Commandes acceptées depuis YANIS. Liste fermée : rien qui efface ou termine.
-export const PAGES = ["dashboard", "jarvis", "force", "training", "program", "progress", "coach", "cardio", "recovery", "team", "nutrition", "profile"];
+export const PAGES = ["dashboard", "force", "training", "program", "progress", "coach", "cardio", "recovery", "team", "nutrition", "profile"];
 export function parseCommand(url) {
   let u;
   try { u = new URL(String(url)); } catch (e) { return null; }
@@ -118,9 +118,5 @@ export function parseCommand(url) {
     return PAGES.includes(page) ? { type: "open", page } : null;
   }
   if (name === "coach") return parseCoachCommand(u.searchParams);
-  if (name === "say") {
-    const text = clean(u.searchParams.get("text"), 300);
-    return text ? { type: "say", text } : null;
-  }
   return null;
 }

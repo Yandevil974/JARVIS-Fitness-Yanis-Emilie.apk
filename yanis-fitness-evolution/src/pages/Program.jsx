@@ -95,7 +95,7 @@ export default function Program() {
                 ? "Cycle source préservé"
                 : claude
                   ? "Programme de Claude"
-                  : "Adaptatif JARVIS"}
+                  : "Adaptatif"}
             </strong>
             <span>
               {p.plan?.weeks || 0} semaines · {p.plan?.frequency || 0} séances /

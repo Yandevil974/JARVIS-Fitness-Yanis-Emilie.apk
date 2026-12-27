@@ -528,8 +528,7 @@ export function ForceModal({ testId }) {
 }
 export function FinishModal() {
   const { p, finishWorkout, closeModal } = useApp();
-  const [rpe, setRpe] = useState(""),
-    [note, setNote] = useState("");
+  const [note, setNote] = useState("");
   const count =
     p.workout?.exercises.reduce((n, e) => n + e.sets.length, 0) || 0;
   return (
@@ -541,17 +540,9 @@ export function FinishModal() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          finishWorkout(rpe, note);
+          finishWorkout(null, note);
         }}
       >
-        <Field label="RPE global de séance (facultatif)">
-          <Select value={rpe} onChange={(e) => setRpe(e.target.value)}>
-            <option value="">Non renseigné</option>
-            {Array.from({ length: 10 }, (_, i) => i + 1).map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </Select>
-        </Field>
         <Field label="Votre note de séance">
           <textarea
             className="input"
@@ -663,8 +654,6 @@ export function EditSetModal({ exerciseIndex, setId, sessionId }) {
           {[
             ["weight", "Charge", 0, 1000, 0.1],
             ["reps", "Reps / secondes", 1, 3600, 1],
-            ["rpe", "RPE", 1, 10, 0.5],
-            ["rir", "RIR", 0, 10, 1],
             ...(set.legacyAggregate
               ? [["count", "Nombre de séries du journal", 1, 100, 1]]
               : []),
@@ -777,7 +766,7 @@ export function GeneratePlanModal() {
               Mon programme HTML · exercices et prescriptions d’origine
             </option>
             <option value="smart">
-              Autre programme JARVIS · uniquement si je le choisis
+              Autre programme de l’appli · uniquement si je le choisis
             </option>
           </Select>
         </Field>

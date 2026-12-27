@@ -68,39 +68,6 @@ test("A session can be copied from the full-week view without altering the origi
   expect(copy.contentLocked).toBe(true);
 });
 
-test("Clearing JARVIS history keeps the program and asks for confirmation", async ({
-  page,
-}) => {
-  const state = initialState(),
-    profile = state.profiles.elite;
-  profile.messages = [
-    { id: "message-to-clear", role: "user", text: "Message de test" },
-  ];
-  const planBefore = structuredClone(profile.plan);
-  await ready(page, state);
-  await page
-    .locator(".sidebar")
-    .getByRole("button", { name: "JARVIS", exact: true })
-    .click();
-  await page
-    .getByRole("button", {
-      name: "Effacer l’historique de JARVIS",
-      exact: true,
-    })
-    .click();
-  await expect(
-    page.getByRole("dialog", { name: "Effacer l’historique de JARVIS ?" }),
-  ).toBeVisible();
-  let current = await saved(page);
-  expect(current.profiles.elite.messages).toHaveLength(1);
-  await page
-    .getByRole("button", { name: "Effacer la conversation", exact: true })
-    .click();
-  current = await saved(page);
-  expect(current.profiles.elite.messages).toEqual([]);
-  expect(current.profiles.elite.plan).toEqual(planBefore);
-  expect(current.profiles.emilie.messages).toEqual([]);
-});
 
 test("Speech rate is editable and persisted from profile preferences", async ({
   page,

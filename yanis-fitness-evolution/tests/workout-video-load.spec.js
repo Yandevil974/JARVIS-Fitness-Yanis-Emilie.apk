@@ -41,15 +41,13 @@ test("un seul formulaire sous la vidéo valide la charge et tous les détails de
   await charge.fill("51.25");
   await expect(section).toContainText("valeur modifiée");
   await section.getByLabel("Répétitions réalisées", { exact: true }).fill("8");
-  await section.getByLabel("RPE de la série").selectOption("8");
-  await section.getByText("RIR et note de série").click();
-  await section.getByLabel("Répétitions en réserve").fill("2");
+  await section.getByText("Note de série").click();
   await section.getByLabel("Note", { exact: true }).fill("Bonne technique");
   await section.getByRole("button", { name: /Valider la série/ }).click();
   await page.waitForFunction(() => {
     const state = JSON.parse(localStorage.getItem(window.__YFE_KEY__));
     const set = state.profiles.elite.workout.exercises[0].sets[0];
-    return set?.weight === 51.25 && set.reps === 8 && set.rpe === 8 && set.rir === 2 && set.note === "Bonne technique";
+    return set?.weight === 51.25 && set.reps === 8 && set.rpe == null && set.rir == null && set.note === "Bonne technique";
   });
 });
 

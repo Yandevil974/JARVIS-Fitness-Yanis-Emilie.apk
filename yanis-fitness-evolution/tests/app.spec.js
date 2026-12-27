@@ -65,7 +65,6 @@ for (const width of [1440, 840, 344, 360])
     expect(s.profiles.elite.plan.source).toBe("legacy");
     expect(s.profiles.emilie.plan.source).toBe("legacy");
     for (const label of [
-      "JARVIS",
       "Entraînement",
       "Programme",
       "Progression",

@@ -94,7 +94,7 @@ export function sendTestNotification() {
     return nativeReminderPermission() === "granted";
   }
   return sendSystemNotification(
-    "JARVIS · Test",
+    "Yanis Fitness · Test",
     "Les notifications système fonctionnent. Vous recevrez vos rappels de séance ici.",
     { tag: "jarvis-test" },
   );

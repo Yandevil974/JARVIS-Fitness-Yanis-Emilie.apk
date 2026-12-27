@@ -37,7 +37,7 @@ import { GOALS, MUSCLES } from "../data/library.js";
 import CoachCard from "../components/CoachCard.jsx";
 import { CoachReview, ForceReminder } from "../components/CoachReview.jsx";
 export default function Dashboard() {
-  const { p, navigate, startWorkout, setModal, sendCoach } = useApp();
+  const { p, navigate, startWorkout, setModal } = useApp();
   const next =
     p.workout || nextTrainingEvent(p) || nextSession(p) || suggestSession(p);
   const rec = recoveryScore(p),
@@ -306,7 +306,7 @@ export default function Dashboard() {
           </div>
           <div className="quick-actions">
             {[
-              ["Bot", "Parler à JARVIS", "jarvis"],
+              ["Target", "Mon coach", "coach"],
               ["Waves", "Piscine & cardio", "cardio"],
               ["Wind", "Récupération", "recovery"],
               ["Utensils", "Nutrition", "nutrition"],
@@ -358,37 +358,6 @@ export default function Dashboard() {
           </Panel>
           <CoachReview />
           <ForceReminder />
-          <Panel className="coach-card">
-            <div className="coach-card-head">
-              <Orb small />
-              <div>
-                <strong>
-                  JARVIS <span>AI</span>
-                </strong>
-                <small>INTELLIGENCE ADAPTATIVE</small>
-              </div>
-              <i className="status-dot" />
-            </div>
-            <p>
-              {rec.score != null && rec.score < 60
-                ? "Votre récupération mérite la priorité. Je peux alléger le volume sans perdre l’essentiel."
-                : p.sessions.length
-                  ? "Votre historique nourrit chaque recommandation. Regardons ensemble comment faire évoluer votre prochaine séance."
-                  : "Votre potentiel ne se devine pas. Il se construit. Enregistrez vos premières séries, je m’occupe de la suite."}
-            </p>
-            <button
-              className="text-link"
-              onClick={() => {
-                navigate("jarvis");
-              }}
-            >
-              Parlons de votre séance <Icon name="ArrowRight" size={16} />
-            </button>
-            <div className="local-model-label">
-              <Icon name="ShieldCheck" size={11} /> Moteur local · vos données
-              restent ici
-            </div>
-          </Panel>
           <Panel className="muscle-panel">
             <SectionHeading title="Votre focus musculaire">
               <Icon name="ScanLine" size={18} />
@@ -428,7 +397,7 @@ export default function Dashboard() {
           <Icon name="LockKeyhole" size={12} /> CONFIDENTIALITÉ PAR CONCEPTION
         </span>
         <span>VOTRE DISCIPLINE. NOTRE INTELLIGENCE.</span>
-        <span>JARVIS / 01</span>
+        <span>YANIS FITNESS</span>
       </div>
     </>
   );

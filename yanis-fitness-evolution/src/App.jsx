@@ -8,7 +8,6 @@ import ModalRoot from "./components/ModalRoot.jsx";
 import { TimerObserver, useNow } from "./components/RestTimer.jsx";
 import NativeGuards from "./components/NativeGuards.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
-import Jarvis from "./pages/Jarvis.jsx";
 import Training from "./pages/Training.jsx";
 import Program from "./pages/Program.jsx";
 import Progress from "./pages/Progress.jsx";
@@ -36,10 +35,10 @@ const THEME_TOGGLE = {
   dark: { id: "light", icon: "Sun", label: "Passer en clair" },
 };
 // Libellés courts de la barre du bas : lisibles sans se chevaucher.
-const MOBILE_LABELS = { force: "1RM", training: "Séance" };
+const MOBILE_LABELS = { force: "1RM", training: "Séance", coach: "Coach" };
+const MOBILE = ["dashboard", "coach", "force", "training", "program"];
 const NAV = [
   ["dashboard", "LayoutDashboard", "Accueil"],
-  ["jarvis", "Sparkles", "JARVIS"],
   ["force", "Gauge", "Bilan 1RM"],
   ["training", "Dumbbell", "Entraînement"],
   ["program", "CalendarDays", "Programme"],
@@ -51,7 +50,6 @@ const NAV = [
 ];
 const PAGE = {
   dashboard: Dashboard,
-  jarvis: Jarvis,
   force: Force,
   training: Training,
   program: Program,
@@ -150,7 +148,7 @@ export default function App() {
       <div className="app-loading">
         <Orb />
         <strong>
-          JARVIS<span>FITNESS INTELLIGENCE</span>
+          YANIS<span>FITNESS</span>
         </strong>
         <p>Préparation de votre espace personnel…</p>
       </div>
@@ -185,30 +183,6 @@ export default function App() {
             <span className="breadcrumb-separator">/</span>
             <strong>{label}</strong>
           </div>
-          <form
-            className="global-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!search.trim()) return;
-              navigate("jarvis");
-              sendCoach(
-                /minutes|min\b|seance|fatigue/i.test(search)
-                  ? search
-                  : `exercice ${search}`,
-              );
-              setSearch("");
-            }}
-          >
-            <Icon name="Search" size={16} />
-            <input
-              ref={searchRef}
-              aria-label="Recherche globale ou commande"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Rechercher un mouvement…"
-            />
-            <kbd>⌘ K</kbd>
-          </form>
           <div className="topbar-actions">
             <span
               data-revision={state.updatedAt}
@@ -358,7 +332,7 @@ export default function App() {
           </ErrorBoundary>
         </main>
         <div className="mobile-nav">
-          {NAV.slice(0, 5).map(([id, icon, label]) => (
+          {MOBILE.map((id) => NAV.find((n) => n[0] === id)).map(([id, icon, label]) => (
             <button
               className={page === id ? "active" : ""}
               key={id}
@@ -417,7 +391,7 @@ function Sidebar({ menu, setMenu }) {
       <button
         className="brand"
         onClick={() => go("dashboard")}
-        aria-label="JARVIS, accueil"
+        aria-label="Yanis Fitness, accueil"
       >
         <span className="brand-mark">
           <svg viewBox="0 0 40 40">
@@ -429,9 +403,9 @@ function Sidebar({ menu, setMenu }) {
         </span>
         <span>
           <strong>
-            JARVIS<span>AI</span>
+            YANIS
           </strong>
-          <small>FITNESS INTELLIGENCE</small>
+          <small>FITNESS</small>
         </span>
       </button>
       <div className="workspace-label">
@@ -454,7 +428,7 @@ function Sidebar({ menu, setMenu }) {
           >
             <Icon name={icon} size={19} />
             <span>{label}</span>
-            {id === "jarvis" ? <small>AI</small> : page === id ? <i /> : null}
+            {page === id ? <i /> : null}
           </button>
         ))}
       </nav>
@@ -492,8 +466,8 @@ function Sidebar({ menu, setMenu }) {
           <br />
           votre meilleur allié.
         </p>
-        <button onClick={() => go("jarvis")}>
-          Échanger avec JARVIS <Icon name="ArrowUpRight" size={14} />
+        <button onClick={() => go("coach")}>
+          Voir mon coach <Icon name="ArrowUpRight" size={14} />
         </button>
       </div>
       <div className="sidebar-bottom">
@@ -540,7 +514,7 @@ function Sidebar({ menu, setMenu }) {
           )}
         </div>
         <div className="system-status">
-          <i /> JARVIS SYSTEM ONLINE <span>V {APP_VERSION}</span>
+          <i /> YANIS FITNESS <span>V {APP_VERSION}</span>
         </div>
       </div>
     </aside>
@@ -603,7 +577,7 @@ function SmartNotifications() {
                 type: "reminder",
               });
           });
-          sendSystemNotification("JARVIS · Votre séance", text, {
+          sendSystemNotification("Yanis Fitness · Votre séance", text, {
             tag: key,
             enabled: p.preferences.notifications,
           });
@@ -628,7 +602,7 @@ function SmartNotifications() {
               type: "coach",
             });
           });
-          sendSystemNotification("JARVIS · Bilan de force", text, {
+          sendSystemNotification("Yanis Fitness · Bilan de force", text, {
             tag: key,
             enabled: p.preferences.notifications,
           });

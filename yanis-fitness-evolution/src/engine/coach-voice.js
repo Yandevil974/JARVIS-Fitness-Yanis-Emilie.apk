@@ -20,7 +20,7 @@ export { liveWorkout };
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence", "feel", "load"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -41,7 +41,9 @@ export function parseCoachCommand(params) {
     ...(op === "start" ? { date: params.get("date"), name: params.get("name") } : {}),
     ...(op === "finish" ? { rpe: n("rpe"), note: text(params.get("note"), 300), discard: params.get("discard") === "1" } : {}),
     ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
-    ...(op === "presence" ? { on: params.get("on") !== "0" } : {}),
+    ...(op === "presence" ? { on: params.get("on") !== "0", clear: params.get("clear") === "1" } : {}),
+    ...(op === "set" || op === "load" ? { dry: params.get("dry") === "1" } : {}),
+    ...(op === "load" ? { yes: params.get("yes") == null ? null : params.get("yes") === "1" } : {}),
     ...(op === "rm" ? { lift: FORCE_TESTS.some((t) => t.key === params.get("lift")) ? params.get("lift") : null } : {}),
     ...(op === "switch" ? { which: params.get("which") === "claude" ? "claude" : "old", restart: params.get("restart") === "1" } : {}),
     ...(op === "wish" ? { days: n("days"), minutes: n("minutes"), light: params.get("light") == null ? null : params.get("light") === "1", avoid: params.get("avoid"), note: params.get("note") } : {}),
@@ -297,12 +299,13 @@ export function runCoach(p, c, date = today()) {
   return no("Commande inconnue.");
 }
 /** Phrase dite après une série notée à la voix. */
-export function setSpoken({ name, count, total, reps, kg, timed, advice, next, rest, rm = null }) {
+export function setSpoken({ name, count, total, reps, kg, timed, advice, next, rest, rm = null, ask = "", offer = "" }) {
   const what = timed ? `${reps} secondes` : `${reps} fois${kg > 0 ? ` à ${numberLabel(kg)} kilos` : ""}`;
   const parts = [`Série ${count} sur ${total} notée, ${name} : ${what}.`];
   if (advice) parts.push(advice.msg);
   if (rm) parts.push(`1RM noté : ${numberLabel(rm.estimate)} kilos.`);
-  if (next && next !== name) parts.push(`Ensuite : ${next}.`);
+  if (ask) parts.push(`${ask}, c'était comment ? Facile, juste ou dur ?`);
+  else if (next && next !== name) parts.push(`Ensuite : ${next}.${offer ? ` ${offer}` : ""}`);
   else if (!next) parts.push("Tous les exercices sont faits.");
   if (rest > 0) parts.push(`Repos ${rest >= 60 ? `${Math.floor(rest / 60)} minute${rest >= 120 ? "s" : ""}${rest % 60 ? ` ${rest % 60}` : ""}` : `${rest} secondes`}.`);
   return parts.join(" ");
@@ -320,5 +323,5 @@ export const exerciseIndex = (w, name) => { const p = { equipment: [], plan: nul
 export function setCue(live) {
   if (!live) return "";
   if (live.finished) return "Toutes les séries sont faites.";
-  return `${live.exercise}, ${live.cue || `série ${live.set} sur ${live.sets}`} : ${live.seconds ? `${live.seconds} secondes` : `${live.kg ? `${numberLabel(live.kg)} kilos${live.unit ? ` ${live.unit}` : ""}, ` : ""}${live.reps} répétitions`}.`;
+  return `${live.exercise}, ${live.cue || `série ${live.set} sur ${live.sets}`} : ${live.seconds ? `${live.seconds} secondes` : `${live.kg ? `${numberLabel(live.kg)} kilos${live.unit ? ` ${live.unit}` : ""}, ` : ""}${live.reps} répétitions`}.${live.offer ? ` ${live.offer} Je valide ?` : ""}`;
 }

@@ -8,25 +8,6 @@ test.beforeEach(async ({ page }) => {
   }, STORAGE_KEY);
 });
 
-test("JARVIS Brain 1.9.0 reste présent avec le module vidéo", async ({
-  page,
-}) => {
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/");
-  await expect(page.locator(".page")).toBeVisible();
-  await page
-    .locator(".sidebar")
-    .getByRole("button", { name: "JARVIS", exact: true })
-    .click();
-  await expect(
-    page.getByText("Mémoire contrôlée", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("PLATE-FORME IA PERSONNELLE", { exact: true }),
-  ).toBeVisible();
-  expect(errors).toEqual([]);
-});
 
 test("l'échauffement test7 affiche ses vidéos dans le récap et le minuteur", async ({
   page,

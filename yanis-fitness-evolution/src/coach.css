@@ -136,3 +136,11 @@
 .nutrition-shopping ul { margin: 0; padding-left: 20px; line-height: 1.6; }
 .cp-intro { margin: 0 0 18px; line-height: 1.5; }
 .cp-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+/* 1.40.0 : la série relue par YANIS attend un oui ; le ressenti vient une fois par exercice. */
+.yanis-ask { border: 2px solid #ffd76a; border-radius: 14px; padding: 16px; margin: 0 0 16px; background: #10283a; color: #fff; }
+.yanis-ask small { display: block; margin-bottom: 6px; color: #8feaff; font-size: 14px; font-weight: 700; }
+.yanis-ask b { display: block; font-size: 22px; line-height: 1.25; }
+.yanis-ask p { margin: 10px 0 0; color: #dbeaf2; font-size: 16px; line-height: 1.4; }
+.feel-ask { margin-bottom: 18px; }
+.feel-ask .text-link { min-height: 44px; margin-top: 6px; }
+.training-command .workout-set-entry .set-inputs { grid-template-columns: minmax(0, 1fr); }

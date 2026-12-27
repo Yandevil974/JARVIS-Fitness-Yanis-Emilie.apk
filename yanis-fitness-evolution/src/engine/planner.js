@@ -350,7 +350,7 @@ export function generatePlan(
     name:
       source === "legacy"
         ? "Cycle source · 52 semaines"
-        : "Programme adaptatif JARVIS",
+        : "Programme adaptatif",
     source,
     startDate: sessions[0]?.date || startDate,
     weeks,
@@ -608,7 +608,7 @@ export function prepareWorkout(p, planned) {
     s.recoveryAdapted = today();
   if (s.preservePrescription && recovery != null && recovery < 60)
     s.recoveryAdvice =
-      "Récupération basse : demandez une adaptation à JARVIS si nécessaire. Aucune série de votre programme n’a été changée automatiquement.";
+      "Récupération basse : demandez une adaptation à YANIS si nécessaire. Aucune série de votre programme n’a été changée automatiquement.";
   return s;
 }
 export function shortenSession(session, minutes) {

@@ -64,7 +64,7 @@ export async function nativeExport(name, content) {
     recursive: true,
   });
   await Share.share({
-    title: "JARVIS · " + name,
+    title: "Yanis Fitness · " + name,
     url: result.uri,
     dialogTitle: "Enregistrer ou partager votre sauvegarde",
   });

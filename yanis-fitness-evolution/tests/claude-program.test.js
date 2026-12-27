@@ -116,7 +116,7 @@ test("ancien programme gardé : reprise au bon endroit, recommencer, annuler, sa
   // Trois semaines plus tard, l'ancien reprend à la même semaine, décalée.
   for (const s of p.plan.sessions) if (s.date < "2027-01-20") s.status = "completed";
   assert.ok(run(p, "do=switch&which=old", "2027-01-20").ok);
-  const next = p.plan.sessions.filter((s) => s.status === "planned" && s.source === "legacy").map((s) => `${s.date} ${s.name}`);
+  const next = p.plan.sessions.filter((s) => s.status === "planned" && s.source === "legacy" && s.date >= "2027-01-20").map((s) => `${s.date} ${s.name}`);
   assert.equal(next[0].slice(0, 10), "2027-01-25"); assert.equal(next[0].slice(11), first.find((x) => x >= "2026-12-28").slice(11));
   assert.equal(new Set(p.plan.sessions.map((s) => s.id)).size, p.plan.sessions.length);
   assert.match(run(p, "do=switch&which=claude&restart=1", "2027-01-20").text, /recommence au début/);

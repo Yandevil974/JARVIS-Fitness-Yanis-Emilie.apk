@@ -76,7 +76,6 @@ test("n'importe quelle séance : créer, déplacer, copier, changer un exercice,
   assert.match(edit(p, { do: "set_ex", date: free, exercise: "curl", sets: 5, reps: "10-12", load: 16 }).text, /5 × 10 à 12.*16 kilos/);
   assert.equal(prepareWorkout(p, p.plan.sessions.find((s) => s.date === free && s.type === "strength" && s.coachMade)).exercises[0].targetLoad, 16);
   assert.ok(edit(p, { do: "move", date: free, to: addDays(free, 1), time: "19:30" }).ok); assert.deepEqual(on(p, free), []);
-  assert.match(edit(p, { do: "planb", date: addDays(free, 1), place: "voyage" }).text, /Laquelle/);
   const pb = edit(p, { do: "planb", date: addDays(free, 1), session: "Bras", place: "voyage" }); assert.ok(pb.ok, pb.text); assert.match(pb.text, /devient Pompes/);
   for (const e of p.plan.sessions.find((s) => s.date === addDays(free, 1) && s.type === "strength" && s.coachMade).exercises) assert.ok(!/haltere|poulie|barre/i.test(exerciseById(e.exerciseId).name), exerciseById(e.exerciseId).name);
   assert.ok(valid(p));

@@ -31,7 +31,6 @@ test("la vidéo de séance affiche les séries, l'objectif, le repos et la progr
   await page.locator(".sequence-item").nth(2).click();
   await page.getByLabel("Charge réalisée", { exact: true }).fill("20");
   await page.getByLabel("Répétitions réalisées", { exact: true }).fill("8");
-  await page.getByLabel("RPE de la série", { exact: true }).selectOption("8");
   await page.getByRole("button", { name: /Valider la série/ }).click();
 
   await expect(live.locator(".movement-live-rest")).toBeVisible();

@@ -8,6 +8,7 @@ import { recentTests } from "./claude-program.js";
 import { advanceTimer } from "./timer.js";
 import { historyFor, estimate1RM } from "./fitness.js";
 import { isRm, rmCue } from "./rm-session.js";
+import { activeIndex, feelNames, offerText } from "./set-flow.js";
 
 const long = { weekday: "long", day: "numeric", month: "long" };
 const strength = (p, from, to) => (p.plan?.sessions || []).filter((s) => s.type === "strength" && s.date >= from && s.date <= to && s.status !== "superseded");
@@ -57,7 +58,7 @@ export function weekPoint(p, date = today()) {
 export function liveWorkout(p, at = Date.now()) {
   const w = p.workout;
   if (!w?.exercises?.length) return null;
-  const i = w.currentIndex || 0, t = w.exercises[i], ex = exerciseById(t.exerciseId), done = t.sets.filter((s) => s.completed).length;
+  const i = activeIndex(w), t = w.exercises[i], ex = exerciseById(t.exerciseId), done = t.sets.filter((s) => s.completed).length;
   const all = w.exercises.reduce((n, e) => n + e.targetSets, 0), made = w.exercises.reduce((n, e) => n + e.sets.filter((s) => s.completed).length, 0);
   const timer = p.timer?.meta?.type === "rest" ? advanceTimer(p.timer, at) : null, last = w.exercises.flatMap((e) => e.sets.map((s) => ({ s, e }))).sort((a, b) => (a.s.createdAt || 0) - (b.s.createdAt || 0)).at(-1);
   const rows = ex.bodyweight || ex.timed || isRm(t) ? [] : historyFor(p, ex.id, t.unit).filter((h) => h.sessionId !== w.id).map((h) => Math.max(0, ...h.sets.map((s) => estimate1RM(s.weight, s.reps) || 0)));
@@ -69,6 +70,6 @@ export function liveWorkout(p, at = Date.now()) {
     made, all, finished: made >= all, restUntil: timer && !timer.done ? timer.deadline : null, restPaused: !!timer?.paused, best: rows.length ? Math.max(...rows) : null,
     last: last ? { exercise: exerciseById(last.e.exerciseId)?.name, kg: num(last.s.weight), reps: last.s.reps, at: last.s.createdAt || 0 } : null,
     next: w.exercises.slice(i + 1).find((e) => e.sets.filter((s) => s.completed).length < e.targetSets) ? exerciseById(w.exercises.slice(i + 1).find((e) => e.sets.filter((s) => s.completed).length < e.targetSets).exerciseId)?.name : null,
-    suspended: !!w.safetyStop,
+    clock: p.preferences?.clockVoice !== false, suspended: !!w.safetyStop, ask: feelNames(w) || null, offer: done ? null : offerText(t) || null,
   };
 }

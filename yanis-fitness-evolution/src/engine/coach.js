@@ -1297,7 +1297,7 @@ export function applyCoachAction(p, action, extra = {}) {
     label:
       action.type === "defer-week"
         ? "Semaine de repos · programme décalé"
-        : "Adaptation JARVIS",
+        : "Adaptation du coach",
     detail,
     action: action.type,
   });

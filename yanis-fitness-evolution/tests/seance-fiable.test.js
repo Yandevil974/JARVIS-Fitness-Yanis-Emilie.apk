@@ -21,7 +21,7 @@ test("chrono : une échéance exacte par étape, annonce de l'étape suivante", 
 });
 test("chrono : pause, saut et +15 s mettent le service à jour", () => {
   const t = createTimer([{ name: "Repos", seconds: 90 }], { type: "rest" }, T0);
-  assert.equal(timerCues(t)[0].text, "Repos terminé. Série suivante.");
+  assert.equal(timerCues(t)[0].text, "C'est reparti.");
   const paused = pauseTimer(t, T0 + 30000);
   assert.deepEqual(timerCues(paused), []);
   assert.equal(timerSignature(paused), "");

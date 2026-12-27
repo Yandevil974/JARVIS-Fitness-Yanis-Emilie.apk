@@ -28,7 +28,7 @@ public class SessionGuardPlugin extends Plugin {
                 long at=cue.getLong("at");
                 if(at<previous){call.reject("Chrono invalide.");return;}
                 previous=at;
-                plan.cues.add(new TimerService.Cue(at,limit(cue.optString("text",""))));
+                plan.cues.add(new TimerService.Cue(at,limit(cue.optString("text","")),cue.optBoolean("soft",false)));
             }
         }catch(Exception error){call.reject("Chrono invalide.");return;}
         plan.title=limit(call.getString("title","Chrono"));

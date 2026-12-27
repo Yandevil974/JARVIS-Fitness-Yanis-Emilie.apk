@@ -34,7 +34,7 @@ export default function Team() {
       <PageHeading
         eyebrow="L’ÉQUIPE DE VOTRE FICHIER, RETROUVÉE"
         title="Votre équipe autour de vous."
-        description="Les mêmes rôles, vos bilans sauvegardés et leurs retours — réunis dans JARVIS."
+        description="Les mêmes rôles, vos bilans sauvegardés et leurs retours — réunis ici."
       >
         <Button
           variant="primary"
@@ -128,7 +128,7 @@ export default function Team() {
                   <Badge color={r.importedVerbatim ? "amber" : "blue"}>
                     {r.importedVerbatim
                       ? "RETOURS DU JSON CONSERVÉS"
-                      : "BILAN JARVIS"}
+                      : "BILAN DE L’APPLI"}
                   </Badge>
                 </div>
                 <div className="review-feelings">

@@ -10,7 +10,7 @@ export default function NativeGuards() {
   const { p, state, updateProfile, saving } = useApp();
   const timer = p?.timer,
     workout = p?.workout,
-    voice = !!p?.preferences?.voice && p?.preferences?.sessionVoice !== false,
+    voice = !!p && p.preferences.clockVoice !== false,
     rate = Number(p?.preferences?.speechRate) || 1;
 
   // Écran allumé pendant l'effort.
@@ -44,7 +44,7 @@ export default function NativeGuards() {
     lastCue = useRef(0);
   useEffect(() => {
     if (!isAndroid()) return;
-    const cues = timerCues(timer);
+    const cues = timerCues(timer, { marks: voice });
     if (cues.length) {
       lastCue.current = cues[cues.length - 1].at;
       SessionGuard.startTimer({

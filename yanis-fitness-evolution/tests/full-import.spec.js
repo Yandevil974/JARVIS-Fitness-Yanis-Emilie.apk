@@ -14,13 +14,13 @@ test('import complet : avertissement, copie précédente, séance et profils apr
  data.profiles.elite.sessions.push(s);
  const input=page.locator('input[accept=".json,.html,application/json,text/html"]');
  await input.setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
- await expect(page.getByText('La sauvegarde remplacera les deux profils JARVIS.')).toBeVisible();
+ await expect(page.getByText('La sauvegarde remplacera les deux profils.')).toBeVisible();
  const old=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE_KEY);
  expect(old.profiles.elite.sessions.some(s=>s.id==='test-restauration')).toBe(false);
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:'Sauvegarder puis importer'}).click();
  const file=await download;
- expect(file.suggestedFilename()).toMatch(/JARVIS-sauvegarde/);
+ expect(file.suggestedFilename()).toMatch(/YanisFitness-sauvegarde/);
  await expect.poll(async()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).profiles.elite.sessions.find(s=>s.id==='test-restauration')?.durationReview?.originalSeconds,STORAGE_KEY)).toBe(173025);
  await expect(page.locator('.save-status')).toContainText('Enregistré');
  await page.reload();

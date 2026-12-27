@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useApp, speak } from "../store/AppContext.jsx";
+import { isAndroid } from "../platform/native.js";
 import {
   advanceTimer,
   pauseTimer,
@@ -36,25 +37,23 @@ export function TimerObserver() {
     if (!t || t.done || t.paused) return;
     const tick = () => {
       const next = advanceTimer(t);
-      if (p.preferences.voice && p.preferences.sessionVoice !== false) {
+      if (p.preferences.clockVoice !== false) {
         const cue = timerStepAnnouncement(next, memo.current);
         memo.current = cue.memo;
-        if (cue.text) speak(cue.text, true);
+        // Écran éteint ou autre appli devant : le service Android parle à la place.
+        if (cue.text && !(isAndroid() && document.hidden)) speak(cue.text, true, undefined, { clock: true });
       }
-      if (next.done || next.index !== t.index)
-        if (
-          updateProfile((q) => {
-            if (q.timer?.id === t.id) q.timer = next;
-          }),
-          next.done
-        ) {
-          const msg =
+      if (next.done || next.index !== t.index) {
+        updateProfile((q) => {
+          if (q.timer?.id === t.id) q.timer = next;
+        });
+        if (next.done)
+          notify(
             t.meta.type === "rest"
               ? "Série suivante prête."
-              : "Protocole terminé. Confirmez vos résultats pour les enregistrer.";
-          notify(msg);
-          speak(msg, p.preferences.voice);
-        } else speak(next.steps[next.index].name, p.preferences.voice);
+              : "Protocole terminé. Confirmez vos résultats pour les enregistrer.",
+          );
+      }
     };
     const i = setInterval(tick, 250);
     const visible = () => {
@@ -65,7 +64,7 @@ export function TimerObserver() {
       clearInterval(i);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [t, p?.preferences?.voice, p?.preferences?.sessionVoice]);
+  }, [t, p?.preferences?.clockVoice]);
   return null;
 }
 export default function RestTimer() {
@@ -128,7 +127,6 @@ export default function RestTimer() {
               updateProfile((q) => {
                 q.timer = skipTimer(q.timer);
               });
-              speak("Série suivante prête.", p.preferences.voice);
             }}
           >
             <Icon name="SkipForward" size={18} />

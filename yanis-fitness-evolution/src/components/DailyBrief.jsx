@@ -15,7 +15,7 @@ export default function DailyBrief() {
   const [configure, setConfigure] = useState(false);
   // One announcement per opening, never again merely because data changed.
   useEffect(() => {
-    speak(brief.text, p.preferences.voice);
+    speak(brief.text, true);
   }, []);
   function updateReminder(key, patch) {
     updateProfile((q) => {
@@ -36,7 +36,7 @@ export default function DailyBrief() {
   }
   return (
     <section className="daily-brief" aria-label="Synthèse du jour">
-      <h3>JARVIS · votre journée</h3>
+      <h3>Votre journée</h3>
       <p>{brief.text}</p>
       <p className="small-subtitle">
         La voix dépend des réglages et du téléphone. Les rappels s’affichent
