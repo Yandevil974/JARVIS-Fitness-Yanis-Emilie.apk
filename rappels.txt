@@ -1,0 +1,40 @@
+    RTC_WAKEUP #0: Alarm{fac74e3 type 0 when 1798479000000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+1d8h31m8s341ms expectedMaxWhenElapsed=+1d8h31m8s341ms whenElapsed=+1d8h31m8s341ms maxWhenElapsed=+1d8h31m8s341ms when=2026-12-28 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{29d1ee0: PendingIntentRecord{d8e9599 app.yanis.fitness.evolution broadcastIntent}}
+Batch{4a0805e num=1 start=203618496 end=203618496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{6277c3f type 0 when 1798565400000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+2d8h31m8s341ms expectedMaxWhenElapsed=+2d8h31m8s341ms whenElapsed=+2d8h31m8s341ms maxWhenElapsed=+2d8h31m8s341ms when=2026-12-29 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{e65490c: PendingIntentRecord{8a9f255 app.yanis.fitness.evolution broadcastIntent}}
+Batch{af0446a num=1 start=290018496 end=290018496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{1219d5b type 0 when 1798651800000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+3d8h31m8s341ms expectedMaxWhenElapsed=+3d8h31m8s341ms whenElapsed=+3d8h31m8s341ms maxWhenElapsed=+3d8h31m8s341ms when=2026-12-30 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{8a3e9f8: PendingIntentRecord{ce45ed1 app.yanis.fitness.evolution broadcastIntent}}
+Batch{8c63d36 num=1 start=376418496 end=376418496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{d2b437 type 0 when 1798738200000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+4d8h31m8s341ms expectedMaxWhenElapsed=+4d8h31m8s341ms whenElapsed=+4d8h31m8s341ms maxWhenElapsed=+4d8h31m8s341ms when=2026-12-31 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{629ada4: PendingIntentRecord{37f170d app.yanis.fitness.evolution broadcastIntent}}
+Batch{730f6c2 num=1 start=549218496 end=549218496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{7145cd3 type 0 when 1798911000000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+6d8h31m8s341ms expectedMaxWhenElapsed=+6d8h31m8s341ms whenElapsed=+6d8h31m8s341ms maxWhenElapsed=+6d8h31m8s341ms when=2027-01-02 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{6260010: PendingIntentRecord{e931709 app.yanis.fitness.evolution broadcastIntent}}
+Batch{f9bbd0e num=1 start=722018496 end=722018496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{fbdf32f type 0 when 1799083800000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+8d8h31m8s341ms expectedMaxWhenElapsed=+8d8h31m8s341ms whenElapsed=+8d8h31m8s341ms maxWhenElapsed=+8d8h31m8s341ms when=2027-01-04 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
+      operation=PendingIntent{9530d3c: PendingIntentRecord{ecd1ac5 app.yanis.fitness.evolution broadcastIntent}}
+Batch{4da9c1a num=1 start=808418496 end=808418496 flgs=0x5}:
+    RTC_WAKEUP #0: Alarm{2c0934b type 0 when 1799170200000 app.yanis.fitness.evolution}
+      tag=*walarm*:app.yanis.fitness.evolution/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=0 expectedWhenElapsed=+9d8h31m8s341ms expectedMaxWhenElapsed=+9d8h31m8s341ms whenElapsed=+9d8h31m8s341ms maxWhenElapsed=+9d8h31m8s341ms when=2027-01-05 17:30:00.000
+      window=0 repeatInterval=0 count=0 flags=0x5
