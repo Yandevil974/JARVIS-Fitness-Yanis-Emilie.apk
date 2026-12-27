@@ -32,7 +32,12 @@ public class TimerServiceTest {
     private TimerService.Plan plan(int... seconds){
         TimerService.Plan p=new TimerService.Plan();p.title="Repos en cours";p.voice=true;
         long now=System.currentTimeMillis();
-        for(int s:seconds)p.cues.add(new TimerService.Cue(now+s*1000L,"Étape "+s));
+        int previous=0;
+        for(int s:seconds){
+            // Rappels du chrono avant chaque fin : dits seulement, ils ne terminent jamais le chrono.
+            for(int left=Math.min(5,s-previous-1);left>0;left--)p.cues.add(new TimerService.Cue(now+(s-left)*1000L,String.valueOf(left),true));
+            p.cues.add(new TimerService.Cue(now+s*1000L,"Étape "+s,false));previous=s;
+        }
         return p;
     }
     @Test public void screenOffTimerRunsToTheEnd() throws Exception{
