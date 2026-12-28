@@ -28,6 +28,7 @@ public class YanisBridgeProvider extends ContentProvider {
         if("command".equals(method)){
             // Seulement les commandes du coach : l'appli vérifie ensuite chaque valeur.
             if(ctx==null||arg==null||arg.length()>120000||!arg.startsWith("yanisfit://cmd/coach?")){out.putBoolean("ok",false);out.putString("message","Commande refusée.");return out;}
+            if(arg.startsWith("yanisfit://cmd/coach?do=presence&"))YanisBridgePlugin.yanisPresence(ctx,!arg.contains("on=0"));
             out.putBoolean("live",YanisBridgePlugin.deliver(ctx,arg));
             out.putBoolean("ok",true);
             return out;

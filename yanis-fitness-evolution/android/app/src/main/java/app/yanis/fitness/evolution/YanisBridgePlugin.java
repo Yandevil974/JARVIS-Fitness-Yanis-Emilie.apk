@@ -25,6 +25,10 @@ public class YanisBridgePlugin extends Plugin {
     @Override public void load(){live=new WeakReference<>(this);}
     @Override protected void handleOnDestroy(){if(live.get()==this)live=new WeakReference<>(null);}
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
+    /** YANIS signale sa présence toutes les 20 s : sa voix remplace celle de Fitness. Sans nouvelles, Fitness reparle. */
+    static final long YANIS_VOICE_MS=35000L;
+    static void yanisPresence(Context c,boolean on){prefs(c).edit().putLong("yanisUntil",on?System.currentTimeMillis()+YANIS_VOICE_MS:0L).apply();}
+    static boolean yanisSpeaks(Context c){return prefs(c).getLong("yanisUntil",0L)>System.currentTimeMillis();}
     @PluginMethod public void publish(PluginCall call){
         String json=call.getString("json"),kind=call.getString("kind","summary");
         if(!"summary".equals(kind)&&!"coach".equals(kind)&&!"result".equals(kind)&&!"program".equals(kind)){call.reject("Genre inconnu.");return;}

@@ -1,3 +1,4 @@
+import { liveDrill } from "./session-drills.js";
 // Le coach à la voix (1.36.0). YANIS transmet, Claude propose, l'appli décide si
 // c'est permis. Tout passe par des listes fermées : une proposition hors limites
 // est refusée ou retirée, et rien ne s'applique sans un oui.
@@ -41,7 +42,7 @@ export function parseCoachCommand(params) {
     ...(op === "edit" ? { edits: readEdits(String(params.get("json") || "").slice(0, 30000)), dry: params.get("dry") === "1" } : {}),
     ...(op === "start" ? { date: params.get("date"), name: params.get("name") } : {}),
     ...(op === "finish" ? { rpe: n("rpe"), note: text(params.get("note"), 300), discard: params.get("discard") === "1" } : {}),
-    ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
+    ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise", "warmup", "stretch"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
     ...(op === "presence" ? { on: params.get("on") !== "0", clear: params.get("clear") === "1" } : {}),
     ...(op === "set" || op === "load" ? { dry: params.get("dry") === "1" } : {}),
     ...(op === "load" ? { yes: params.get("yes") == null ? null : params.get("yes") === "1" } : {}),
@@ -54,7 +55,9 @@ export function parseCoachCommand(params) {
 // ————— Compte rendu lu par YANIS (et par Claude, seulement si la personne accepte) —————
 export function coachReport(p, date = today(), at = Date.now()) {
   if (!p?.coachPlan) return { v: 1, at, ready: false };
-  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p) };
+  // yanisVoice : cette version laisse YANIS dire les chronos ; drill : échauffement ou étirements en cours.
+  const drill = liveDrill(p, at);
+  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p), yanisVoice: true, ...(drill ? { drill } : {}) };
   if (!base.active) return base;
   const block = currentBlock(p, date), due = dueReview(p, date), next = nextReview(p, date), review = buildReview(p, date);
   const m = (x) => (x.now ? { value: x.now.value, date: x.now.date, delta: x.delta } : null);

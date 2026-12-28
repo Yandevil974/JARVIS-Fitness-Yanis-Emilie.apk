@@ -156,14 +156,14 @@ public class TimerService extends Service {
             tone.startTone(last?ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD:ToneGenerator.TONE_PROP_BEEP2,last?700:350);
             handler.postDelayed(tone::release,1200);
         }catch(RuntimeException ignored){}
-        if(!MainActivity.visible&&plan.voice&&ttsReady&&!cue.text.isEmpty()){
+        if(!MainActivity.visible&&plan.voice&&ttsReady&&!cue.text.isEmpty()&&!YanisBridgePlugin.yanisSpeaks(this)){
             say(cue.text,plan.rate,last?750:400);
         }
         if(last&&!MainActivity.visible)notifyEnded(cue.text);
     }
 
     private void say(String text,float rate,long delay){
-        if(MainActivity.visible||!plan.voice||!ttsReady)return;
+        if(MainActivity.visible||!plan.voice||!ttsReady||YanisBridgePlugin.yanisSpeaks(this))return;
         duck();
         handler.postDelayed(()->{if(tts!=null){tts.setSpeechRate(rate);tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"chrono");}},delay);
     }

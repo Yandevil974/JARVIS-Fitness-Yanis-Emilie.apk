@@ -52,6 +52,8 @@ public class JarvisSpeechPlugin extends Plugin {
         final float rate=requestedRate(call);
         // Écran éteint pendant un chrono : TimerService annonce déjà l'étape.
         if(!MainActivity.visible&&TimerService.running()){call.resolve();return;}
+        // YANIS tient la voix : Fitness se tait.
+        if(YanisBridgePlugin.yanisSpeaks(getContext())){call.resolve();return;}
         getActivity().runOnUiThread(()->{
             if(ready&&engine!=null){
                 engine.setSpeechRate(rate);

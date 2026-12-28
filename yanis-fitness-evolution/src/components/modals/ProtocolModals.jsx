@@ -15,7 +15,6 @@ import {
   POOL_PROTOCOLS,
   OPTIONAL_POOL_PROTOCOLS,
   POOL_GUIDES,
-  RECOVERY_EXERCISES,
   stretchImage,
   exerciseById,
   findExercise,
@@ -42,6 +41,7 @@ import {
   WARMUP_OVERVIEW,
 } from "../../data/step-videos.js";
 import StepClip from "../StepClip.jsx";
+import { cooldownStretches } from "../../engine/session-drills.js";
 import { videoFor } from "../../data/exercise-videos.js";
 export function TimerModal() {
   const { p, updateProfile, closeModal, setModal, notify } = useApp();
@@ -754,17 +754,7 @@ export function WarmupModal({ session }) {
 export function CooldownModal({ session }) {
   const { p, closeModal, setModal, setTimer } = useApp();
   const s = session || p.workout;
-  const muscles = new Set();
-  for (const row of s?.exercises || []) {
-    const ex = exerciseById(row.exerciseId);
-    if (ex) {
-      muscles.add(ex.muscle);
-      for (const sec of ex.secondary || []) muscles.add(sec);
-    }
-  }
-  const all = RECOVERY_EXERCISES.filter((e) => e.pattern === "stretch");
-  const targeted = all.filter((e) => muscles.has(e.muscle));
-  const chosen = (targeted.length ? targeted : all).slice(0, 8);
+  const chosen = cooldownStretches(s);
   const total = chosen.reduce((n, e) => n + (e.seconds || 30), 0);
   return (
     <Modal

@@ -21,13 +21,15 @@ import { prepareWorkout, nextSession } from "../engine/planner.js";
 import { expireMemories } from "../brain/memory.js";
 import { activeIndex, advance, answerFeel, clearFeel, feelNames, offerLoads, offerText, previewSet } from "../engine/set-flow.js";
 import { createTimer, skipTimer, extendTimer } from "../engine/timer.js";
-import { allSets, estimate1RM } from "../engine/fitness.js";
+import { allSets, estimate1RM, warmup } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
 import { programRequest } from "../engine/claude-program.js";
 import { isRm, rmAdvice, rmSummary, saveRm } from "../engine/rm-session.js";
 import { coachReport, exerciseIndex, liveWorkout, runCoach, sessionToStart, setCue, setSpoken } from "../engine/coach-voice.js";
 import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
+import { stretchImage } from "../data/library.js";
+import { cooldownStretches } from "../engine/session-drills.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
 import { ensureCoachPlan, nextSetAdvice, FEELS } from "../engine/coach-plan.js";
@@ -635,6 +637,20 @@ export function AppProvider({ children }) {
         startWorkout(r.session);
         const w = offerLoads(now, prepareWorkout(now, r.session)), blocked = now.checkIns[today()]?.painReported || (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) || !w.exercises.length;
         return done(blocked ? { ok: false, text: `La séance n'est pas lancée. ${lastNotice.current}`.trim() } : { ok: true, text: `C'est parti : ${r.session.name}. ${setCue(liveWorkout({ ...now, workout: w }))}` });
+      }
+      if (cmd.op === "go" && (cmd.to === "warmup" || cmd.to === "stretch")) {
+        // Les étirements se demandent aussi après la séance : on reprend celle qui vient de finir.
+        const warm = cmd.to === "warmup", session = now.workout || (warm ? null : now.sessions?.filter((x) => x.date === today()).at(-1));
+        if (!session) return done({ ok: false, text: warm ? "Lance d'abord la séance." : "Pas de séance aujourd'hui à étirer." });
+        if (now.checkIns[today()]?.painReported) return done({ ok: false, text: "Douleur signalée : pas de nouvel effort." });
+        if (now.timer && now.timer.meta.type !== "rest") return done({ ok: false, text: "Un chrono est déjà en cours." });
+        const steps = warm
+          ? warmup(now, session).map((x) => ({ name: x.name, seconds: x.seconds, instruction: x.instruction, img: x.img, pattern: x.pattern, exerciseId: x.exerciseId || null }))
+          : cooldownStretches(session).map((x) => ({ name: x.name, seconds: x.seconds || 30, instruction: x.instruction, img: stretchImage(x, now.id), pattern: "stretch" }));
+        const meta = warm ? { type: "warmup", name: "Échauffement guidé", workoutId: session.id } : { type: "warmup", name: "Étirements guidés" };
+        updateProfile((q) => { q.timer = createTimer(steps, meta); });
+        setModal({ type: "timer" });
+        return done({ ok: true, text: warm ? "L'échauffement commence." : "Les étirements commencent." });
       }
       if (["finish", "go", "fix"].includes(cmd.op) || (cmd.op === "set" && cmd.failed)) {
         const w = now.workout;
