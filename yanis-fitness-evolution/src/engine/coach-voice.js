@@ -17,6 +17,7 @@ import { agenda, applyEdits, parseDay, previewEdits, readEdits, findByWords } fr
 import { shoppingList } from "./nutrition.js";
 import { coachInsights, liveWorkout, weekPoint } from "./coach-insights.js";
 export { liveWorkout };
+import { debrief, projection } from "./coach-progress.js";
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
@@ -89,6 +90,7 @@ export function coachReport(p, date = today(), at = Date.now()) {
     lastChange: p.coachPlan.log?.[0] ? { label: p.coachPlan.log[0].label, date: p.coachPlan.log[0].date } : null,
     pastReviews: (p.coachPlan.reviews || []).slice(-4).map((r) => ({ date: r.date, title: r.title, answer: r.answer })),
     agenda: agenda(p, date, 8), insights: coachInsights(p, date), weekPoint: weekPoint(p, date),
+    debrief: debrief(p, date), projection: projection(p, date),
     shopping: shoppingList(p, date).map((g) => ({ name: g.name, items: g.items.map(([food, grams]) => `${food} ${grams >= 1000 ? `${numberLabel(grams / 1000, 1)} kg` : `${grams} g`}`) })),
     notebook: (p.coachPlan.notebook || []).slice(0, 20).map((n) => n.text), tone: wishesOf(p).tone || "motivant",
     canUndo: p.coachPlan.log?.[0]?.label || null, live: liveWorkout(p, at),
