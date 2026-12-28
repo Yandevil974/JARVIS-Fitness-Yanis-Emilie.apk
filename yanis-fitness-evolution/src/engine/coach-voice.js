@@ -22,10 +22,14 @@ import { debrief, projection } from "./coach-progress.js";
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence", "feel", "load"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence", "feel", "load", "complete"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
+/** Ce qu'il a dit de ses charges pour compléter une séance : [{exercise, kg, reps}]. */
+function readSaid(json) {
+  try { const a = JSON.parse(String(json || "[]").slice(0, 4000)); return Array.isArray(a) ? a.slice(0, 20) : []; } catch (e) { return []; }
+}
 /** Lien yanisfit://cmd/coach?do=…&id=… → commande vérifiée, ou null. */
 export function parseCoachCommand(params) {
   const op = params.get("do"), id = params.get("id") || "";
@@ -45,6 +49,7 @@ export function parseCoachCommand(params) {
     ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise", "warmup", "stretch"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
     ...(op === "presence" ? { on: params.get("on") !== "0", clear: params.get("clear") === "1" } : {}),
     ...(op === "set" || op === "load" ? { dry: params.get("dry") === "1" } : {}),
+    ...(op === "complete" ? { dry: params.get("dry") === "1", name: text(params.get("name"), 80), date: text(params.get("date"), 40), said: readSaid(params.get("json")) } : {}),
     ...(op === "load" ? { yes: params.get("yes") == null ? null : params.get("yes") === "1" } : {}),
     ...(op === "rm" ? { lift: FORCE_TESTS.some((t) => t.key === params.get("lift")) ? params.get("lift") : null } : {}),
     ...(op === "switch" ? { which: params.get("which") === "claude" ? "claude" : "old", restart: params.get("restart") === "1" } : {}),

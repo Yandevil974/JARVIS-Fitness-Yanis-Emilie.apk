@@ -126,7 +126,9 @@ export default function WeekSchedule() {
                       )}
                       {tag.status === "completed"
                         ? " ✓"
-                        : tag.status === "missed"
+                        : tag.status === "partial"
+                          ? " ◐"
+                          : tag.status === "missed"
                           ? " ×"
                           : ""}
                     </span>

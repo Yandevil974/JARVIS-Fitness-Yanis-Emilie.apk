@@ -30,6 +30,8 @@ import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js"
 import { exerciseById } from "../data/library.js";
 import { stretchImage } from "../data/library.js";
 import { cooldownStretches } from "../engine/session-drills.js";
+import { completeSession } from "../engine/complete-session.js";
+import { parseDay } from "../engine/coach-write.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
 import { ensureCoachPlan, nextSetAdvice, FEELS } from "../engine/coach-plan.js";
@@ -628,6 +630,15 @@ export function AppProvider({ children }) {
         if (cmd.dry) return done({ ok: true, text: `${name} : passer à ${numberLabel(to)} kilos${t.unit === "kg/main" ? " par haltère" : ""}` });
         updateProfile((q) => { const e = q.workout.exercises[i]; e.targetLoad = to; if (e.rm?.sets[e.sets.length]) e.rm.sets[e.sets.length].kg = to; delete e.loadOffer; });
         return done({ ok: true, text: `C'est réglé, ${name} à ${numberLabel(to)} kilos.` });
+      }
+      if (cmd.op === "complete") {
+        let date = "";
+        try { if (cmd.date) date = parseDay(cmd.date, today()); } catch (e) { return done({ ok: false, text: e.message }); }
+        const what = { ...cmd, date };
+        const trial = completeSession(structuredClone(now), what, today());
+        if (cmd.dry || !trial.ok) return done(trial);
+        updateProfile((q) => { completeSession(q, what, today()); });
+        return done({ ok: true, text: `C'est noté. ${trial.text}` });
       }
       if (cmd.op === "start") {
         if (now.workout) { navigate("training", "session"); return done({ ok: true, text: `La séance est déjà en cours. ${setCue(liveWorkout(now))}` }); }
