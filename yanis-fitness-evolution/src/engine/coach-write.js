@@ -2,7 +2,7 @@
 // simples. Tout est essayé sur une copie : si une action est impossible, rien n'est
 // fait et la raison est dite. L'appli rend d'abord un aperçu ; après le oui, elle
 // applique et garde de quoi annuler. L'historique, les photos et les sauvegardes ne
-// sont jamais effacés d'ici.
+// ne sont effacés que sur demande précise, après le oui, avec retour en arrière.
 import { EXERCISES, EQUIPMENT, FOOD, exerciseById, alternatives } from "../data/library.js";
 import { today, addDays, monday, num, uid, norm, dateLabel, numberLabel } from "./utils.js";
 import { makeTarget, estimateMinutes, shortenSession } from "./planner.js";
@@ -12,7 +12,9 @@ import { scheduledFamily } from "./schedule-group.js";
 import { actualActivity, actualMeasurement, validDate, userProfile } from "./validation.js";
 import { FORCE_TESTS } from "./force.js";
 import { MEALS, avoidedFood, generateMeals } from "./nutrition.js";
-import { RM_DEFAULT, rmPlan } from "./rm-session.js";
+import { RM_DEFAULT, rmPlan, isRm, saveRm } from "./rm-session.js";
+import { completePlanned } from "./plan-memory.js";
+import { MUSCLES } from "../data/library.js";
 import { savable, logChange } from "./coach-plan.js";
 import { workoutLoad } from "./fitness.js";
 
@@ -381,7 +383,97 @@ const ACTIONS = {
     if (!(min > 0 && min <= 600)) fail("Combien de minutes ?");
     const type = /nage|piscine|natation/.test(s) ? "swim" : /aqua/.test(s) ? "aqua" : /hiit|tabata/.test(s) ? "hiit" : /recup|marche|etirement/.test(s) ? "recovery" : "cardio";
     p.activities.push(actualActivity({ id: uid(), date, type, name: clean(a.type || a.name, 60) || "Cardio", durationSec: Math.round(min * 60), distance: num(a.distance), rpe: num(a.rpe), note: "Noté à la voix" }));
+    // Ce cardio était prévu ce jour-là : il est coché dans le programme.
+    const planned = (p.plan?.sessions || []).find((x) => x.date === date && open(x) && !x.exercises?.length && (["swim", "aqua"].includes(type) ? x.type === "swim" : ["cardio", "hiit", "recovery"].includes(x.type)));
+    if (planned) completePlanned(p, planned.id, "completed", date);
     return `Je note ${min} minutes de ${clean(a.type || a.name, 40) || "cardio"}, ${day(date)}.`;
+  },
+  // ————— Corriger ce qui est déjà noté —————
+  fix_set(p, a, now) {
+    const past = a.date != null && a.date !== "current" && !(p.workout && parseDay(a.date, now) === p.workout.date);
+    const s = !past && p.workout ? p.workout : doneSession(p, a, now);
+    const rows = s.exercises.filter((e) => done(e)), last = [...rows].sort((x, y) => Math.max(...y.sets.map((z) => z.createdAt || 0)) - Math.max(...x.sets.map((z) => z.createdAt || 0)))[0];
+    if (!last) fail("Aucune série n'est notée dans cette séance.");
+    const ex = a.exercise ? findByWords(p, a.exercise, s.exercises.map((e) => e.exerciseId)) : null, t = a.exercise ? ex && s.exercises.find((e) => e.exerciseId === ex.id) : last;
+    if (!t) fail(`Je ne trouve pas « ${clean(a.exercise, 50)} » dans cette séance.`);
+    const n = a.set == null ? done(t) : Math.trunc(num(a.set)), row = t.sets.filter((x) => x.completed)[n - 1];
+    if (!row) fail(`${nameOf(t)} : la série ${n} n'est pas notée. Il y en a ${done(t)}.`);
+    const where = s === p.workout ? "" : `, ${day(s.date)}`, had = `${row.reps}${row.weight > 0 ? ` à ${numberLabel(row.weight)} kilos` : ""}`;
+    if (a.remove) {
+      t.sets = t.sets.filter((x) => x !== row);
+      if (s === p.workout) { s.currentIndex = s.exercises.indexOf(t); delete s.feelAsk; delete s.feelNext; }
+    } else {
+      const reps = a.reps == null ? null : Math.trunc(num(a.reps)), kg = a.kg == null ? null : num(a.kg);
+      if (reps == null && kg == null) fail("Quelles répétitions ou quelle charge faut-il mettre ?");
+      if (a.reps != null && !(reps >= 1 && reps <= 600)) fail("Ce nombre de répétitions n'est pas possible.");
+      if (a.kg != null && !(kg >= 0 && kg <= 500)) fail("Cette charge n'est pas possible.");
+      if (reps != null) row.reps = reps;
+      if (kg != null) row.weight = kg;
+    }
+    delete t.coachAdvice;
+    if (isRm(t)) { p.forceTests = p.forceTests.filter((x) => !(x.sessionId === s.id && x.baseKey === t.rm.lift)); saveRm(p, s, t); }
+    if (s !== p.workout) { s.status = s.exercises.every((e) => done(e) >= e.targetSets) ? "completed" : "partial"; if (s.planId) completePlanned(p, s.planId, s.status, s.date); }
+    return a.remove ? `J'efface la série ${n} de ${nameOf(t)}, ${had}${where}.` : `${nameOf(t)}, série ${n}${where} : ${row.reps}${row.weight > 0 ? ` à ${numberLabel(row.weight)} kilos` : ""}, au lieu de ${had}.`;
+  },
+  erase_session(p, a, now) {
+    const s = doneSession(p, a, now);
+    p.sessions = p.sessions.filter((x) => x.id !== s.id);
+    p.forceTests = (p.forceTests || []).filter((x) => x.sessionId !== s.id);
+    const planned = p.plan?.sessions.find((x) => x.id === s.planId);
+    if (planned) planned.status = s.date >= now ? "planned" : "missed";
+    return `J'efface de ton historique : ${s.name}, ${day(s.date)}.`;
+  },
+  erase_measure(p, a, now) {
+    const date = parseDay(a.date, now), hit = p.measurements.filter((m) => m.date === date);
+    if (!hit.length) fail(`Aucune mesure notée ${day(date)}.`);
+    p.measurements = p.measurements.filter((m) => m.date !== date);
+    return `J'efface ta mesure, ${day(date)}.`;
+  },
+  erase_cardio(p, a, now) {
+    const date = parseDay(a.date, now), rows = p.activities.filter((x) => x.date === date), w = wordsOf(a.type || a.name);
+    const hit = w.length ? rows.filter((x) => w.some((y) => wordsOf(`${x.name} ${x.type}`).includes(y))) : rows;
+    if (!hit.length) fail(`Aucun cardio de ce nom noté ${day(date)}.`);
+    if (hit.length > 1) fail(`Il y en a ${hit.length} ${day(date)} : ${list(hit.map((x) => x.name))}. Lequel ?`);
+    p.activities = p.activities.filter((x) => x.id !== hit[0].id);
+    return `J'efface ${hit[0].name}, ${day(date)}.`;
+  },
+  erase_food(p, a, now) {
+    const date = parseDay(a.date, now), want = asList(a.foods).map((f) => food(f)), rows = p.nutrition.logs.filter((l) => l.date === date && (!want.length || want.includes(l.food)));
+    if (!rows.length) fail(`Rien de tel dans ton journal des repas, ${day(date)}.`);
+    const ids = new Set(rows.map((r) => r.id));
+    p.nutrition.logs = p.nutrition.logs.filter((l) => !ids.has(l.id));
+    return `J'efface de ton journal, ${day(date)} : ${list(rows.map((r) => r.food))}.`;
+  },
+  erase_rm(p, a) {
+    const test = FORCE_TESTS.find((t) => t.key === a.lift) || fail("Je ne reconnais pas ce mouvement de 1RM."), x = [...(p.forceTests || [])].filter((t) => t.baseKey === test.key).sort((m, n) => n.date.localeCompare(m.date))[0];
+    if (!x) fail(`Aucun 1RM noté pour ${test.name}.`);
+    p.forceTests = p.forceTests.filter((t) => t !== x);
+    return `J'efface ton dernier 1RM, ${test.name} : ${numberLabel(x.estimate)} kilos.`;
+  },
+  // ————— Réglages —————
+  calories(p, a) {
+    if (a.auto || a.kcal == null) { p.nutrition.manualCalories = null; return "Tes calories sont de nouveau calculées par l'appli."; }
+    const kcal = Math.round(num(a.kcal) || 0);
+    if (kcal < 1500 || kcal > 6000) fail("Je règle entre 1500 et 6000 calories par jour.");
+    p.nutrition.manualCalories = kcal;
+    return `Je règle ta journée à ${kcal} calories.`;
+  },
+  priorities(p, a) {
+    const key = (said) => {
+      const w = norm(said), group = /epaule/.test(w) && !/ant|lat|post/.test(w) ? ["epA", "epL", "epP"] : /jambe|cuisse/.test(w) ? ["qua", "isc"] : /^bras/.test(w) ? ["bic", "tri"] : /abdo|ventre/.test(w) ? ["abs"] : null;
+      if (group) return group;
+      const mine = wordsOf(said), hit = Object.keys(MUSCLES).filter((k) => mine.length && mine.every((x) => wordsOf(muscleName(k)).some((n) => n.slice(0, 4) === x.slice(0, 4) || (x.length > 2 && n.startsWith(x)))));
+      return hit.length ? hit : fail(`Je ne reconnais pas le muscle « ${clean(said, 30)} ». Je connais : ${list(Object.keys(MUSCLES).map(muscleName))}.`);
+    };
+    const add = asList(a.add).flatMap(key), gone = asList(a.remove).flatMap(key);
+    if (!add.length && !gone.length) fail("Quel muscle ?");
+    p.preferences.priorities = [...new Set([...p.preferences.priorities, ...add])].filter((k) => !gone.includes(k));
+    return `Tes priorités : ${p.preferences.priorities.length ? list(p.preferences.priorities.map((k) => muscleName(k).toLowerCase())) : "aucune"}.`;
+  },
+  pool_days(p, a) {
+    const days = asList(a.days).map((d) => { const i = WEEKDAYS.findIndex((x) => norm(d).startsWith(x)); return i >= 0 ? i : fail(`Je ne comprends pas le jour « ${clean(d, 20)} ».`); });
+    p.preferences.poolDays = [...new Set(days)].sort();
+    return days.length ? `Tes jours de piscine : ${list(p.preferences.poolDays.map((i) => WEEKDAYS[i]))}.` : "Plus aucun jour de piscine.";
   },
   note(p, a, now) {
     const t = clean(a.text, 240);
@@ -408,6 +500,16 @@ const ACTIONS = {
     return `Ton objectif devient : ${t}${a.date ? `, pour ${day(p.coachPlan.goal)}` : ""}. Ton programme ne change pas tout seul : je peux le faire refaire par Claude.`;
   },
 };
+/** Une séance déjà faite, dite par son jour ou son nom. */
+function doneSession(p, a, now) {
+  const date = a.date == null ? null : parseDay(a.date, now), w = wordsOf(a.session || a.name);
+  // « samedi » pour une séance faite : le dernier samedi, pas le prochain.
+  const day_ = date && date > now ? addDays(date, -7) : date;
+  let rows = (p.sessions || []).filter((s) => s.exercises?.length && (!day_ || s.date === day_)).sort((x, y) => y.date.localeCompare(x.date) || (y.finishedAt || 0) - (x.finishedAt || 0));
+  if (w.length) rows = rows.filter((s) => { const n = wordsOf(s.name); return w.some((x) => n.includes(x)); });
+  return rows[0] || fail(`Aucune séance faite${day_ ? ` ${day(day_)}` : ""}${w.length ? ` de ce nom` : ""}.`);
+}
+const muscleName = (k) => MUSCLES[k];
 export const WRITE_ACTIONS = Object.keys(ACTIONS);
 
 /** Essaie toute la liste sur `p`. Lève une erreur claire à la première impossibilité. */
@@ -428,8 +530,8 @@ export function readEdits(json) {
 export function previewEdits(p, edits, now = today()) {
   try { return { ok: true, lines: run(structuredClone(p), structuredClone(edits), now) }; } catch (e) { return { ok: false, reason: e.message || "Ce changement n'est pas possible." }; }
 }
-const SLICES = ["user", "equipment", "preferences"], ROWS = ["activities", "measurements"];
-const nutritionSlice = (p) => ({ swaps: p.nutrition.swaps || [], mealEdits: p.nutrition.mealEdits || {} });
+const SLICES = ["user", "equipment", "preferences"], ROWS = ["activities", "measurements", "sessions", "forceTests"];
+const nutritionSlice = (p) => ({ swaps: p.nutrition.swaps || [], mealEdits: p.nutrition.mealEdits || {}, manualCalories: p.nutrition.manualCalories ?? null });
 /** Applique après le oui, et garde seulement ce qui a changé pour pouvoir annuler. */
 export function applyEdits(p, edits, now = today(), label = "") {
   const before = structuredClone(p);
@@ -439,8 +541,10 @@ export function applyEdits(p, edits, now = today(), label = "") {
   for (const s of p.plan?.sessions || []) { const o = old.get(s.id); if (!o) undo.added.push(s.id); else if (JSON.stringify(o) !== JSON.stringify(s)) undo.changed.push(o); }
   for (const k of SLICES) if (JSON.stringify(before[k]) !== JSON.stringify(p[k])) undo.slices[k] = before[k];
   if (JSON.stringify(nutritionSlice(before)) !== JSON.stringify(nutritionSlice(p))) undo.nutrition = nutritionSlice(before);
-  if (before.nutrition.logs.length !== p.nutrition.logs.length) undo.logs = p.nutrition.logs.slice(before.nutrition.logs.length).map((l) => l.id);
-  for (const k of ROWS) if (JSON.stringify(before[k]) !== JSON.stringify(p[k])) undo.rows[k] = { added: p[k].filter((x) => !before[k].some((y) => y.id === x.id)).map((x) => x.id), changed: before[k].filter((x) => { const y = p[k].find((z) => z.id === x.id); return y && JSON.stringify(x) !== JSON.stringify(y); }) };
+  const known = new Set(before.nutrition.logs.map((l) => l.id)), kept = new Set(p.nutrition.logs.map((l) => l.id));
+  if (p.nutrition.logs.some((l) => !known.has(l.id))) undo.logs = p.nutrition.logs.filter((l) => !known.has(l.id)).map((l) => l.id);
+  if (before.nutrition.logs.some((l) => !kept.has(l.id))) undo.erasedLogs = before.nutrition.logs.filter((l) => !kept.has(l.id));
+  for (const k of ROWS) if (JSON.stringify(before[k]) !== JSON.stringify(p[k])) undo.rows[k] = { added: p[k].filter((x) => !before[k].some((y) => y.id === x.id)).map((x) => x.id), changed: before[k].filter((x) => { const y = p[k].find((z) => z.id === x.id); return !y || JSON.stringify(x) !== JSON.stringify(y); }) };
   if (before.workout && JSON.stringify(before.workout) !== JSON.stringify(p.workout)) undo.workout = { id: before.workout.id, exercises: before.workout.exercises, currentIndex: before.workout.currentIndex, count: before.workout.exercises.reduce((n, e) => n + done(e), 0) };
   undo.coach = { notebook: before.coachPlan.notebook || [], wishes: before.coachPlan.wishes || null, goal: before.coachPlan.goal };
   logChange(p.coachPlan, label || clean(lines[0], 90).replace(/\.$/, ""), savable(before.coachPlan), { edit: undo });
@@ -460,7 +564,11 @@ export function revertEdit(p, entry) {
   for (const [k, v] of Object.entries(u.slices)) p[k] = v;
   if (u.nutrition) Object.assign(p.nutrition, u.nutrition);
   if (u.logs) p.nutrition.logs = p.nutrition.logs.filter((l) => !u.logs.includes(l.id));
-  for (const [k, v] of Object.entries(u.rows)) { const back = new Map(v.changed.map((x) => [x.id, x])); p[k] = p[k].filter((x) => !v.added.includes(x.id)).map((x) => back.get(x.id) || x); }
+  if (u.erasedLogs) p.nutrition.logs = [...p.nutrition.logs, ...u.erasedLogs];
+  for (const [k, v] of Object.entries(u.rows)) {
+    const back = new Map(v.changed.map((x) => [x.id, x])), rows = (p[k] || []).filter((x) => !v.added.includes(x.id)), have = new Set(rows.map((x) => x.id));
+    p[k] = [...rows.map((x) => back.get(x.id) || x), ...v.changed.filter((x) => !have.has(x.id))].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+  }
   // Séance en cours : seulement si aucune série n'a été faite depuis.
   if (u.workout && p.workout?.id === u.workout.id && p.workout.exercises.reduce((n, e) => n + done(e), 0) === u.workout.count) Object.assign(p.workout, { exercises: u.workout.exercises, currentIndex: u.workout.currentIndex });
   Object.assign(p.coachPlan, { notebook: u.coach.notebook, wishes: u.coach.wishes, goal: u.coach.goal });

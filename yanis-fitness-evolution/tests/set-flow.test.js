@@ -52,5 +52,5 @@ test("commandes de YANIS pour la série", () => {
   assert.equal(parseCommand("yanisfit://cmd/coach?do=load&id=ab12&yes=0").yes, false);
   assert.match(setSpoken({ name: "Curl", count: 4, total: 4, reps: 10, kg: 14, ask: "Curl", next: "Dips", rest: 90 }), /notée.*Curl, c'était comment \? Facile, juste ou dur \? Repos 1 minute 30/);
   assert.doesNotMatch(setSpoken({ name: "Curl", count: 1, total: 4, reps: 10, kg: 14, next: "Curl", rest: 90 }), /comment/);
-  assert.match(setCue({ exercise: "Curl", set: 1, sets: 4, kg: 14, reps: 10, offer: "Je te propose 16 kilos au lieu de 14." }), /16 kilos au lieu de 14\. Je valide \?$/);
+  assert.match(setCue({ exercise: "Curl", set: 1, sets: 4, kg: 14, reps: 10, offer: "Je te propose 16 kilos au lieu de 14." }), /16 kilos au lieu de 14\.$/);
 });

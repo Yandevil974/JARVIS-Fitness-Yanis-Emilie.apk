@@ -19,7 +19,7 @@ import { loadState, saveState, saveOnExit } from "./storage.js";
 import { prepareWorkout, nextSession } from "../engine/planner.js";
 import { expireMemories } from "../brain/memory.js";
 import { activeIndex, advance, answerFeel, clearFeel, feelNames, offerLoads, offerText, previewSet } from "../engine/set-flow.js";
-import { createTimer, skipTimer, extendTimer } from "../engine/timer.js";
+import { createTimer, skipTimer, extendTimer, pauseTimer, advanceTimer } from "../engine/timer.js";
 import { allSets, estimate1RM, warmup } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
 import { programRequest } from "../engine/claude-program.js";
@@ -29,6 +29,7 @@ import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js"
 import { exerciseById } from "../data/library.js";
 import { stretchImage } from "../data/library.js";
 import { cooldownStretches } from "../engine/session-drills.js";
+import { voiceCardio } from "../engine/cardio-voice.js";
 import { completeSession } from "../engine/complete-session.js";
 import { parseDay } from "../engine/coach-write.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
@@ -291,10 +292,13 @@ export function AppProvider({ children }) {
     rir,
     unit,
     note = "",
+    voice = false,
   }) => {
     if (Date.now() - lastLog.current < 400) return false;
     const w = p.workout;
-    if (p.timer && p.timer.meta.type !== "rest") {
+    // À la voix, une série dite referme l'échauffement resté ouvert.
+    const warm = voice && p.timer?.meta.type === "warmup";
+    if (p.timer && p.timer.meta.type !== "rest" && !warm) {
       notify(
         "Validez ou arrêtez l’échauffement avant de saisir une série.",
         "info",
@@ -382,7 +386,11 @@ export function AppProvider({ children }) {
       { weight: ex.timed ? null : kg, reps: r, rpe: effort, rir: remaining },
       target.targetSets - count - 1,
     );
+    if (warm) setModal(null);
     updateProfile((q) => {
+      // Le repos d'avant ne doit plus être annoncé pendant l'enchaînement.
+      if (warm) q.workout.warmupDone = true;
+      if (q.timer && (warm || q.timer.meta.type === "rest")) q.timer = null;
       const t = q.workout.exercises[exerciseIndex];
       t.sets.push({
         id: uid(),
@@ -606,7 +614,7 @@ export function AppProvider({ children }) {
         const warm = cmd.to === "warmup", session = now.workout || (warm ? null : now.sessions?.filter((x) => x.date === today()).at(-1));
         if (!session) return done({ ok: false, text: warm ? "Lance d'abord la séance." : "Pas de séance aujourd'hui à étirer." });
         if (now.checkIns[today()]?.painReported) return done({ ok: false, text: "Douleur signalée : pas de nouvel effort." });
-        if (now.timer && now.timer.meta.type !== "rest") return done({ ok: false, text: "Un chrono est déjà en cours." });
+        if (now.timer && now.timer.meta.type !== "rest" && !advanceTimer(now.timer).done) return done({ ok: false, text: "Un chrono est déjà en cours." });
         const steps = warm
           ? warmup(now, session).map((x) => ({ name: x.name, seconds: x.seconds, instruction: x.instruction, img: x.img, pattern: x.pattern, exerciseId: x.exerciseId || null }))
           : cooldownStretches(session).map((x) => ({ name: x.name, seconds: x.seconds || 30, instruction: x.instruction, img: stretchImage(x, now.id), pattern: "stretch" }));
@@ -614,6 +622,39 @@ export function AppProvider({ children }) {
         updateProfile((q) => { q.timer = createTimer(steps, meta); });
         setModal({ type: "timer" });
         return done({ ok: true, text: warm ? "L'échauffement commence." : "Les étirements commencent." });
+      }
+      // Le chrono ouvert (échauffement, étirements, cardio ou repos) obéit à la voix.
+      const clock = now.timer && !now.timer.done ? now.timer : null, drill = clock && clock.meta.type !== "rest" ? clock : null;
+      if (cmd.op === "go" && (["pause", "resume", "stop"].includes(cmd.to) || (drill && ["next", "skip_rest", "more_rest"].includes(cmd.to)))) {
+        if (!now.timer) return done({ ok: false, text: "Aucun chrono n'est en cours." });
+        const t = advanceTimer(now.timer), set = (next) => updateProfile((q) => { q.timer = next; });
+        if (cmd.to === "stop") {
+          const min = Math.round((t.elapsed || 0) / 60), warm = t.meta.type === "warmup" && !/tirements/i.test(t.meta.name || "");
+          updateProfile((q) => { if (warm && q.workout) q.workout.warmupDone = true; q.timer = null; });
+          setModal(null);
+          return done({ ok: true, text: `${t.meta.type === "rest" ? "Repos" : t.meta.name || "Chrono"} arrêté.${["rest", "warmup", "recovery"].includes(t.meta.type) || !min ? "" : ` ${min} minute${min > 1 ? "s" : ""} faites, pas encore notées dans l'historique.`}` });
+        }
+        if (!clock || t.done) return done({ ok: false, text: "Ce chrono est déjà terminé." });
+        if (cmd.to === "pause" || cmd.to === "resume") {
+          if (t.paused === (cmd.to === "pause")) return done({ ok: true, text: t.paused ? "Le chrono est déjà en pause." : "Le chrono tourne déjà." });
+          set(pauseTimer(t));
+          return done({ ok: true, text: cmd.to === "pause" ? "Chrono en pause." : `Le chrono repart, il reste ${Math.round(t.remaining)} secondes.` });
+        }
+        if (cmd.to === "more_rest") { const sec = Math.max(5, Math.min(300, Math.trunc(cmd.seconds || 30))); set(extendTimer(t, sec)); return done({ ok: true, text: `${sec} secondes de plus.` }); }
+        const next = skipTimer(t), warm = t.meta.type === "warmup";
+        if (next.done && warm) { updateProfile((q) => { if (!/tirements/i.test(t.meta.name || "") && q.workout) q.workout.warmupDone = true; q.timer = null; }); setModal(null); }
+        else set(next);
+        return done({ ok: true, text: next.done ? "C'était le dernier, c'est terminé." : `On passe à : ${next.steps[next.index].name}.` });
+      }
+      if (cmd.op === "cardio") {
+        if (drill) return done({ ok: false, text: "Un chrono est déjà en cours." });
+        if (now.workout && now.workout.exercises.some((e) => e.sets.length)) return done({ ok: false, text: "Termine d'abord ta séance de musculation." });
+        if (now.checkIns[today()]?.painReported) return done({ ok: false, text: "Douleur signalée : pas de nouvel effort." });
+        const c = voiceCardio(now, cmd);
+        if (c.error) return done({ ok: false, text: c.error });
+        updateProfile((q) => { q.timer = createTimer(c.steps, c.meta); });
+        setModal({ type: "timer" });
+        return done({ ok: true, text: `C'est lancé : ${c.meta.name}, ${Math.round(c.steps.reduce((n, x) => n + x.seconds, 0) / 60)} minutes.` });
       }
       if (["finish", "go", "fix"].includes(cmd.op) || (cmd.op === "set" && cmd.failed)) {
         const w = now.workout;
@@ -688,7 +729,7 @@ export function AppProvider({ children }) {
         const index = activeIndex(w), target = w.exercises[index], last = target.sets.filter((s) => s.completed).length + 1 >= target.targetSets, feel = (last || isRm(target)) && cmd.feel && FEELS[cmd.feel];
         if (cmd.reps == null) return done({ ok: false, text: "Il me faut le nombre de répétitions." });
         lastNotice.current = "";
-        const r = logSet({ exerciseIndex: index, weight: cmd.kg ?? target?.targetLoad, reps: cmd.reps, rpe: feel?.rpe ?? null, rir: feel?.rir ?? null });
+        const r = logSet({ exerciseIndex: index, weight: cmd.kg ?? target?.targetLoad, reps: cmd.reps, rpe: feel?.rpe ?? null, rir: feel?.rir ?? null, voice: true });
         return done(r ? { ok: true, text: setSpoken(r) } : { ok: false, text: `Série pas notée. ${lastNotice.current}`.trim() });
       }
       const run = (q) => { ensureCoachPlan(q); return runCoach(q, cmd); };

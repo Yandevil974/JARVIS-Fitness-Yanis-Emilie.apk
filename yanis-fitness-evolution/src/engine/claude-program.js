@@ -89,7 +89,7 @@ export function programWeeks(p, start) {
   const n = goal && goal > start ? Math.ceil((dayDiff(goal, start) + 1) / 7) : 0;
   return n >= 4 && n <= 52 ? n : p.id === "emilie" ? 20 : 26;
 }
-const goalText = (p) => p.coachPlan?.wishes?.goal || (p.id === "emilie" ? "Ventre et fessiers plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.");
+export const goalText = (p) => p.coachPlan?.wishes?.goal || (p.id === "emilie" ? "Ventre et fessiers plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.");
 const POOL_IDS = ["endurance", "interval", "sprint", "aquahiit", "aquatabata", "recovery"];
 const BIKE = { hiit: "HIIT elliptique", inter: "Intervalles elliptique", endu: "Endurance elliptique", recup: "Récupération active" };
 export function programRequest(p, date = today()) {

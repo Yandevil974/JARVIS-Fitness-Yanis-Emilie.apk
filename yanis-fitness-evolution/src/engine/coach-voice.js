@@ -10,7 +10,7 @@ import {
 } from "./coach-plan.js";
 import { nextSession } from "./planner.js";
 import {
-  addForceTest, checkProgram, installProgram, keptPlans, missingFor, nextStart, programSpoken, recentTests, setWishes, switchPlan, undoCoach, wishesOf,
+  addForceTest, checkProgram, goalText, installProgram, keptPlans, missingFor, nextStart, programSpoken, recentTests, setWishes, switchPlan, undoCoach, wishesOf,
 } from "./claude-program.js";
 import { programActive } from "./program-phase.js";
 import { FORCE_TESTS } from "./force.js";
@@ -22,7 +22,7 @@ import { debrief, projection } from "./coach-progress.js";
 import { actualMeasurement } from "./validation.js";
 import { today, addDays, monday, dayDiff, num, uid, numberLabel, dateLabel } from "./utils.js";
 
-export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence", "feel", "load", "complete"];
+export const COACH_OPS = ["light", "planned", "origin", "shorten", "restore", "set", "keep", "measure", "answer", "undo", "claude", "build", "program", "wish", "rm", "switch", "edit", "start", "finish", "go", "fix", "presence", "feel", "load", "complete", "cardio"];
 const long = { weekday: "long", day: "numeric", month: "long" };
 const text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -46,10 +46,11 @@ export function parseCoachCommand(params) {
     ...(op === "edit" ? { edits: readEdits(String(params.get("json") || "").slice(0, 30000)), dry: params.get("dry") === "1" } : {}),
     ...(op === "start" ? { date: params.get("date"), name: params.get("name") } : {}),
     ...(op === "finish" ? { rpe: n("rpe"), note: text(params.get("note"), 300), discard: params.get("discard") === "1" } : {}),
-    ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise", "warmup", "stretch"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
+    ...(op === "go" ? { to: ["next", "previous", "skip_rest", "more_rest", "exercise", "warmup", "stretch", "pause", "resume", "stop"].includes(params.get("to")) ? params.get("to") : null, seconds: n("seconds"), name: params.get("name") } : {}),
     ...(op === "presence" ? { on: params.get("on") !== "0", clear: params.get("clear") === "1" } : {}),
     ...(op === "set" || op === "load" ? { dry: params.get("dry") === "1" } : {}),
     ...(op === "complete" ? { dry: params.get("dry") === "1", name: text(params.get("name"), 80), date: text(params.get("date"), 40), said: readSaid(params.get("json")) } : {}),
+    ...(op === "cardio" ? { kind: text(params.get("kind"), 60), minutes: n("minutes"), level: n("level") } : {}),
     ...(op === "load" ? { yes: params.get("yes") == null ? null : params.get("yes") === "1" } : {}),
     ...(op === "rm" ? { lift: FORCE_TESTS.some((t) => t.key === params.get("lift")) ? params.get("lift") : null } : {}),
     ...(op === "switch" ? { which: params.get("which") === "claude" ? "claude" : "old", restart: params.get("restart") === "1" } : {}),
@@ -70,7 +71,7 @@ export function coachReport(p, date = today(), at = Date.now()) {
   const row = w?.exercises?.[w.currentIndex || 0], ex = row ? exerciseById(row.exerciseId) : null;
   return {
     ...base,
-    goal: p.id === "emilie" ? "Fessiers et ventre plus fermes, sans régime ni vraie perte de poids." : "Plus musclé et dessiné, abdos et biceps en priorité, avec des changements visibles fin juin 2027.",
+    goal: goalText(p), goalDate: p.coachPlan.goal || null, calendar: calendar(p, date),
     phase: block
       ? { kind: block.applied, name: block.applied === "origin" ? "Programme d'origine" : phaseText(p.id, block.applied)[0], week: blockWeek(block, date), weeks: block.weeks, until: block.to }
       : { kind: "before", name: "Pas encore commencé", starts: p.coachPlan.start },
@@ -110,6 +111,13 @@ export function coachReport(p, date = today(), at = Date.now()) {
         }
       : null,
   };
+}
+/** Ce que Yanis 2027 montre : les vraies séances, d'une semaine passée à cinq semaines devant. */
+export function calendar(p, date = today()) {
+  const from = addDays(monday(date), -7), to = addDays(date, 35), rows = new Map();
+  for (const s of p.plan?.sessions || []) if (s.date >= from && s.date <= to && s.type !== "rest" && ["planned", "completed", "partial", "missed"].includes(s.status)) rows.set(s.id, { date: s.date, time: s.time || "18:00", name: text(s.name, 60), status: s.status, minutes: s.estimatedMinutes || 60 });
+  for (const s of p.sessions || []) if (s.date >= from && s.date <= to && !rows.has(s.planId)) rows.set(s.id, { date: s.date, time: s.time || "18:00", name: text(s.name, 60), status: s.status, minutes: 60 });
+  return [...rows.values()].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time)).slice(0, 80);
 }
 const muscleOwner = (p, ex) => coachGroups(p.id).find((g) => g.own && g.muscles.includes(ex.muscle));
 
@@ -333,5 +341,5 @@ export const exerciseIndex = (w, name) => { const p = { equipment: [], plan: nul
 export function setCue(live) {
   if (!live) return "";
   if (live.finished) return "Toutes les séries sont faites.";
-  return `${live.exercise}, ${live.cue || `série ${live.set} sur ${live.sets}`} : ${live.seconds ? `${live.seconds} secondes` : `${live.kg ? `${numberLabel(live.kg)} kilos${live.unit ? ` ${live.unit}` : ""}, ` : ""}${live.reps} répétitions`}.${live.offer ? ` ${live.offer} Je valide ?` : ""}`;
+  return `${live.exercise}, ${live.cue || `série ${live.set} sur ${live.sets}`} : ${live.seconds ? `${live.seconds} secondes` : `${live.kg ? `${numberLabel(live.kg)} kilos${live.unit ? ` ${live.unit}` : ""}, ` : ""}${live.reps} répétitions`}.${live.offer ? ` ${live.offer}` : ""}`;
 }

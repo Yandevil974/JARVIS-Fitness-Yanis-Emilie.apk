@@ -330,7 +330,7 @@ test("série avec YANIS : relue, notée après le oui, ressenti une fois par exe
   }
   await expect(page.locator(".feel-ask")).toContainText("c'était comment ?");
   await page.screenshot({ path: "/tmp/shots/ressenti.png", fullPage: true });
-  // Le chrono parle même quand YANIS accompagne, mais Fitness ne dit rien d'autre.
+  // Fitness n'a plus de voix.
   await page.evaluate(() => window.listeners.yanisCommand({ url: "yanisfit://cmd/coach?id=presence2&do=presence&on=1" }));
   const before = (await calls(page, "speak")).map((c) => c.text);
   expect(before.filter((t) => !/minute|secondes|^[1-5]$|reparti/.test(t))).toEqual([]);
@@ -342,5 +342,40 @@ test("série avec YANIS : relue, notée après le oui, ressenti une fois par exe
   expect((await send("do=load&kg=16&dry=1")).text).toMatch(/passer à 16 kilos/);
   await send("do=load&kg=16");
   await expect(page.getByLabel("Charge réalisée")).toHaveValue("16");
-  await expect.poll(async () => (await calls(page, "speak")).some((c) => /secondes|minute|reparti/.test(c.text)), { timeout: 40000 }).toBe(true);
+  expect((await calls(page, "speak")).length).toBe(0);
+});
+
+test("YANIS tient le chrono : passer, pause, reprendre, arrêter ; la série referme l'échauffement", async ({ page }) => {
+  await page.goto("/");
+  await startSourceWorkout(page);
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (query) => {
+    const id = `chrono-${++n}`;
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => !!(got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id))).toBe(true);
+    await page.waitForTimeout(450);
+    return got;
+  };
+  const report = async () => { await page.waitForTimeout(1100); return JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json); };
+  await send("do=go&to=warmup");
+  expect((await report()).drill.steps.length).toBeGreaterThan(1);
+  expect((await send("do=go&to=next")).text).toMatch(/^On passe à : /);
+  expect((await send("do=go&to=pause")).ok).toBe(true);
+  expect((await report()).drill).toBeUndefined();
+  expect((await send("do=go&to=resume")).text).toMatch(/repart/);
+  const set = await send("do=set&reps=10&kg=20");
+  expect(set.ok, set.text).toBe(true);
+  const after = await report();
+  expect(after.drill).toBeUndefined(); expect(after.live.made).toBe(1);
+  await expect(page.locator(".timer-modal")).toHaveCount(0);
+  await send("do=go&to=warmup");
+  expect((await send("do=go&to=stop")).text).toMatch(/arrêté/);
+  const fix = encodeURIComponent(JSON.stringify([{ do: "fix_set", reps: 8 }]));
+  expect((await send(`do=edit&json=${fix}`)).ok).toBe(true);
+  await send("do=finish&discard=1");
+  expect((await send("do=cardio&kind=hiit&minutes=15")).text).toMatch(/C'est lancé/);
+  expect((await report()).drill.title).toMatch(/HIIT/);
+  expect((await send("do=go&to=stop")).ok).toBe(true);
 });
