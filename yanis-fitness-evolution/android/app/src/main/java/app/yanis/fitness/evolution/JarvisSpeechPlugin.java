@@ -42,5 +42,4 @@ public class JarvisSpeechPlugin extends Plugin {
         if(words==null||words.isEmpty()){call.reject("Aucun texte reconnu.");return;}
         JSObject output=new JSObject();output.put("text",words.get(0));call.resolve(output);
     }
-    @Override protected void handleOnDestroy(){if(engine!=null){engine.stop();engine.shutdown();}super.handleOnDestroy();}
 }
