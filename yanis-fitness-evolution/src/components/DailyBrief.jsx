@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useApp, speak } from "../store/AppContext.jsx";
+import React, { useState } from "react";
+import { useApp } from "../store/AppContext.jsx";
 import { addDays, dateLabel, today } from "../engine/utils.js";
 import {
   dailyBrief,
@@ -13,10 +13,6 @@ export default function DailyBrief() {
   const now = today();
   const brief = dailyBrief(p, now);
   const [configure, setConfigure] = useState(false);
-  // One announcement per opening, never again merely because data changed.
-  useEffect(() => {
-    speak(brief.text, true);
-  }, []);
   function updateReminder(key, patch) {
     updateProfile((q) => {
       q.preferences.dailyReminders ||= {};
@@ -83,12 +79,6 @@ export default function DailyBrief() {
         </div>
       ))}
       <div className="daily-brief-actions">
-        <Button
-          variant="secondary small"
-          onClick={() => speak(brief.text, true, p.preferences.speechRate)}
-        >
-          Réécouter
-        </Button>
         <Button
           variant="secondary small"
           onClick={() => setConfigure(!configure)}

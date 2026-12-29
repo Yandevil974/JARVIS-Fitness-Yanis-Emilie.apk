@@ -1,5 +1,5 @@
 import React from "react";
-import { speak, stopSpeech, useApp } from "../../store/AppContext.jsx";
+import { useApp } from "../../store/AppContext.jsx";
 import { Modal, Icon, Button, Badge, SectionHeading } from "../ui.jsx";
 import Movement from "../Movement.jsx";
 import Anatomy from "../Anatomy.jsx";
@@ -25,7 +25,6 @@ export default function ExerciseModal({ id }) {
   const coaching = coachingFor(ex);
   // Le descriptif appartient à cette fiche : aucun audio résiduel après fermeture
   // ou remplacement par une autre fiche d'exercice.
-  React.useEffect(() => () => stopSpeech(), [id]);
   const session = p.workout || nextSession(p);
   const inSession = session?.exercises.some((e) => e.exerciseId === id);
   const replace = (to) => {
@@ -61,13 +60,6 @@ export default function ExerciseModal({ id }) {
                   <strong>{coaching.handCue}</strong>
                 </p>
                 <p>{coaching.movementCue}</p>
-                <Button
-                  variant="secondary small"
-                  icon="Volume2"
-                  onClick={() => speak(coaching.spoken, true)}
-                >
-                  Écouter le descriptif
-                </Button>
               </div>
             </div>
           )}

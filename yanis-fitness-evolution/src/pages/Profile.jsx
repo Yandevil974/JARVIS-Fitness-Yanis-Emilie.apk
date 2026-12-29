@@ -424,44 +424,6 @@ function Equipment() {
         <Panel>
           <SectionHeading title="Votre expérience" />
           <Switch
-            checked={p.preferences.clockVoice !== false}
-            label="Voix du chrono"
-            description="1 minute, 30, 15, puis 5, 4, 3, 2, 1 et le départ. Le reste du coaching est dit par YANIS."
-            onChange={(v) => {
-              updateProfile((q) => {
-                q.preferences.clockVoice = v;
-              });
-              notify(v ? "Voix du chrono activée." : "Voix du chrono coupée.");
-            }}
-          />
-          <label className="speech-rate-setting">
-            <span>
-              <strong>Vitesse d’élocution</strong>
-              <small>
-                Ajustez le débit des annonces du chrono.
-              </small>
-            </span>
-            <span className="speech-rate-control">
-              <input
-                aria-label="Vitesse d’élocution"
-                type="range"
-                min="0.5"
-                max="2"
-                step="0.05"
-                value={p.preferences.speechRate ?? 1}
-                onChange={(e) => {
-                  const rate = Number(e.target.value);
-                  updateProfile((q) => {
-                    q.preferences.speechRate = rate;
-                  });
-                }}
-              />
-              <output aria-live="polite">
-                {Number(p.preferences.speechRate ?? 1).toFixed(2)}×
-              </output>
-            </span>
-          </label>
-          <Switch
             checked={p.preferences.notifications}
             label="Rappels et notifications"
             description={

@@ -70,6 +70,6 @@ export function liveWorkout(p, at = Date.now()) {
     made, all, finished: made >= all, restUntil: timer && !timer.done ? timer.deadline : null, restPaused: !!timer?.paused, best: rows.length ? Math.max(...rows) : null,
     last: last ? { exercise: exerciseById(last.e.exerciseId)?.name, kg: num(last.s.weight), reps: last.s.reps, at: last.s.createdAt || 0 } : null,
     next: w.exercises.slice(i + 1).find((e) => e.sets.filter((s) => s.completed).length < e.targetSets) ? exerciseById(w.exercises.slice(i + 1).find((e) => e.sets.filter((s) => s.completed).length < e.targetSets).exerciseId)?.name : null,
-    clock: p.preferences?.clockVoice !== false, suspended: !!w.safetyStop, ask: feelNames(w) || null, offer: done ? null : offerText(t) || null,
+    clock: true, suspended: !!w.safetyStop, ask: feelNames(w) || null, offer: done ? null : offerText(t) || null,
   };
 }

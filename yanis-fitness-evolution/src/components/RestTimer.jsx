@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { useApp, speak } from "../store/AppContext.jsx";
+import { useApp } from "../store/AppContext.jsx";
 import { isAndroid } from "../platform/native.js";
 import {
   advanceTimer,
@@ -29,20 +29,10 @@ export function useNow(interval = 250) {
 export function TimerObserver() {
   const { p, updateProfile, notify } = useApp();
   const t = p?.timer;
-  const memo = useRef(newTimerMemo());
-  useEffect(() => {
-    if (!t) memo.current = newTimerMemo();
-  }, [t?.id]);
   useEffect(() => {
     if (!t || t.done || t.paused) return;
     const tick = () => {
       const next = advanceTimer(t);
-      if (p.preferences.clockVoice !== false) {
-        const cue = timerStepAnnouncement(next, memo.current);
-        memo.current = cue.memo;
-        // Écran éteint ou autre appli devant : le service Android parle à la place.
-        if (cue.text && !(isAndroid() && document.hidden)) speak(cue.text, true, undefined, { clock: true });
-      }
       if (next.done || next.index !== t.index) {
         updateProfile((q) => {
           if (q.timer?.id === t.id) q.timer = next;
@@ -64,7 +54,7 @@ export function TimerObserver() {
       clearInterval(i);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [t, p?.preferences?.clockVoice]);
+  }, [t]);
   return null;
 }
 export default function RestTimer() {

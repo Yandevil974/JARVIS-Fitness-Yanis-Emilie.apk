@@ -18,10 +18,8 @@ import android.os.Looper;
 import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
-import android.speech.tts.TextToSpeech;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Chrono fiable écran éteint : tant qu'un chrono tourne dans l'appli, ce service
@@ -48,8 +46,6 @@ public class TimerService extends Service {
     private final Runnable tick=this::tick, ending=this::finish;
     private Plan plan;
     private PowerManager.WakeLock lock;
-    private TextToSpeech tts;
-    private boolean ttsReady=false;
     private AudioFocusRequest focus;
 
     static boolean running(){return instance!=null;}
@@ -113,7 +109,6 @@ public class TimerService extends Service {
         for(Cue cue:plan.cues)if(cue.at>now)future.add(cue);
         plan.cues.clear();plan.cues.addAll(future);
         if(plan.cues.isEmpty()){finish();return;}
-        if(plan.voice)prepareVoice();
         long last=plan.cues.get(plan.cues.size()-1).at-now;
         lock.acquire(Math.min(MAX_MS,last+15000));
         show();schedule();
@@ -133,17 +128,16 @@ public class TimerService extends Service {
         while(!plan.cues.isEmpty()&&plan.cues.get(0).at<=now){Cue c=plan.cues.remove(0);if(due==null||!c.soft||due.soft)due=c;}
         if(due==null){schedule();return;}
         boolean last=plan.cues.isEmpty();
-        if(due.soft){if(now-due.at<900)say(due.text,plan.rate,0);schedule();return;}
+        // Fitness ne parle plus : les simples rappels parlés sont sautés, YANIS dit les temps.
+        if(due.soft){schedule();return;}
         plan.current=due.text;
         signal(due,last);
         if(last){
-            handler.postDelayed(ending,plan.voice&&!MainActivity.visible?6000:1500);
+            handler.postDelayed(ending,1500);
         }else{show();schedule();}
     }
 
     private void signal(Cue cue,boolean last){
-        // À l'écran avec la voix activée, l'appli annonce déjà l'étape.
-        if(MainActivity.visible&&plan.voice)return;
         duck();
         try{
             Vibrator vibrator=getSystemService(Vibrator.class);
@@ -156,26 +150,9 @@ public class TimerService extends Service {
             tone.startTone(last?ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD:ToneGenerator.TONE_PROP_BEEP2,last?700:350);
             handler.postDelayed(tone::release,1200);
         }catch(RuntimeException ignored){}
-        if(!MainActivity.visible&&plan.voice&&ttsReady&&!cue.text.isEmpty()&&!YanisBridgePlugin.yanisSpeaks(this)){
-            say(cue.text,plan.rate,last?750:400);
-        }
         if(last&&!MainActivity.visible)notifyEnded(cue.text);
     }
 
-    private void say(String text,float rate,long delay){
-        if(MainActivity.visible||!plan.voice||!ttsReady||YanisBridgePlugin.yanisSpeaks(this))return;
-        duck();
-        handler.postDelayed(()->{if(tts!=null){tts.setSpeechRate(rate);tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"chrono");}},delay);
-    }
-
-    private void prepareVoice(){
-        if(tts!=null)return;
-        tts=new TextToSpeech(getApplicationContext(),status->{
-            if(status==TextToSpeech.SUCCESS&&tts!=null){tts.setLanguage(Locale.FRANCE);ttsReady=true;}
-        });
-    }
-
-    /** Baisse la musique le temps du signal, puis la rend. */
     private void duck(){
         try{
             AudioManager audio=getSystemService(AudioManager.class);
@@ -224,7 +201,6 @@ public class TimerService extends Service {
         handler.removeCallbacksAndMessages(null);
         release.run();
         if(lock!=null&&lock.isHeld())lock.release();
-        if(tts!=null){tts.stop();tts.shutdown();tts=null;}
         if(instance==this)instance=null;
         super.onDestroy();
     }

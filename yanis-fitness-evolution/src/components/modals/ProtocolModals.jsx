@@ -1,5 +1,5 @@
 import React from "react";
-import { useApp, speak, stopSpeech } from "../../store/AppContext.jsx";
+import { useApp } from "../../store/AppContext.jsx";
 import {
   Modal,
   Button,
@@ -883,7 +883,6 @@ export function ImageViewer({
     const element = videoRef.current;
     return () => {
       element?.pause();
-      stopSpeech();
     };
   }, [src]);
   if (!src && !motion) return null;
@@ -917,15 +916,6 @@ export function ImageViewer({
         </p>
       )}
       <div className="modal-actions">
-        {spoken && (
-          <Button
-            variant="secondary"
-            icon="Volume2"
-            onClick={() => speak(spoken, true)}
-          >
-            Écouter le descriptif
-          </Button>
-        )}
         <Button icon="X" onClick={closeModal}>
           Fermer
         </Button>

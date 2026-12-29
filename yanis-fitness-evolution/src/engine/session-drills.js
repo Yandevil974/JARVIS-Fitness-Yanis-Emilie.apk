@@ -15,7 +15,7 @@ export function cooldownStretches(session) {
 /** Déroulé guidé en cours, avec l'heure de fin de chaque étape : YANIS l'annonce, même appli en arrière-plan. */
 export function liveDrill(p, at = Date.now()) {
   const t = p?.timer;
-  if (!t || t.meta?.type !== "warmup" || t.paused || t.done) return null;
+  if (!t || t.meta?.type === "rest" || !t.steps?.length || t.paused || t.done) return null;
   let end = t.deadline;
   const steps = t.steps.map((s, i) => {
     if (i > t.index) end += s.seconds * 1000;

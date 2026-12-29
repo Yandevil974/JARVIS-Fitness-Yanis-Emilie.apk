@@ -23,7 +23,6 @@ import WorkoutLoadControl from "../components/WorkoutLoadControl.jsx";
 import Anatomy from "../components/Anatomy.jsx";
 import RestTimer, { useNow } from "../components/RestTimer.jsx";
 import HeartChip from "../components/HeartChip.jsx";
-import VoiceCoach from "../components/VoiceCoach.jsx";
 import { loadForExercise, forceSourceLabel } from "../engine/force.js";
 import {
   EXERCISES,
@@ -389,15 +388,6 @@ function Workout() {
           <HeartChip />
         </div>
         <div className="session-top-actions">
-          <IconButton
-            icon={p.preferences.clockVoice !== false ? "Volume2" : "VolumeX"}
-            label={p.preferences.clockVoice !== false ? "Couper la voix du chrono" : "Remettre la voix du chrono"}
-            onClick={() =>
-              updateProfile((q) => {
-                q.preferences.clockVoice = q.preferences.clockVoice === false;
-              })
-            }
-          />
           <Button
             variant="primary"
             icon="Flag"
@@ -783,7 +773,6 @@ function Workout() {
             <RestTimer />
           </Panel>
           <Panel className="voice-coach-panel">
-            <VoiceCoach />
           </Panel>
           <Panel className="session-recommendation">
             <span className="eyebrow">

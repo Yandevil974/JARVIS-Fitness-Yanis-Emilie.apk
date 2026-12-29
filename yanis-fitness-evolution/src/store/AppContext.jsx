@@ -4,7 +4,6 @@ import { restoreProfile, personalDataPresent } from "./restoration.js";
 import { nextWorkoutStep } from "../engine/workout-flow.js";
 import {
   isAndroid,
-  NativeSpeech,
   tactile,
   AndroidApp,
 } from "../platform/native.js";
@@ -36,49 +35,8 @@ import { today, uid, num, numberLabel } from "../engine/utils.js";
 import { actualSet, numeric } from "../engine/validation.js";
 import { ensureCoachPlan, nextSetAdvice, FEELS } from "../engine/coach-plan.js";
 import { completePlanned } from "../engine/plan-memory.js";
-import { DEFAULT_SPEECH_RATE, normalizeSpeechRate } from "../engine/speech.js";
 const Context = createContext(null);
 export const useApp = () => useContext(Context);
-let activeSpeechRate = DEFAULT_SPEECH_RATE;
-export function setSpeechRate(rate) {
-  activeSpeechRate = normalizeSpeechRate(rate);
-}
-export function stopSpeech() {
-  if (isAndroid()) {
-    try {
-      const stopping = NativeSpeech.stop?.();
-      stopping?.catch(() => {});
-    } catch (e) {}
-    return;
-  }
-  try {
-    globalThis.speechSynthesis?.cancel();
-  } catch (e) {}
-}
-// YANIS parle : Fitness se tait quelques secondes pour ne pas parler en même temps.
-let yanisSpeaksUntil = 0;
-export const hushForYanis = (ms = 9000) => { yanisSpeaksUntil = Date.now() + ms; };
-export function speak(text, enabled = true, rate = activeSpeechRate, { clock = false } = {}) {
-  // Le chrono passe toujours : c'est YANIS qui se tait pendant ses annonces.
-  if (!enabled || (!clock && Date.now() < yanisSpeaksUntil)) return;
-  const speechRate = normalizeSpeechRate(rate);
-  if (isAndroid()) {
-    NativeSpeech.speak({ text, rate: speechRate }).catch(() => {});
-    return;
-  }
-  if (!globalThis.speechSynthesis) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "fr-FR";
-    u.rate = speechRate;
-    const voice = speechSynthesis
-      .getVoices()
-      .find((v) => v.lang.startsWith("fr"));
-    if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  } catch (e) {}
-}
 export function AppProvider({ children }) {
   const [state, setState] = useState(null),
     [page, setPage] = useState("dashboard"),
@@ -181,9 +139,6 @@ export function AppProvider({ children }) {
     };
   }, [page, modal]);
   const p = state?.profiles[state.activeProfile];
-  useEffect(() => {
-    setSpeechRate(p?.preferences?.speechRate);
-  }, [p?.preferences?.speechRate]);
   const lastNotice = useRef("");
   const notify = useCallback((message, type = "success") => {
     lastNotice.current = message;
@@ -595,14 +550,11 @@ export function AppProvider({ children }) {
       // La proposition de Claude s'affiche déjà en grand : pas de message par-dessus.
       if (!silent && !cmd.dry && (!["claude", "program"].includes(cmd.op) || !r.ok)) notify(r.text, r.ok ? "success" : "info");
     };
-    hushForYanis();
     if (cmd.op !== "presence" || cmd.clear) setYanisAsk(null);
     try {
       const now = latest.current.profiles[latest.current.activeProfile];
       if (cmd.op === "presence") {
-        // YANIS accompagne la séance : Fitness se tait et lui laisse la voix.
-        // Rien n'est publié : la réponse à une vraie commande ne doit pas être écrasée.
-        hushForYanis(cmd.on ? 50000 : 0);
+        // Fitness n'a plus de voix. Rien n'est publié : la réponse à une vraie commande ne doit pas être écrasée.
         return;
       }
       if (cmd.dry && cmd.op === "set") {
