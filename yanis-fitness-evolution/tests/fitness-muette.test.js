@@ -50,3 +50,21 @@ test("YANIS connaît la séance qui attend et l'étape où il en est", () => {
   const l = liveWorkout(p);
   assert.deepEqual([l.warm, l.fresh, l.stretched], [false, true, false]);
 });
+
+import { needsYanis } from "../src/engine/coach-voice.js";
+test("Fitness sait quand appeler YANIS", () => {
+  const p = initialState().profiles.elite, D = "2026-12-29", now = 1_000_000;
+  p.coachPlan = { ...defaultCoachPlan("elite", D), status: "active" };
+  const { session } = rmSession({ ...p, equipment: ["barbell", "bench", "rack", "machine", "cable", ...p.equipment] }, { date: D });
+  p.plan = { ...p.plan, sessions: [{ ...session, date: D, status: "planned", type: "strength" }] };
+  p.workout = null; p.timer = null;
+  assert.equal(needsYanis(p, now - 2000, now, D), "open");
+  assert.equal(needsYanis(p, now - 60000, now, D), "", "ouverte depuis longtemps");
+  assert.equal(needsYanis(p, 0, now, D), "");
+  p.timer = { id: "t", steps: [{ name: "Vélo", seconds: 60 }], index: 0, meta: { type: "warmup" } };
+  assert.equal(needsYanis(p, 0, now, D), "live");
+  p.timer.paused = true; assert.equal(needsYanis(p, 0, now, D), "");
+  p.timer = null; p.workout = prepareWorkout(p, p.plan.sessions[0]);
+  assert.equal(needsYanis(p, 0, now, D), "live");
+  assert.equal(needsYanis({ ...p, id: "emilie" }, 0, now, D), "", "pas sur le profil d'Émilie");
+});

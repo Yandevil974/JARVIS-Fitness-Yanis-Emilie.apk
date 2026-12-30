@@ -24,8 +24,8 @@ import { allSets, estimate1RM, warmup } from "../engine/fitness.js";
 import { buildSummary } from "../engine/yanis-bridge.js";
 import { programRequest } from "../engine/claude-program.js";
 import { isRm, rmAdvice, rmSummary, saveRm } from "../engine/rm-session.js";
-import { coachReport, exerciseIndex, liveWorkout, runCoach, sessionToStart, setCue, setSpoken } from "../engine/coach-voice.js";
-import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
+import { coachReport, needsYanis, exerciseIndex, liveWorkout, runCoach, sessionToStart, setCue, setSpoken } from "../engine/coach-voice.js";
+import { callYanis, publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js";
 import { exerciseById } from "../data/library.js";
 import { stretchImage } from "../data/library.js";
 import { cooldownStretches } from "../engine/session-drills.js";
@@ -853,6 +853,32 @@ export function AppProvider({ children }) {
     document.addEventListener("visibilitychange", seen);
     return () => document.removeEventListener("visibilitychange", seen);
   }, []);
+  // YANIS est la seule voix : une séance qui attend ou un chrono qui tourne l'appelle s'il n'est pas déjà là.
+  const need = needsYanis(p, openedAt);
+  useEffect(() => {
+    if (!need || !isAndroid()) return undefined;
+    let i;
+    const call = async () => {
+      if (document.hidden) return;
+      const now = latest.current.profiles[latest.current.activeProfile], why = needsYanis(now, openedAt);
+      if (!why) return;
+      if (why === "open") {
+        // La même proposition, une fois toutes les 45 minutes au plus.
+        const key = "yanis-appel", last = Number(localStorage.getItem(key) || 0);
+        if (Date.now() - last < 2700000) return;
+        const state = await callYanis();
+        if (state === "called" || state === "present") localStorage.setItem(key, String(Date.now()));
+        return;
+      }
+      const state = await callYanis();
+      if (state === "absent") notify("YANIS n'est pas sur ce téléphone : personne ne dira les temps.", "info");
+    };
+    // Le compte rendu part d'abord, pour qu'il sache quoi dire en arrivant.
+    const first = setTimeout(() => call().catch(() => {}), 1100);
+    // S'il est coupé en route, il est rappelé.
+    if (need === "live") i = setInterval(() => call().catch(() => {}), 10000);
+    return () => { clearTimeout(first); clearInterval(i); };
+  }, [need, openedAt, p?.timer?.id]);
   const value = {
     endDrill,
     state,

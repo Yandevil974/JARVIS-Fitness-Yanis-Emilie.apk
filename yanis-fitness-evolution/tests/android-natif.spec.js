@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
         SessionGuard: { keepAwake: log("keepAwake"), startTimer: log("startTimer"), stopTimer: log("stopTimer") },
         JarvisSpeech: { speak: log("speak"), stop: log("stop") },
         JarvisBackup: { readBundled: log("bundled", {}) },
-        YanisBridge: { publish: log("publish"), takePending: log("takePending", () => { const urls = window.waiting || []; window.waiting = []; return { urls }; }), addListener: null },
+        YanisBridge: { publish: log("publish"), callYanis: log("callYanis", () => ({ state: window.yanis || "called" })), takePending: log("takePending", () => { const urls = window.waiting || []; window.waiting = []; return { urls }; }), addListener: null },
         LocalNotifications: {
           checkPermissions: log("check", () => ({ display: window.asked ? "granted" : "prompt" })),
           requestPermissions: log("request", () => { window.asked = true; return { display: "granted" }; }),
@@ -463,4 +463,15 @@ test("la séance s'enchaîne : échauffement, musculation avec vidéo au repos, 
   await expect.poll(async () => JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json).live, { timeout: 15000 }).toBeNull();
   const end = await report();
   expect(end.live).toBeNull(); expect(end.history[0].status).toBe("completed"); expect(end.history[0].id).toBe(first.live.id);
+});
+
+test("un chrono sans YANIS l'appelle, et le rappelle s'il est coupé", async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto("/");
+  await page.waitForTimeout(1500);
+  const before = (await calls(page, "callYanis")).length;
+  await startSourceWorkout(page);
+  await expect.poll(async () => (await calls(page, "callYanis")).length).toBeGreaterThan(before);
+  const n = (await calls(page, "callYanis")).length;
+  await expect.poll(async () => (await calls(page, "callYanis")).length, { timeout: 15000 }).toBeGreaterThan(n);
 });

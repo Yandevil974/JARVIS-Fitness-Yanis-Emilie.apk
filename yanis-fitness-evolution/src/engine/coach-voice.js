@@ -66,6 +66,17 @@ export function waitingSession(p, date = today()) {
   const r = sessionToStart(p, {}, date), s = r.session || r.resume;
   return s ? { id: s.id, name: text(s.name, 60), resume: !!r.resume } : null;
 }
+/**
+ * Pourquoi appeler YANIS maintenant : "live" (chrono ou séance en cours), "open" (Fitness vient de s'ouvrir, une séance attend), ou rien.
+ * Sans lui, personne ne dit les chronos.
+ */
+export function needsYanis(p, openedAt, at = Date.now(), date = today()) {
+  if (!p?.coachPlan || p.id === "emilie") return "";
+  const t = p.timer;
+  if (t && !t.done && !t.paused) return "live";
+  if (p.workout && !p.workout.safetyStop) return "live";
+  return at - openedAt < 20000 && waitingSession(p, date) ? "open" : "";
+}
 export function coachReport(p, date = today(), at = Date.now(), openedAt = 0) {
   if (!p?.coachPlan) return { v: 1, at, ready: false };
   // yanisVoice : cette version laisse YANIS dire les chronos ; drill : échauffement ou étirements en cours.

@@ -23,6 +23,11 @@ export async function openYanis() {
   if (!isAndroid()) return false;
   try { return !!(await Bridge.openYanis()).ok; } catch (e) { return false; }
 }
+/** Demande à YANIS de rejoindre la séance. Rend « present », « called », « quiet », « wait », « hidden », « absent »… */
+export async function callYanis() {
+  if (!isAndroid()) return "";
+  try { return (await Bridge.callYanis()).state || ""; } catch (e) { return "error"; }
+}
 // Appelle handler(commande) pour chaque lien yanisfit://cmd/... reçu, au lancement
 // comme quand l'application est déjà ouverte. Renvoie une fonction d'arrêt.
 export async function watchYanisCommands(handler) {

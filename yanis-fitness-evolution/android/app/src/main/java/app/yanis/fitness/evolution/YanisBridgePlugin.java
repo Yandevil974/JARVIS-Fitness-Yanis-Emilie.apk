@@ -27,7 +27,7 @@ public class YanisBridgePlugin extends Plugin {
     static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,Context.MODE_PRIVATE);}
     /** YANIS signale sa présence toutes les 20 s : sa voix remplace celle de Fitness. Sans nouvelles, Fitness reparle. */
     static final long YANIS_VOICE_MS=35000L;
-    static void yanisPresence(Context c,boolean on){prefs(c).edit().putLong("yanisUntil",on?System.currentTimeMillis()+YANIS_VOICE_MS:0L).apply();}
+    static void yanisPresence(Context c,boolean on){prefs(c).edit().putLong("yanisUntil",on?System.currentTimeMillis()+YANIS_VOICE_MS:0L).putLong("quietUntil",0L).apply();}
     static boolean yanisSpeaks(Context c){return prefs(c).getLong("yanisUntil",0L)>System.currentTimeMillis();}
     @PluginMethod public void publish(PluginCall call){
         String json=call.getString("json"),kind=call.getString("kind","summary");
@@ -35,6 +35,25 @@ public class YanisBridgePlugin extends Plugin {
         if(json==null||json.length()>60000||!json.startsWith("{")){call.reject("Résumé invalide.");return;}
         prefs(getContext()).edit().putString(kind,json).putLong("at",System.currentTimeMillis()).commit();
         call.resolve();
+    }
+    /** Il a coupé YANIS lui-même : pas d'appel pendant une heure, sauf s'il le rouvre. */
+    static final long QUIET_MS=3600000L, CALL_GAP_MS=60000L;
+    static void yanisLeft(Context c,boolean quiet){prefs(c).edit().putLong("yanisUntil",0L).putLong("quietUntil",quiet?System.currentTimeMillis()+QUIET_MS:0L).apply();}
+    /** YANIS est la seule voix : s'il n'est pas là, Fitness ouvre sa conversation. Il rend l'écran aussitôt. */
+    @PluginMethod public void callYanis(PluginCall call){
+        SharedPreferences s=prefs(getContext());
+        long now=System.currentTimeMillis();
+        String why="";
+        if(yanisSpeaks(getContext()))why="present";
+        else if(s.getLong("quietUntil",0L)>now)why="quiet";
+        else if(!MainActivity.visible)why="hidden";
+        else if(now-s.getLong("callAt",0L)<CALL_GAP_MS)why="wait";
+        else try{
+            Intent i=getContext().getPackageManager().getLaunchIntentForPackage(YanisBridgeProvider.YANIS_PKG);
+            if(i==null)why="absent";
+            else{s.edit().putLong("callAt",now).commit();getActivity().startActivity(i.putExtra("yanis_sport",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_NO_ANIMATION));why="called";}
+        }catch(Exception e){why="error";}
+        call.resolve(new JSObject().put("state",why));
     }
     /** Ouvre YANIS sur « Parler » : la demande reste dite à la voix, rien n'est envoyé d'ici. */
     @PluginMethod public void openYanis(PluginCall call){
