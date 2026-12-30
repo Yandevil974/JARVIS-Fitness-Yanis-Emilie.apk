@@ -398,7 +398,7 @@ test("séance validée par erreur : rouverte, reprise au bon exercice, prescrit 
   expect((await send("do=complete")).ok).toBe(true);
   expect((await report()).live.made).toBeGreaterThan(1);
   expect((await send("do=undo")).ok).toBe(true);
-  expect((await report()).live.made).toBe(made);
+  expect((await report()).live.made).toBe(1);
   await send("do=complete");
   await send("do=finish");
   const h = (await report()).history[0];
@@ -407,7 +407,7 @@ test("séance validée par erreur : rouverte, reprise au bon exercice, prescrit 
   const seen = await send(`do=edit&dry=1&json=${json}`);
   expect(seen.ok, seen.text).toBe(true);
   expect((await send(`do=edit&json=${json}`)).text).toMatch(/On reprend à/);
-  expect((await report()).live.made).toBe(made);
+  expect((await report()).live.made).toBe(1);
   await send("do=finish");
   await page.locator(".history-exercises, details summary").first().click();
   await expect(page.getByText(/Prescrit : .*Réalisé : /).first()).toBeVisible();
