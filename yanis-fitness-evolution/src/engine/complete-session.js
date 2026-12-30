@@ -4,6 +4,7 @@ import { isRm, saveRm } from "./rm-session.js";
 import { completePlanned } from "./plan-memory.js";
 import { num, uid, numberLabel, dateLabel, addDays } from "./utils.js";
 import { findByWords } from "./coach-write.js";
+import { AUTO_NOTE } from "./session-reopen.js";
 
 const made = (e) => e.sets.filter((s) => s.completed);
 const missing = (s) => (s.exercises || []).some((e) => made(e).length < e.targetSets);
@@ -38,7 +39,7 @@ export function fillSession(s, said = [], now = Date.now()) {
     for (let i = 0; i < n; i++) {
       const at = done.length + i;
       reps = Math.round(repsSaid ?? (ex.timed ? e.seconds || 30 : e.repTargets?.length ? e.repTargets[at % e.repTargets.length] : last?.reps ?? e.repsLow));
-      e.sets.push({ id: uid(), weight: kg, reps, rpe: null, rir: null, unit: e.unit, note: "Complétée après coup", completed: true, createdAt: now + i });
+      e.sets.push({ id: uid(), weight: kg, reps, rpe: null, rir: null, unit: e.unit, note: AUTO_NOTE, completed: true, createdAt: now + i });
     }
     // Bilan : un essai annoncé vaut le résultat du mouvement, les essais non faits ne sont pas créés.
     if (isRm(e)) e.targetSets = e.sets.length;

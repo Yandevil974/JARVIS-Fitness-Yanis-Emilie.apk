@@ -1,3 +1,4 @@
+import { performed, prescribed } from "../../engine/session-reopen.js";
 import { sourceTrainingDays } from "../../engine/source-schedule.js";
 import {
   actualSet,
@@ -1266,6 +1267,7 @@ export function HistorySessionModal({ sessionId }) {
         {s.exercises.map((e, i) => (
           <div key={i}>
             <h3>{exerciseById(e.exerciseId).name}</h3>
+            <p className="small-subtitle">Prescrit : {prescribed(e)} · Réalisé : {performed(e)}</p>
             {e.sets.map((set, j) => (
               <span className="history-set-line" key={set.id}>
                 {set.count || 1} série(s) ·{" "}

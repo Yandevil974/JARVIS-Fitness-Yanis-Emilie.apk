@@ -15,6 +15,8 @@ import { MEALS, avoidedFood, generateMeals } from "./nutrition.js";
 import { RM_DEFAULT, rmPlan, isRm, saveRm } from "./rm-session.js";
 import { completePlanned } from "./plan-memory.js";
 import { MUSCLES } from "../data/library.js";
+import { autoSets, clearSets, isMissing, resumeSession } from "./session-reopen.js";
+import { completeSession } from "./complete-session.js";
 import { savable, logChange } from "./coach-plan.js";
 import { workoutLoad } from "./fitness.js";
 
@@ -109,6 +111,7 @@ function dayTarget(p, a, now) {
   // « current » : la séance en cours, si elle est ouverte.
   if ((a.date === "current" || a.date == null) && p.workout) return { s: p.workout, live: true, when: "dans la séance en cours" };
   const date = parseDay(a.date === "current" ? null : a.date, now), rows = sessionsOn(p, date, a.session || a.name_session, { strength: true });
+  if (!rows.length && (p.sessions || []).some((s) => s.exercises?.length && (s.date === date || s.startedOn === date))) fail(`Cette séance, ${day(date)}, est déjà notée comme faite. Il faut la rouvrir (reopen), corriger une série (fix_set) ou la refaire (copy).`);
   if (!rows.length) fail(`Aucune séance de musculation prévue ${day(date)}.`);
   if (rows.length > 1) fail(`Il y a ${rows.length} séances ${day(date)} : ${list(rows.map((s) => s.name))}. Laquelle ?`);
   return { s: rows[0], live: false, when: day(date) };
@@ -189,6 +192,7 @@ const TRAVEL = ["pompes", "squat-au-poids-du-corps", "pompes-inclinees-mains-sur
 const ACTIONS = {
   delete(p, a, now) {
     const date = parseDay(a.date, now), rows = sessionsOn(p, date, a.session || a.name);
+    if (!rows.length && (p.sessions || []).some((s) => s.date === date)) fail(`Cette séance, ${day(date)}, est déjà faite : pour l'effacer de l'historique, c'est erase_session ; pour la rouvrir, reopen.`);
     if (!rows.length) fail(`Rien n'est prévu ${day(date)}, il n'y a rien à effacer.`);
     return `J'enlève ${list(remove(p, rows).map((s) => s.name))}, ${day(date)}.`;
   },
@@ -200,8 +204,8 @@ const ACTIONS = {
   },
   move(p, a, now) {
     const date = parseDay(a.date, now), to = a.to ? parseDay(a.to, now) : date, rows = sessionsOn(p, date, a.session || a.name);
-    if (!rows.length) fail(`Rien n'est prévu ${day(date)}, il n'y a rien à déplacer.`);
     if (to < now) fail("Je ne peux pas déplacer une séance dans le passé.");
+    if (!rows.length) return moveDone(p, a, date, to, now);
     const there = sessionsOn(p, to).filter((s) => !rows.includes(s));
     const ids = new Set(rows.flatMap((s) => scheduledFamily(p.plan, s.id, { includeParents: false }).items.map((x) => x.id)));
     const items = p.plan.sessions.filter((s) => ids.has(s.id) && open(s));
@@ -215,8 +219,8 @@ const ACTIONS = {
   },
   copy(p, a, now) {
     const date = parseDay(a.date, now), to = parseDay(a.to, now), rows = sessionsOn(p, date, a.session || a.name);
-    if (!rows.length) fail(`Rien n'est prévu ${day(date)}, il n'y a rien à copier.`);
     if (to < now) fail("Je ne peux pas copier une séance dans le passé.");
+    if (!rows.length) return redo(p, a, date, to, now);
     for (const s of rows) insert(p, { ...structuredClone(s), id: uid(), parentId: null, date: to, coachMade: true, contentLocked: true, exercises: (s.exercises || []).map((e) => ({ ...structuredClone(e), sets: [] })) });
     return `Je copie ${list(rows.map((s) => s.name))} ${day(to)}.`;
   },
@@ -389,10 +393,51 @@ const ACTIONS = {
     return `Je note ${min} minutes de ${clean(a.type || a.name, 40) || "cardio"}, ${day(date)}.`;
   },
   // ————— Corriger ce qui est déjà noté —————
+  /** Séance validée par erreur : on garde les vrais exercices, on enlève le reste, et on reprend si c'est demandé. */
+  reopen(p, a, now) {
+    const s = p.workout && (a.date == null || a.date === "current" || p.workout.date === parseDay(a.date, now) || p.workout.startedOn === parseDay(a.date, now)) && (!(a.session || a.name) || wordsOf(a.session || a.name).some((x) => wordsOf(p.workout.name).includes(x))) ? p.workout : doneSession(p, a, now);
+    const live = s === p.workout, ids = s.exercises.map((e) => e.exerciseId);
+    const pick = (v) => asList(v).map((x) => { const ex = findByWords(p, x, ids); if (!ex) fail(`Je ne trouve pas « ${clean(x, 50)} » dans cette séance. Il y a : ${list(s.exercises.map(nameOf))}.`); return ex.id; });
+    const first = typeof a.keep === "number" || /^\d+$/.test(String(a.keep ?? "")) ? Math.trunc(Number(a.keep)) : null;
+    if (first != null && (first < 0 || first > s.exercises.length)) fail(`Cette séance a ${plural(s.exercises.length, "exercice")}.`);
+    const keep = a.keep != null && first == null ? pick(a.keep) : null, off = a.remove != null ? pick(a.remove) : null;
+    const { gone, kept } = clearSets(p, s, (e, i) => (first != null ? (i < first ? "" : "all") : keep ? (keep.includes(e.exerciseId) ? "" : "all") : off ? (off.includes(e.exerciseId) ? "all" : "") : "auto"));
+    if (!gone.length && !isMissing(s)) fail(`${s.name} : toutes les séries sont notées comme faites. Lesquelles faut-il effacer ? Il y a : ${list(s.exercises.map(nameOf))}.`);
+    const said = [`${s.name}${live ? "" : `, ${day(s.date)}`}.`];
+    if (kept.length) said.push(`Je garde ${list(kept.map((e) => `${nameOf(e)}, ${plural(done(e), "série")}`))}.`);
+    if (gone.length) said.push(`J'efface ${list(gone.map((x) => `${nameOf(x.e)}, ${plural(x.n, "série")}`))}.`);
+    if (live) { s.currentIndex = Math.max(0, s.exercises.findIndex((e) => !e.unavailable && done(e) < e.targetSets)); return said.join(" "); }
+    const planned = p.plan?.sessions.find((x) => x.id === s.planId);
+    if (a.resume) {
+      freeWorkout(p);
+      resumeSession(p, s, now);
+      if (planned) Object.assign(planned, { status: "planned", originalDate: planned.originalDate || planned.date, date: now });
+      const e = s.exercises[s.currentIndex];
+      said.push(`On reprend à ${nameOf(e)}, série ${done(e) + 1} sur ${e.targetSets}${num(e.targetLoad) > 0 ? `, ${numberLabel(num(e.targetLoad))} kilos` : ""}.`);
+    } else if (!kept.length) {
+      p.sessions = p.sessions.filter((x) => x.id !== s.id);
+      if (planned) planned.status = planned.date >= now ? "planned" : "missed";
+    } else { s.status = isMissing(s) ? "partial" : "completed"; if (s.planId) completePlanned(p, s.planId, s.status, s.date); }
+    return said.join(" ");
+  },
+  complete(p, a, now) {
+    const r = completeSession(p, { name: a.name || "", date: a.date || "", said: a.said || [] }, now);
+    return r.ok ? r.text : fail(r.text);
+  },
   fix_set(p, a, now) {
     const past = a.date != null && a.date !== "current" && !(p.workout && parseDay(a.date, now) === p.workout.date);
     const s = !past && p.workout ? p.workout : doneSession(p, a, now);
     const rows = s.exercises.filter((e) => done(e)), last = [...rows].sort((x, y) => Math.max(...y.sets.map((z) => z.createdAt || 0)) - Math.max(...x.sets.map((z) => z.createdAt || 0)))[0];
+    if (a.add) {
+      const x = a.exercise ? findByWords(p, a.exercise, s.exercises.map((e) => e.exerciseId)) : null, t = x ? s.exercises.find((e) => e.exerciseId === x.id) : last, reps = Math.trunc(num(a.reps) || 0);
+      if (!t) fail("Sur quel exercice faut-il ajouter une série ?");
+      const kg = num(a.kg) ?? t.sets.at(-1)?.weight ?? num(t.targetLoad);
+      if (!(reps >= 1 && reps <= 600)) fail("Combien de répétitions ?");
+      if (kg != null && !(kg >= 0 && kg <= 500)) fail("Cette charge n'est pas possible.");
+      t.sets.push({ id: uid(), weight: kg, reps, rpe: null, rir: null, unit: t.unit, note: "", completed: true, createdAt: Date.now() });
+      if (s !== p.workout) { s.status = isMissing(s) ? "partial" : "completed"; if (s.planId) completePlanned(p, s.planId, s.status, s.date); }
+      return `J'ajoute une série de ${nameOf(t)} : ${reps}${kg > 0 ? ` à ${numberLabel(kg)} kilos` : ""}${s === p.workout ? "" : `, ${day(s.date)}`}.`;
+    }
     if (!last) fail("Aucune série n'est notée dans cette séance.");
     const ex = a.exercise ? findByWords(p, a.exercise, s.exercises.map((e) => e.exerciseId)) : null, t = a.exercise ? ex && s.exercises.find((e) => e.exerciseId === ex.id) : last;
     if (!t) fail(`Je ne trouve pas « ${clean(a.exercise, 50)} » dans cette séance.`);
@@ -500,12 +545,56 @@ const ACTIONS = {
     return `Ton objectif devient : ${t}${a.date ? `, pour ${day(p.coachPlan.goal)}` : ""}. Ton programme ne change pas tout seul : je peux le faire refaire par Claude.`;
   },
 };
+/** Une séance ouverte sans aucune série laisse la place ; sinon on ne perd rien. */
+function freeWorkout(p) {
+  if (p.workout?.exercises.some((e) => done(e))) fail(`${p.workout.name} est en cours, avec des séries notées. Termine-la d'abord.`);
+  if (p.workout) { p.forceTests = (p.forceTests || []).filter((t) => t.sessionId !== p.workout.id); p.workout = null; }
+  if (p.timer) p.timer = null;
+}
+/** La même séance, prête à refaire : mêmes exercices, séries, répétitions et charges prescrites. */
+function redo(p, a, date, to, now) {
+  const hit = (p.sessions || []).some((s) => s.exercises?.length && (s.date === date || s.startedOn === date)) ? doneSession(p, a, now) : null;
+  const plan = (p.plan?.sessions || []).filter((s) => s.date === date && ["completed", "partial", "missed"].includes(s.status) && s.type !== "rest"), base = plan.find((s) => s.id === hit?.planId) || (hit ? null : plan[0]);
+  if (!hit && !base) fail(`Je ne trouve aucune séance ${day(date)}, ni prévue ni faite.`);
+  const src = hit || base, ex = (src.exercises || []).map((e) => {
+    const x = structuredClone(e), r = e.rx, kg = (r ? r.kg : num(e.targetLoad)) ?? num(e.sets?.at(-1)?.weight);
+    if (r) Object.assign(x, { targetSets: r.sets, repsLow: r.low ?? x.repsLow, repsHigh: r.high ?? x.repsHigh, ...(r.reps ? { repTargets: r.reps } : {}) });
+    for (const k of ["rx", "coachAdvice", "loadContext", "unavailable", "equipmentMismatch"]) delete x[k];
+    return { ...x, sets: [], targetLoad: kg, ...(kg != null && !x.rm ? { coachLoad: kg } : {}) };
+  });
+  const s = { ...(base ? structuredClone(base) : { type: "strength", week: weekOf(p, to), estimatedMinutes: 60, source: src.source }), id: uid(), parentId: null, name: src.name, date: to, time: time(a.time, base?.time || "18:00"), status: "planned", coachMade: true, contentLocked: true, exercises: ex };
+  delete s.performedDate; delete s.originalDate;
+  if (ex.length) s.estimatedMinutes = estimateMinutes(s);
+  insert(p, s);
+  return `Je remets ${s.name} ${day(to)}${a.time ? `, à ${s.time.replace(":", " heures ").replace(/ 00$/, "")}` : ""}, à refaire en entier${ex.length ? ` : ${ex.map((e) => `${nameOf(e)}, ${scheme(e)}${num(e.targetLoad) > 0 ? ` à ${numberLabel(num(e.targetLoad))} kilos` : ""}`).join(" ; ")}` : ""}.${hit ? ` Celle ${`de ${day(hit.date)}`.replace("de le", "du")} reste dans l'historique.` : ""}`;
+}
+/** Déplacer une séance manquée, commencée ou déjà validée. */
+function moveDone(p, a, date, to, now) {
+  const w = wordsOf(a.session || a.name), named = (s) => !w.length || w.some((x) => wordsOf(s.name).includes(x));
+  const missed = (p.plan?.sessions || []).find((s) => s.date === date && s.status === "missed" && s.type !== "rest" && named(s) && !(p.sessions || []).some((x) => x.planId === s.id));
+  if (missed) {
+    Object.assign(missed, { status: "planned", originalDate: missed.originalDate || missed.date, date: to, contentLocked: true, scheduleModified: true, ...(a.time ? { time: time(a.time, missed.time) } : {}) });
+    p.plan.sessions.sort((x, y) => x.date.localeCompare(y.date) || (x.time || "").localeCompare(y.time || ""));
+    return `Je remets ${missed.name} ${day(to)}${a.time ? `, à ${missed.time.replace(":", " heures ").replace(/ 00$/, "")}` : ""}.`;
+  }
+  const s = (p.sessions || []).find((x) => x.exercises?.length && (x.date === date || x.startedOn === date) && named(x));
+  if (!s) fail(`Je ne trouve aucune séance ${day(date)}, ni prévue ni faite.`);
+  if (!isMissing(s)) return redo(p, a, date, to, now);
+  // Commencée : seul ce qui reste est reprogrammé, ses séries faites sont gardées.
+  const plan = p.plan?.sessions.find((x) => x.id === s.planId), at = time(a.time, plan?.time || "18:00");
+  const row = { ...(plan ? structuredClone(plan) : { type: "strength", week: weekOf(p, to), estimatedMinutes: 45 }), id: uid(), parentId: null, name: s.name, date: to, time: at, status: "planned", coachMade: true, contentLocked: true, resumeId: s.id, exercises: s.exercises.map((e) => ({ ...structuredClone(e), sets: [] })) };
+  delete row.performedDate;
+  for (const x of p.plan?.sessions || []) if (x.resumeId === s.id && open(x)) { x.status = "superseded"; x.coachRemoved = true; }
+  insert(p, row);
+  const left = s.exercises.filter((e) => done(e) < e.targetSets);
+  return `Je reprogramme la suite de ${s.name} ${day(to)}, à ${at.replace(":", " heures ").replace(/ 00$/, "")}. Il reste ${list(left.map((e) => `${nameOf(e)}, ${plural(e.targetSets - done(e), "série")}`))}.`;
+}
 /** Une séance déjà faite, dite par son jour ou son nom. */
 function doneSession(p, a, now) {
   const date = a.date == null ? null : parseDay(a.date, now), w = wordsOf(a.session || a.name);
   // « samedi » pour une séance faite : le dernier samedi, pas le prochain.
   const day_ = date && date > now ? addDays(date, -7) : date;
-  let rows = (p.sessions || []).filter((s) => s.exercises?.length && (!day_ || s.date === day_)).sort((x, y) => y.date.localeCompare(x.date) || (y.finishedAt || 0) - (x.finishedAt || 0));
+  let rows = (p.sessions || []).filter((s) => s.exercises?.length && (!day_ || s.date === day_ || s.startedOn === day_)).sort((x, y) => y.date.localeCompare(x.date) || (y.finishedAt || 0) - (x.finishedAt || 0));
   if (w.length) rows = rows.filter((s) => { const n = wordsOf(s.name); return w.some((x) => n.includes(x)); });
   return rows[0] || fail(`Aucune séance faite${day_ ? ` ${day(day_)}` : ""}${w.length ? ` de ce nom` : ""}.`);
 }
@@ -545,7 +634,8 @@ export function applyEdits(p, edits, now = today(), label = "") {
   if (p.nutrition.logs.some((l) => !known.has(l.id))) undo.logs = p.nutrition.logs.filter((l) => !known.has(l.id)).map((l) => l.id);
   if (before.nutrition.logs.some((l) => !kept.has(l.id))) undo.erasedLogs = before.nutrition.logs.filter((l) => !kept.has(l.id));
   for (const k of ROWS) if (JSON.stringify(before[k]) !== JSON.stringify(p[k])) undo.rows[k] = { added: p[k].filter((x) => !before[k].some((y) => y.id === x.id)).map((x) => x.id), changed: before[k].filter((x) => { const y = p[k].find((z) => z.id === x.id); return !y || JSON.stringify(x) !== JSON.stringify(y); }) };
-  if (before.workout && JSON.stringify(before.workout) !== JSON.stringify(p.workout)) undo.workout = { id: before.workout.id, exercises: before.workout.exercises, currentIndex: before.workout.currentIndex, count: before.workout.exercises.reduce((n, e) => n + done(e), 0) };
+  if (p.workout && before.workout?.id !== p.workout.id) undo.opened = { id: p.workout.id, back: before.workout || null, count: p.workout.exercises.reduce((n, e) => n + done(e), 0) };
+  else if (before.workout && JSON.stringify(before.workout) !== JSON.stringify(p.workout)) undo.workout = { id: before.workout.id, exercises: before.workout.exercises, currentIndex: before.workout.currentIndex, count: p.workout.exercises.reduce((n, e) => n + done(e), 0) };
   undo.coach = { notebook: before.coachPlan.notebook || [], wishes: before.coachPlan.wishes || null, goal: before.coachPlan.goal };
   logChange(p.coachPlan, label || clean(lines[0], 90).replace(/\.$/, ""), savable(before.coachPlan), { edit: undo });
   // Une seule demande annulable garde son détail complet au-delà des huit dernières.
@@ -556,6 +646,11 @@ export function revertEdit(p, entry) {
   const u = entry.edit;
   if (!u) return false;
   if ((u.changed.length || u.added.length) && p.plan?.id !== u.planId) return false;
+  // Séance reprise : une série faite depuis ne doit jamais disparaître avec un « annule ».
+  if (u.opened) {
+    if (p.workout?.id !== u.opened.id || p.workout.exercises.reduce((n, e) => n + done(e), 0) !== u.opened.count) return false;
+    p.workout = u.opened.back;
+  }
   if (p.plan) {
     const added = new Set(u.added.filter((id) => p.plan.sessions.find((s) => s.id === id)?.status === "planned")), back = new Map(u.changed.map((s) => [s.id, s]));
     if (p.workout && [...added].includes(p.workout.planId)) return false;

@@ -358,7 +358,7 @@ test("YANIS tient le chrono : passer, pause, reprendre, arrêter ; la série ref
     await page.waitForTimeout(450);
     return got;
   };
-  const report = async () => { await page.waitForTimeout(1100); return JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json); };
+  const report = async () => { await page.waitForTimeout(1100); await expect.poll(async () => (await calls(page, "publish")).some((c) => c.kind === "coach")).toBe(true); return JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json); };
   await send("do=go&to=warmup");
   expect((await report()).drill.steps.length).toBeGreaterThan(1);
   expect((await send("do=go&to=next")).text).toMatch(/^On passe à : /);
@@ -378,4 +378,38 @@ test("YANIS tient le chrono : passer, pause, reprendre, arrêter ; la série ref
   expect((await send("do=cardio&kind=hiit&minutes=15")).text).toMatch(/C'est lancé/);
   expect((await report()).drill.title).toMatch(/HIIT/);
   expect((await send("do=go&to=stop")).ok).toBe(true);
+});
+
+test("séance validée par erreur : rouverte, reprise au bon exercice, prescrit et réalisé visibles", async ({ page }) => {
+  await page.goto("/");
+  await startSourceWorkout(page);
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (query) => {
+    const id = `ouvre-${++n}`;
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => !!(got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id))).toBe(true);
+    await page.waitForTimeout(500);
+    return got;
+  };
+  const report = async () => { await page.waitForTimeout(1200); return JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json); };
+  expect((await send("do=set&reps=10&kg=20")).ok).toBe(true);
+  expect((await send("do=complete")).ok).toBe(true);
+  expect((await report()).live.made).toBeGreaterThan(1);
+  expect((await send("do=undo")).ok).toBe(true);
+  expect((await report()).live.made).toBe(1);
+  await send("do=complete");
+  await send("do=finish");
+  const h = (await report()).history[0];
+  expect(h.ex[0].planned).toMatch(/×/); expect(h.ex.some((e) => e.auto)).toBe(true);
+  const json = encodeURIComponent(JSON.stringify([{ do: "reopen", resume: true }]));
+  const seen = await send(`do=edit&dry=1&json=${json}`);
+  expect(seen.ok, seen.text).toBe(true);
+  expect((await send(`do=edit&json=${json}`)).text).toMatch(/On reprend à/);
+  expect((await report()).live.made).toBe(1);
+  await send("do=finish");
+  await page.locator(".history-exercises, details summary").first().click();
+  await expect(page.getByText(/Prescrit : .*Réalisé : /).first()).toBeVisible();
+  await page.screenshot({ path: "/tmp/w/hist.png" });
 });

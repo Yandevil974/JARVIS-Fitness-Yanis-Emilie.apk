@@ -29,6 +29,8 @@ import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js"
 import { exerciseById } from "../data/library.js";
 import { stretchImage } from "../data/library.js";
 import { cooldownStretches } from "../engine/session-drills.js";
+import { freezePrescription, putBack, resumeSession } from "../engine/session-reopen.js";
+import { applyEdits } from "../engine/coach-write.js";
 import { voiceCardio } from "../engine/cardio-voice.js";
 import { completeSession } from "../engine/complete-session.js";
 import { parseDay } from "../engine/coach-write.js";
@@ -198,6 +200,11 @@ export function AppProvider({ children }) {
       `Profil ${id === "emilie" ? "Émilie" : "Yanis"} activé · données séparées`,
     );
   };
+  const resumeInto = (q, id) => {
+    for (const x of q.plan?.sessions || []) if (x.resumeId === id && x.status === "planned") x.status = "superseded";
+    q.timer = null;
+    resumeSession(q, q.sessions.find((x) => x.id === id), today());
+  };
   const startWorkout = (planned) => {
     if (p.checkIns[today()]?.painReported) {
       notify(
@@ -225,6 +232,13 @@ export function AppProvider({ children }) {
       notify("Votre séance en cours a été reprise.");
       return;
     }
+    // Suite d'une séance commencée un autre jour : on la reprend, on ne la recommence pas.
+    if (planned?.resumeId && p.sessions.some((s) => s.id === planned.resumeId)) {
+      updateProfile((q) => resumeInto(q, planned.resumeId));
+      setModal(null);
+      navigate("training", "session");
+      return;
+    }
     const workout = prepareWorkout(p, planned || nextSession(p));
     if (!workout.exercises.length) {
       notify(
@@ -235,6 +249,7 @@ export function AppProvider({ children }) {
     }
     // Aucune charge ne change toute seule : la hausse ou la baisse est proposée, exercice par exercice.
     offerLoads(p, workout);
+    freezePrescription(workout);
     updateProfile((q) => {
       q.workout = workout;
     });
@@ -503,9 +518,10 @@ export function AppProvider({ children }) {
         preserveUncertainSessionDuration(w);
         w.rpe = num(rpe);
         w.note = note || "";
+        delete w.resumeBack;
         q.sessions.push(w);
         if (w.planId) completePlanned(q, w.planId, w.status, w.date);
-      } else q.forceTests = q.forceTests.filter((t) => t.sessionId !== w.id);
+      } else if (!putBack(q, w)) q.forceTests = q.forceTests.filter((t) => t.sessionId !== w.id);
       if (q.timer?.meta.workoutId === w.id || q.timer?.meta.type === "rest")
         q.timer = null;
       q.workout = null;
@@ -597,13 +613,23 @@ export function AppProvider({ children }) {
         const what = { ...cmd, date };
         const trial = completeSession(structuredClone(now), what, today());
         if (cmd.dry || !trial.ok) return done(trial);
-        updateProfile((q) => { completeSession(q, what, today()); });
+        // Comme tout changement du coach : « annule » doit pouvoir le défaire.
+        updateProfile((q) => { if (!q.coachPlan || !applyEdits(q, [{ do: "complete", ...what }], today()).ok) completeSession(q, what, today()); });
         return done({ ok: true, text: `C'est noté. ${trial.text}` });
       }
       if (cmd.op === "start") {
         if (now.workout) { navigate("training", "session"); return done({ ok: true, text: `La séance est déjà en cours. ${setCue(liveWorkout(now))}` }); }
         const r = sessionToStart(now, cmd);
         if (r.error) return done({ ok: false, text: r.error });
+        if (r.resume) {
+          if (now.checkIns[today()]?.painReported) return done({ ok: false, text: "Douleur signalée : pas de nouvel effort." });
+          if (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) return done({ ok: false, text: "Un chrono est déjà en cours. Termine-le d'abord." });
+          const trial = structuredClone(now); resumeInto(trial, r.resume.id);
+          const w = trial.workout;
+          updateProfile((q) => resumeInto(q, r.resume.id));
+          setModal(null); navigate("training", "session");
+          return done({ ok: true, text: `On reprend ${w.name} là où elle s'est arrêtée, les séries déjà faites sont gardées. ${setCue(liveWorkout({ ...now, workout: w }))}` });
+        }
         lastNotice.current = "";
         startWorkout(r.session);
         const w = offerLoads(now, prepareWorkout(now, r.session)), blocked = now.checkIns[today()]?.painReported || (now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) || !w.exercises.length;
@@ -744,6 +770,7 @@ export function AppProvider({ children }) {
           const kinds = cmd.edits.map((e) => e.do);
           if (kinds.some((k) => ["meal", "food_swap", "ate"].includes(k))) navigate("nutrition", "today");
           else if (kinds.some((k) => ["delete", "restore", "move", "copy", "session", "rm_session", "add_ex", "remove_ex", "replace_ex", "set_ex", "planb"].includes(k))) navigate("program", "week");
+          else if (cmd.edits.some((e) => e.do === "reopen")) navigate("training", cmd.edits.some((e) => e.resume) ? "session" : "history");
         }
       }
       done(result);

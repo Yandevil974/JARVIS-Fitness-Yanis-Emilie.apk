@@ -1,3 +1,4 @@
+import { sessionHistory, unfinished } from "./session-reopen.js";
 import { liveDrill } from "./session-drills.js";
 // Le coach à la voix (1.36.0). YANIS transmet, Claude propose, l'appli décide si
 // c'est permis. Tout passe par des listes fermées : une proposition hors limites
@@ -71,7 +72,7 @@ export function coachReport(p, date = today(), at = Date.now()) {
   const row = w?.exercises?.[w.currentIndex || 0], ex = row ? exerciseById(row.exerciseId) : null;
   return {
     ...base,
-    goal: goalText(p), goalDate: p.coachPlan.goal || null, calendar: calendar(p, date),
+    goal: goalText(p), goalDate: p.coachPlan.goal || null, calendar: calendar(p, date), history: sessionHistory(p, date),
     phase: block
       ? { kind: block.applied, name: block.applied === "origin" ? "Programme d'origine" : phaseText(p.id, block.applied)[0], week: blockWeek(block, date), weeks: block.weeks, until: block.to }
       : { kind: "before", name: "Pas encore commencé", starts: p.coachPlan.start },
@@ -332,7 +333,14 @@ export function setSpoken({ name, count, total, reps, kg, timed, advice, next, r
 export function sessionToStart(p, c, now = today()) {
   let date; try { date = parseDay(c.date, now); } catch (e) { return { error: e.message }; }
   const rows = (p.plan?.sessions || []).filter((s) => s.date === date && s.status === "planned" && s.type === "strength"), w = text(c.name, 80).toLowerCase();
-  if (!rows.length) return { error: `Aucune séance de musculation prévue ${date === now ? "aujourd'hui" : dateLabel(date, long)}.` };
+  const fits = (s) => !w || /repren|repris|continu|suite|hier/.test(w) || s.name.toLowerCase().split(/[^a-zà-ÿ0-9]+/).some((x) => x.length > 3 && w.includes(x));
+  // « On reprend » : la séance commencée revient là où elle s'est arrêtée, avant celle du jour si elle est nommée par sa date.
+  const pending = rows.find((s) => s.resumeId), old = pending ? (p.sessions || []).find((s) => s.id === pending.resumeId) : /repren|repris|continu|suite/.test(w) || date !== now ? unfinished(p, { date: date === now ? null : date, fits }, now) : null;
+  if (old && (!pending || rows.length === 1 || fits(pending))) return { resume: old };
+  if (!rows.length) {
+    const left = unfinished(p, {}, now);
+    return { error: `Aucune séance de musculation prévue ${date === now ? "aujourd'hui" : dateLabel(date, long)}.${left ? ` Mais ${left.name}, ${dateLabel(left.date, long)}, n'est pas finie : demande s'il veut la reprendre.` : ""}` };
+  }
   const hit = /1 ?rm|bilan|test|max/.test(w) ? rows.find((s) => s.rmTest) : w ? rows.find((s) => s.name.toLowerCase().split(/[^a-zà-ÿ0-9]+/).some((x) => x.length > 3 && w.includes(x))) : rows.find((s) => s.rmTest) || rows[0];
   return hit ? { session: hit } : rows.length === 1 && !/1 ?rm/.test(w) ? { session: rows[0] } : { error: `Je ne trouve pas cette séance. Il y a : ${rows.map((s) => s.name).join(", ")}.` };
 }

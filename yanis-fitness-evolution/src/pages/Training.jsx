@@ -1,3 +1,4 @@
+import { performed, prescribed } from "../engine/session-reopen.js";
 import SourceJournal from "../components/SourceJournal.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { useApp } from "../store/AppContext.jsx";
@@ -1057,6 +1058,7 @@ function History() {
                       >
                         {exerciseById(e.exerciseId).name}
                       </button>
+                      <p className="small-subtitle">Prescrit : {prescribed(e)} · Réalisé : {performed(e)}</p>
                       {e.sets.map((set, j) => (
                         <span className="history-set-line" key={set.id}>
                           {set.legacyAggregate
