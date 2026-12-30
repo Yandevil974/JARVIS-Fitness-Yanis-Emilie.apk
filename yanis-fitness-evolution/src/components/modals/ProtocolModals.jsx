@@ -1,4 +1,5 @@
 import React from "react";
+import { nextRestExercise } from "../../engine/rest-next.js";
 import { useApp } from "../../store/AppContext.jsx";
 import {
   Modal,
@@ -32,7 +33,7 @@ import { warmup, recoveryScore } from "../../engine/fitness.js";
 import { advanceTimer, pauseTimer, skipTimer } from "../../engine/timer.js";
 import { useNow } from "../RestTimer.jsx";
 import HeartChip from "../HeartChip.jsx";
-import { durationLabel, today, norm, assetSrc } from "../../engine/utils.js";
+import { durationLabel, today, norm, assetSrc, numberLabel } from "../../engine/utils.js";
 import { poolRecoveryGate } from "../../engine/source-schedule.js";
 import {
   stepDomain,
@@ -81,7 +82,11 @@ export function TimerModal() {
   // Si l'étape est filmée, son clip reste la SEULE démonstration ; StepClip
   // garde le poster du clip et retente la lecture si l'appareil la refuse.
   // Au bassin, un repos court montre le mouvement suivant, annoncé « À suivre ».
-  const { video: stepVideo, upcoming } = t.done
+  // Entre deux séries : la vidéo de l'exercice qui vient, comme sur la page de la séance.
+  const nextSet = t.meta.type === "rest" ? nextRestExercise(p.workout) : null;
+  const { video: stepVideo, upcoming } = nextSet?.video
+    ? { video: { ...nextSet.video, label: nextSet.nom }, upcoming: nextSet.nom }
+    : t.done
     ? { video: null, upcoming: null }
     : domain === "pool"
       ? poolStepClip(step.name, t.steps.slice(t.index + 1, t.index + 4).map((s) => s.name))
@@ -155,7 +160,7 @@ export function TimerModal() {
           {durationLabel(t.done ? 0 : t.remaining)}
         </div>
         <HeartChip />
-        {!t.done &&
+        {(!t.done || nextSet?.video) &&
           (stepVideo ? (
             <button
               type="button"
@@ -209,7 +214,8 @@ export function TimerModal() {
             />
           ))}
         <p>
-          {step.instruction ||
+          {(nextSet && `Ensuite : ${nextSet.nom}, série ${nextSet.serie} sur ${nextSet.total}, ${nextSet.reps}${nextSet.charge != null ? ` à ${numberLabel(nextSet.charge)} ${nextSet.unite}` : ""}.`) ||
+            step.instruction ||
             (t.done
               ? "Le chrono est terminé. Aucun résultat n’est encore ajouté à votre historique."
               : "Adaptez l’intensité à votre ressenti. La technique prime sur le chrono.")}

@@ -60,11 +60,17 @@ export function parseCoachCommand(params) {
 }
 
 // ————— Compte rendu lu par YANIS (et par Claude, seulement si la personne accepte) —————
-export function coachReport(p, date = today(), at = Date.now()) {
+/** La séance de musculation qui attend aujourd'hui : YANIS propose de la commencer à l'ouverture. */
+export function waitingSession(p, date = today()) {
+  if (p.workout || p.checkIns?.[date]?.painReported) return null;
+  const r = sessionToStart(p, {}, date), s = r.session || r.resume;
+  return s ? { id: s.id, name: text(s.name, 60), resume: !!r.resume } : null;
+}
+export function coachReport(p, date = today(), at = Date.now(), openedAt = 0) {
   if (!p?.coachPlan) return { v: 1, at, ready: false };
   // yanisVoice : cette version laisse YANIS dire les chronos ; drill : échauffement ou étirements en cours.
   const drill = liveDrill(p, at);
-  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p), yanisVoice: true, ...(drill ? { drill } : {}) };
+  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p), yanisVoice: true, ...(drill ? { drill } : {}), ...(openedAt ? { openedAt } : {}) };
   if (!base.active) return base;
   const block = currentBlock(p, date), due = dueReview(p, date), next = nextReview(p, date), review = buildReview(p, date);
   const m = (x) => (x.now ? { value: x.now.value, date: x.now.date, delta: x.delta } : null);
@@ -72,7 +78,7 @@ export function coachReport(p, date = today(), at = Date.now()) {
   const row = w?.exercises?.[w.currentIndex || 0], ex = row ? exerciseById(row.exerciseId) : null;
   return {
     ...base,
-    goal: goalText(p), goalDate: p.coachPlan.goal || null, calendar: calendar(p, date), history: sessionHistory(p, date),
+    goal: goalText(p), goalDate: p.coachPlan.goal || null, calendar: calendar(p, date), history: sessionHistory(p, date), todo: waitingSession(p, date),
     phase: block
       ? { kind: block.applied, name: block.applied === "origin" ? "Programme d'origine" : phaseText(p.id, block.applied)[0], week: blockWeek(block, date), weeks: block.weeks, until: block.to }
       : { kind: "before", name: "Pas encore commencé", starts: p.coachPlan.start },

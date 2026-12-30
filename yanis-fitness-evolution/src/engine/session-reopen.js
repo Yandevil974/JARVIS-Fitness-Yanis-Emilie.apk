@@ -31,7 +31,7 @@ export function performed(e) {
 export function sessionHistory(p, date = now_(), max = 12) {
   return [...(p.sessions || [])].filter((s) => s.exercises?.length && s.date > addDays(date, -45) && s.date <= date)
     .sort((a, b) => b.date.localeCompare(a.date) || (b.finishedAt || 0) - (a.finishedAt || 0)).slice(0, max)
-    .map((s) => ({ date: s.date, ...(s.startedOn && s.startedOn !== s.date ? { startedOn: s.startedOn } : {}), name: String(s.name || "Séance").slice(0, 60), status: s.status,
+    .map((s) => ({ id: s.id, date: s.date, ...(s.startedOn && s.startedOn !== s.date ? { startedOn: s.startedOn } : {}), name: String(s.name || "Séance").slice(0, 60), status: s.status,
       ex: s.exercises.slice(0, 14).map((e) => ({ name: e.sourceName || exerciseById(e.exerciseId)?.name || "exercice", planned: prescribed(e), done: performed(e), ...(made(e).some(auto) ? { auto: made(e).filter(auto).length } : {}) })) }));
 }
 
@@ -56,7 +56,7 @@ export function resumeSession(p, s, date = now_()) {
   s.resumeBack = { date: s.date, status: s.status, finishedAt: s.finishedAt ?? null, durationSec: s.durationSec ?? null, ids: s.exercises.flatMap((e) => made(e).map((x) => x.id)) };
   p.sessions = p.sessions.filter((x) => x.id !== s.id);
   s.startedOn ||= s.date;
-  Object.assign(s, { date, status: "inProgress", startedAt: at, currentIndex: Math.max(0, s.exercises.findIndex((e) => !e.unavailable && made(e).length < e.targetSets)), warmupDone: made(s.exercises[0]).length > 0 });
+  Object.assign(s, { date, status: "inProgress", startedAt: at, currentIndex: Math.max(0, s.exercises.findIndex((e) => !e.unavailable && made(e).length < e.targetSets)), warmupDone: s.date === date && !!s.warmupDone, cooldownDone: false });
   delete s.finishedAt; delete s.safetyStop; delete s.feelAsk; delete s.feelNext;
   s.durationSec = 0;
   p.workout = s;

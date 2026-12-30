@@ -398,7 +398,7 @@ test("séance validée par erreur : rouverte, reprise au bon exercice, prescrit 
   expect((await send("do=complete")).ok).toBe(true);
   expect((await report()).live.made).toBeGreaterThan(1);
   expect((await send("do=undo")).ok).toBe(true);
-  expect((await report()).live.made).toBe(1);
+  expect((await report()).live.made).toBe(made);
   await send("do=complete");
   await send("do=finish");
   const h = (await report()).history[0];
@@ -407,9 +407,60 @@ test("séance validée par erreur : rouverte, reprise au bon exercice, prescrit 
   const seen = await send(`do=edit&dry=1&json=${json}`);
   expect(seen.ok, seen.text).toBe(true);
   expect((await send(`do=edit&json=${json}`)).text).toMatch(/On reprend à/);
-  expect((await report()).live.made).toBe(1);
+  expect((await report()).live.made).toBe(made);
   await send("do=finish");
   await page.locator(".history-exercises, details summary").first().click();
   await expect(page.getByText(/Prescrit : .*Réalisé : /).first()).toBeVisible();
   await page.screenshot({ path: "/tmp/w/hist.png" });
+});
+
+test("la séance s'enchaîne : échauffement, musculation avec vidéo au repos, étirements, séance validée", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto("/");
+  await startSourceWorkout(page);
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  let n = 0;
+  const send = async (query) => {
+    const id = `suite-${++n}`;
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => !!(got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id))).toBe(true);
+    await page.waitForTimeout(450);
+    return got;
+  };
+  const report = async () => { await page.waitForTimeout(1300); return JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json); };
+  await expect.poll(async () => (await calls(page, "publish")).filter((c) => c.kind === "coach" && JSON.parse(c.json).live).length).toBeGreaterThan(0);
+  const first = await report();
+  expect(first.live.warm).toBe(false); expect(first.openedAt).toBeGreaterThan(0);
+  await send("do=go&to=warmup");
+  const steps = (await report()).drill.steps.length;
+  let last;
+  for (let i = 0; i < steps; i++) last = await send("do=go&to=next");
+  expect(last.text).toMatch(/terminé\. .*série 1 sur/);
+  expect((await report()).live.warm).toBe(true);
+  await expect(page.locator(".timer-modal")).toHaveCount(0);
+  // Dans un enchaînement de deux exercices, le repos vient après le second.
+  for (let i = 0; i < 4 && !(await page.locator(".floating-timer").count()); i++) expect((await send("do=set&reps=10&kg=20")).ok).toBe(true);
+  const made = (await report()).live.made;
+  await page.locator(".floating-timer").click();
+  await expect(page.locator(".timer-modal video").first()).toBeVisible();
+  await expect(page.locator(".timer-modal .timer-step-visual img")).toHaveCount(0);
+  await page.screenshot({ path: "/tmp/w/repos.png" });
+  // Il reste des séries : les étirements ne closent rien.
+  await send("do=go&to=stop");
+  await send("do=go&to=stretch");
+  const k = (await report()).drill.steps.length;
+  for (let i = 0; i < k; i++) await send("do=go&to=next");
+  expect((await report()).live.made).toBe(made);
+  // Tout est fait : la fin des étirements valide la séance.
+  const text = (await send("do=complete")).text, missing = (text.split("Il me manque la charge pour : ")[1] || "").replace(/\.$/, "").split(", ").filter(Boolean);
+  if (missing.length) await send(`do=complete&json=${encodeURIComponent(JSON.stringify(missing.map((exercise) => ({ exercise, kg: 20 }))))}`);
+  expect((await report()).live.finished).toBe(true);
+  await send("do=go&to=stretch");
+  // Le temps passe tout seul : personne ne touche l'écran ni ne dit « suivant ».
+  expect((await report()).drill.steps.length).toBeGreaterThan(1);
+  await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 3600000; });
+  await expect.poll(async () => JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1).json).live, { timeout: 15000 }).toBeNull();
+  const end = await report();
+  expect(end.live).toBeNull(); expect(end.history[0].status).toBe("completed"); expect(end.history[0].id).toBe(first.live.id);
 });

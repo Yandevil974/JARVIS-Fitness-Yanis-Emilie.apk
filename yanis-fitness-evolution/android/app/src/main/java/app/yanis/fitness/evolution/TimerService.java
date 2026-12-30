@@ -8,9 +8,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.media.AudioAttributes;
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
-import android.media.ToneGenerator;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -23,8 +20,8 @@ import java.util.List;
 
 /**
  * Chrono fiable écran éteint : tant qu'un chrono tourne dans l'appli, ce service
- * garde le processeur éveillé et signale chaque changement d'étape (bip,
- * vibration, voix). Il s'arrête seul à la dernière étape. Aucun réseau, aucune
+ * garde le processeur éveillé et signale chaque changement d'étape par une
+ * vibration. Aucun son : le micro de YANIS le prendrait pour une voix. Il s'arrête seul à la dernière étape. Aucun réseau, aucune
  * donnée : il ne connaît que des heures et des noms d'étapes.
  */
 public class TimerService extends Service {
@@ -46,7 +43,6 @@ public class TimerService extends Service {
     private final Runnable tick=this::tick, ending=this::finish;
     private Plan plan;
     private PowerManager.WakeLock lock;
-    private AudioFocusRequest focus;
 
     static boolean running(){return instance!=null;}
 
@@ -138,34 +134,14 @@ public class TimerService extends Service {
     }
 
     private void signal(Cue cue,boolean last){
-        duck();
         try{
             Vibrator vibrator=getSystemService(Vibrator.class);
             long[] pattern=last?new long[]{0,350,150,350,150,500}:new long[]{0,300};
             if(vibrator!=null&&vibrator.hasVibrator())vibrator.vibrate(VibrationEffect.createWaveform(pattern,-1),
                 new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build());
         }catch(RuntimeException ignored){}
-        try{
-            final ToneGenerator tone=new ToneGenerator(AudioManager.STREAM_MUSIC,95);
-            tone.startTone(last?ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD:ToneGenerator.TONE_PROP_BEEP2,last?700:350);
-            handler.postDelayed(tone::release,1200);
-        }catch(RuntimeException ignored){}
         if(last&&!MainActivity.visible)notifyEnded(cue.text);
     }
-
-    private void duck(){
-        try{
-            AudioManager audio=getSystemService(AudioManager.class);
-            if(focus==null)focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
-                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()).build();
-            audio.requestAudioFocus(focus);
-            handler.removeCallbacks(release);
-            handler.postDelayed(release,4000);
-        }catch(RuntimeException ignored){}
-    }
-    private final Runnable release=()->{
-        if(focus!=null)getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
-    };
 
     private PendingIntent open(){
         Intent intent=new Intent(this,MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -199,7 +175,6 @@ public class TimerService extends Service {
     }
     @Override public void onDestroy(){
         handler.removeCallbacksAndMessages(null);
-        release.run();
         if(lock!=null&&lock.isHeld())lock.release();
         if(instance==this)instance=null;
         super.onDestroy();

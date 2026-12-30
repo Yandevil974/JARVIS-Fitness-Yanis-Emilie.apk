@@ -30,3 +30,23 @@ test("bilan 1RM : un repos suit chaque série, échauffement compris", () => {
     assert.ok(nextWorkoutStep(w, i).rest >= 60, `${e.exerciseId} : ${JSON.stringify(nextWorkoutStep(w, i))}`);
   });
 });
+
+import { coachReport, liveWorkout } from "../src/engine/coach-voice.js";
+import { prepareWorkout } from "../src/engine/planner.js";
+import { defaultCoachPlan } from "../src/engine/coach-plan.js";
+
+test("aucun bip : Fitness ne fait plus que vibrer", () => {
+  assert.doesNotMatch(readFileSync("android/app/src/main/java/app/yanis/fitness/evolution/TimerService.java", "utf8"), /ToneGenerator|AudioFocus|startTone/);
+});
+test("YANIS connaît la séance qui attend et l'étape où il en est", () => {
+  const p = initialState().profiles.elite, D = "2026-12-29";
+  p.coachPlan = { ...defaultCoachPlan("elite", D), status: "active" };
+  const { session } = rmSession({ ...p, equipment: ["barbell", "bench", "rack", "machine", "cable", ...p.equipment] }, { date: D });
+  p.plan = { ...p.plan, sessions: [{ ...session, date: D, status: "planned", type: "strength" }] };
+  const r = coachReport(p, D, Date.now(), 1234);
+  assert.equal(r.openedAt, 1234); assert.equal(r.todo.name, session.name);
+  p.workout = prepareWorkout(p, p.plan.sessions[0]);
+  assert.equal(coachReport(p, D).todo, null);
+  const l = liveWorkout(p);
+  assert.deepEqual([l.warm, l.fresh, l.stretched], [false, true, false]);
+});

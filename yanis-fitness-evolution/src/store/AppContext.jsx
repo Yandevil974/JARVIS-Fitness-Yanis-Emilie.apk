@@ -29,7 +29,7 @@ import { publishSummary, watchYanisCommands } from "../platform/yanis-bridge.js"
 import { exerciseById } from "../data/library.js";
 import { stretchImage } from "../data/library.js";
 import { cooldownStretches } from "../engine/session-drills.js";
-import { freezePrescription, putBack, resumeSession } from "../engine/session-reopen.js";
+import { freezePrescription, isMissing, putBack, resumeSession } from "../engine/session-reopen.js";
 import { applyEdits } from "../engine/coach-write.js";
 import { voiceCardio } from "../engine/cardio-voice.js";
 import { completeSession } from "../engine/complete-session.js";
@@ -541,6 +541,25 @@ export function AppProvider({ children }) {
     window.addEventListener("jarvis-export-error", handler);
     return () => window.removeEventListener("jarvis-export-error", handler);
   }, [notify]);
+  /**
+   * Fin d'un déroulé : l'échauffement laisse la place à la musculation ; les étirements terminent la séance.
+   * Une séance avec des séries manquantes n'est jamais close d'office.
+   */
+  const endDrill = (t) => {
+    const stretch = /tirements/i.test(t.meta.name || "");
+    if (stretch && p.workout && !p.workout.safetyStop && !isMissing(p.workout)) {
+      updateProfile((q) => { if (q.workout) q.workout.cooldownDone = true; if (q.timer?.id === t.id) q.timer = null; });
+      finishWorkout(null, "");
+      return;
+    }
+    updateProfile((q) => {
+      if (q.workout && (!t.meta.workoutId || t.meta.workoutId === q.workout.id)) q.workout[stretch ? "cooldownDone" : "warmupDone"] = true;
+      if (q.timer?.id === t.id) q.timer = null;
+    });
+    setModal((m) => (m?.type === "timer" ? null : m));
+    if (p.workout) navigate("training", "session");
+    notify(stretch ? "Étirements terminés. Bonne récupération." : "Échauffement terminé. À la musculation.");
+  };
   const openExercise = (id) => setModal({ type: "exercise", exerciseId: id });
   /** Son ressenti, une fois par exercice, puis l'exercice suivant. */
   const giveFeel = (feel) => {
@@ -555,6 +574,7 @@ export function AppProvider({ children }) {
     });
   };
   // ————— Pont avec YANIS —————
+  const [openedAt, setOpenedAt] = useState(() => Date.now());
   // Résumé du jour (sans valeurs personnelles) publié pour YANIS ; commandes
   // reçues par lien yanisfit://cmd/… : ouvrir une page, lancer une séance, écrire dans l'appli.
   const bridgeHandlers = useRef({}),
@@ -644,7 +664,7 @@ export function AppProvider({ children }) {
         const steps = warm
           ? warmup(now, session).map((x) => ({ name: x.name, seconds: x.seconds, instruction: x.instruction, img: x.img, pattern: x.pattern, exerciseId: x.exerciseId || null }))
           : cooldownStretches(session).map((x) => ({ name: x.name, seconds: x.seconds || 30, instruction: x.instruction, img: stretchImage(x, now.id), pattern: "stretch" }));
-        const meta = warm ? { type: "warmup", name: "Échauffement guidé", workoutId: session.id } : { type: "warmup", name: "Étirements guidés" };
+        const meta = warm ? { type: "warmup", name: "Échauffement guidé", workoutId: session.id } : { type: "warmup", name: "Étirements guidés", workoutId: now.workout?.id || null };
         updateProfile((q) => { q.timer = createTimer(steps, meta); });
         setModal({ type: "timer" });
         return done({ ok: true, text: warm ? "L'échauffement commence." : "Les étirements commencent." });
@@ -668,9 +688,9 @@ export function AppProvider({ children }) {
         }
         if (cmd.to === "more_rest") { const sec = Math.max(5, Math.min(300, Math.trunc(cmd.seconds || 30))); set(extendTimer(t, sec)); return done({ ok: true, text: `${sec} secondes de plus.` }); }
         const next = skipTimer(t), warm = t.meta.type === "warmup";
-        if (next.done && warm) { updateProfile((q) => { if (!/tirements/i.test(t.meta.name || "") && q.workout) q.workout.warmupDone = true; q.timer = null; }); setModal(null); }
+        if (next.done && warm) endDrill(t);
         else set(next);
-        return done({ ok: true, text: next.done ? "C'était le dernier, c'est terminé." : `On passe à : ${next.steps[next.index].name}.` });
+        return done({ ok: true, text: next.done ? `C'était le dernier, c'est terminé.${warm && !/tirements/i.test(t.meta.name || "") && now.workout ? ` ${setCue(liveWorkout(now))}` : ""}` : `On passe à : ${next.steps[next.index].name}.` });
       }
       if (cmd.op === "cardio") {
         if (drill) return done({ ok: false, text: "Un chrono est déjà en cours." });
@@ -820,14 +840,21 @@ export function AppProvider({ children }) {
       () => {
         const active = state.profiles[state.activeProfile];
         publishSummary(buildSummary(active));
-        try { publishSummary(coachReport(active), "coach"); } catch (e) {}
+        try { publishSummary(coachReport(active, undefined, undefined, openedAt), "coach"); } catch (e) {}
         try { if (active.coachPlan?.status === "active") publishSummary(programRequest(active), "program"); } catch (e) {}
       },
       900,
     );
     return () => clearTimeout(t);
-  }, [state]);
+  }, [state, openedAt]);
+  // Fitness revient à l'écran : YANIS le sait, et propose la séance qui attend.
+  useEffect(() => {
+    const seen = () => { if (!document.hidden) setOpenedAt((x) => (Date.now() - x > 60000 ? Date.now() : x)); };
+    document.addEventListener("visibilitychange", seen);
+    return () => document.removeEventListener("visibilitychange", seen);
+  }, []);
   const value = {
+    endDrill,
     state,
     bundledBackup,
     restoreDismissed,

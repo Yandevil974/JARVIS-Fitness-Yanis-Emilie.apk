@@ -27,12 +27,17 @@ export function useNow(interval = 250) {
 // échéance horodatée (reprise exacte après veille), annonce le changement
 // d’étape et ne peut jamais double-compter (garde par identifiant de timer).
 export function TimerObserver() {
-  const { p, updateProfile, notify } = useApp();
+  const { p, updateProfile, notify, endDrill } = useApp();
   const t = p?.timer;
+  // Toujours le dernier état de la séance, même si le chrono a démarré avant.
+  const end = useRef(endDrill);
+  end.current = endDrill;
   useEffect(() => {
     if (!t || t.done || t.paused) return;
     const tick = () => {
       const next = advanceTimer(t);
+      // Échauffement et étirements s'enchaînent seuls : rien à toucher à l'écran.
+      if (next.done && t.meta.type === "warmup") { clearInterval(i); end.current(next); return; }
       if (next.done || next.index !== t.index) {
         updateProfile((q) => {
           if (q.timer?.id === t.id) q.timer = next;
