@@ -475,3 +475,24 @@ test("un chrono sans YANIS l'appelle, et le rappelle s'il est coupé", async ({ 
   const n = (await calls(page, "callYanis")).length;
   await expect.poll(async () => (await calls(page, "callYanis")).length, { timeout: 15000 }).toBeGreaterThan(n);
 });
+
+test("piscine : le temps passe seul, YANIS sait qu'elle est finie, la voix l'enregistre", async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(() => !!window.listeners?.yanisCommand)).toBe(true);
+  const send = async (id, query) => {
+    await page.evaluate(([i, q]) => window.listeners.yanisCommand({ url: `yanisfit://cmd/coach?id=${i}&${q}` }), [id, query]);
+    let got;
+    await expect.poll(async () => !!(got = (await calls(page, "publish")).filter((c) => c.kind === "result").map((c) => JSON.parse(c.json)).find((r) => r.id === id))).toBe(true);
+    return got;
+  };
+  const coach = async () => JSON.parse((await calls(page, "publish")).filter((c) => c.kind === "coach").at(-1)?.json || "{}");
+  expect((await send("pool-1", "do=cardio&kind=aqua%20tabata&level=1")).text).toMatch(/C'est lancé/);
+  await expect.poll(async () => (await coach()).drill?.steps.length || 0).toBeGreaterThan(40);
+  await page.evaluate(() => { const real = Date.now.bind(Date); Date.now = () => real() + 3600000; });
+  await expect.poll(async () => (await coach()).cardioDone?.minutes || 0, { timeout: 15000 }).toBeGreaterThan(15);
+  const r = await send("pool-2", "do=finish");
+  expect(r.ok).toBe(true); expect(r.text).toMatch(/enregistré : \d+ minutes/);
+  await expect.poll(async () => (await coach()).cardioDone).toBeUndefined();
+  expect((await send("pool-3", "do=finish")).ok).toBe(false);
+});

@@ -1,5 +1,6 @@
 import { sessionHistory, unfinished } from "./session-reopen.js";
 import { liveDrill } from "./session-drills.js";
+import { cardioDone, waitingCardio } from "./cardio-day.js";
 // Le coach à la voix (1.36.0). YANIS transmet, Claude propose, l'appli décide si
 // c'est permis. Tout passe par des listes fermées : une proposition hors limites
 // est refusée ou retirée, et rien ne s'applique sans un oui.
@@ -60,11 +61,13 @@ export function parseCoachCommand(params) {
 }
 
 // ————— Compte rendu lu par YANIS (et par Claude, seulement si la personne accepte) —————
-/** La séance de musculation qui attend aujourd'hui : YANIS propose de la commencer à l'ouverture. */
+/** La séance qui attend aujourd'hui, musculation d'abord, sinon cardio ou piscine : YANIS propose de la commencer à l'ouverture. */
 export function waitingSession(p, date = today()) {
   if (p.workout || p.checkIns?.[date]?.painReported) return null;
   const r = sessionToStart(p, {}, date), s = r.session || r.resume;
-  return s ? { id: s.id, name: text(s.name, 60), resume: !!r.resume } : null;
+  if (s) return { id: s.id, name: text(s.name, 60), resume: !!r.resume };
+  const c = waitingCardio(p, date);
+  return c ? { id: c.id, name: text(c.name, 60), resume: false, cardio: true } : null;
 }
 /**
  * Pourquoi appeler YANIS maintenant : "live" (chrono ou séance en cours), "open" (Fitness vient de s'ouvrir, une séance attend), ou rien.
@@ -81,7 +84,7 @@ export function coachReport(p, date = today(), at = Date.now(), openedAt = 0) {
   if (!p?.coachPlan) return { v: 1, at, ready: false };
   // yanisVoice : cette version laisse YANIS dire les chronos ; drill : échauffement ou étirements en cours.
   const drill = liveDrill(p, at);
-  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p), yanisVoice: true, ...(drill ? { drill } : {}), ...(openedAt ? { openedAt } : {}) };
+  const base = { v: 1, at, ready: true, date, profile: text(p.user?.name || p.id, 40), id: p.id, active: coachActive(p), yanisVoice: true, ...(drill ? { drill } : {}), ...(cardioDone(p) ? { cardioDone: cardioDone(p) } : {}), ...(openedAt ? { openedAt } : {}) };
   if (!base.active) return base;
   const block = currentBlock(p, date), due = dueReview(p, date), next = nextReview(p, date), review = buildReview(p, date);
   const m = (x) => (x.now ? { value: x.now.value, date: x.now.date, delta: x.delta } : null);

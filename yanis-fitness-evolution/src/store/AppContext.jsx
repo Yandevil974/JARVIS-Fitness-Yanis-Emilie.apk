@@ -32,6 +32,7 @@ import { cooldownStretches } from "../engine/session-drills.js";
 import { freezePrescription, isMissing, putBack, resumeSession } from "../engine/session-reopen.js";
 import { applyEdits } from "../engine/coach-write.js";
 import { voiceCardio } from "../engine/cardio-voice.js";
+import { cardioTimer, recordCardio, saysCardio, waitingCardio } from "../engine/cardio-day.js";
 import { completeSession } from "../engine/complete-session.js";
 import { parseDay } from "../engine/coach-write.js";
 import { today, uid, num, numberLabel } from "../engine/utils.js";
@@ -640,6 +641,14 @@ export function AppProvider({ children }) {
       if (cmd.op === "start") {
         if (now.workout) { navigate("training", "session"); return done({ ok: true, text: `La séance est déjà en cours. ${setCue(liveWorkout(now))}` }); }
         const r = sessionToStart(now, cmd);
+        // Cardio ou piscine du jour : demandé par son nom, ou seul prévu.
+        const extra = !cmd.date || parseDay(cmd.date, today()) === today() ? waitingCardio(now) : null;
+        if (extra && (saysCardio(cmd.name) || r.error)) {
+          const c = cardioTimer(now, extra, cmd.name || "");
+          updateProfile((q) => { q.timer = createTimer(c.steps, c.meta); });
+          setModal({ type: "timer" });
+          return done({ ok: true, text: `C'est lancé : ${c.meta.name}, ${Math.round(c.steps.reduce((n, x) => n + x.seconds, 0) / 60)} minutes.` });
+        }
         if (r.error) return done({ ok: false, text: r.error });
         if (r.resume) {
           if (now.checkIns[today()]?.painReported) return done({ ok: false, text: "Douleur signalée : pas de nouvel effort." });
@@ -704,6 +713,15 @@ export function AppProvider({ children }) {
       }
       if (["finish", "go", "fix"].includes(cmd.op) || (cmd.op === "set" && cmd.failed)) {
         const w = now.workout;
+        // Cardio ou piscine : le temps chronométré suffit, rien à saisir.
+        if (!w && cmd.op === "finish" && now.timer && !["rest", "warmup"].includes(now.timer.meta.type)) {
+          if (cmd.discard) { updateProfile((q) => { q.timer = null; }); setModal(null); return done({ ok: true, text: "Chrono fermé, rien n'est enregistré." }); }
+          const r = recordCardio(structuredClone(now));
+          if (!r || r.error) return done({ ok: false, text: r?.error || "C'est déjà enregistré." });
+          updateProfile((q) => { recordCardio(q); });
+          setModal(null);
+          return done({ ok: true, text: `${r.name} enregistré : ${r.minutes} minutes${r.all ? "" : ", séance partielle"}.` });
+        }
         if (!w) return done({ ok: false, text: "Aucune séance n'est en cours." });
         if (cmd.op === "finish") {
           const made = w.exercises.reduce((n, e) => n + e.sets.filter((s) => s.completed).length, 0), all = w.exercises.reduce((n, e) => n + e.targetSets, 0);

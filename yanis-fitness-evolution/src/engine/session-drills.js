@@ -21,10 +21,12 @@ export function liveDrill(p, at = Date.now()) {
     if (i > t.index) end += s.seconds * 1000;
     return {
       name: String(s.name || "").slice(0, 80),
-      instruction: String(s.instruction || "").replace(/<[^>]+>/g, "").slice(0, 220),
+      // Une séance de piscine compte jusqu'à 80 étapes : toutes partent, sans consigne longue.
+      instruction: t.steps.length > 30 ? "" : String(s.instruction || "").replace(/<[^>]+>/g, "").slice(0, 220),
+      ...(s.kind === "rest" ? { rest: true } : {}),
       seconds: s.seconds,
       endsAt: i < t.index ? 0 : end,
     };
   });
-  return end <= at ? null : { id: t.id, title: String(t.meta.name || "Échauffement").slice(0, 60), steps: steps.slice(0, 20) };
+  return end <= at ? null : { id: t.id, title: String(t.meta.name || "Échauffement").slice(0, 60), steps: steps.slice(0, 150) };
 }
